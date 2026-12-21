@@ -1,0 +1,91 @@
+{
+  "title": "The robot found my secret money leak",
+  "voice": "casual",
+  "music_mood": "funny",
+  "sources_needed": [
+    "C+R Research survey of 1,000 US consumers: people guessed $86/month on subscriptions, itemized total was $219"
+  ],
+  "captions": "single",
+  "scenes": [
+    {
+      "narration": "This is why you're always broke at the end of the month.",
+      "speaker": "bot",
+      "visual": {
+        "layout": "skit3d",
+        "headline": "Why you're *always broke*",
+        "cast": ["guy", "bot"],
+        "moods": ["shocked", "smug"],
+        "setting3d": "home",
+        "camera": "whip",
+        "icon": "💸"
+      }
+    },
+    {
+      "narration": "I asked my robot to check my bank. How much do I spend on subscriptions? Maybe eighty bucks?",
+      "speaker": "guy",
+      "visual": {
+        "layout": "skit3d",
+        "headline": "Guess: *$86*",
+        "cast": ["guy", "bot"],
+        "moods": ["smug", "thinking"],
+        "setting3d": "home",
+        "camera": "push_in"
+      }
+    },
+    {
+      "narration": "One survey found people guessed eighty-six dollars a month. The real total was two hundred nineteen.",
+      "visual": {
+        "layout": "big_number",
+        "headline": "Guess vs *reality*",
+        "number": "$219",
+        "subtext": "real monthly total vs $86 guessed (C+R Research survey)",
+        "mascot": "shocked"
+      }
+    },
+    {
+      "narration": "Wait. What? I pay for a gym I've never entered, and three apps I forgot about!",
+      "speaker": "guy",
+      "visual": {
+        "layout": "skit3d",
+        "headline": "The *forgotten* ones",
+        "cast": ["guy", "bot"],
+        "moods": ["panicking", "smug"],
+        "setting3d": "home",
+        "camera": "shake",
+        "icon": "📱"
+      }
+    },
+    {
+      "narration": "Here's the trick. Open your bank statement and look for the same charge every month.",
+      "visual": {
+        "layout": "list",
+        "headline": "The *5-minute* audit",
+        "items": ["Open last 3 statements", "Spot repeat charges", "Cancel what you forgot"],
+        "mascot": "thinking"
+      }
+    },
+    {
+      "narration": "I cancelled four things. The robot said, you're welcome. Then I saw its charge.",
+      "speaker": "bot",
+      "visual": {
+        "layout": "skit3d",
+        "headline": "Plot twist: *the robot*",
+        "cast": ["guy", "bot"],
+        "moods": ["shocked", "laughing"],
+        "setting3d": "home",
+        "camera": "closeup",
+        "icon": "🤖"
+      }
+    },
+    {
+      "narration": "Comment BROKE if you just remembered a subscription. Follow for more!",
+      "visual": {
+        "layout": "comment",
+        "headline": "Comment *BROKE*",
+        "prompt": "BROKE",
+        "subtext": "if you just remembered one",
+        "mascot": "happy"
+      }
+    }
+  ]
+}
