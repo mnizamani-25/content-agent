@@ -1,0 +1,84 @@
+"""Setup check: tests each service whose secrets are present with one small, read-only call.
+
+Never prints secret values.
+"""
+from __future__ import annotations
+
+import requests
+
+from .config import REQUIRED, Config, feature_ready, missing, secret
+
+
+def _claude(cfg: Config) -> str:
+    import anthropic
+
+    resp = anthropic.Anthropic().messages.create(
+        model=cfg.model, max_tokens=2000, output_config={"effort": "low"},
+        messages=[{"role": "user", "content": "Reply with just the word: ready"}],
+    )
+    text = "".join(b.text for b in resp.content if b.type == "text").strip()
+    return f"model {resp.model} answered '{text[:20]}'"
+
+
+def _video(cfg: Config) -> str:
+    from runwayml import RunwayML
+
+    org = RunwayML().organization.retrieve()
+    return f"credit balance: {org.credit_balance}" + ("  ⚠️ add credits before making videos" if org.credit_balance <= 0 else "")
+
+
+def _research(cfg: Config) -> str:
+    r = requests.get("https://api.apify.com/v2/users/me", headers={"Authorization": f"Bearer {secret('APIFY_TOKEN')}"}, timeout=30)
+    r.raise_for_status()
+    return f"signed in as {r.json()['data'].get('username')}"
+
+
+def _telegram(cfg: Config) -> str:
+    from . import approval
+
+    approval.notify("✅ content-agent is connected. Your daily reels will arrive here for approval.")
+    return "test message sent to your Telegram"
+
+
+def _instagram(cfg: Config) -> str:
+    from .publishers import instagram
+
+    me = instagram._get(secret("IG_USER_ID"), fields="username,media_count")
+    return f"@{me.get('username')} ({me.get('media_count')} posts)"
+
+
+def _youtube(cfg: Config) -> str:
+    from .publishers import youtube
+
+    ch = youtube._service().channels().list(part="snippet", mine=True).execute()
+    items = ch.get("items", [])
+    return f"channel: {items[0]['snippet']['title']}" if items else "signed in, but no channel on this Google account"
+
+
+def _tiktok(cfg: Config) -> str:
+    from .publishers import tiktok
+
+    info = tiktok._post("post/publish/creator_info/query/", {})
+    return f"@{info.get('creator_username')} (allowed privacy: {', '.join(info.get('privacy_level_options', []))})"
+
+
+CHECKS = {"claude": _claude, "video": _video, "research": _research, "telegram": _telegram,
+          "instagram": _instagram, "youtube": _youtube, "tiktok": _tiktok}
+
+
+def run(cfg: Config) -> int:
+    failures = 0
+    for feature in REQUIRED:
+        if not feature_ready(feature):
+            print(f"⬜ {feature:10s} not set up yet (needs {', '.join(missing(feature))})")
+            continue
+        try:
+            print(f"✅ {feature:10s} {CHECKS[feature](cfg)}")
+        except Exception as e:
+            failures += 1
+            msg = str(e).replace("\n", " ")[:300]
+            print(f"❌ {feature:10s} secret is set but the check failed: {type(e).__name__}: {msg}")
+    accounts = [a for a in cfg["research_accounts"] if not a.startswith("replace_me")]
+    print(f"\nResearch accounts in config.yaml: {len(accounts)}" + ("  (add ~10)" if len(accounts) < 5 else ""))
+    print(f"Time zone: {cfg['timezone']}, posting at {cfg['post_hour']}:00")
+    return 1 if failures else 0

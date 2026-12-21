@@ -4,6 +4,7 @@
     python -m content_agent post      # at post time: publish today's approved reel
     python -m content_agent engage    # read approvals, reply to comments, run analytics
     python -m content_agent status    # show which features are set up
+    python -m content_agent check     # test each connected service with a small call
 
 Add --dry-run to create to skip Telegram and keep the video local.
 Add --now to post to skip the post-time check.
@@ -171,7 +172,7 @@ def cmd_engage(cfg) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="content_agent")
-    p.add_argument("command", choices=["create", "post", "engage", "status"])
+    p.add_argument("command", choices=["create", "post", "engage", "status", "check"])
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--now", action="store_true")
     args = p.parse_args(argv)
@@ -179,6 +180,9 @@ def main(argv=None) -> int:
     if args.command == "status":
         cmd_status(cfg)
         return 0
+    if args.command == "check":
+        from . import check
+        return check.run(cfg)
     if args.command == "create":
         return cmd_create(cfg, args.dry_run)
     if args.command == "post":
