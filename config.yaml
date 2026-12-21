@@ -196,9 +196,17 @@ campaigns:
     caption_must_include: "#GTA6 #AURIX232"
     format: >-
       Lane B "real life as GTA 6": a funny everyday moment (groceries, traffic, work, rent) shown as an
-      open-world game: script hud true, soundtrack = sound_url, no voiceover, 4-7 scenes of 1.5-3 s cut to the beat,
-      wanted stars rising as it escalates, a mission objective per scene, and a MISSION PASSED / WASTED / BUSTED
-      ending. 3D skit with guy/boss/customer (not mom/kid) on street, store, office or home sets.
+      open-world game. Script: hud true, soundtrack = sound_url, soundtrack_start 0 (the official sound already
+      starts at the right part), no voiceover. LENGTH 20-30 s (never under 20). The song's drop is at 0:03:
+      scene 1 is exactly 3.0 s and is the hook (something already happening in the first 2 s), and scene 2
+      starts at 0:03 with the biggest visual change (new set + whip or shake camera + wanted stars jump).
+      Then 6-10 more scenes of 1.5-3 s cut on the beat, wanted stars rising as it escalates, a mission
+      objective each scene, and a MISSION PASSED (or harmless comedic MISSION FAILED) ending.
+      3D skit with guy/boss/customer (not mom/kid) on street, store, office or home sets. Short on-screen text
+      (headline), English.
     rules: >-
-      English only. No NSFW, mean or misleading content, no real crime. Don't post the same video on two accounts.
+      English only. Nothing sexual, violent, weird, mean or rude toward anyone: no fights, weapons, crashes,
+      police violence or real crime (wanted stars are just a joke meter). No WASTED or BUSTED banners.
+      Don't post the same video on two accounts, no collab posts. Likes and comments stay on.
+      Payment needs 1%+ likes per view and mostly US/UK/CA/AU viewers.
       No Rockstar footage, logos or characters: everything is our own animation.

@@ -209,3 +209,38 @@ def run_analytics(cfg: Config) -> list[dict]:
         state.save_content_map(cm)
     state.save_posts(all_posts)
     return done
+
+
+def campaign_milestones(cfg: Config) -> None:
+    """Campaign videos: tell the owner when one passes 1,000 views (campaigns want a screen recording of that
+    video's analytics then) and whether it meets the campaign's 1% like rate."""
+    from . import approval
+
+    if not feature_ready("youtube"):
+        return
+    all_posts = state.posts()
+    changed = False
+    for post in all_posts:
+        yt = post.get("platforms", {}).get("youtube") or {}
+        if post["status"] != "posted" or not post.get("campaign") or not yt.get("id") or post.get("campaign_proof_sent"):
+            continue
+        try:
+            s = youtube.stats(yt["id"])
+        except Exception as e:  # quota or a deleted video: try again next run
+            log.warning("Stats for %s failed: %s", post["id"], e)
+            continue
+        if s["views"] < 1000:
+            continue
+        rate = s["likes"] / max(s["views"], 1)
+        ok = rate >= 0.01
+        approval.notify(
+            f"📈 {post['video'].get('youtube_title') or post['id']} passed {s['views']:,} views ({post['campaign']}).\n"
+            f"Likes: {s['likes']} = {rate:.1%} {'✅ meets the 1% rule' if ok else '❌ under 1%: the campaign would reject it, so wait'}.\n"
+            + ("Now: open YouTube Studio on your phone → this video → Analytics, screen-record watch time, the views "
+               "graph and viewer locations (video analytics, not the channel), submit the link on Content Rewards and "
+               "send the recording to the campaign on Whop." if ok else ""))
+        post["campaign_proof_sent"] = ok
+        post["campaign_stats"] = s
+        changed = True
+    if changed:
+        state.save_posts(all_posts)

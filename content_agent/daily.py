@@ -37,6 +37,7 @@ class PostDetails(Plan):
     hashtags: list[str]  # 3-6, without '#'
     youtube_title: str  # under 90 characters
     sources: list[str]  # a URL for every factual claim
+    campaign: str = ""  # the campaign's name if this video is for one (from the brief's campaigns list)
 
 
 def _env(name: str, value: str) -> None:
@@ -152,8 +153,8 @@ Playbook from studying the most popular Shorts in our styles (data/inspiration.m
 
 ## 1b. Paid campaigns we've joined
 When today's topic is for a campaign (the owner's topic says so, or you pick one: at most every other day),
-follow its format and rules exactly, put its caption_must_include text in the caption, and set the script's
-`soundtrack` to its sound_url.
+follow its format and rules exactly, put its caption_must_include text in the caption, set the script's
+`soundtrack` to its sound_url, and set `campaign` in the .post.json to the campaign's name.
 {j(cfg.get("campaigns") or []) if cfg.get("campaigns") else "(none)"}
 
 ## 2. Script
@@ -212,6 +213,7 @@ def finish(cfg: Config) -> int:
         "plan": plan.model_dump(),
         "script": script.model_dump(),
         "sources": details.sources,
+        "campaign": details.campaign,
         "video": {
             "seconds": round(video.duration_of(out), 1),
             "theme": video.theme_for(cfg, details.style)["name"],

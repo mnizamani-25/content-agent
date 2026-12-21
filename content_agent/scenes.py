@@ -51,7 +51,7 @@ class SceneVisual(BaseModel):
     # game-screen overlay (when the script's `hud` is on)
     wanted: int = 0  # 0-5 wanted stars lit in this scene
     objective: str = ""  # mission text at the bottom, e.g. "Get the *milk* before mom gets home"
-    banner: Literal["", "passed", "wasted", "busted"] = ""  # big end banner in this scene (usually the last)
+    banner: Literal["", "passed", "failed", "wasted", "busted"] = ""  # big end banner in this scene (usually the last)
 
 
 LAYOUT_GUIDE = """Each scene's `visual` picks ONE layout:
@@ -77,7 +77,7 @@ Headline max ~8 words. Mark 1-2 key words with *asterisks* to highlight them.
 Use a different layout from the previous scene when you can; variety keeps people watching.
 Game-screen videos (script `hud: true`): every scene gets a mini-map, health bar and wanted stars, like an
 open-world game. Per scene set `wanted` (0-5 stars, raise it as things escalate), `objective` (the mission line,
-one *highlighted* word) and on the last scene `banner`: passed (MISSION PASSED), wasted, or busted.
+one *highlighted* word) and on the last scene `banner`: passed (MISSION PASSED), failed (MISSION FAILED), wasted, or busted.
 
 """ + GUIDE
 
@@ -248,11 +248,12 @@ def hud_html(v: SceneVisual, dur: float) -> str:
     obj = f'<div class="hobj rise" style="animation-delay:.3s">{_rich(v.objective)}</div>' if v.objective else ""
     banner = ""
     if v.banner:
-        text, cls = {"passed": ("MISSION PASSED", "passed"), "wasted": ("WASTED", "wasted"), "busted": ("BUSTED", "busted")}[v.banner]
+        text, cls = {"passed": ("MISSION PASSED", "passed"), "failed": ("MISSION FAILED", "wasted"),
+                     "wasted": ("WASTED", "wasted"), "busted": ("BUSTED", "busted")}[v.banner]
         sub = '<div class="hsub">RESPECT +</div>' if v.banner == "passed" else ""
         delay = max(0.2, min(dur * 0.45, dur - 1.4))
         banner = f'<div class="hban {cls}" style="animation-delay:{delay:.2f}s"><b>{text}</b>{sub}</div>'
-        if v.banner in ("wasted", "busted"):
+        if v.banner in ("failed", "wasted", "busted"):
             banner += f'<style>#gl,.mid,.top{{animation:gray .6s {delay:.2f}s both}}</style>'
     return (f'<div class="hud"><div class="hmap"><div class="hroads"></div><div class="harrow">▲</div></div>'
             f'<div class="hbars"><i class="hp"></i><i class="ar"></i></div><div class="hstars{" hot" if v.wanted else ""}">{stars}</div></div>'

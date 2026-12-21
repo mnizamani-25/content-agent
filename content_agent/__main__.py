@@ -121,7 +121,7 @@ def cmd_post(cfg, now: bool) -> int:
 
     local = cfg.now()
     all_posts = state.posts()
-    approval.read_decisions(all_posts)
+    _confirm(approval.read_decisions(all_posts))
     today = local.date()
     recent = [p for p in all_posts if p["status"] not in ("dry_run",)
               and dt.date.fromisoformat(p["date"]) >= today - dt.timedelta(days=3)]
@@ -198,15 +198,21 @@ def cmd_render(cfg, script_path: str, out: str, theme: str | None) -> int:
     return 0
 
 
+def _confirm(changed: dict[str, str]) -> None:
+    for post_id, decision in changed.items():
+        approval.notify(f"✅ Approved {post_id}. It goes out in the next post slot (12, 4 or 7pm)." if decision == "approve"
+                        else f"⏭ Skipped {post_id}. It won't be posted.")
+
+
 def cmd_engage(cfg) -> int:
     all_posts = state.posts()
     changed = approval.read_decisions(all_posts)
     state.save_posts(all_posts)
-    for post_id, decision in changed.items():
-        approval.notify("✅ Approved. It'll go out in the next post slot." if decision == "approve" else "⏭ Skipped. Nothing will post today.")
+    _confirm(changed)
     if feature_ready("claude"):
         engage.run_replies(cfg)
         engage.run_analytics(cfg)
+    engage.campaign_milestones(cfg)
     return 0
 
 
