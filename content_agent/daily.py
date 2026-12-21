@@ -70,11 +70,14 @@ def _research(cfg: Config) -> list[dict]:
 def _inspiration() -> str:
     data = Path(__file__).resolve().parent.parent / "data"
     out = [(data / "playbook.md").read_text()] if (data / "playbook.md").exists() else []
+    if (data / "trending.md").exists():  # what's popular right now + critique of our last video
+        out.append((data / "trending.md").read_text().split("| # |")[0] + "\n".join(
+            line for line in (data / "trending.md").read_text().splitlines() if not line.startswith("|")))
     path = data / "inspiration.md"
     if path.exists():
         text = path.read_text()
         out.append("\n".join(line for line in text.splitlines() if not line.startswith("| ") and not line.startswith("|---")))
-    return "\n\n".join(out)[:16000] or "(not made yet: run the 'Study popular Shorts' workflow)"
+    return "\n\n".join(out)[:24000] or "(not made yet: run the 'Study popular Shorts' workflow)"
 
 
 def brief(cfg: Config, dry_run: bool, topic: str | None) -> int:
