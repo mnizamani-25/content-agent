@@ -6,26 +6,28 @@ factual claim; anything it can't source goes back to the script agent to rewrite
 from __future__ import annotations
 
 import logging
+from typing import Literal
 
 from pydantic import BaseModel
 
 from . import llm
 from .config import Config
+from .scenes import LAYOUT_GUIDE, SceneVisual
 from .strategy import Plan
 
 log = logging.getLogger(__name__)
 
 
 class Scene(BaseModel):
-    narration: str  # what the voiceover says (max ~20 words, so it fits a clip)
-    visual: str  # what we see: subject, action, setting. No on-screen text.
-    on_screen_text: str  # short caption-style text to overlay, or "" for none
+    narration: str  # what the voiceover says (max ~20 words)
+    visual: SceneVisual  # what's on screen while it's said
 
 
 class Script(BaseModel):
     title: str
     scenes: list[Scene]
     sources_needed: list[str]  # factual claims made in the narration
+    music_mood: Literal["hype", "chill", "funny", "dramatic", "inspiring"]
 
 
 class ClaimCheck(BaseModel):
@@ -45,8 +47,11 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
 - {n_scenes} scenes, each with narration of at most 20 words. Plain spoken English, short sentences.
 - Total spoken length around {seconds} seconds.
 - End with a payoff, then a one-line call to action (follow for more, or comment {keyword} for the guide).
-- Visual descriptions must be filmable as 5-second AI video clips: one subject, one simple action, one setting.
-  Never ask for readable text, logos, or real people's faces in the visuals.
+- The video is animated motion graphics (no footage, no AI clips). For each scene, design the on-screen
+  visual with the layouts below. The headline should punch up the narration, not repeat it word for word.
+- Never use real brands' logos or imitate a real app's look; say "an AI chatbot", "a budgeting app", etc. on screen.
+
+{layouts}
 - List every factual claim (numbers, events, product features, quotes) in sources_needed.
 - If it's a funny video: a short skit with a clear twist; the humor comes from the situation, not from mocking anyone.
 """
@@ -55,11 +60,12 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
 def write(plan: Plan, cfg: Config, feedback: str = "") -> Script:
     seconds = cfg.get("target_seconds", 35)
     system = SCRIPT_SYSTEM.format(
-        n_scenes=max(5, round(seconds / 5)), seconds=seconds, keyword=cfg["replies"]["keyword"]
+        n_scenes=max(5, round(seconds / 5)), seconds=seconds, keyword=cfg["replies"]["keyword"],
+        layouts=LAYOUT_GUIDE,
     )
     prompt = (
         f"Topic: {plan.topic}\nNiche: {plan.niche}\nAngle: {plan.angle}\nFunny: {plan.funny}\n"
-        f"Hook pattern: {plan.hook_pattern}\nHook line: {plan.hook_line}\nVisual style: {plan.style}\n"
+        f"Hook pattern: {plan.hook_pattern}\nHook line: {plan.hook_line}\n"
     )
     if feedback:
         prompt += f"\nThe fact checker rejected the last draft. Fix or remove these claims:\n{feedback}\n"

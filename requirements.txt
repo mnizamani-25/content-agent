@@ -1,7 +1,10 @@
 anthropic>=2.23,<3
-runwayml>=5.32,<6
 pydantic>=2.10
 pyyaml>=6
 requests>=2.32
+numpy>=1.26
+soundfile>=0.12
+kokoro-onnx>=0.6,<0.7
+playwright>=1.48
 google-api-python-client>=2.150
 google-auth>=2.35

@@ -14,15 +14,22 @@ needs to be running on your computer.
 | 7pm | **Post today's reel** | Posts the approved reel to every platform that's set up, then messages you the links |
 
 **The agents**
-1. **Research** reads the last 30 reels from each account in `config.yaml` → `research_accounts`.
-2. **Outlier finder** keeps reels with 10x that account's usual views (3x if nothing hits 10x).
-3. **Hook agent** looks at how each outlier opens and saves it to `data/hook_bank.json`.
+1. **Research** (free) searches YouTube Shorts for your `research_queries` and compares each Short's views with
+   its channel's average. Optional: Instagram reels from `research_accounts` through Apify (paid).
+2. **Outlier finder** keeps videos with 10x their account's usual views (3x if nothing hits 10x).
+3. **Hook agent** looks at how each outlier opens and saves it to `data/hook_bank.json`, which starts with
+   15 proven hook formulas so it works from day one.
 4. **Strategy agent** picks a topic that won for others and that you haven't made, using the content map, hook bank and lessons.
 5. **Script agent** writes 5–8 scenes around a proven hook.
 6. **Fact checker** searches the web for every claim. Anything without a source goes back to be rewritten.
-7. **Video agent** makes a styled image per scene, animates it, adds a voiceover, and times captions to each line. Any `.mp3` you put in `assets/music/` gets mixed in quietly.
-8. **Frame check** looks at every scene and regenerates any that are broken (six fingers, melted faces).
-9. **Cover + caption** picks the best frame for the cover and writes the caption and hashtags.
+7. **Video agent** builds the video with code, so **it costs nothing**: no AI video credits and no extra accounts.
+   Each scene is an animated motion-graphics page (big kinetic headlines, counting stats, text-message chats,
+   checklists, before/after comparisons, an AI-assistant window, bar charts), with the channel's robot mascot reacting.
+   A free open-source voice (Kokoro) reads the script on GitHub's machine, captions highlight each word as it's
+   spoken, and pages are recorded frame by frame by a headless browser. Text auto-shrinks to fit, so frames don't break.
+   Music: drop royalty-free tracks into `assets/music/<mood>/` (see the README there).
+8. **Looks**: 5 color themes in `config.yaml` (Midnight, Paper, Neon, Mint, Sunset), rotated daily.
+9. **Cover + caption**: the hook scene is the cover; Claude writes the caption and hashtags.
 10. **Approval**: you get the video on Telegram. After **12 approvals in a row** with no skips, it posts without asking. One skip turns approval back on until there's a new streak. Change this in `config.yaml` → `approval`.
 11. **Posting** at 7pm. AI content is labeled where the platform supports it (TikTok `is_aigc`, YouTube "altered or synthetic content").
 12. **Reply agent** answers genuine comments on Instagram and YouTube and ignores spam. TikTok's API doesn't allow comment replies.
@@ -38,12 +45,13 @@ Add secrets in GitHub: **Settings → Secrets and variables → Actions → New 
 | # | What | Secrets | Unlocks |
 |---|---|---|---|
 | 1 | Claude API key ([console.anthropic.com](https://console.anthropic.com)) | `ANTHROPIC_API_KEY` | every agent |
-| 2 | Runway API key ([dev.runwayml.com](https://dev.runwayml.com)), with credits | `RUNWAYML_API_SECRET` | video generation |
-| 3 | Telegram bot (see below) | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | approval on your phone |
-| 4 | Apify account ([apify.com](https://apify.com)) | `APIFY_TOKEN` | studying other accounts' reels |
-| 5 | Instagram Business/Creator account + Meta app | `IG_USER_ID`, `IG_ACCESS_TOKEN` | posting, replies, DMs, analytics on Instagram |
-| 6 | Google Cloud project with YouTube Data API | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | posting, replies, analytics on YouTube |
-| 7 | TikTok developer app | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` | posting and analytics on TikTok |
+| 2 | Telegram bot (see below) | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | approval on your phone |
+| 3 | Google Cloud project with YouTube Data API (free) | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | free research, plus posting, replies, analytics on YouTube |
+| 4 | Instagram Business/Creator account + Meta app | `IG_USER_ID`, `IG_ACCESS_TOKEN` | posting, replies, DMs, analytics on Instagram |
+| 5 | TikTok developer app | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` | posting and analytics on TikTok |
+| – | Optional: Apify ([apify.com](https://apify.com)), paid | `APIFY_TOKEN` | studying specific Instagram accounts |
+
+Video making needs no secrets at all.
 
 **Telegram bot:** in Telegram, message **@BotFather** → `/newbot` → copy the token. Then send your new
 bot any message, open `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser, and copy
@@ -55,15 +63,25 @@ for keyword DMs.
 ## Running it by hand
 
 In GitHub → **Actions**, pick a workflow → **Run workflow**:
-- **Make today's reel** (tick *dry run* to make a video without sending it to Telegram)
+- **Make today's reel** (tick *dry run* to make a test video without sending it to Telegram; type a *topic* to pick it yourself).
+  The finished video is attached to the run under **Artifacts**.
 - **Post today's reel** (tick *now* to post immediately instead of waiting for 7pm)
 
 Locally: `pip install -r requirements.txt`, set the secrets as environment variables, then
 `python -m content_agent status` / `create --dry-run` / `post --now` / `engage`.
 Tests: `pip install pytest && pytest`.
 
+## Making or fixing a video by chatting with Claude
+
+Open this repo in Claude Code (or the Claude app with Code) and say something like
+*"make a reel about 3 free AI tools for budgeting"* or *"make scene 2 a chat and use the Neon theme"*.
+The `make-reel` skill (`.claude/skills/make-reel/SKILL.md`) has Claude write the script file and run
+`python -m content_agent render`, which uses no API credits. Example script: `examples/script.json`.
+Preview every layout: `python scripts/preview.py`.
+
 ## Costs
 
-Each video uses paid Claude tokens and Runway credits (one image, one clip and one voice line per scene),
-and Apify charges per reel scraped. GitHub Actions minutes are free on a public repo and within the free
-allowance on a private one. Check each provider's pricing page before turning on the daily schedule.
+- Video: free (open-source voice and animation on GitHub's machines).
+- Research: free through YouTube's API quota; Apify (optional) charges per reel scraped.
+- Claude: the daily run uses your API key, typically a few Claude calls per video plus web searches for fact checking.
+- GitHub Actions: free on a public repo, and within the free allowance on a private one.

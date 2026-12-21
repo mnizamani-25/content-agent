@@ -19,7 +19,18 @@ niches:
 # Funny videos: on these days the video is a comedic skit in one of the niches above.
 funny_days: [fri, sat]
 
-# Instagram accounts the research agent studies (10 is a good number).
+# Research, free: YouTube Shorts searches (needs the YouTube secrets from setup step 6).
+# The agent finds Shorts from the last 2 weeks that beat their channel's average views.
+research_queries:
+  - AI tools
+  - ChatGPT tips
+  - Claude AI
+  - AI side hustle
+  - make money online
+  - personal finance tips
+  - AI funny
+
+# Research, optional and paid: Instagram accounts studied through Apify (needs APIFY_TOKEN).
 # Use usernames without the @. Pick accounts in your niche that post reels often.
 research_accounts:
   - replace_me_1
@@ -32,18 +43,58 @@ outlier_multiplier: 10
 # If nothing hits 10x, still learn from reels at least this many times the median.
 outlier_fallback_multiplier: 3
 
-# Visual styles the video agent rotates through.
-video_styles:
-  - name: Blocky 3D
-    prompt: blocky voxel 3D render, bright toy-like colors, soft studio lighting
-  - name: Cats
-    prompt: cute expressive cartoon cats as the characters, Pixar-like 3D animation
-  - name: Stick figures
-    prompt: hand-drawn black stick figures on off-white paper, simple doodle animation
-  - name: Linocut
-    prompt: linocut print style, bold black carved lines, two-color ink on paper
-  - name: Claymation
-    prompt: claymation stop-motion look, handmade clay characters, warm light
+# Looks the video agent rotates through. Videos are animated with code, so they cost nothing to make.
+# Colors: bg1/bg2 background, text, accent (highlights), accent2 (mascot and second color), card (panels).
+themes:
+  - name: Midnight
+    bg1: "#0b1020"
+    bg2: "#22336e"
+    text: "#ffffff"
+    accent: "#ffd23f"
+    accent2: "#ff6b4a"
+    card: "rgba(255,255,255,0.10)"
+    muted: "rgba(255,255,255,0.70)"
+  - name: Paper
+    bg1: "#f3ede2"
+    bg2: "#fffaf0"
+    text: "#161616"
+    accent: "#e63946"
+    accent2: "#ff8c42"
+    card: "#ffffff"
+    muted: "rgba(22,22,22,0.60)"
+    caption: "#161616"
+    caption_outline: "#ffffff"
+  - name: Neon
+    bg1: "#05060a"
+    bg2: "#2a0e4a"
+    text: "#ffffff"
+    accent: "#22f5c8"
+    accent2: "#ff3d8b"
+    card: "rgba(255,255,255,0.09)"
+    muted: "rgba(255,255,255,0.70)"
+  - name: Mint
+    bg1: "#e6fbf1"
+    bg2: "#ffffff"
+    text: "#0d2b22"
+    accent: "#0a8f62"
+    accent2: "#ff7a59"
+    card: "#ffffff"
+    muted: "rgba(13,43,34,0.60)"
+    caption: "#161616"
+    caption_outline: "#ffffff"
+  - name: Sunset
+    bg1: "#2b0f2e"
+    bg2: "#a8324a"
+    text: "#ffffff"
+    accent: "#ffe066"
+    accent2: "#ff7b54"
+    card: "rgba(255,255,255,0.12)"
+    muted: "rgba(255,255,255,0.75)"
+
+# Voiceover (free, runs locally). Voices: am_michael, am_adam, am_eric, am_liam, am_onyx,
+# af_heart, af_bella, af_nicole, af_sarah, bm_george, bf_emma, and more.
+voice: am_michael
+voice_speed: 1.08
 
 # Target video length in seconds.
 target_seconds: 35

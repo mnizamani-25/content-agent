@@ -1,1 +1,137 @@
-[]
+[
+  {
+    "hook_text": "I let AI run my [life area] for 7 days. Here's what happened.",
+    "pattern": "I let AI run my [life area] for 7 days. Here's what happened.",
+    "why_it_works": "Experiment + curiosity gap: viewers stay to see the result.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "Stop using [popular tool] like this.",
+    "pattern": "Stop using [popular tool] like this.",
+    "why_it_works": "Calls out a common mistake; viewers check if it's them.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "Here's exactly how I [specific outcome] with [simple tool].",
+    "pattern": "Here's exactly how I [specific outcome] with [simple tool].",
+    "why_it_works": "Promise of a concrete, copyable method.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "Nobody talks about this [AI/money] trick.",
+    "pattern": "Nobody talks about this [AI/money] trick.",
+    "why_it_works": "Insider secret framing creates curiosity.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "[Number] AI tools that feel illegal to know.",
+    "pattern": "[Number] AI tools that feel illegal to know.",
+    "why_it_works": "List + forbidden-knowledge framing; saves well.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "You've been using [ChatGPT/Claude] wrong.",
+    "pattern": "You've been using [ChatGPT/Claude] wrong.",
+    "why_it_works": "Challenges the viewer directly; short and punchy.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "POV: you finally [relatable money/tech moment].",
+    "pattern": "POV: you finally [relatable money/tech moment].",
+    "why_it_works": "Relatable situation; strong for funny skits.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "This is why you're always broke at the end of the month.",
+    "pattern": "This is why you're always broke at the end of the month.",
+    "why_it_works": "Names a pain the viewer feels right now.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "[Person type] vs [other person type] using AI.",
+    "pattern": "[Person type] vs [other person type] using AI.",
+    "why_it_works": "Comparison format; viewers pick a side.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "I asked AI to [funny or bold task]. It actually did it.",
+    "pattern": "I asked AI to [funny or bold task]. It actually did it.",
+    "why_it_works": "Surprise result; great for funny days.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "The $[amount] mistake most people make with [money topic].",
+    "pattern": "The $[amount] mistake most people make with [money topic].",
+    "why_it_works": "Specific number + loss aversion.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "If you [common behavior], watch this before you [next step].",
+    "pattern": "If you [common behavior], watch this before you [next step].",
+    "why_it_works": "Targets a specific viewer and adds urgency.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "Day 1 of letting AI [run my side hustle / plan my money].",
+    "pattern": "Day 1 of letting AI [run my side hustle / plan my money].",
+    "why_it_works": "Series hook; brings viewers back for day 2.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "What [famous company] doesn't tell you about [their product].",
+    "pattern": "What [famous company] doesn't tell you about [their product].",
+    "why_it_works": "Reveal framing. Only use with sourced facts.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  },
+  {
+    "hook_text": "This one prompt saves me [time/money] every week.",
+    "pattern": "This one prompt saves me [time/money] every week.",
+    "why_it_works": "Single, simple takeaway; high saves and shares.",
+    "topic": "",
+    "niche": "",
+    "source": "seed",
+    "status": "testing"
+  }
+]

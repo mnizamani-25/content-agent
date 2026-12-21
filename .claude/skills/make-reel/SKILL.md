@@ -1,0 +1,36 @@
+---
+name: make-reel
+description: Make, preview or fix a short vertical video (Reel/TikTok/Short) for this channel from a one-line idea, or change an existing one ("make the hook punchier", "use a chat scene", "switch to the Paper theme"). Use whenever the user asks for a video, reel, short, or a change to one.
+---
+
+# Make a reel
+
+Videos here are animated with code: a script file describes each scene, and
+`python -m content_agent render` turns it into an MP4 with a free local voice and captions.
+Rendering makes no AI or paid calls, so you (Claude) can write and fix scripts directly.
+
+## Steps
+
+1. **Write the script** as JSON in `media/<slug>.json`, following `examples/script.json`:
+   - `title`, `music_mood` (hype | chill | funny | dramatic | inspiring), `sources_needed` (factual claims).
+   - `scenes`: 5–8 items, each `{"narration": "...", "visual": {...}}`. Narration max ~20 words, plain spoken English.
+   - The first scene is the hook: pick a pattern from `data/hook_bank.json` (prefer `"status": "proven"`).
+   - Read `data/lessons.md` and follow every lesson.
+   - Visual layouts and their fields are documented in `LAYOUT_GUIDE` in `content_agent/scenes.py`.
+     Mark 1–2 key words in a headline with `*asterisks*`. Vary layouts between scenes.
+   - No real brand logos or lookalike app screens; say "an AI chatbot", not a product's branded UI.
+2. **Check facts**: search the web for every item in `sources_needed`. Remove or fix anything you can't source.
+3. **Render**: `python -m content_agent render --script media/<slug>.json --theme <Midnight|Paper|Neon|Mint|Sunset>`
+   (first run downloads the voice model, ~120 MB).
+4. **Look at it**: grab stills with `ffmpeg -ss <sec> -i media/<slug>.mp4 -frames:v 1 media/<slug>-<sec>.jpg`
+   at the middle of a few scenes, and check that text fits, nothing overlaps, and captions are readable.
+5. **Fix what the user asks** by editing the JSON and rendering again. Keep their wording where they gave it.
+
+## Changing how everything looks
+- Colors and voice: `config.yaml` (`themes`, `voice`, `voice_speed`).
+- Layout design and the mascot: `CSS` in `content_agent/scenes.py`. Preview all layouts with
+  `python scripts/preview.py` (writes `previews/*.jpg`).
+
+## Posting
+The daily GitHub Actions pipeline does research, writing, approval on Telegram and posting.
+To post a video made here instead, the user can run the **Make today's reel** workflow with a topic.

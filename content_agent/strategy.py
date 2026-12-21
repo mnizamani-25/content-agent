@@ -16,7 +16,7 @@ class Plan(BaseModel):
     funny: bool
     hook_pattern: str  # which proven hook pattern to use
     hook_line: str  # the opening line, written for this topic
-    style: str  # one of the configured video style names
+    style: str  # one of the configured theme names (the video's color look)
     why: str  # one or two sentences: the evidence behind this pick
 
 
@@ -29,12 +29,12 @@ Rules:
 - Respect the lessons: they come from this channel's own flops.
 - Balance niches by their weights, and don't repeat the same niche 3 days in a row.
 - If today is a funny day, make it a comedic skit that still teaches or reveals something real.
-- Rotate visual styles; don't use the same style two days in a row.
+- Rotate themes; don't use the same theme two days in a row.
 - No medical, legal or investment advice framed as instructions; no claims about real people you can't back up.
 """
 
 
-def plan_today(cfg: Config) -> Plan:
+def plan_today(cfg: Config, topic: str | None = None) -> Plan:
     today = cfg.now()
     weekday = today.strftime("%a").lower()
     funny = weekday in [d.lower()[:3] for d in cfg.get("funny_days", [])]
@@ -52,7 +52,7 @@ def plan_today(cfg: Config) -> Plan:
 Niches (name, weight, description):
 {json.dumps(cfg["niches"], indent=1)}
 
-Video styles: {json.dumps([s["name"] for s in cfg["video_styles"]])}
+Themes (color looks): {json.dumps([t["name"] for t in cfg["themes"]])}
 
 Content map (topics that won elsewhere, and ours):
 {json.dumps(topics, indent=1, ensure_ascii=False)}
@@ -66,6 +66,8 @@ Our last 14 videos:
 Lessons from our flops:
 {state.lessons() or "(none yet)"}
 """
+    if topic:
+        prompt += f"\nThe owner picked today's topic: {topic}\nPlan the video around it.\n"
     plan = llm.ask(Plan, SYSTEM, prompt, model=cfg.model, effort="high")
     plan.funny = funny or plan.funny
     return plan

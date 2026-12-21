@@ -9,6 +9,10 @@ on:
         description: "Make the video but don't send it to Telegram"
         type: boolean
         default: false
+      topic:
+        description: "Optional: the topic for this video (leave empty to let the agent pick)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -27,17 +31,27 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Install ffmpeg and fonts
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
-      - run: pip install -r requirements.txt
+      - name: Install video tools (ffmpeg, fonts, headless browser)
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-inter fonts-noto-color-emoji fonts-dejavu-core
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Cache the free voice model
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0
       - name: Make the reel
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          RUNWAYML_API_SECRET: ${{ secrets.RUNWAYML_API_SECRET }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -m content_agent create ${{ inputs.dry_run && '--dry-run' || '' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TOPIC: ${{ inputs.topic }}
+        run: python -m content_agent create ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.topic != '' && '--topic "$TOPIC"' || '' }}
       - name: Keep the video for the posting run
         if: env.POST_ID != ''
         uses: actions/upload-artifact@v4

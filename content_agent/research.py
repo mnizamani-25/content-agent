@@ -1,10 +1,13 @@
 """Research agent + outlier finder + hook agent.
 
-1. Reads the last N reels from each research account (through Apify's Instagram scraper,
-   because Instagram's official API doesn't give other accounts' reel views).
-2. Finds outliers: reels with >= outlier_multiplier x that account's median views.
-3. For each new outlier, the hook agent looks at its opening frames + caption and saves
-   how it starts into the hook bank.
+Two sources (either or both):
+- YouTube Shorts (free): searches your niches through the YouTube Data API and compares each
+  Short's views with its channel's average. Uses the same YouTube secrets as posting.
+- Instagram reels (optional, paid): reads the last N reels from each research account through
+  Apify, because Instagram's official API doesn't give other accounts' reel views.
+
+Outliers = videos with >= outlier_multiplier x their account's normal views. For each new one,
+the hook agent looks at how it opens and saves the pattern into the hook bank.
 """
 from __future__ import annotations
 
@@ -18,7 +21,9 @@ import requests
 from pydantic import BaseModel
 
 from . import llm, state
-from .config import Config, secret
+from datetime import datetime, timedelta, timezone
+
+from .config import Config, feature_ready, secret
 
 log = logging.getLogger(__name__)
 
@@ -103,6 +108,47 @@ def opening_frames(video_url: str, out_dir: Path) -> list[Path]:
     return frames
 
 
+def youtube_outliers(cfg: Config) -> list[dict]:
+    """Shorts from the last 14 days in your niches that beat their channel's average views."""
+    from .publishers import youtube
+
+    yt = youtube._service()
+    after = (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ids: list[str] = []
+    for q in cfg.get("research_queries", [])[:8]:  # each search costs 100 of the 10,000 free daily quota units
+        res = yt.search().list(part="id", q=q, type="video", videoDuration="short", order="viewCount",
+                               publishedAfter=after, maxResults=15, relevanceLanguage="en").execute()
+        ids += [i["id"]["videoId"] for i in res.get("items", [])]
+    ids = list(dict.fromkeys(ids))
+    videos = []
+    for k in range(0, len(ids), 50):
+        res = yt.videos().list(part="snippet,statistics", id=",".join(ids[k:k + 50])).execute()
+        videos += res.get("items", [])
+    channel_ids = list({v["snippet"]["channelId"] for v in videos})
+    avg = {}
+    for k in range(0, len(channel_ids), 50):
+        res = yt.channels().list(part="statistics", id=",".join(channel_ids[k:k + 50])).execute()
+        for c in res.get("items", []):
+            st = c["statistics"]
+            n = int(st.get("videoCount", 0) or 0)
+            if n >= 10:
+                avg[c["id"]] = int(st.get("viewCount", 0) or 0) / n
+    out = []
+    for v in videos:
+        ch, views = v["snippet"]["channelId"], int(v["statistics"].get("viewCount", 0) or 0)
+        if avg.get(ch):
+            thumbs = v["snippet"].get("thumbnails", {})
+            out.append({
+                "account": v["snippet"].get("channelTitle", ch), "url": f"https://youtube.com/shorts/{v['id']}",
+                "views": views, "caption": (v["snippet"].get("title", "") + "\n" + v["snippet"].get("description", ""))[:1500],
+                "thumbnail_url": (thumbs.get("high") or thumbs.get("default") or {}).get("url"),
+                "account_median": round(avg[ch]), "ratio": round(views / avg[ch], 1), "platform": "youtube",
+            })
+    out.sort(key=lambda r: r["ratio"], reverse=True)
+    strong = [r for r in out if r["ratio"] >= cfg["outlier_multiplier"]]
+    return strong[:10] or [r for r in out if r["ratio"] >= cfg["outlier_fallback_multiplier"]][:5]
+
+
 def extract_hook(reel: dict, cfg: Config) -> Hook:
     niches = ", ".join(n["name"] for n in cfg["niches"])
     content: list = []
@@ -110,12 +156,19 @@ def extract_hook(reel: dict, cfg: Config) -> Hook:
         if reel.get("video_url"):
             for f in opening_frames(reel["video_url"], Path(d)):
                 content.append(llm.image_block(f))
+        elif reel.get("thumbnail_url"):
+            try:
+                thumb = Path(d) / "thumb.jpg"
+                thumb.write_bytes(requests.get(reel["thumbnail_url"], timeout=30).content)
+                content.append(llm.image_block(thumb))
+            except Exception as e:
+                log.info("No thumbnail for %s: %s", reel["url"], e)
         content.append({
             "type": "text",
             "text": (
                 f"This reel from @{reel['account']} got {reel['views']:,} views, "
                 f"{reel['ratio']}x that account's normal.\n\nCaption:\n{reel['caption']}\n\n"
-                "The images (if any) are its first 3 seconds. Describe how it hooks viewers: "
+                "The images (if any) are its first seconds or its thumbnail. Describe how it hooks viewers: "
                 "the opening line or on-screen text, the reusable pattern behind it, and why it works. "
                 f"Assign it to one of these niches: {niches}."
             ),
@@ -132,15 +185,24 @@ def extract_hook(reel: dict, cfg: Config) -> Hook:
 
 def run(cfg: Config) -> list[dict]:
     """Research + outliers + hooks. Returns this run's outliers. Updates hook bank and content map."""
-    accounts = [a for a in cfg["research_accounts"] if a and not a.startswith("replace_me")]
-    if not accounts:
-        log.warning("No research accounts set in config.yaml; skipping research.")
-        return []
+    outliers: list[dict] = []
+    if feature_ready("youtube") and cfg.get("research_queries"):
+        try:
+            found = youtube_outliers(cfg)
+            log.info("YouTube research: %d outlier Shorts", len(found))
+            outliers += found
+        except Exception as e:
+            log.warning("YouTube research failed: %s", e)
 
-    reels = fetch_reels(accounts, cfg["reels_per_account"])
-    log.info("Fetched %d reels from %d accounts", len(reels), len(accounts))
-    outliers = find_outliers(reels, cfg["outlier_multiplier"], cfg["outlier_fallback_multiplier"])
-    log.info("Found %d outliers", len(outliers))
+    accounts = [a for a in cfg.get("research_accounts", []) if a and not a.startswith("replace_me")]
+    if feature_ready("research") and accounts:
+        reels = fetch_reels(accounts, cfg["reels_per_account"])
+        log.info("Fetched %d reels from %d accounts", len(reels), len(accounts))
+        found = find_outliers(reels, cfg["outlier_multiplier"], cfg["outlier_fallback_multiplier"])
+        log.info("Instagram research: %d outlier reels", len(found))
+        outliers += found
+    if not outliers:
+        log.info("No new research today; the strategy agent uses the hook bank and content map.")
 
     hooks = state.hook_bank()
     seen = {h.get("source_url") for h in hooks}

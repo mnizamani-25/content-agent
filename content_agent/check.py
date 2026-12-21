@@ -21,10 +21,17 @@ def _claude(cfg: Config) -> str:
 
 
 def _video(cfg: Config) -> str:
-    from runwayml import RunwayML
+    import tempfile
+    from pathlib import Path
 
-    org = RunwayML().organization.retrieve()
-    return f"credit balance: {org.credit_balance}" + ("  ⚠️ add credits before making videos" if org.credit_balance <= 0 else "")
+    from . import render, scenes, tts
+    from .scenes import SceneVisual
+
+    samples = tts.speak("Ready to make videos.", cfg.get("voice", "am_michael"))
+    with tempfile.TemporaryDirectory() as d:
+        page = scenes.scene_html(SceneVisual(layout="title", headline="Setup *works*", icon="✅"), cfg["themes"][0], [], 1.0, 0, 1)
+        render.render([(page, 0.5)], Path(d) / "t.mp4")
+    return f"free voice + animation renderer working ({len(samples) / tts.SAMPLE_RATE:.1f}s test line), no credits needed"
 
 
 def _research(cfg: Config) -> str:

@@ -5,8 +5,11 @@
     python -m content_agent engage    # read approvals, reply to comments, run analytics
     python -m content_agent status    # show which features are set up
     python -m content_agent check     # test each connected service with a small call
+    python -m content_agent render --script reel.json --out reel.mp4 [--theme Paper]
+                                      # build a video from a script file, no AI calls (free)
 
 Add --dry-run to create to skip Telegram and keep the video local.
+Add --topic "..." to create to pick the topic yourself.
 Add --now to post to skip the post-time check.
 """
 from __future__ import annotations
@@ -31,37 +34,40 @@ def cmd_status(cfg) -> None:
     print(f"\nApproval required for next post: {approval.approval_required(state.posts(), cfg)}")
 
 
-def cmd_create(cfg, dry_run: bool) -> int:
-    for f in ("claude", "video"):
+def cmd_create(cfg, dry_run: bool, topic: str | None = None) -> int:
+    for f in ("claude",):
         if not feature_ready(f):
             # Not an error: the daily schedule stays quiet until setup is done.
             log.warning("Can't make a video yet: missing %s. Add it under Settings -> Secrets.", ", ".join(missing(f)))
             return 0
     today = cfg.now().date().isoformat()
     all_posts = state.posts()
-    if any(p["date"] == today and p["status"] != "failed" for p in all_posts):
+    if not dry_run and any(p["date"] == today and p["status"] not in ("failed", "dry_run") for p in all_posts):
         log.info("Today's reel already exists; nothing to do.")
         return 0
 
-    if feature_ready("research"):
+    try:
         research.run(cfg)
-    else:
-        log.info("Research skipped (no APIFY_TOKEN); planning from the existing hook bank and content map.")
+    except Exception as e:  # research failing shouldn't stop today's video
+        log.warning("Research failed: %s", e)
 
-    plan = strategy.plan_today(cfg)
+    plan = strategy.plan_today(cfg, topic)
     log.info("Plan: %s (%s, %s)", plan.topic, plan.niche, plan.style)
     script, check = script_agent.write_checked(plan, cfg)
 
-    post_id = today
+    post_id = today if not dry_run else f"{today}-test-{cfg.now():%H%M}"
     out = MEDIA_DIR / f"{post_id}.mp4"
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
-    vid = video.make_video(plan, script, cfg, MEDIA_DIR / f"work-{post_id}", out)
+    work = MEDIA_DIR / f"work-{post_id}"
+    work.mkdir(parents=True, exist_ok=True)
+    (work / "script.json").write_text(script.model_dump_json(indent=2))
+    vid = video.make_video(plan, script, cfg, work, out)
 
     needs_ok = approval.approval_required(all_posts, cfg)
     post = {
         "id": post_id,
         "date": today,
-        "status": "awaiting_approval" if needs_ok else "approved",
+        "status": "dry_run" if dry_run else ("awaiting_approval" if needs_ok else "approved"),
         "approval": None if needs_ok else "auto",
         "plan": plan.model_dump(),
         "script": script.model_dump(),
@@ -157,6 +163,16 @@ def cmd_post(cfg, now: bool) -> int:
     return 0 if results or not errors else 1
 
 
+def cmd_render(cfg, script_path: str, out: str, theme: str | None) -> int:
+    from .script import Script
+
+    script = Script.model_validate_json(Path(script_path).read_text())
+    out_path = Path(out or Path(script_path).with_suffix(".mp4"))
+    video.build(script, video.theme_for(cfg, theme or ""), cfg, out_path.parent / f"work-{out_path.stem}", out_path)
+    log.info("Video written to %s (%.1fs)", out_path, video.duration_of(out_path))
+    return 0
+
+
 def cmd_engage(cfg) -> int:
     all_posts = state.posts()
     changed = approval.read_decisions(all_posts)
@@ -172,19 +188,25 @@ def cmd_engage(cfg) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="content_agent")
-    p.add_argument("command", choices=["create", "post", "engage", "status", "check"])
+    p.add_argument("command", choices=["create", "post", "engage", "status", "check", "render"])
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--now", action="store_true")
+    p.add_argument("--topic", help="make a video about this instead of letting the strategy agent pick")
+    p.add_argument("--script", help="render: path to a script JSON file")
+    p.add_argument("--out", help="render: output .mp4 path")
+    p.add_argument("--theme", help="render: theme name from config.yaml")
     args = p.parse_args(argv)
     cfg = load_config()
     if args.command == "status":
         cmd_status(cfg)
         return 0
+    if args.command == "render":
+        return cmd_render(cfg, args.script, args.out, args.theme)
     if args.command == "check":
         from . import check
         return check.run(cfg)
     if args.command == "create":
-        return cmd_create(cfg, args.dry_run)
+        return cmd_create(cfg, args.dry_run, args.topic)
     if args.command == "post":
         return cmd_post(cfg, args.now)
     return cmd_engage(cfg)

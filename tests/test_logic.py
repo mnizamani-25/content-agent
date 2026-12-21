@@ -1,4 +1,4 @@
-from content_agent import approval, engage, research, video
+from content_agent import approval, engage, research
 from content_agent.config import Config
 
 
@@ -76,10 +76,3 @@ def test_keyword_detection():
     assert engage.has_keyword("AGENT!", "AGENT")
     assert engage.has_keyword("pls send agent", "AGENT")
     assert not engage.has_keyword("agents are cool", "AGENT")
-
-
-def test_captions_cover_the_whole_line_in_order():
-    ev = video.caption_events("one two three four five six seven", 2.0, 5.0)
-    assert ev[0][0] == 2.0 and abs(ev[-1][1] - 5.0) < 1e-9
-    assert " ".join(t for _, _, t in ev) == "one two three four five six seven"
-    assert all(a[1] <= b[0] + 1e-9 for a, b in zip(ev, ev[1:]))
