@@ -1465,5 +1465,343 @@
       "name": "reel-2026-12-21-2"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-21-3",
+    "date": "2026-12-21",
+    "status": "awaiting_approval",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "3D skit: that one friend who asks ChatGPT before every single decision (burger or salad, text back, sit down), twist: the AI asks him for advice",
+      "niche": "AI & tech",
+      "angle": "Relatable friend-type skit with escalating tiny decisions and a role-reversal ending where the AI asks the human for advice",
+      "funny": true,
+      "hook_pattern": "[Person type] vs [other person type] using AI.",
+      "hook_line": "That one friend who asks AI everything",
+      "style": "Mint",
+      "why": "Owner-picked skit. Mid-action start, a 'That one friend who...' label (a repeating hook in the top Shorts), three escalating decisions, a record scratch and a role-reversal punchline, about 20 seconds, no CTA card."
+    },
+    "script": {
+      "title": "That one friend who asks AI everything",
+      "scenes": [
+        {
+          "narration": "Dude. Just order the burger.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "That one friend who *asks AI* everything",
+            "subtext": "",
+            "icon": "🍔",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "angry",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "whip",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "Hold on. Hey AI, burger or salad?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Decision *number one*",
+            "subtext": "",
+            "icon": "📱",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "sweating",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "Great question. Burger. Also, drink water.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "The AI *has spoken*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "smug",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "orbit",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "Now, should I text her back? Or wait twenty minutes?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Decision *number two*",
+            "subtext": "",
+            "icon": "💬",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "panicking",
+              "sweating"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "Bro, you haven't even sat down yet!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "He's *still standing*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "shocked",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "low_angle",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "Good point. AI, should I sit down?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Decision *number three*",
+            "subtext": "",
+            "icon": "🪑",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "closeup",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "sfx": [
+            "record_scratch"
+          ]
+        },
+        {
+          "narration": "Honestly? I don't know. Should I stop answering you?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Now the AI *asks him*",
+            "subtext": "",
+            "icon": "🤖",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "sweating",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "Uh... ask your friends?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Ask *your friends*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "laughing",
+              "crying",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "sfx": [
+            "rimshot"
+          ]
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "",
+      "chapters": [],
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny"
+    },
+    "sources": [
+      "https://www.techradar.com/ai-platforms-assistants/dont-ask-chatgpt-what-should-i-do-this-simple-prompt-helps-you-make-better-decisions-yourself"
+    ],
+    "video": {
+      "seconds": 20.4,
+      "theme": "Mint",
+      "cover_ms": 1400,
+      "caption": "He asked AI whether to sit down. 💀 Tag the friend who does this.\nFollow for more AI chaos.\n\n#funny #ai #chatgpt #relatable #skit",
+      "youtube_title": "That one friend who asks AI everything 💀"
+    },
+    "artifact": {
+      "run_id": "50862330564",
+      "name": "reel-2026-12-21-3"
+    },
+    "platforms": {}
   }
 ]
