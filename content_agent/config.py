@@ -57,7 +57,8 @@ REQUIRED = {
     "subscription": ["CLAUDE_CODE_OAUTH_TOKEN"],  # your Claude plan: writes the daily video
     "claude": ["ANTHROPIC_API_KEY"],  # API credits: comment replies and analytics
     "video": [],  # animated locally with free tools: nothing to sign up for
-    "research": ["APIFY_TOKEN"],  # optional: Instagram reels. YouTube research uses the YouTube secrets.
+    "research": ["APIFY_TOKEN"],
+    "gemini": ["GEMINI_API_KEY"],  # optional, free: watches the top Shorts so Claude can copy their format  # optional: Instagram reels. YouTube research uses the YouTube secrets.
     "telegram": ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"],
     "instagram": ["IG_USER_ID", "IG_ACCESS_TOKEN"],
     "youtube": ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"],

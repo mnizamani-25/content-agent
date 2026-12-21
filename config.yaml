@@ -43,6 +43,9 @@ research_queries:
   - POV funny skit
   - funny business
 
+# Free Gemini model that watches the top 3 Shorts each morning (needs GEMINI_API_KEY).
+gemini_model: gemini-flash-latest
+
 # Only count Shorts with at least this many views (filters out tiny channels with odd topics).
 research_min_views: 200000
 

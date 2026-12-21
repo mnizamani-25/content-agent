@@ -35,6 +35,9 @@ Rules:
   surprising things, "things nobody tells you"). Avoid developer topics and jargon (APIs, tokens,
   endpoints, MCP, models, benchmarks) unless you can explain it like a funny story.
 - Prefer research items with big views AND a big ratio; skip ones that only did well on a tiny niche channel.
+- Make most videos character-driven, like today's viral faceless Shorts: the guy, his boss and the robot
+  in story and dialogue scenes, with punchy or single-word captions. Use plain tip/list videos at most
+  twice a week. Videos marked test_video were tests: don't repeat their topics either.
 - Formats that are working right now (mix them up across days):
   a mini-story skit with the guy at his desk and the robot ("When the AI works the night shift..."),
   a "speedrun" how-to with a running stopwatch ("Do X in 30 seconds", step by step),

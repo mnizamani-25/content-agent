@@ -84,9 +84,12 @@ def brief(cfg: Config, dry_run: bool, topic: str | None) -> int:
     recent = [
         {"date": p.get("date"), "topic": p.get("plan", {}).get("topic"), "niche": p.get("plan", {}).get("niche"),
          "style": p.get("plan", {}).get("style"), "hook": p.get("plan", {}).get("hook_pattern"), "result": p.get("result")}
-        for p in state.posts()[-14:] if p.get("status") != "dry_run"
+        | ({"test_video": True} if p.get("status") == "dry_run" else {})
+        | ({"retention": p["retention"]} if p.get("retention") else {})
+        for p in state.posts()[-14:]
     ]
     outliers = _research(cfg)
+    watched = research.watch_outliers(cfg, outliers)
     rules = SCRIPT_SYSTEM.format(n_scenes=max(5, round(seconds / 5)), seconds=seconds, keyword=keyword, layouts=LAYOUT_GUIDE)
     cta = (f'End the caption with: Comment "{keyword}" and I\'ll DM you the guide.' if guide
            else "End the caption with a short call to follow.")
@@ -121,6 +124,9 @@ Lessons from our flops (follow all of them):
 
 Today's research, YouTube Shorts beating their channel's average (ratio = views / channel average):
 {j(outliers) if outliers else "(YouTube isn't connected yet: search the web for what's trending in these niches this week)"}
+
+What the top Shorts actually do (an AI watched them; copy the FORMAT, never their content or characters):
+{j(watched) if watched else "(not available today)"}
 
 ## 2. Script
 {rules}

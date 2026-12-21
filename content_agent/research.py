@@ -233,3 +233,50 @@ def run(cfg: Config) -> list[dict]:
     state.save_hook_bank(hooks)
     state.save_content_map(cm)
     return outliers
+
+
+WATCH_PROMPT = """You are studying a viral YouTube Short for a faceless animated channel. Watch it and answer in JSON:
+{"hook": "exact first words + what's on screen in the first 2 seconds",
+ "format": "e.g. storytime skit, dialogue between characters, speedrun tutorial, list, explainer",
+ "characters": "who is on screen, how they look and react (or 'none')",
+ "pacing": "how often the picture changes, and anything that keeps it moving",
+ "captions": "caption style: words per screen, size, colors",
+ "voice": "how the voice sounds: energy, speed, tone",
+ "ending": "how it ends (twist, loop, call to action)",
+ "why_it_works": "one or two sentences",
+ "steal_this": "one specific thing our channel should copy (format, not content)"}"""
+
+
+def watch(url: str, model: str) -> dict | None:
+    """Ask Gemini (free tier, GEMINI_API_KEY) to watch a public YouTube video."""
+    import json
+    import requests
+    from .config import secret
+
+    r = requests.post(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        headers={"x-goog-api-key": secret("GEMINI_API_KEY")},
+        json={"contents": [{"parts": [{"file_data": {"file_uri": url}}, {"text": WATCH_PROMPT}]}],
+              "generationConfig": {"responseMimeType": "application/json"}},
+        timeout=180,
+    )
+    r.raise_for_status()
+    parts = r.json()["candidates"][0]["content"]["parts"]
+    text = "".join(p.get("text", "") for p in parts)
+    return json.loads(text)
+
+
+def watch_outliers(cfg: Config, outliers: list[dict], n: int = 3) -> list[dict]:
+    from .config import feature_ready
+
+    if not feature_ready("gemini"):
+        return []
+    out = []
+    for r in outliers[:n]:
+        try:
+            notes = watch(r["url"], cfg.get("gemini_model", "gemini-flash-latest"))
+            if notes:
+                out.append({"url": r["url"], "views": r["views"], "ratio": r["ratio"], **notes})
+        except Exception as e:
+            log.warning("Gemini couldn't watch %s: %s", r["url"], e)
+    return out

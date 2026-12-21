@@ -12,7 +12,9 @@ from pathlib import Path
 
 from google_auth_oauthlib.flow import InstalledAppFlow
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl",
+          # lets the analytics step see where viewers swipe away (read-only)
+          "https://www.googleapis.com/auth/yt-analytics.readonly"]
 
 secret_file = Path(__file__).with_name("client_secret.json")
 flow = InstalledAppFlow.from_client_secrets_file(str(secret_file), SCOPES)

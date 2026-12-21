@@ -74,7 +74,16 @@ def _subscription(cfg: Config) -> str:
     return "token saved; the daily video run uses your Claude plan (no API credits)"
 
 
-CHECKS = {"subscription": _subscription, "claude": _claude, "video": _video, "research": _research, "telegram": _telegram,
+def _gemini(cfg: Config) -> str:
+    import requests
+
+    r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                     headers={"x-goog-api-key": secret("GEMINI_API_KEY")}, timeout=30)
+    r.raise_for_status()
+    return f"free key works ({len(r.json().get('models', []))} models); research will watch the top Shorts"
+
+
+CHECKS = {"subscription": _subscription, "gemini": _gemini, "claude": _claude, "video": _video, "research": _research, "telegram": _telegram,
           "instagram": _instagram, "youtube": _youtube, "tiktok": _tiktok}
 
 
@@ -83,7 +92,8 @@ def run(cfg: Config) -> int:
     for feature in REQUIRED:
         if not feature_ready(feature):
             note = {"research": "  (optional, paid; YouTube research is free)",
-                    "claude": "  (only for comment replies and analytics)"}.get(feature, "")
+                    "claude": "  (only for comment replies and analytics)",
+                    "gemini": "  (optional, free at aistudio.google.com)"}.get(feature, "")
             print(f"⬜ {feature:12s} not set up yet (needs {', '.join(missing(feature))}){note}")
             continue
         try:

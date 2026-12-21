@@ -15,7 +15,11 @@ log = logging.getLogger(__name__)
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]
 
 
-def _service():
+# Optional: re-run scripts/youtube_auth.py once to add this, so analytics can read where viewers swipe away.
+ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
+
+
+def _service(api: str = "youtube", version: str = "v3", scopes: list[str] | None = SCOPES):
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
 
@@ -25,9 +29,9 @@ def _service():
         client_id=secret("YT_CLIENT_ID"),
         client_secret=secret("YT_CLIENT_SECRET"),
         token_uri="https://oauth2.googleapis.com/token",
-        scopes=SCOPES,
+        scopes=scopes,
     )
-    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+    return build(api, version, credentials=creds, cache_discovery=False)
 
 
 def publish(video: Path, title: str, description: str) -> dict:
@@ -68,3 +72,26 @@ def stats(video_id: str) -> dict:
     s = data["items"][0]["statistics"] if data.get("items") else {}
     return {"views": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)),
             "comments": int(s.get("commentCount", 0))}
+
+
+def retention(video_id: str, published: str, today: str) -> dict | None:
+    """Where viewers drop off (needs the yt-analytics.readonly scope; returns None without it).
+
+    curve: share of viewers still watching at 0%, 10%, ... 100% of the video (1.0 = everyone).
+    """
+    try:
+        api = _service("youtubeAnalytics", "v2", scopes=None).reports()
+        common = dict(ids="channel==MINE", startDate=published, endDate=today, filters=f"video=={video_id}")
+        rows = api.query(metrics="audienceWatchRatio", dimensions="elapsedVideoTimeRatio", **common).execute().get("rows") or []
+        avg = api.query(metrics="averageViewPercentage,averageViewDuration", **common).execute().get("rows") or []
+    except Exception as e:
+        log.info("No retention data for %s (%s)", video_id, str(e)[:120])
+        return None
+    if not rows:
+        return None
+    curve = {f"{round(r[0] * 100)}%": round(r[1], 2) for r in rows if round(r[0] * 100) % 10 == 0}
+    out = {"curve": curve}
+    if avg:
+        out["average_percent_viewed"] = round(avg[0][0], 1)
+        out["average_seconds_viewed"] = round(avg[0][1], 1)
+    return out

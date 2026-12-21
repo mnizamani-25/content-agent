@@ -50,6 +50,8 @@ Add secrets in GitHub: **Settings → Secrets and variables → Actions → New 
 | 3 | Google Cloud project with YouTube Data API (free) | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | free research, plus posting, replies, analytics on YouTube |
 | 4 | Instagram Business/Creator account + Meta app | `IG_USER_ID`, `IG_ACCESS_TOKEN` | posting, replies, DMs, analytics on Instagram |
 | 5 | TikTok developer app | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` | posting and analytics on TikTok |
+| – | Optional, free: Gemini key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | `GEMINI_API_KEY` | Gemini watches the 3 biggest Shorts each morning (hook, pacing, captions, voice) so Claude copies the format |
+| – | Optional, free: re-run `scripts/youtube_auth.py` (adds read-only YouTube Analytics) and replace `YT_REFRESH_TOKEN` | – | analytics sees the second viewers swipe away and turns it into a lesson |
 | – | Optional: Apify ([apify.com](https://apify.com)), paid | `APIFY_TOKEN` | studying specific Instagram accounts |
 
 Video making needs no secrets at all.

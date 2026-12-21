@@ -166,6 +166,12 @@ def run_analytics(cfg: Config) -> list[dict]:
         normal = statistics.median(earlier) if len(earlier) >= 3 else None
         post["stats"] = stats
         post["stats_total_views"] = views
+        yt = post.get("platforms", {}).get("youtube")
+        if yt and yt.get("id") and feature_ready("youtube"):
+            ret = youtube.retention(yt["id"], post["posted_at"][:10], now.date().isoformat())
+            if ret:
+                post["retention"] = ret
+                stats["youtube_retention"] = ret
         post["normal_views"] = normal
         post["result"] = classify(views, normal, cfg)
         done.append(post)
@@ -189,7 +195,9 @@ def run_analytics(cfg: Config) -> list[dict]:
         elif post["result"] == "flop":
             ratio = views / normal if normal else 0
             lesson = llm.ask(Lesson, "You find the single most likely reason a short video underperformed. "
-                                     "Compare it with the channel's hits. Write one rule to follow next time.",
+                                     "Compare it with the channel's hits. If youtube_retention is in the stats, find the point "
+                                     "where most viewers left and say which scene was on screen then. "
+                                     "Write one rule to follow next time.",
                              f"Flop ({ratio:.1f}x normal): {plan}\nScript: {post.get('script')}\nStats: {stats}\n\n"
                              f"Recent hits: {[p['plan'] for p in all_posts if p.get('result') == 'hit'][-5:]}",
                              model=cfg.model, effort="medium", max_tokens=3000)
