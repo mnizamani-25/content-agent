@@ -73,14 +73,19 @@ jobs:
       # Claude Code on your subscription does the research, plan, script, fact check and frame check.
       # It only gets the files and tools below: no other secrets are in this step.
       - name: Claude makes the video (your subscription)
+        id: claude
         if: steps.token.outputs.ready == 'true' && steps.brief.outputs.skip != 'true'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Claude may edit files in the repo, except the agent's code, memory and workflows
+          # (only data/ is ever saved back, and only by the finish step).
           claude_args: >-
-            --permission-mode default
-            --max-turns 80
-            --allowedTools "Read,Glob,Grep,WebSearch,WebFetch,Write(media/**),Edit(media/**),Bash(python -m content_agent render:*),Bash(ffmpeg:*),Bash(ffprobe:*)"
+            --permission-mode acceptEdits
+            --max-turns 120
+            --allowedTools "Read,Glob,Grep,LS,Write,Edit,MultiEdit,WebSearch,WebFetch,Bash(python -m content_agent render:*),Bash(ffmpeg:*),Bash(ffprobe:*),Bash(ls:*),Bash(mkdir:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(sleep:*)"
+            --disallowedTools "Edit(content_agent/**),Edit(data/**),Edit(.github/**),Edit(scripts/**),Edit(config.yaml),Edit(requirements.txt),Write(content_agent/**),Write(data/**),Write(.github/**),Write(scripts/**)"
+          settings: '{"env": {"BASH_DEFAULT_TIMEOUT_MS": "900000", "BASH_MAX_TIMEOUT_MS": "1200000"}}'
           prompt: |
             You are the content agent for a faceless short-video channel. Make today's video.
             Post id: ${{ env.POST_ID }}
@@ -91,7 +96,7 @@ jobs:
                following the brief's strategy rules.
             3. Write the script to media/${{ env.POST_ID }}.json (same format as examples/script.json).
             4. Fact check: search the web for every item in sources_needed. Rewrite or cut anything you can't source.
-            5. Render: python -m content_agent render --script media/${{ env.POST_ID }}.json --theme <the theme you picked>
+            5. Render (takes 2-5 minutes, run it in the foreground and wait): python -m content_agent render --script media/${{ env.POST_ID }}.json --theme <the theme you picked>
             6. Frame check: grab stills from the middle of each scene with ffmpeg into media/ and look at them.
                Fix text that overflows, overlaps or is hard to read, then render again (at most 3 renders in total).
             7. Write media/${{ env.POST_ID }}.post.json with exactly these fields:
@@ -99,6 +104,22 @@ jobs:
                caption, hashtags (list, no '#'), youtube_title, sources (list of URLs you used for the facts).
             Only write files inside media/. Don't change anything else in the repo.
 
+      - name: What Claude was blocked from doing (if anything)
+        if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          LOG: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          python - <<'PY'
+          import json, os
+          data = json.load(open(os.environ["LOG"]))
+          items = data if isinstance(data, list) else [data]
+          result = next((m for m in reversed(items) if isinstance(m, dict) and m.get("type") == "result"), {})
+          denied = result.get("permission_denials") or []
+          print(f"turns: {result.get('num_turns')}, blocked actions: {len(denied)}")
+          for d in denied:
+              print("-", d.get("tool_name"), json.dumps(d.get("tool_input"))[:300])
+          print("Claude's last message:", str(result.get("result", ""))[:1500])
+          PY
       - name: Save the video and send it for approval (no AI)
         id: finish
         if: steps.token.outputs.ready == 'true' && steps.brief.outputs.skip != 'true'
