@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 from pydantic import BaseModel
 
-from . import llm, render, scenes, tts
+from . import llm, render, scenes, sfx, tts
 from .config import ROOT, Config
 from .script import Script
 from .strategy import Plan
@@ -62,6 +62,7 @@ def build(script: Script, theme: dict, cfg: Config, work: Path, out: Path) -> li
     voice = tts.preset(cfg, script.voice)
     log.info("Voice: %s", voice["name"])
     audio_parts, pages, timeline, t = [], [], [], 0.0
+    cues: list[tuple[float, str]] = []
     n = len(script.scenes)
     for i, scene in enumerate(script.scenes):
         who = scene.speaker if scene.speaker != "narrator" else ""
@@ -75,6 +76,7 @@ def build(script: Script, theme: dict, cfg: Config, work: Path, out: Path) -> li
         pages.append((scenes.scene_html(scene.visual, theme, words, seconds, i, n, t, script.timer, script.captions,
                                        scene.speaker, script.series, script.chapters, scene.chapter), seconds))
         timeline.append({"index": i, "start": t, "end": t + seconds, "words": words})
+        cues += sfx.cues_for_scene(scene, t, seconds, i)
         t += seconds
     (work / "timeline.json").write_text(json.dumps(timeline))
     voice_wav = work / "voice.wav"
@@ -83,15 +85,33 @@ def build(script: Script, theme: dict, cfg: Config, work: Path, out: Path) -> li
     silent = work / "silent.mp4"
     render.render(pages, silent, int(cfg.get("fps", render.FPS)))
 
+    total = t
+    effects = sfx.track(cues, total, work / "sfx.wav") if cfg.get("sound_effects", True) else None
     track = pick_music(script.music_mood)
+    if not track and cfg.get("generated_music", True):
+        track = sfx.music(script.music_mood, total, work / "music.wav", seed=len(script.title))
+    inputs = ["-i", str(silent), "-i", str(voice_wav)]
+    idx = 1
+    graph = "[1:a]loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100,asplit=2[v][key];"
+    mixes = "[v]"
     if track:
-        _ff("-i", str(silent), "-i", str(voice_wav), "-stream_loop", "-1", "-i", str(track),
-            "-filter_complex", "[1:a]loudnorm=I=-15:TP=-1.5:LRA=11[v];[2:a]volume=0.10[m];[v][m]amix=inputs=2:duration=first:normalize=0[a]",
-            "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest",
-            "-movflags", "+faststart", str(out))
+        inputs += ["-stream_loop", "-1", "-i", str(track)]
+        idx += 1
+        # music ducks under the voice
+        graph += f"[{idx}:a]aresample=44100,volume={cfg.get('music_volume', 0.3)}[m0];" \
+                 "[m0][key]sidechaincompress=threshold=0.02:ratio=6:attack=10:release=300[m];"
+        mixes += "[m]"
     else:
-        _ff("-i", str(silent), "-i", str(voice_wav), "-map", "0:v", "-map", "1:a", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-c:v", "copy",
-            "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(out))
+        graph += "[key]anullsink;"
+    if effects:
+        inputs += ["-i", str(effects)]
+        idx += 1
+        graph += f"[{idx}:a]volume={cfg.get('sfx_volume', 0.7)}[s];"
+        mixes += "[s]"
+    n_in = mixes.count("[")
+    graph += f"{mixes}amix=inputs={n_in}:duration=first:normalize=0,alimiter=limit=0.95[a]" if n_in > 1 else f"{mixes}anull[a]"
+    _ff(*inputs, "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+        "-shortest", "-movflags", "+faststart", str(out))
     return timeline
 
 

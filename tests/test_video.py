@@ -92,3 +92,18 @@ def test_3d_scenes_build_pages():
                       flows=[{"points": [[0, 0, 0], [1, 1, 0], [2, 0, 0]], "label": "Heat"}])
     page = scene_html(cut, theme, words, 2.0, 0, 1)
     assert '"mode": "cutaway"' in page and "Block" in page
+
+
+def test_sound_effects_and_music(tmp_path):
+    import soundfile as sf
+    from content_agent import sfx
+
+    for name in sfx.NAMES:
+        x = sfx.effect(name)
+        assert len(x) > 10 and np.isfinite(x).all(), name
+    out = sfx.track([(0.1, "whoosh"), (0.5, "cash"), (1.0, "fail")], 3.0, tmp_path / "s.wav")
+    y, sr = sf.read(out)
+    assert sr == sfx.SR and abs(len(y) / sr - 3.0) < 0.01 and np.max(np.abs(y)) <= 0.96
+    for mood in sfx.STYLES:
+        y, _ = sf.read(sfx.music(mood, 5.0, tmp_path / f"{mood}.wav"))
+        assert 0.3 < np.max(np.abs(y)) <= 0.81

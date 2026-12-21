@@ -23,6 +23,11 @@ class Scene(BaseModel):
     visual: SceneVisual  # what's on screen while it's said
     speaker: Literal["narrator", "guy", "boss", "bot", "customer", "mom", "kid"] = "narrator"  # who says it (each character has a voice)
     chapter: int = 0  # with the script's `chapters`: which chapter this scene is in (1 = first)
+    # extra sound effects at the start of this scene (on top of automatic ones): whoosh, pop, ding, boing,
+    # record_scratch, cash, fail (sad trombone), thud, tick, keyboard, sparkle, buzzer, tada, drumroll,
+    # swoosh_up, bonk, rimshot, alarm. Use 0-2 per scene, on the beat that's funny.
+    sfx: list[Literal["whoosh", "pop", "ding", "boing", "record_scratch", "cash", "fail", "thud", "tick", "keyboard",
+                      "sparkle", "buzzer", "tada", "drumroll", "swoosh_up", "bonk", "rimshot", "alarm"]] = Field(default_factory=list)
 
 
 class Script(BaseModel):
@@ -72,6 +77,9 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
 {layouts}
 - Never show invented numbers or results as if they were real. If a scene shows an example,
   label it on screen (e.g. subtext "example") or use obviously silly placeholder values.
+- Sound: effects are added automatically (whoosh on cuts, pops, cash for money, a sting for reactions) and a
+  music bed plays under the voice. Add 0-2 `sfx` on the beats that are funny (record_scratch on a twist,
+  fail on a flop, rimshot after a pun, drumroll before a reveal, tada on a win).
 - Dialogue: set a scene's `speaker` to guy, boss, bot or customer to have that character say the line in their own
   voice (narrator = the main voice). Use it for banter skits; keep each line short and in character.
 - `captions`: "single" (one huge word at a time) suits storytime and skits, "punchy" (two big words) suits

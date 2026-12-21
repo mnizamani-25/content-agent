@@ -176,3 +176,9 @@ flop_multiplier: 0.5
 
 # Claude model used by the agents.
 model: claude-opus-5-5
+
+# Sound: synthesized sound effects on cuts and reactions, and an original music loop when assets/music is empty.
+sound_effects: true
+generated_music: true
+music_volume: 0.3
+sfx_volume: 0.7
