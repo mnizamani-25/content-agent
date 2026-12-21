@@ -100,7 +100,8 @@ def _ensure_video(post: dict) -> Path:
 
 def cmd_post(cfg, now: bool) -> int:
     local = cfg.now()
-    if not now and local.hour != cfg["post_hour"]:
+    # Post at post_hour, or later the same evening if GitHub ran the timer late.
+    if not now and local.hour < cfg["post_hour"]:
         log.info("Not post time yet (%s local); skipping.", local.strftime("%H:%M"))
         return 0
     all_posts = state.posts()

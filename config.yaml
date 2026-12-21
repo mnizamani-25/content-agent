@@ -2,7 +2,7 @@
 
 # Your local time zone (IANA name). Posting and the daily schedule use it.
 # Examples: America/New_York, America/Chicago, America/Denver, America/Los_Angeles
-timezone: America/New_York
+timezone: America/Chicago
 
 # Local time to post each day (24-hour clock).
 post_hour: 19
