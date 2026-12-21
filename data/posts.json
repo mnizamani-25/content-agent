@@ -183,5 +183,192 @@
       "name": "reel-2026-12-20-test-2148"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-20-test-2210",
+    "date": "2026-12-20",
+    "status": "dry_run",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Using AI to find which topics repeat in past exam papers",
+      "niche": "AI & tech",
+      "angle": "Stop asking AI to explain the whole syllabus; upload old exam papers and ask it to rank repeating topics, with a warning that it's a pattern guess, not a leak",
+      "funny": false,
+      "hook_pattern": "You've been using [ChatGPT/Claude] wrong.",
+      "hook_line": "You've been using AI wrong for studying.",
+      "style": "Neon",
+      "why": "Mass-appeal study trick for students and parents; a similar exam-pattern ChatGPT short got 2.1M views at 36x its channel average. Concrete, copyable two-step method with an honest caveat."
+    },
+    "script": {
+      "title": "You've been studying AI wrong",
+      "scenes": [
+        {
+          "narration": "You've been using AI wrong for studying. Here's the trick.",
+          "visual": {
+            "layout": "title",
+            "headline": "You're using AI *wrong* for studying",
+            "subtext": "",
+            "icon": "📚",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked"
+          }
+        },
+        {
+          "narration": "Don't ask it to explain the whole syllabus. That's ten chapters of maybe.",
+          "visual": {
+            "layout": "compare",
+            "headline": "Most people *vs* you",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "Study everything",
+              "Panic at midnight"
+            ],
+            "right_items": [
+              "Study what repeats",
+              "Sleep. Actually sleep."
+            ],
+            "left_label": "Most people",
+            "right_label": "You",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "smug"
+          }
+        },
+        {
+          "narration": "Instead, grab your last five years of old exam papers and upload them.",
+          "visual": {
+            "layout": "list",
+            "headline": "Step *one*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "Find old exam papers",
+              "Upload them all",
+              "Last 5 years or more"
+            ],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy"
+          }
+        },
+        {
+          "narration": "Then type this: which topics show up most often? Rank them, with counts.",
+          "visual": {
+            "layout": "app",
+            "headline": "Step *two*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "1. Fractions: 9 times",
+              "2. Photosynthesis: 7 times",
+              "3. World War 2: 6 times"
+            ],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "Which topics repeat most? Rank them with counts.",
+            "mascot": "thinking"
+          }
+        },
+        {
+          "narration": "Here's the clever part. Even reworded questions count, if they test the same idea.",
+          "visual": {
+            "layout": "title",
+            "headline": "Reworded? It *still* counts",
+            "subtext": "",
+            "icon": "🔍",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy"
+          }
+        },
+        {
+          "narration": "Quick warning. It's a pattern guess, not a leak. Double-check the counts yourself!",
+          "visual": {
+            "layout": "title",
+            "headline": "Pattern guess, *not* a leak",
+            "subtext": "",
+            "icon": "⚠️",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "thinking"
+          }
+        },
+        {
+          "narration": "Study smarter, not longer. Follow for more AI tricks that actually help.",
+          "visual": {
+            "layout": "title",
+            "headline": "Follow for *more*",
+            "subtext": "",
+            "icon": "👉",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy"
+          }
+        }
+      ],
+      "sources_needed": [
+        "AI chatbots can analyze uploaded past exam papers and rank topics that repeat",
+        "Reworded questions testing the same concept can be counted as repeats",
+        "AI pattern results are not a guaranteed prediction; check the counts yourself"
+      ],
+      "voice": "upbeat",
+      "music_mood": "inspiring"
+    },
+    "sources": [
+      "https://arsturn.com/blog/how-ai-tools-analyze-past-exams-for-studying",
+      "https://www.freejobalert.com/articles/how-to-use-chatgpt-to-analyze-previous-year-question-papers-step-by-step-guide-10434",
+      "https://docsbot.ai/prompts/education/question-frequency-analysis",
+      "https://youtube.com/shorts/aNNEVkHqzfI"
+    ],
+    "video": {
+      "seconds": 30.4,
+      "theme": "Neon",
+      "cover_ms": 1400,
+      "caption": "Don't study the whole syllabus. Upload old exam papers and ask AI which topics repeat most. It's a pattern guess, not a leak, so double-check the counts! 📚\nFollow for more AI tricks that actually help.\n\n#ai #studyhacks #chatgpt #examprep #studytips",
+      "youtube_title": "You're Using AI Wrong for Studying (Try This Instead)"
+    },
+    "artifact": {
+      "run_id": "50725911352",
+      "name": "reel-2026-12-20-test-2210"
+    },
+    "platforms": {}
   }
 ]
