@@ -70,6 +70,55 @@ def entry_score(x, i, p):
     return -x["rsi2"][i] if x["rsi2"][i] < p["rsi_in"] else None
 
 
+MAX_ORDER = 30.0  # hard cap on any single buy, whatever the account size
+
+
+def decide(u, holdings, buying_power, p=RULES):
+    """Live orders for the next open from the latest completed bars.
+
+    holdings: {symbol: {"bought": "YYYY-MM-DD", "qty": float}} for this strategy's ETFs only.
+    buying_power: settled cash available now (cash account: unsettled sale money is excluded).
+    Returns {"sells": [...], "buys": [{"symbol", "dollars"}], "notes": [...]}."""
+    spy = u["SPY"]
+    last = spy["d"][-1]
+    notes, sells = [], []
+    value = 0.0
+    for s, h in holdings.items():
+        x = u.get(s)
+        if x is None or x["d"][-1] != last:
+            notes.append(f"{s}: no bar for {last}, left alone")
+            continue
+        i = len(x["d"]) - 1
+        value += h["qty"] * x["c"][i]
+        held = sum(1 for d in x["d"] if d >= h["bought"])  # trading days incl. the buy day
+        if x["rsi2"][i] > p["rsi_out"]:
+            sells.append(s); notes.append(f"{s}: 2-day RSI {x['rsi2'][i]:.0f} > {p['rsi_out']}, sell")
+        elif held >= p["maxhold"]:
+            sells.append(s); notes.append(f"{s}: held {held} days, time limit, sell")
+    equity = buying_power + value
+    slots = p["maxpos"] - (len(holdings) - len(sells))
+    buys = []
+    if not regime_ok(u, last, p["regime"]):
+        notes.append("SPY below its 50-day average: no new buys")
+    else:
+        cands = []
+        for s, x in u.items():
+            if s in holdings or x["d"][-1] != last:
+                continue
+            v = entry_score(x, len(x["d"]) - 1, p)
+            if v is not None:
+                cands.append((v, s))
+        cash = buying_power
+        for _, s in sorted(cands, reverse=True)[:max(0, slots)]:
+            dollars = round(min(cash, equity / p["maxpos"], MAX_ORDER), 2)
+            if dollars < 1:
+                notes.append(f"{s}: signal, but only ${cash:.2f} settled cash, skipped")
+                continue
+            buys.append(dict(symbol=s, dollars=dollars)); cash -= dollars
+            notes.append(f"{s}: 2-day RSI {u[s]['rsi2'][-1]:.1f} in an uptrend, buy ${dollars:.2f}")
+    return dict(as_of=last, sells=sells, buys=buys, notes=notes)
+
+
 def simulate(u, start, cash=75.0, p=RULES):
     """Trade the rules day by day from `start` to the last bar. Returns the final state:
     cash, open positions, closed trades, and the orders queued for the next open."""

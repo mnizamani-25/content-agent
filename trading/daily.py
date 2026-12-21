@@ -7,7 +7,7 @@ trades the rules on real daily bars up to the latest one. Nothing is stored betw
 """
 import argparse, json, sys
 
-from trading.engine import UNIVERSE, prepare, simulate
+from trading.engine import UNIVERSE, decide, prepare, simulate
 
 START = "2026-12-22"
 
@@ -49,12 +49,21 @@ def main(argv=None):
     ap.add_argument("--bars", action="append", required=True)
     ap.add_argument("--start", default=START)
     ap.add_argument("--json", action="store_true", help="print machine-readable state instead of text")
+    ap.add_argument("--live", metavar="HOLDINGS_JSON",
+                    help='live mode: {"SYM": {"bought": "YYYY-MM-DD", "qty": 0.1}} of strategy ETFs held now')
+    ap.add_argument("--buying-power", type=float, help="live mode: settled buying power in dollars")
     a = ap.parse_args(argv)
     bars = read_bars(a.bars)
     missing = [s for s in UNIVERSE if s not in bars]
     if "SPY" in missing:
         sys.exit("SPY bars are required")
     u = prepare({s: b for s, b in bars.items() if s in UNIVERSE})
+    if a.live:
+        if a.buying_power is None:
+            sys.exit("--buying-power is required with --live")
+        holdings = {s: h for s, h in json.load(open(a.live)).items() if s in UNIVERSE}
+        print(json.dumps(decide(u, holdings, a.buying_power), indent=1))
+        return
     st = simulate(u, a.start)
     if a.json:
         st["positions"] = {s: {k: v for k, v in q.items()} for s, q in st["positions"].items()}
