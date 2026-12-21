@@ -1803,5 +1803,1005 @@
       "name": "reel-2026-12-21-3"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-21-4",
+    "date": "2026-12-21",
+    "status": "awaiting_approval",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "What happens inside a contactless card payment: no-battery chip, one-time code, payment network, bank approval",
+      "niche": "Business & money",
+      "angle": "Blueprint cutaway following the money's trip from card chip to reader to network to bank and back, ending on the one-time-code twist",
+      "funny": false,
+      "hook_pattern": "If you [common behavior], watch this before you [next step].",
+      "hook_line": "If you tap to pay, watch this before you tap again!",
+      "style": "Mint",
+      "why": "Owner-picked everyday-machine cutaway; inside-of-everyday-things cutaways won big in the playbook, and it's a money topic with a surprising no-battery fact and a security twist."
+    },
+    "script": {
+      "title": "What happens when you tap your card",
+      "scenes": [
+        {
+          "narration": "If you tap to pay, watch this before you tap again!",
+          "visual": {
+            "layout": "cutaway",
+            "headline": "Your tap, *inside*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "whip",
+            "parts": [
+              {
+                "shape": "box",
+                "size": [
+                  1.0,
+                  0.08,
+                  0.65
+                ],
+                "pos": [
+                  -2.5,
+                  0.6,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  0.0,
+                  20.0
+                ],
+                "color": "#7cc4ff",
+                "solid": false,
+                "label": "Your card",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.2,
+                  0.1,
+                  0.15
+                ],
+                "pos": [
+                  -2.5,
+                  0.6,
+                  0.1
+                ],
+                "rot": [
+                  0.0,
+                  0.0,
+                  20.0
+                ],
+                "color": "#ffd24a",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.0,
+                  1.4,
+                  0.7
+                ],
+                "pos": [
+                  -1.0,
+                  1.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8fb7ff",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "sphere",
+                "size": [
+                  0.55
+                ],
+                "pos": [
+                  0.6,
+                  2.4,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c58bff",
+                "solid": false,
+                "label": "Network",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.1,
+                  1.6,
+                  0.8
+                ],
+                "pos": [
+                  2.4,
+                  1.7,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#5dffb0",
+                "solid": false,
+                "label": "Your bank",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              }
+            ],
+            "flows": [
+              {
+                "points": [
+                  [
+                    -2.5,
+                    0.6,
+                    0.0
+                  ],
+                  [
+                    -1.8,
+                    0.9,
+                    0.0
+                  ],
+                  [
+                    -1.0,
+                    1.3,
+                    0.0
+                  ],
+                  [
+                    0.6,
+                    2.4,
+                    0.0
+                  ],
+                  [
+                    2.4,
+                    1.8,
+                    0.0
+                  ]
+                ],
+                "color": "#33e0ff",
+                "label": "",
+                "speed": 0.5
+              }
+            ]
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "First, your card has no battery. The reader zaps it with a tiny magnetic field, and that wakes the chip up.",
+          "visual": {
+            "layout": "cutaway",
+            "headline": "No *battery*?!",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "thinking",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [
+              {
+                "shape": "box",
+                "size": [
+                  1.0,
+                  0.08,
+                  0.65
+                ],
+                "pos": [
+                  -2.5,
+                  0.6,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  0.0,
+                  20.0
+                ],
+                "color": "#7cc4ff",
+                "solid": false,
+                "label": "No battery",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.2,
+                  0.1,
+                  0.15
+                ],
+                "pos": [
+                  -2.5,
+                  0.6,
+                  0.1
+                ],
+                "rot": [
+                  0.0,
+                  0.0,
+                  20.0
+                ],
+                "color": "#ffd24a",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.0,
+                  1.4,
+                  0.7
+                ],
+                "pos": [
+                  -1.0,
+                  1.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8fb7ff",
+                "solid": false,
+                "label": "Reader",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "torus",
+                "size": [
+                  0.45,
+                  0.04
+                ],
+                "pos": [
+                  -1.0,
+                  1.2,
+                  0.4
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff9f43",
+                "solid": false,
+                "label": "",
+                "spin": 0.3,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "sphere",
+                "size": [
+                  0.55
+                ],
+                "pos": [
+                  0.6,
+                  2.4,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c58bff",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.1,
+                  1.6,
+                  0.8
+                ],
+                "pos": [
+                  2.4,
+                  1.7,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#5dffb0",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              }
+            ],
+            "flows": [
+              {
+                "points": [
+                  [
+                    -1.0,
+                    1.2,
+                    0.2
+                  ],
+                  [
+                    -1.8,
+                    0.9,
+                    0.1
+                  ],
+                  [
+                    -2.5,
+                    0.6,
+                    0.1
+                  ]
+                ],
+                "color": "#ffb020",
+                "label": "Power in",
+                "speed": 0.8
+              }
+            ]
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "Then the chip makes a one-time secret code, just for this tap, and sends it back.",
+          "visual": {
+            "layout": "cutaway",
+            "headline": "A *one-time* code",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "smug",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "orbit",
+            "parts": [
+              {
+                "shape": "box",
+                "size": [
+                  1.0,
+                  0.08,
+                  0.65
+                ],
+                "pos": [
+                  -2.5,
+                  0.6,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  0.0,
+                  20.0
+                ],
+                "color": "#7cc4ff",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.2,
+                  0.1,
+                  0.15
+                ],
+                "pos": [
+                  -2.5,
+                  0.6,
+                  0.1
+                ],
+                "rot": [
+                  0.0,
+                  0.0,
+                  20.0
+                ],
+                "color": "#ffd24a",
+                "solid": true,
+                "label": "Secret code",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.0,
+                  1.4,
+                  0.7
+                ],
+                "pos": [
+                  -1.0,
+                  1.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8fb7ff",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "sphere",
+                "size": [
+                  0.55
+                ],
+                "pos": [
+                  0.6,
+                  2.4,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c58bff",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.1,
+                  1.6,
+                  0.8
+                ],
+                "pos": [
+                  2.4,
+                  1.7,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#5dffb0",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              }
+            ],
+            "flows": [
+              {
+                "points": [
+                  [
+                    -2.5,
+                    0.6,
+                    0.1
+                  ],
+                  [
+                    -1.8,
+                    0.9,
+                    0.1
+                  ],
+                  [
+                    -1.0,
+                    1.2,
+                    0.2
+                  ]
+                ],
+                "color": "#33e0ff",
+                "label": "Used once",
+                "speed": 0.8
+              }
+            ]
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "The reader fires it off to the payment network, which routes it to your bank.",
+          "visual": {
+            "layout": "cutaway",
+            "headline": "Off to the *network*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "low_angle",
+            "parts": [
+              {
+                "shape": "box",
+                "size": [
+                  1.0,
+                  0.08,
+                  0.65
+                ],
+                "pos": [
+                  -2.5,
+                  0.6,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  0.0,
+                  20.0
+                ],
+                "color": "#7cc4ff",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.0,
+                  1.4,
+                  0.7
+                ],
+                "pos": [
+                  -1.0,
+                  1.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8fb7ff",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "sphere",
+                "size": [
+                  0.55
+                ],
+                "pos": [
+                  0.6,
+                  2.4,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c58bff",
+                "solid": false,
+                "label": "Network",
+                "spin": 0.2,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "torus",
+                "size": [
+                  0.9,
+                  0.03
+                ],
+                "pos": [
+                  0.6,
+                  2.4,
+                  0.0
+                ],
+                "rot": [
+                  70.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#c58bff",
+                "solid": false,
+                "label": "",
+                "spin": 0.4,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.1,
+                  1.6,
+                  0.8
+                ],
+                "pos": [
+                  2.4,
+                  1.7,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#5dffb0",
+                "solid": false,
+                "label": "Your bank",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              }
+            ],
+            "flows": [
+              {
+                "points": [
+                  [
+                    -1.0,
+                    1.3,
+                    0.0
+                  ],
+                  [
+                    -0.2,
+                    2.0,
+                    0.0
+                  ],
+                  [
+                    0.6,
+                    2.4,
+                    0.0
+                  ],
+                  [
+                    1.5,
+                    2.1,
+                    0.0
+                  ],
+                  [
+                    2.4,
+                    1.8,
+                    0.0
+                  ]
+                ],
+                "color": "#33e0ff",
+                "label": "",
+                "speed": 0.9
+              }
+            ]
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "That network can handle up to 83,000 messages every single second.",
+          "visual": {
+            "layout": "big_number",
+            "headline": "Visa's network",
+            "subtext": "messages per second, at peak",
+            "icon": "",
+            "number": "83,000",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "Your bank checks the code and your balance, then sends back yes or no. In milliseconds!",
+          "visual": {
+            "layout": "cutaway",
+            "headline": "Bank says *yes*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "whip",
+            "parts": [
+              {
+                "shape": "box",
+                "size": [
+                  1.0,
+                  0.08,
+                  0.65
+                ],
+                "pos": [
+                  -2.5,
+                  0.6,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  0.0,
+                  20.0
+                ],
+                "color": "#7cc4ff",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.0,
+                  1.4,
+                  0.7
+                ],
+                "pos": [
+                  -1.0,
+                  1.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8fb7ff",
+                "solid": false,
+                "label": "Beep!",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "sphere",
+                "size": [
+                  0.55
+                ],
+                "pos": [
+                  0.6,
+                  2.4,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c58bff",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  1.1,
+                  1.6,
+                  0.8
+                ],
+                "pos": [
+                  2.4,
+                  1.7,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#5dffb0",
+                "solid": false,
+                "label": "Approved",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              }
+            ],
+            "flows": [
+              {
+                "points": [
+                  [
+                    2.4,
+                    1.8,
+                    0.0
+                  ],
+                  [
+                    1.5,
+                    2.1,
+                    0.0
+                  ],
+                  [
+                    0.6,
+                    2.4,
+                    0.0
+                  ],
+                  [
+                    -0.2,
+                    2.0,
+                    0.0
+                  ],
+                  [
+                    -1.0,
+                    1.3,
+                    0.0
+                  ]
+                ],
+                "color": "#5dff7a",
+                "label": "",
+                "speed": 1.0
+              }
+            ]
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "And if a thief copies that code? Useless. It only works once. Follow for more!",
+          "visual": {
+            "layout": "title",
+            "headline": "Stolen code? *Useless.*",
+            "subtext": "",
+            "icon": "🔒",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "smug",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "A contactless card has no battery; the terminal's magnetic field powers it (NFC, within about 10 cm)",
+        "The card creates a unique cryptogram for each authorization, so reused data can't work",
+        "Visa's network handles up to 83,000 transaction messages per second",
+        "Approval or decline comes back in milliseconds"
+      ],
+      "captions": "classic",
+      "series": "",
+      "chapters": [],
+      "timer": false,
+      "voice": "upbeat_hype",
+      "music_mood": "hype"
+    },
+    "sources": [
+      "https://www.mastercard.com/contactless/doc/MasterCardContactless_SecurityFactSheet_2015.pdf",
+      "https://corporate.visa.com/en/sites/visa-perspectives/security-trust/inside-visa-global-commerce-engine.html",
+      "https://www.ionos.com/digitalguide/server/know-how/nfc-near-field-communication/",
+      "https://en.wikipedia.org/wiki/Near-field_communication"
+    ],
+    "video": {
+      "seconds": 35.9,
+      "theme": "Mint",
+      "cover_ms": 1400,
+      "caption": "Your card has no battery and your tap makes a code that only works once. Wild, right? Follow for more money tech 💳\n\n#money #howitworks #contactless #personalfinance #tech",
+      "youtube_title": "What really happens when you tap your card 💳"
+    },
+    "artifact": {
+      "run_id": "50865299422",
+      "name": "reel-2026-12-21-4"
+    },
+    "platforms": {}
   }
 ]
