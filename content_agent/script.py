@@ -8,7 +8,7 @@ from __future__ import annotations
 import logging
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, model_validator, Field
 
 from . import llm
 from .config import Config
@@ -21,7 +21,7 @@ log = logging.getLogger(__name__)
 class Scene(BaseModel):
     narration: str  # what the voiceover says (max ~20 words)
     visual: SceneVisual  # what's on screen while it's said
-    speaker: Literal["narrator", "guy", "boss", "bot", "customer"] = "narrator"  # who says it (each character has a voice)
+    speaker: Literal["narrator", "guy", "boss", "bot", "customer", "mom", "kid"] = "narrator"  # who says it (each character has a voice)
     chapter: int = 0  # with the script's `chapters`: which chapter this scene is in (1 = first)
 
 
@@ -35,6 +35,14 @@ class Script(BaseModel):
     timer: bool = False  # show a running stopwatch, for "speedrun" how-tos ("do X in 30 seconds")
     voice: str = ""  # a voice preset name from config.yaml `voices` ("" = default_voice)
     music_mood: Literal["hype", "chill", "funny", "dramatic", "inspiring"]
+
+    @model_validator(mode="after")
+    def _family_cast_stays_separate(self):
+        family, others = {"mom", "kid"}, {"guy", "boss", "bot", "customer"}
+        used = {sc.speaker for sc in self.scenes} | {c for sc in self.scenes for c in sc.visual.cast}
+        if used & family and used & others:
+            raise ValueError("mom and kid are the Family series cast: don't mix them with guy/boss/bot/customer")
+        return self
 
 
 class ClaimCheck(BaseModel):

@@ -54,6 +54,8 @@ Rules:
   Help Desk skits are role reversals (the robot scams the scammer, support "built different") or the
   impossible customer. Cutaways show the inside of everyday things, journeys or "spot the mistake".
   Comedy is one relatable struggle with one physical gag.
+- Family is its own category with its own cast: only mom and the kid, at home, series label "FAMILY". They never
+  appear in other videos, and the guy, boss, robot and customer never appear in Family videos.
 - No medical, legal or investment advice framed as instructions; no claims about real people you can't back up.
 """
 

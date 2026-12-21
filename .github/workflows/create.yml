@@ -163,3 +163,15 @@ jobs:
           git config --local --unset-all http.https://github.com/.extraheader || true
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           scripts/commit_state.sh "Daily reel ${{ env.POST_ID }}"
+      - name: Save the test video to the previews branch (test runs only)
+        if: inputs.dry_run && steps.finish.outcome == 'success'
+        run: |
+          d=$(mktemp -d)
+          cp media/${{ env.POST_ID }}.mp4 media/${{ env.POST_ID }}.json media/${{ env.POST_ID }}.post.json "$d"/
+          cp media/${{ env.POST_ID }}*.jpg "$d"/ 2>/dev/null || true
+          git fetch origin previews 2>/dev/null && git checkout -B previews FETCH_HEAD || git checkout --orphan previews
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p "previews/${{ env.POST_ID }}" && cp "$d"/* "previews/${{ env.POST_ID }}/"
+          git add -f "previews/${{ env.POST_ID }}"
+          git -c user.name="content-agent[bot]" -c user.email="content-agent@users.noreply.github.com" commit -qm "Preview ${{ env.POST_ID }}"
+          git push origin previews

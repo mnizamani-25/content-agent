@@ -16,7 +16,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Character = Literal["guy", "boss", "bot", "customer"]
+Character = Literal["guy", "boss", "bot", "customer", "mom", "kid"]
 Set3D = Literal["office", "callcenter", "home", "stage"]
 Camera = Literal["push_in", "orbit", "whip", "shake", "low_angle", "closeup"]
 
@@ -45,7 +45,9 @@ class Flow(BaseModel):
 
 GUIDE = """3D layouts (rendered for free, look like a 3D cartoon or a CAD animation):
 - skit3d: 3D cartoon characters acting out a moment. `cast`: 1-3 of guy (young, round glasses), boss
-  (white hair, suit, red tie), bot (the channel's robot), customer (curly orange hair). `moods`: one per
+  (white hair, suit, red tie), bot (the channel's robot), customer (curly orange hair).
+  FAMILY SERIES ONLY: mom (brown hair in a bun, pink top) and kid (about 8, spiky hair, yellow shirt), set at
+  home; never mix them with the other characters or put them in Help Desk/office videos. `moods`: one per
   cast member, from: happy, shocked, angry, panicking, crying, sleeping, thinking, smug, laughing, sweating.
   `setting3d`: office, callcenter (headsets, cubicles, HELP DESK sign), home (couch, TV), stage (spotlight).
   `camera`: push_in (slow zoom), orbit, whip (fast swing in, for a cut), shake (big moments), low_angle
@@ -111,7 +113,9 @@ const lerp=(a,b,k)=>a+(b-a)*k;
 const LOOK={guy:{skin:'#f2c29b',hair:'#3b2a20',top:'#3d7bff',legs:'#2b2f3a'},
   boss:{skin:'#e8b48e',hair:'#f2f2f2',top:'#4a4f5c',legs:'#34373f'},
   customer:{skin:'#c98e63',hair:'#ff7a1a',top:'#9b59ff',legs:'#2e2a3d'},
-  bot:{skin:'#dfe6ef',hair:'#dfe6ef',top:'#c9d3df',legs:'#9aa6b5'}};
+  bot:{skin:'#dfe6ef',hair:'#dfe6ef',top:'#c9d3df',legs:'#9aa6b5'},
+  mom:{skin:'#f0bf95',hair:'#6b3e26',top:'#ff7aa2',legs:'#3a3550'},
+  kid:{skin:'#f5c9a0',hair:'#2b1d14',top:'#ffcf3d',legs:'#3b6fd8'}};
 function makeChar(kind,headset){
   const L=LOOK[kind],g=new THREE.Group(),C={kind,g};
   const bot=kind==='bot';
@@ -158,6 +162,12 @@ function makeChar(kind,headset){
     for(let k=-2;k<=2;k++)head.add(mesh(new THREE.SphereGeometry(.12,12,10),toon(L.hair),k*.12,.33,.22))}
   if(kind==='boss'){for(const s of[-1,1])head.add(mesh(new THREE.SphereGeometry(.17,14,12),toon(L.hair),s*.36,.08,-.05,.05));
     head.add(mesh(new THREE.SphereGeometry(.14,14,12),toon(L.hair),0,.36,-.15,.05))}
+  if(kind==='mom'){const cap=mesh(new THREE.SphereGeometry(.45,32,16,0,Math.PI*2,0,Math.PI/2),toon(L.hair),0,.03,-.03,.03);cap.rotation.x=-.3;head.add(cap);
+    head.add(mesh(new THREE.SphereGeometry(.2,16,12),toon(L.hair),0,.42,-.18,.05));
+    for(const s2 of[-1,1])head.add(mesh(new THREE.CapsuleGeometry(.1,.3,6,10),toon(L.hair),s2*.38,-.08,-.05,.05));
+    for(const s2 of[-1,1])head.add(mesh(new THREE.SphereGeometry(.035,10,8),basic('#ffd166'),s2*.43,-.12,.05))}
+  if(kind==='kid'){const cap=mesh(new THREE.SphereGeometry(.45,32,16,0,Math.PI*2,0,Math.PI/2.2),toon(L.hair),0,.05,-.02,.03);cap.rotation.x=-.2;head.add(cap);
+    for(let k=0;k<5;k++){const sp=mesh(new THREE.ConeGeometry(.08,.22,8),toon(L.hair),(k-2)*.13,.42,.05,.06);sp.rotation.z=(k-2)*-.25;head.add(sp)}}
   if(kind==='customer')for(let k=0;k<14;k++){const a=k/14*Math.PI*2;
     head.add(mesh(new THREE.SphereGeometry(.16,12,10),toon(L.hair),Math.cos(a)*.38,.18+Math.abs(Math.sin(a))*.18,Math.sin(a)*.3-.08,.04))}
   if(headset&&!bot){const band=mesh(new THREE.TorusGeometry(.45,.03,8,32,Math.PI),basic('#22252e'),0,.02,0);head.add(band);
@@ -166,6 +176,7 @@ function makeChar(kind,headset){
     head.add(mesh(new THREE.SphereGeometry(.04,10,8),basic('#ff4d6d'),-.13,-.24,.37))}
   // fx
   C.fx=new THREE.Group();head.add(C.fx);
+  if(kind==='kid'){g.scale.setScalar(.7);head.scale.setScalar(1.25)}
   const shadow=mesh(new THREE.CircleGeometry(.45,32),basic('#000',{transparent:true,opacity:.22}),0,.005,0);shadow.rotation.x=-Math.PI/2;g.add(shadow);
   return C}
 
