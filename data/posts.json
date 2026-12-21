@@ -1469,8 +1469,8 @@
   {
     "id": "2026-12-21-3",
     "date": "2026-12-21",
-    "status": "awaiting_approval",
-    "approval": null,
+    "status": "approved",
+    "approval": "approve",
     "made_with": "claude-subscription",
     "plan": {
       "topic": "3D skit: that one friend who asks ChatGPT before every single decision (burger or salad, text back, sit down), twist: the AI asks him for advice",
