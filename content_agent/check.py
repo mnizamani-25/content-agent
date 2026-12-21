@@ -77,7 +77,8 @@ def run(cfg: Config) -> int:
     failures = 0
     for feature in REQUIRED:
         if not feature_ready(feature):
-            print(f"⬜ {feature:10s} not set up yet (needs {', '.join(missing(feature))})")
+            note = "  (optional, paid; YouTube research is free)" if feature == "research" else ""
+            print(f"⬜ {feature:10s} not set up yet (needs {', '.join(missing(feature))}){note}")
             continue
         try:
             print(f"✅ {feature:10s} {CHECKS[feature](cfg)}")
@@ -86,6 +87,6 @@ def run(cfg: Config) -> int:
             msg = str(e).replace("\n", " ")[:300]
             print(f"❌ {feature:10s} secret is set but the check failed: {type(e).__name__}: {msg}")
     accounts = [a for a in cfg["research_accounts"] if not a.startswith("replace_me")]
-    print(f"\nResearch accounts in config.yaml: {len(accounts)}" + ("  (add ~10)" if len(accounts) < 5 else ""))
+    print(f"\nYouTube research queries: {len(cfg.get('research_queries', []))}, Instagram research accounts: {len(accounts)}")
     print(f"Time zone: {cfg['timezone']}, posting at {cfg['post_hour']}:00")
     return 1 if failures else 0

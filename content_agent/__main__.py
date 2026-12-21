@@ -131,6 +131,13 @@ def cmd_post(cfg, now: bool) -> int:
 
     from .publishers import instagram, tiktok, youtube
 
+    ready = [n for n in ("instagram", "tiktok", "youtube") if cfg["platforms"].get(n) and feature_ready(n)]
+    if not ready:
+        log.info("No platforms connected yet; nothing to post.")
+        state.save_posts(all_posts)
+        approval.notify("Today's reel is approved, but no platform is connected yet, so nothing was posted.")
+        return 0
+
     path = _ensure_video(post)
     v = post["video"]
     enabled = cfg["platforms"]
