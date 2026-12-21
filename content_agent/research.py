@@ -115,7 +115,7 @@ def youtube_outliers(cfg: Config) -> list[dict]:
     yt = youtube._service()
     after = (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
     ids: list[str] = []
-    for q in cfg.get("research_queries", [])[:8]:  # each search costs 100 of the 10,000 free daily quota units
+    for q in cfg.get("research_queries", [])[:12]:  # each search costs 100 of the 10,000 free daily quota units
         res = yt.search().list(part="id", q=q, type="video", videoDuration="short", order="viewCount",
                                publishedAfter=after, maxResults=15, relevanceLanguage="en").execute()
         ids += [i["id"]["videoId"] for i in res.get("items", [])]
@@ -144,6 +144,7 @@ def youtube_outliers(cfg: Config) -> list[dict]:
                 "thumbnail_url": (thumbs.get("high") or thumbs.get("default") or {}).get("url"),
                 "account_median": round(avg[ch]), "ratio": round(views / avg[ch], 1), "platform": "youtube",
             })
+    out = [r for r in out if r["views"] >= cfg.get("research_min_views", 0)]
     out.sort(key=lambda r: r["ratio"], reverse=True)
     strong = [r for r in out if r["ratio"] >= cfg["outlier_multiplier"]]
     return strong[:10] or [r for r in out if r["ratio"] >= cfg["outlier_fallback_multiplier"]][:5]

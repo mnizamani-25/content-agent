@@ -98,6 +98,8 @@ Post id: **{post_id}**{"  (test run)" if dry_run else ""}
 Today: {now:%A %B %d, %Y}. Funny day: {"YES: make it a comedic skit" if funny else "no"}.
 {f"The owner picked today's topic: **{topic}**. Plan the video around it." if topic else "Pick today's topic yourself."}
 
+Channel: **{cfg.get("channel", {}).get("name", "")}**. Personality: {cfg.get("channel", {}).get("personality", "")}
+
 ## 1. Plan (strategy)
 {STRATEGY_RULES}
 Niches (name, weight, description):

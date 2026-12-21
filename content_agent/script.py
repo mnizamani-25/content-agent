@@ -44,7 +44,10 @@ class FactCheck(BaseModel):
 
 SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/Shorts).
 - Open with the given hook line (you may tighten it). The first scene must hook in under 2 seconds.
-- {n_scenes} scenes, each with narration of at most 20 words. Plain spoken English, short sentences.
+- {n_scenes} scenes, each with narration of at most 20 words.
+- Write for the ear, like a funny friend talking fast: contractions, short punchy sentences mixed with a
+  longer one, questions, reactions ("Wait.", "Nope.", "Here's the crazy part."), and an exclamation mark
+  where you'd raise your voice. No jargon. Never sound like a textbook or a news anchor.
 - Total spoken length around {seconds} seconds.
 - End with a payoff, then a one-line call to action (follow for more, or comment {keyword} for the guide).
 - The video is animated motion graphics (no footage, no AI clips). For each scene, design the on-screen

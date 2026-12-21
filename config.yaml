@@ -7,6 +7,14 @@ timezone: America/Chicago
 # Local time to post each day (24-hour clock).
 post_hour: 19
 
+# The channel's name and personality. Every video is written in this voice.
+channel:
+  name: funbruhhs
+  personality: >-
+    Playful, quick and a little cheeky, like a funny friend who's good with tech and money.
+    Talks to a broad audience (teens to 40s), never to engineers. Relatable everyday situations,
+    surprising "wait, what?" facts and useful tricks people can try today. Jokes are friendly, never mean.
+
 # What the channel is about. weight = how often the strategy agent picks it.
 niches:
   - name: AI & tech
@@ -22,13 +30,21 @@ funny_days: [fri, sat]
 # Research, free: YouTube Shorts searches (needs the YouTube secrets from setup step 6).
 # The agent finds Shorts from the last 2 weeks that beat their channel's average views.
 research_queries:
-  - AI tools
-  - ChatGPT tips
-  - Claude AI
-  - AI side hustle
-  - make money online
-  - personal finance tips
   - AI funny
+  - AI fails
+  - ChatGPT hacks
+  - AI tools you need
+  - AI side hustle
+  - money hacks
+  - things rich people do
+  - money mistakes
+  - life hacks with AI
+  - tech you didn't know
+  - POV funny skit
+  - funny business
+
+# Only count Shorts with at least this many views (filters out tiny channels with odd topics).
+research_min_views: 200000
 
 # Research, optional and paid: Instagram accounts studied through Apify (needs APIFY_TOKEN).
 # Use usernames without the @. Pick accounts in your niche that post reels often.

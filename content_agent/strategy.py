@@ -30,6 +30,11 @@ Rules:
 - Balance niches by their weights, and don't repeat the same niche 3 days in a row.
 - If today is a funny day, make it a comedic skit that still teaches or reveals something real.
 - Rotate themes; don't use the same theme two days in a row.
+- Mass appeal first: a 16-year-old and their parent should both get the idea in 3 seconds.
+  Pick everyday, relatable topics (school, work, phones, saving or making money, AI doing funny or
+  surprising things, "things nobody tells you"). Avoid developer topics and jargon (APIs, tokens,
+  endpoints, MCP, models, benchmarks) unless you can explain it like a funny story.
+- Prefer research items with big views AND a big ratio; skip ones that only did well on a tiny niche channel.
 - No medical, legal or investment advice framed as instructions; no claims about real people you can't back up.
 """
 
