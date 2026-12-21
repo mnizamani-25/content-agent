@@ -1,0 +1,18 @@
+# Channels the clipper may clip on its own, every night.
+# Only add a channel when you have permission: a clipping campaign you joined, a streamer who
+# says clipping is allowed, or a written yes from them. Write down what that permission is.
+#
+# url: the channel's videos page. Examples:
+#   Twitch past streams: https://www.twitch.tv/NAME/videos?filter=archives
+#   Twitch clips:        https://www.twitch.tv/NAME/clips?filter=clips&range=7d
+#   Kick:                https://kick.com/NAME/videos
+# count: clips per video. window_minutes: for long streams, only the busiest stretch this long is used.
+
+sources: []
+#  - name: Example streamer
+#    url: https://www.twitch.tv/example/videos?filter=archives
+#    permission: "Whop campaign 'Example Clips', joined 2026-12-21"
+#    credit: "@example on Twitch"
+#    rules: "Clips 15-60 s. No clips of sponsors. Tag #example."
+#    count: 3
+#    window_minutes: 40

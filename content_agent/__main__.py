@@ -10,6 +10,7 @@
     python -m content_agent render --script reel.json --out reel.mp4 [--theme Paper]
                                       # build a video from a script file, no AI calls (free)
     python -m content_agent clip-prep --url URL [--count 3] [--rules "..."] [--start 1:00:00 --end 1:30:00]
+    python -m content_agent clip-auto     # nightly: clip the newest video from data/clip_sources.yaml
     python -m content_agent clip-render   # after Claude wrote media/clips/plan.json: cut, reframe, caption, send
 
 Add --dry-run to create or brief for a test video that is never posted.
@@ -199,7 +200,7 @@ def cmd_engage(cfg) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="content_agent")
-    p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render", "clip-prep", "clip-render"])
+    p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render", "clip-prep", "clip-render", "clip-auto", "clip-done"])
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--now", action="store_true")
     p.add_argument("--topic", help="make a video about this instead of letting the strategy agent pick")
@@ -218,9 +219,17 @@ def main(argv=None) -> int:
         return 0
     if args.command == "render":
         return cmd_render(cfg, args.script, args.out, args.theme)
-    if args.command in ("clip-prep", "clip-render"):
+    if args.command.startswith("clip-"):
         from . import clipper
-        if args.command == "clip-prep":
+        if args.command == "clip-auto":
+            found = clipper.auto_prep(cfg)
+            if os.environ.get("GITHUB_OUTPUT"):
+                with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                    f.write(f"found={'true' if found else 'false'}\n")
+            return 0
+        if args.command == "clip-done":
+            clipper.finish_auto()
+        elif args.command == "clip-prep":
             clipper.prep(cfg, args.url, args.count, args.rules, args.start, args.end)
         else:
             clipper.send(clipper.render(cfg))

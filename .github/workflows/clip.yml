@@ -4,13 +4,16 @@ name: Clip a stream or video
 # Only clip what you're allowed to: a clipping campaign's source files, a streamer who allows
 # clipping, or your own footage. Runs on your Claude subscription, not API credits.
 
+# Nightly it clips the newest video from data/clip_sources.yaml by itself. Run it by hand with a link to clip that.
 on:
+  schedule:
+    - cron: "17 1 * * *" # 01:17 UTC = 7:17pm Central, after work
   workflow_dispatch:
     inputs:
       url:
-        description: "Link to the video (Twitch/Kick VOD or clip, Google Drive/Dropbox link, direct .mp4)"
+        description: "Link to the video (leave empty to clip the next video from data/clip_sources.yaml)"
         type: string
-        required: true
+        default: ""
       count:
         description: "How many clips"
         type: number
@@ -32,6 +35,10 @@ permissions:
   contents: write
   id-token: write
 
+concurrency:
+  group: content-agent-state
+  cancel-in-progress: false
+
 jobs:
   clip:
     runs-on: ubuntu-latest
@@ -41,7 +48,7 @@ jobs:
       RULES: ${{ inputs.rules }}
       START: ${{ inputs.start }}
       END: ${{ inputs.end }}
-      COUNT: ${{ inputs.count }}
+      COUNT: ${{ inputs.count || 3 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -58,10 +65,18 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-base-en
       - name: Download, transcribe and write the clip brief (no AI)
-        run: python -m content_agent clip-prep --url "$URL" --count "$COUNT" --rules "$RULES" --start "$START" --end "$END"
+        id: prep
+        run: |
+          if [ -n "$URL" ]; then
+            python -m content_agent clip-prep --url "$URL" --count "$COUNT" --rules "$RULES" --start "$START" --end "$END"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            python -m content_agent clip-auto
+          fi
 
       - name: Claude picks the moments (your subscription)
         id: claude
+        if: steps.prep.outputs.found == 'true'
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -99,6 +114,7 @@ jobs:
           print("Claude's last message:", str(result.get("result", ""))[:1500])
           PY
       - name: Send the clips to Telegram
+        if: steps.prep.outputs.found == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -108,7 +124,15 @@ jobs:
           from content_agent import clipper
           clipper.send(json.load(open("media/clips/clips.json"))["clips"])
           PY
+      - name: Remember what was clipped
+        if: steps.prep.outputs.found == 'true'
+        run: |
+          python -m content_agent clip-done
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git"
+          scripts/commit_state.sh "Clipped a video"
       - name: Save the clips to the previews branch
+        if: steps.prep.outputs.found == 'true'
         run: |
           id="clips-$(date -u +%Y%m%d-%H%M)"
           d=$(mktemp -d)

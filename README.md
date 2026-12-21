@@ -99,5 +99,10 @@ for free (faster-whisper), finds the loud moments, and Claude (your subscription
 is cut to 9:16 (blurred fit, center crop, or facecam-over-gameplay), gets word-by-word captions and a hook title, and
 is sent to Telegram and saved to the `previews` branch. Nothing is posted automatically.
 
+**Automatic:** list the channels you're allowed to clip in `data/clip_sources.yaml` (with what the permission is).
+Every night at about 7:15pm Central, the workflow takes the newest stream from a listed channel that hasn't been
+clipped yet, finds its busiest 40 minutes, makes the clips and sends them to Telegram. `data/clips_done.json`
+remembers what was clipped.
+
 Only clip content you have permission to use (clipping campaigns, streamers who allow it, your own footage), credit
 the creator, and post clips on a separate account from your original-content channel.

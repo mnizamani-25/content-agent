@@ -287,3 +287,116 @@ def send(out: list[dict]) -> None:
         return
     for c in out:
         approval.send_video(WORK / c["file"], f"✂️ CLIP: {c['title']}\n\n{c['caption']}\n\n({c['start']:.0f}-{c['end']:.0f} s) {c['why']}"[:1000])
+
+
+# ---------- automatic runs ----------
+# data/clip_sources.yaml lists the channels you're allowed to clip. Each night the Clip workflow takes the newest
+# video from a source that hasn't been clipped yet, picks its busiest stretch, and makes clips from it.
+
+SOURCES = ROOT / "data" / "clip_sources.yaml"
+DONE = ROOT / "data" / "clips_done.json"
+
+
+def sources() -> list[dict]:
+    import yaml
+
+    if not SOURCES.exists():
+        return []
+    raw = yaml.safe_load(SOURCES.read_text()) or {}
+    return [s for s in raw.get("sources") or [] if s.get("url") and s.get("permission")]
+
+
+def done() -> dict:
+    return json.loads(DONE.read_text()) if DONE.exists() else {}
+
+
+def mark_done(video_url: str, info: dict) -> None:
+    d = done()
+    d[video_url] = info
+    DONE.write_text(json.dumps(d, indent=1))
+
+
+def newest_videos(channel_url: str, n: int = 5) -> list[dict]:
+    """The channel's latest uploads/VODs, newest first, without downloading anything."""
+    out = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--playlist-end", str(n), channel_url],
+                         capture_output=True, text=True, timeout=180)
+    if out.returncode != 0:
+        log.warning("Couldn't list %s: %s", channel_url, out.stderr.strip()[-300:])
+        return []
+    data = json.loads(out.stdout)
+    entries = data.get("entries") or [data]
+    vids = []
+    for e in entries:
+        url = e.get("url") or e.get("webpage_url")
+        if url and not url.startswith("http"):
+            url = e.get("webpage_url") or url
+        if url:
+            vids.append({"url": url, "title": e.get("title"), "duration": e.get("duration")})
+    return vids
+
+
+def busiest_window(url: str, work: Path, minutes: int) -> tuple[str, str]:
+    """For a long VOD: download only the audio, then find the stretch with the most loud moments."""
+    work.mkdir(parents=True, exist_ok=True)
+    for p in work.glob("scan.*"):
+        p.unlink()
+    _run(["yt-dlp", "-f", "ba/b", "-x", "--audio-format", "wav", "--postprocessor-args", "ffmpeg:-ac 1 -ar 8000",
+          "-o", str(work / "scan.%(ext)s"), "--no-playlist", "--no-progress", url])
+    import soundfile as sf
+
+    x, sr = sf.read(work / "scan.wav")
+    secs = len(x) // sr
+    win = minutes * 60
+    if secs <= win:
+        return "", ""
+    rms = np.sqrt(np.mean(x[: secs * sr].reshape(secs, sr) ** 2, axis=1)) + 1e-9
+    db = 20 * np.log10(rms)
+    loud = (db - np.median(db) > 6).astype(float)
+    talk = (db - np.median(db) > -3).astype(float)  # skip stretches of silence / AFK
+    score = np.convolve(loud * 3 + talk, np.ones(win), "valid")
+    start = int(np.argmax(score))
+    (work / "scan.wav").unlink()
+    fmt = lambda s: f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}"
+    return fmt(start), fmt(start + win)
+
+
+def next_job(max_minutes: int = 40) -> dict | None:
+    """The next thing to clip: the newest not-yet-clipped video from the sources list."""
+    seen = done()
+    for s in sources():
+        for v in newest_videos(s["url"]):
+            if v["url"] in seen:
+                continue
+            if (v.get("duration") or 0) and v["duration"] < 60:
+                continue
+            start, end = "", ""
+            if not v.get("duration") or v["duration"] > max_minutes * 60:
+                start, end = busiest_window(v["url"], WORK, s.get("window_minutes", max_minutes))
+            rules = "\n".join(x for x in [f"Permission: {s['permission']}", s.get("rules", ""),
+                                            f"Credit line to put in every caption: {s['credit']}" if s.get("credit") else ""] if x)
+            return {"source": s.get("name", s["url"]), "url": v["url"], "title": v.get("title"),
+                    "count": s.get("count", 3), "rules": rules, "start": start, "end": end}
+    return None
+
+
+def auto_prep(cfg: Config) -> bool:
+    job = next_job(cfg.get("clip_window_minutes", 40))
+    if not job:
+        log.info("Nothing new to clip (add channels you may clip to data/clip_sources.yaml).")
+        return False
+    log.info("Clipping %s from %s (%s-%s)", job["title"], job["source"], job["start"] or "start", job["end"] or "end")
+    WORK.mkdir(parents=True, exist_ok=True)
+    (WORK / "job.json").write_text(json.dumps(job, indent=1))
+    prep(cfg, job["url"], job["count"], job["rules"], job["start"], job["end"])
+    return True
+
+
+def finish_auto() -> None:
+    """After the clips are sent: remember this video so it isn't clipped again."""
+    job_file = WORK / "job.json"
+    if not job_file.exists():
+        return
+    job = json.loads(job_file.read_text())
+    clips = json.loads((WORK / "clips.json").read_text())["clips"] if (WORK / "clips.json").exists() else []
+    mark_done(job["url"], {"source": job["source"], "title": job.get("title"), "clips": len(clips),
+                           "titles": [c["title"] for c in clips]})
