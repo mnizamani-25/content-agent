@@ -7,7 +7,7 @@ on:
     inputs:
       watch:
         description: "Videos per style for Gemini to watch"
-        default: "7"
+        default: "10"
 
 permissions:
   contents: write
@@ -15,7 +15,7 @@ permissions:
 jobs:
   study:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,6 +31,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python scripts/inspire.py --watch "${{ inputs.watch }}"
-          cat data/inspiration.md >> "$GITHUB_STEP_SUMMARY"
+          cat data/inspiration.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Save to memory
+        if: always()
         run: bash scripts/commit_state.sh "Study popular Shorts"

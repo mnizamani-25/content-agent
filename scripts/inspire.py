@@ -129,23 +129,40 @@ def main() -> int:
     use_gemini = feature_ready("gemini")
     if not use_gemini:
         log.warning("GEMINI_API_KEY isn't set: listing the top Shorts without watching them")
-    yt = youtube._service()
+    old = {}
+    prev = ROOT / "data" / "inspiration.json"
+    if prev.exists():  # keep notes from earlier runs: only watch what's new
+        for th in json.loads(prev.read_text()).get("themes", {}).values():
+            for r in th.get("top", []):
+                if r.get("notes"):
+                    old[r["id"]] = r["notes"]
+    quota_hits = 0
     after = (datetime.now(timezone.utc) - timedelta(days=30 * args.months)).strftime("%Y-%m-%dT%H:%M:%SZ")
     result = {"made": datetime.now(timezone.utc).isoformat(timespec="minutes"), "themes": {}}
     md = [f"# Inspiration: what the most popular Shorts do\n\n_Made {result['made']} by scripts/inspire.py "
           f"from the most-viewed Shorts of the last {args.months} months._\n"]
     for theme, queries in THEMES.items():
-        top = search(yt, queries, after)
+        top = search(youtube._service(), queries, after)  # fresh connection: the last theme may have taken a while
         log.info("%s: %d Shorts, top has %s views", theme, len(top), f"{top[0]['views']:,}" if top else 0)
         watched = []
         if use_gemini:
             for r in top[: args.watch]:
+                if r["id"] in old:
+                    r["notes"] = old[r["id"]]
+                    watched.append(r)
+                    continue
+                if quota_hits >= 3:
+                    break  # the free daily limit is used up: keep what we have, re-run tomorrow to finish
                 try:
                     notes = json.loads(gemini([{"file_data": {"file_uri": r["url"]}}, {"text": WATCH}], model, True))
                     r["notes"] = notes
                     watched.append(r)
                     log.info("  watched %s (%s views)", r["title"][:60], f"{r['views']:,}")
+                    quota_hits = 0
+                    result["themes"][theme] = {"top": top, "playbook": ""}
+                    _save(result, md)
                 except Exception as e:
+                    quota_hits += "429" in str(e)
                     log.warning("  couldn't watch %s: %s", r["url"], str(e)[:200])
                 time.sleep(7)
         playbook = ""
@@ -164,11 +181,15 @@ def main() -> int:
             note = (n.get("why_it_went_viral", "") + " " + ("Copy: " + n["copy_for_us"] if n.get("copy_for_us") else "")).strip()
             md.append(f"| {r['views']:,} | [{r['title'].replace('|', '/')[:70]}]({r['url']}) | {r['channel'].replace('|', '/')} | "
                       f"{note.replace('|', '/').replace(chr(10), ' ')[:300]} |\n")
+    _save(result, md)
+    log.info("Wrote data/inspiration.md")
+    return 0
+
+
+def _save(result: dict, md: list[str]) -> None:
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "inspiration.json").write_text(json.dumps(result, indent=1))
     (ROOT / "data" / "inspiration.md").write_text("".join(md))
-    log.info("Wrote data/inspiration.md")
-    return 0
 
 
 if __name__ == "__main__":
