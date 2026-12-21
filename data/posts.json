@@ -1,1 +1,187 @@
-[]
+[
+  {
+    "id": "2026-12-20-test-2148",
+    "date": "2026-12-20",
+    "status": "dry_run",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Cloudflare Code Mode: AI agents write code instead of loading thousands of tools",
+      "niche": "AI & tech",
+      "angle": "One tool per API endpoint would cost 1.17M tokens; two tools plus code costs about 1,000",
+      "funny": false,
+      "hook_pattern": "Stop using [popular tool] like this.",
+      "hook_line": "Stop using AI agents like this.",
+      "style": "Neon",
+      "why": "Code Mode/MCP content is beating channel averages (Himanshu Arora short, 39x). The hook is a proven call-out format, and the big token numbers make the point visual."
+    },
+    "script": {
+      "title": "Stop using AI agents like this",
+      "scenes": [
+        {
+          "narration": "Stop using AI agents like this.",
+          "visual": {
+            "layout": "title",
+            "headline": "Stop using AI agents *like this*",
+            "subtext": "",
+            "icon": "🛑",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked"
+          }
+        },
+        {
+          "narration": "Giving an agent one tool for every single action? That's how most connect to big services.",
+          "visual": {
+            "layout": "list",
+            "headline": "One tool per *action*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "Tool for this",
+              "Tool for that",
+              "Tool for everything"
+            ],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "thinking"
+          }
+        },
+        {
+          "narration": "Cloudflare's API has over two thousand five hundred endpoints.",
+          "visual": {
+            "layout": "big_number",
+            "headline": "Cloudflare's API",
+            "subtext": "endpoints",
+            "icon": "",
+            "number": "2,500+",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked"
+          }
+        },
+        {
+          "narration": "Listing all of them as tools would eat about one point one seven million tokens.",
+          "visual": {
+            "layout": "big_number",
+            "headline": "Tool list as *tokens*",
+            "subtext": "tokens before it does anything",
+            "icon": "",
+            "number": "1.17M",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "sad"
+          }
+        },
+        {
+          "narration": "Their fix: just two tools. Search, and execute. The AI writes code instead.",
+          "visual": {
+            "layout": "app",
+            "headline": "The *code mode* trick",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "Finds the right endpoint",
+              "Writes code, runs it in a sandbox"
+            ],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "search() then execute()",
+            "mascot": "happy"
+          }
+        },
+        {
+          "narration": "That's roughly one thousand tokens. Same API, a tiny fraction of the cost.",
+          "visual": {
+            "layout": "compare",
+            "headline": "Same API, *way* cheaper",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "1.17M tokens",
+              "2,500+ tools"
+            ],
+            "right_items": [
+              "~1,000 tokens",
+              "Two tools"
+            ],
+            "left_label": "Tool per endpoint",
+            "right_label": "Code mode",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "smug"
+          }
+        },
+        {
+          "narration": "Let agents write code, not juggle tools. Follow for more AI tricks.",
+          "visual": {
+            "layout": "title",
+            "headline": "Follow for *more* AI tricks",
+            "subtext": "",
+            "icon": "👉",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy"
+          }
+        }
+      ],
+      "sources_needed": [
+        "Cloudflare API has over 2,500 endpoints",
+        "Equivalent MCP server with one tool per endpoint would use about 1.17 million tokens",
+        "Cloudflare's Code Mode server uses two tools, search and execute, in roughly 1,000 tokens",
+        "In Code Mode the AI writes code that runs in a sandbox"
+      ],
+      "music_mood": "hype"
+    },
+    "sources": [
+      "https://blog.cloudflare.com/code-mode-mcp/",
+      "https://blog.cloudflare.com/code-mode/",
+      "https://infoq.com/news/2026/04/cloudflare-code-mode-mcp-server"
+    ],
+    "video": {
+      "seconds": 35.8,
+      "theme": "Neon",
+      "cover_ms": 1400,
+      "caption": "Giving an AI agent a tool for every endpoint burns over a million tokens. Two tools and some code do it in about a thousand. 🤖\nFollow for more AI tricks.\n\n#ai #aiagents #mcp #cloudflare #tech",
+      "youtube_title": "Stop using AI agents like this (1.17M tokens vs 1,000)"
+    },
+    "artifact": {
+      "run_id": "50723549465",
+      "name": "reel-2026-12-20-test-2148"
+    },
+    "platforms": {}
+  }
+]
