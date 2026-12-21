@@ -370,5 +370,233 @@
       "name": "reel-2026-12-20-test-2210"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-20-test-2230",
+    "date": "2026-12-20",
+    "status": "dry_run",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Using an AI chatbot with past exam papers to study smarter",
+      "niche": "AI & tech",
+      "angle": "Don't ask AI to summarize the textbook: have it rank repeated exam topics, then quiz you (testing beats rereading)",
+      "funny": false,
+      "hook_pattern": "You've been using [ChatGPT/Claude] wrong.",
+      "hook_line": "You've been using AI wrong for studying. Here's the better way.",
+      "style": "Mint",
+      "why": "A past exam-prep AI short won 2.1M views at 36x its channel average. Studying is relatable to teens and parents, and the two steps are easy to copy today."
+    },
+    "script": {
+      "title": "You've been using AI wrong for studying",
+      "scenes": [
+        {
+          "narration": "You've been using AI wrong for studying. Here's the better way.",
+          "visual": {
+            "layout": "title",
+            "headline": "You're using AI *wrong* for studying",
+            "subtext": "",
+            "icon": "📚",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night"
+          },
+          "speaker": "narrator",
+          "chapter": 0
+        },
+        {
+          "narration": "Most people ask it to summarize the whole textbook. Then they reread it. And forget it.",
+          "visual": {
+            "layout": "compare",
+            "headline": "Most people vs *you*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "Summarize everything",
+              "Reread. Forget."
+            ],
+            "right_items": [
+              "Find what matters",
+              "Quiz yourself"
+            ],
+            "left_label": "Most people",
+            "right_label": "You",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "sad",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night"
+          },
+          "speaker": "narrator",
+          "chapter": 0
+        },
+        {
+          "narration": "Step one: upload your old exam papers. Ask which topics keep showing up.",
+          "visual": {
+            "layout": "app",
+            "headline": "Step *one*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "Topic A: shows up a lot",
+              "Topic B: pretty often",
+              "Topic C: rarely"
+            ],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "Here are my past papers. Which topics repeat most? Rank them.",
+            "mascot": "thinking",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night"
+          },
+          "speaker": "narrator",
+          "chapter": 0
+        },
+        {
+          "narration": "Now you know where to spend your time. Start with the topics that come up the most.",
+          "visual": {
+            "layout": "list",
+            "headline": "Study the *big ones* first",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "Repeated topics first",
+              "Skip the rare stuff",
+              "Save hours"
+            ],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night"
+          },
+          "speaker": "narrator",
+          "chapter": 0
+        },
+        {
+          "narration": "Step two is the secret. Ask it to quiz you, instead of rereading.",
+          "visual": {
+            "layout": "app",
+            "headline": "Step *two*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "Question 1 of 10..."
+            ],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "Quiz me on Topic A, one question at a time. Don't tell me the answer yet.",
+            "mascot": "smug",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night"
+          },
+          "speaker": "narrator",
+          "chapter": 0
+        },
+        {
+          "narration": "Research says testing yourself beats rereading for long-term memory. But rereading feels easier, so we all fall for it.",
+          "visual": {
+            "layout": "title",
+            "headline": "Quizzing *beats* rereading",
+            "subtext": "",
+            "icon": "🧠",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night"
+          },
+          "speaker": "narrator",
+          "chapter": 0
+        },
+        {
+          "narration": "It's a study helper, not a magic leak. Follow for more AI tricks that actually help!",
+          "visual": {
+            "layout": "comment",
+            "headline": "Comment *EXAM*",
+            "subtext": "if this helped",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "EXAM",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night"
+          },
+          "speaker": "narrator",
+          "chapter": 0
+        }
+      ],
+      "sources_needed": [
+        "Uploading past exam papers to an AI chatbot and asking it to rank topics by how often they appear is a suggested study method",
+        "Practice testing (quizzing yourself) beats rereading for long-term memory (testing effect)",
+        "Students tend to think rereading works as well or better than self-testing"
+      ],
+      "captions": "classic",
+      "series": "",
+      "chapters": [],
+      "timer": false,
+      "voice": "upbeat",
+      "music_mood": "inspiring"
+    },
+    "sources": [
+      "https://thefinancialexpress.com.bd/article/how-to-use-ai-to-learn-any-topic-before-an-exam",
+      "https://www.pearson.com/international-schools/international-schools-blog/2024/04/exam-preparation--how-your-students-can-use-ai-for-studying.html",
+      "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.01977/full",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10381660"
+    ],
+    "video": {
+      "seconds": 34.7,
+      "theme": "Mint",
+      "cover_ms": 1400,
+      "caption": "Stop asking AI to summarize the whole textbook. Rank the repeated topics, then make it quiz you 🧠\nIt's a study helper, not a crystal ball. Follow for more AI tricks that actually help.\n\n#ai #studytips #chatgpt #exams #studyhacks",
+      "youtube_title": "You're Using AI Wrong for Studying (Do This Instead)"
+    },
+    "artifact": {
+      "run_id": "50728315290",
+      "name": "reel-2026-12-20-test-2230"
+    },
+    "platforms": {}
   }
 ]
