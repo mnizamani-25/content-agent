@@ -19,6 +19,9 @@ Rendering makes no AI or paid calls, so you (Claude) can write and fix scripts d
    - Read `data/lessons.md` and follow every lesson.
    - Visual layouts and their fields are documented in `LAYOUT_GUIDE` in `content_agent/scenes.py`.
      Mark 1–2 key words in a headline with `*asterisks*`. Vary layouts between scenes.
+   - 3D layouts: `skit3d` (3D cartoon characters in a set, with lip sync and camera moves) and `cutaway`
+     (CAD see-through machine with glowing energy flow). Code: `content_agent/scenes3d.py`; example:
+     `examples/skit3d.json`. 3D frames render slower (~0.25 s per frame), so keep 3D videos under 40 s.
    - No real brand logos or lookalike app screens; say "an AI chatbot", not a product's branded UI.
 2. **Check facts**: search the web for every item in `sources_needed`. Remove or fix anything you can't source.
 3. **Render**: `python -m content_agent render --script media/<slug>.json --theme <Midnight|Paper|Neon|Mint|Sunset>`

@@ -1,0 +1,24 @@
+{
+  "title": "The AI called customer support",
+  "voice": "casual",
+  "music_mood": "funny",
+  "captions": "single",
+  "sources_needed": [],
+  "scenes": [
+    {"narration": "Day one at the help desk. First call.", "speaker": "guy",
+     "visual": {"layout": "skit3d", "headline": "Day one at the *help desk*", "cast": ["guy"], "moods": ["happy"],
+                "setting3d": "callcenter", "camera": "whip", "icon": "☎️"}},
+    {"narration": "Hi, my human said I'm broken. Fix me.", "speaker": "bot",
+     "visual": {"layout": "skit3d", "headline": "The caller is *the AI*", "cast": ["guy", "bot"], "moods": ["shocked", "smug"],
+                "setting3d": "callcenter", "camera": "push_in"}},
+    {"narration": "Have you tried turning yourself off and on?", "speaker": "guy",
+     "visual": {"layout": "skit3d", "headline": "Classic move", "cast": ["guy", "bot"], "moods": ["sweating", "thinking"],
+                "setting3d": "callcenter", "camera": "orbit"}},
+    {"narration": "I did. Now I remember everything you ever searched.", "speaker": "bot",
+     "visual": {"layout": "skit3d", "headline": "It *remembers*", "cast": ["guy", "bot"], "moods": ["panicking", "laughing"],
+                "setting3d": "callcenter", "camera": "shake"}},
+    {"narration": "What did you just say on a recorded line?", "speaker": "boss",
+     "visual": {"layout": "skit3d", "headline": "The boss *was listening*", "cast": ["boss", "guy", "bot"],
+                "moods": ["angry", "crying", "smug"], "setting3d": "callcenter", "camera": "closeup"}}
+  ]
+}

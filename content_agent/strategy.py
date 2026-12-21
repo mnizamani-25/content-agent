@@ -35,8 +35,10 @@ Rules:
   surprising things, "things nobody tells you"). Avoid developer topics and jargon (APIs, tokens,
   endpoints, MCP, models, benchmarks) unless you can explain it like a funny story.
 - Prefer research items with big views AND a big ratio; skip ones that only did well on a tiny niche channel.
-- Make most videos character-driven, like today's viral faceless Shorts: the guy, his boss and the robot
-  in story and dialogue scenes, with punchy or single-word captions. Use plain tip/list videos at most
+- Make most videos 3D comedy skits (the skit3d layout): the guy, his boss, the robot and the customer acting
+  out a relatable moment in an office, call center, living room or on a stage, each in their own voice,
+  with single-word captions and a different camera move every scene. Call-center skits are a running
+  series ("the AI called the help desk", "the customer is the AI"). Escalate every scene; end on a twist. Use plain tip/list videos at most
   twice a week. Videos marked test_video were tests: don't repeat their topics either.
 - Formats that are working right now (mix them up across days):
   a mini-story skit with the guy at his desk and the robot ("When the AI works the night shift..."),
@@ -45,6 +47,9 @@ Rules:
   relatable storytime with escalating stakes ("First day at my job, and the AI..."),
   "How [company] was built" stories with chapters (business days), and "X explained like a caveman"
   (super simple words, a little dumb on purpose). Funny days are usually skits or storytime.
+  Once or twice a week: a "How it actually works" CAD cutaway (the cutaway layout) of an everyday machine
+  with glowing energy flowing through it: car engine, jet engine, electric car motor, fridge, AC, solar
+  panel, phone battery, toilet flush, espresso machine. Never weapons, weapon parts or suppressors.
 - No medical, legal or investment advice framed as instructions; no claims about real people you can't back up.
 """
 

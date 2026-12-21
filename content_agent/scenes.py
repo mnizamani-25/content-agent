@@ -10,11 +10,13 @@ import json
 import re
 from typing import Literal
 
+from .scenes3d import CSS3D, GUIDE, Camera, Character, Flow, Part, Set3D, script_tag
 from pydantic import BaseModel, Field
 
-Layout = Literal["title", "big_number", "chat", "list", "compare", "app", "chart", "quote", "story", "step", "comment"]
+Layout = Literal["title", "big_number", "chat", "list", "compare", "app", "chart", "quote", "story", "step", "comment",
+                 "skit3d", "cutaway"]
 Mood = Literal["happy", "shocked", "thinking", "smug", "sad", "none"]
-HumanMood = Literal["sleeping", "happy", "shocked", "thinking", "smug", "panicking", "crying", "sweating"]
+HumanMood = Literal["sleeping", "happy", "shocked", "thinking", "smug", "panicking", "crying", "sweating", "angry", "laughing"]
 
 
 class ChatMessage(BaseModel):
@@ -39,6 +41,13 @@ class SceneVisual(BaseModel):
     human: HumanMood = "happy"  # story: the character's reaction
     who: Literal["guy", "boss"] = "guy"  # story: the young guy with round glasses, or the white-haired boss
     setting: Literal["night", "office"] = "night"  # story: his desk at night, or a bright office in the day
+    # 3D layouts (see scenes3d.GUIDE)
+    cast: list[Character] = Field(default_factory=list)
+    moods: list[HumanMood] = Field(default_factory=list)
+    setting3d: Set3D = "office"
+    camera: Camera = "push_in"
+    parts: list[Part] = Field(default_factory=list)
+    flows: list[Flow] = Field(default_factory=list)
 
 
 LAYOUT_GUIDE = """Each scene's `visual` picks ONE layout:
@@ -61,7 +70,9 @@ LAYOUT_GUIDE = """Each scene's `visual` picks ONE layout:
   word typed into the comment box, `subtext` says why ("if this got you", "for the guide").
 Headline max ~8 words. Mark 1-2 key words with *asterisks* to highlight them.
 `mascot` is the channel's little robot's reaction: happy, shocked, thinking, smug, sad, or none.
-Use a different layout from the previous scene when you can; variety keeps people watching."""
+Use a different layout from the previous scene when you can; variety keeps people watching.
+
+""" + GUIDE
 
 
 def _e(s: str) -> str:
@@ -192,8 +203,11 @@ def scene_html(v: SceneVisual, theme: dict, words: list[dict], dur: float, index
     mascot = "" if mascot_mood == "none" else MASCOT.format(mood=mascot_mood, bubble=bubble)
     if speaker == "bot":
         mascot = mascot.replace('class="bot', 'class="bot talk', 1)
+    is3d = v.layout in ("skit3d", "cutaway")
+    if is3d:
+        mascot = ""
     story_talk = v.layout == "story" and speaker in ("guy", "boss")
-    if speaker in ("guy", "boss") and not story_talk:  # the speaking character pops in at the bottom right
+    if speaker in ("guy", "boss") and not story_talk and not is3d:  # the speaking character pops in at the bottom right
         mascot += person(speaker, "happy", True, " cameo")
     progress = f'<div class="progress"><i style="width:{100 * (index + 1) / total:.1f}%"></i></div>'
     if timer:
@@ -213,7 +227,8 @@ def scene_html(v: SceneVisual, theme: dict, words: list[dict], dur: float, index
         topcls="top big" if big else "top", headline=headline, sub=sub, mid=_mid(v, dur, story_talk),
         mascot=mascot, progress=progress + top_extra, words=json.dumps(words), js=JS,
         capn={"classic": 3, "punchy": 2, "single": 1}.get(captions, 3), font=font,
-        stagecls=f"stage cap-{captions}" + (" has-ch" if chapters else ""),
+        stagecls=f"stage cap-{captions}" + (" has-ch" if chapters else "") + (" l3d" if is3d else ""),
+        extra=script_tag(v, dur, speaker) if is3d else "", css3d=CSS3D if is3d else "",
     )
 
 
@@ -235,7 +250,7 @@ def FONT_CSS() -> str:
 
 PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
 :root{{--bg1:{bg1};--bg2:{bg2};--text:{text};--accent:{accent};--accent2:{accent2};--card:{card};--muted:{muted};--cap:{cap};--capline:{capline}}}
-{css}{font}</style></head><body>
+{css}{font}{css3d}</style></head><body>
 <div class="bg"></div><div class="grid"></div>
 <div class="{stagecls}">
   <div class="{topcls}">{headline}{sub}</div>
@@ -244,7 +259,7 @@ PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
   {mascot}
   {progress}
 </div>
-<script>window.WORDS={words};window.CAPN={capn};{js}</script></body></html>"""
+<script>window.WORDS={words};window.CAPN={capn};{js}</script>{extra}</body></html>"""
 
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}

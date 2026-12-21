@@ -21,7 +21,7 @@ log = logging.getLogger(__name__)
 class Scene(BaseModel):
     narration: str  # what the voiceover says (max ~20 words)
     visual: SceneVisual  # what's on screen while it's said
-    speaker: Literal["narrator", "guy", "boss", "bot"] = "narrator"  # who says it (each character has a voice)
+    speaker: Literal["narrator", "guy", "boss", "bot", "customer"] = "narrator"  # who says it (each character has a voice)
     chapter: int = 0  # with the script's `chapters`: which chapter this scene is in (1 = first)
 
 
@@ -64,7 +64,7 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
 {layouts}
 - Never show invented numbers or results as if they were real. If a scene shows an example,
   label it on screen (e.g. subtext "example") or use obviously silly placeholder values.
-- Dialogue: set a scene's `speaker` to guy, boss or bot to have that character say the line in their own
+- Dialogue: set a scene's `speaker` to guy, boss, bot or customer to have that character say the line in their own
   voice (narrator = the main voice). Use it for banter skits; keep each line short and in character.
 - `captions`: "single" (one huge word at a time) suits storytime and skits, "punchy" (two big words) suits
   fast hype, "classic" suits tips and lists.

@@ -117,13 +117,14 @@ themes:
 # `like` copies the sound of a Kokoro voice. Without Chatterbox installed, those fall back to Kokoro.
 default_voice: upbeat
 # Each character's voice when a script line is spoken by them (dialogue skits).
-cast: {guy: casual, boss: calm, bot: upbeat_hype}
+cast: {guy: casual, boss: calm, bot: upbeat_hype, customer: sassy}
 voices:
   - {name: calm, engine: kokoro, voice: am_michael, speed: 1.08, use_for: "#1 calm, clear explainer: money tips, serious or surprising facts"}
   - {name: upbeat, engine: kokoro, voice: am_fenrir, speed: 1.12, use_for: "#2 upbeat all-rounder: AI tricks, tips, lists"}
   - {name: friendly, engine: kokoro, voice: am_puck, speed: 1.12, use_for: "#3 light and friendly: life hacks, how-tos"}
   - {name: casual, engine: kokoro, voice: am_liam, speed: 1.12, use_for: "#4 young and casual: relatable everyday stuff, POV"}
   - {name: british, engine: kokoro, voice: bm_fable, speed: 1.10, use_for: "#5 British storyteller: stories, dry or ironic humor"}
+  - {name: sassy, engine: kokoro, voice: af_bella, speed: 1.15, use_for: "#9 the customer character in skits (bright, sassy)"}
   - {name: hype, engine: chatterbox, exaggeration: 0.7, cfg_weight: 0.3, use_for: "#6 energetic: hype, wow moments, AI news people care about"}
   - {name: extra_hype, engine: chatterbox, exaggeration: 1.0, cfg_weight: 0.3, use_for: "#7 over-the-top: funny skits, big reactions"}
   - {name: upbeat_hype, engine: chatterbox, like: am_fenrir, exaggeration: 0.75, cfg_weight: 0.3, use_for: "#8 upbeat voice with more emotion: hooks that need punch"}

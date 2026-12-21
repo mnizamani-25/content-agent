@@ -2,6 +2,7 @@
 import os
 import shutil
 import subprocess
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -75,3 +76,19 @@ def test_voice_presets_and_fallback(tmp_path, monkeypatch):
     tts.say("Hello there", tts.preset(cfg, "upbeat_hype"), tmp_path)  # Chatterbox missing: uses its Kokoro look-alike
     tts.say("Hello there", tts.preset(cfg, "upbeat_hype"), tmp_path)  # second time comes from the cache
     assert calls == ["am_fenrir"]
+
+
+def test_3d_scenes_build_pages():
+    from content_agent.scenes import SceneVisual, scene_html
+    from content_agent.script import Script
+
+    script = Script.model_validate_json(Path("examples/skit3d.json").read_text())
+    theme = {"bg1": "#000", "bg2": "#111", "text": "#fff", "accent": "#fc0", "accent2": "#0cf", "card": "#222"}
+    words = [{"w": "Hi", "s": 0.1, "e": 0.3}]
+    page = scene_html(script.scenes[1].visual, theme, words, 2.0, 1, 5, speaker="bot")
+    assert "SPEC3D" in page and '"mode": "skit"' in page and '"speaker": 1' in page and 'class="bot' not in page
+    cut = SceneVisual(layout="cutaway", headline="How it works",
+                      parts=[{"shape": "box", "size": [1, 1, 1], "label": "Block"}],
+                      flows=[{"points": [[0, 0, 0], [1, 1, 0], [2, 0, 0]], "label": "Heat"}])
+    page = scene_html(cut, theme, words, 2.0, 0, 1)
+    assert '"mode": "cutaway"' in page and "Block" in page

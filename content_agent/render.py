@@ -9,6 +9,8 @@ from pathlib import Path
 log = logging.getLogger(__name__)
 
 FPS = 60  # default; config.yaml `fps` overrides
+# Software WebGL (SwiftShader) so 3D scenes render on machines without a GPU, like GitHub Actions.
+GL_ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"]
 SEEK = """t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; }); window.tick(t); }"""
 
 
@@ -24,7 +26,7 @@ def render(pages: list[tuple[str, float]], out: Path, fps: int = FPS) -> None:
     )
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
+            browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None, args=GL_ARGS)
             for k, (html, seconds) in enumerate(pages):
                 page = browser.new_page(viewport={"width": 1080, "height": 1920})  # fresh page: no state leaks between scenes
                 page.set_content(html, wait_until="load")
@@ -47,7 +49,7 @@ def still(html: str, at: float, out: Path) -> None:
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None)
+        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH") or None, args=GL_ARGS)
         page = browser.new_page(viewport={"width": 1080, "height": 1920})
         page.set_content(html, wait_until="load")
         page.evaluate("() => document.fonts.ready.then(() => fitAll())")
