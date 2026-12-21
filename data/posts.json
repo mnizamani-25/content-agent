@@ -598,5 +598,283 @@
       "name": "reel-2026-12-20-test-2230"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-21-test-0009",
+    "date": "2026-12-21",
+    "status": "dry_run",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Forgotten subscriptions: people guess $86/month but itemized total is $219 (5-minute bank statement audit)",
+      "niche": "Business & money",
+      "angle": "Guy and his robot audit his bank statement; the real subscription total shocks him, and the twist is the robot's own charge",
+      "funny": false,
+      "hook_pattern": "This is why you're always broke at the end of the month.",
+      "hook_line": "This is why you're always broke at the end of the month.",
+      "style": "Sunset",
+      "why": "Names a pain viewers feel, uses a surprising sourced gap (guess vs reality), gives a 5-minute fix and ends on a twist. Fresh niche after three AI & tech tests, new theme, 3D skit format."
+    },
+    "script": {
+      "title": "The robot found my secret money leak",
+      "scenes": [
+        {
+          "narration": "This is why you're always broke at the end of the month.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Why you're *always broke*",
+            "subtext": "",
+            "icon": "💸",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "whip",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "bot",
+          "chapter": 0
+        },
+        {
+          "narration": "I asked my robot to check my bank. How much do I spend on subscriptions? Maybe eighty bucks?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Guess: *$86*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "guy",
+          "chapter": 0
+        },
+        {
+          "narration": "One survey found people guessed eighty-six dollars a month. The real total was two hundred nineteen.",
+          "visual": {
+            "layout": "big_number",
+            "headline": "Guess vs *reality*",
+            "subtext": "real monthly total vs $86 guessed (C+R Research survey)",
+            "icon": "",
+            "number": "$219",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "narrator",
+          "chapter": 0
+        },
+        {
+          "narration": "Wait. What? I pay for a gym I've never entered, and three apps I forgot about!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "The *forgotten* ones",
+            "subtext": "",
+            "icon": "📱",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "guy",
+          "chapter": 0
+        },
+        {
+          "narration": "Here's the trick. Open your bank statement and look for the same charge every month.",
+          "visual": {
+            "layout": "list",
+            "headline": "The *5-minute* audit",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "Open last 3 statements",
+              "Spot repeat charges",
+              "Cancel what you forgot"
+            ],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "thinking",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "narrator",
+          "chapter": 0
+        },
+        {
+          "narration": "I cancelled four things. The robot said, you're welcome. Then I saw its charge.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Plot twist: *the robot*",
+            "subtext": "",
+            "icon": "🤖",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "laughing"
+            ],
+            "setting3d": "home",
+            "camera": "closeup",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "bot",
+          "chapter": 0
+        },
+        {
+          "narration": "Comment BROKE if you just remembered a subscription. Follow for more!",
+          "visual": {
+            "layout": "comment",
+            "headline": "Comment *BROKE*",
+            "subtext": "if you just remembered one",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "BROKE",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "narrator",
+          "chapter": 0
+        }
+      ],
+      "sources_needed": [
+        "C+R Research survey of 1,000 US consumers: people guessed $86/month on subscriptions, itemized total was $219"
+      ],
+      "captions": "single",
+      "series": "",
+      "chapters": [],
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny"
+    },
+    "sources": [
+      "https://gcn.com/most-americans-guess-spend-month-subscriptions/21150/",
+      "https://www.wfsb.com/2026/07/16/average-american-now-spending-111-month-subscriptions-study-finds/"
+    ],
+    "video": {
+      "seconds": 31.5,
+      "theme": "Sunset",
+      "cover_ms": 1400,
+      "caption": "You think you pay $86 a month for subscriptions. One survey says it's more like $219 😳 Do the 5-minute audit today. Follow for more money tricks!\n\n#money #personalfinance #subscriptions #savemoney #moneytips",
+      "youtube_title": "Why you're always broke: your forgotten subscriptions 💸"
+    },
+    "artifact": {
+      "run_id": "50740425140",
+      "name": "reel-2026-12-21-test-0009"
+    },
+    "platforms": {}
   }
 ]
