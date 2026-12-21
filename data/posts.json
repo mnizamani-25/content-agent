@@ -1167,5 +1167,303 @@
       "name": "reel-2026-12-21"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-21-2",
+    "date": "2026-12-21",
+    "status": "awaiting_approval",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "FAMILY skit: Mom vs the big open-world game (kid 'doing homework' for 9 hours, mom confiscates the controller and gets obsessed herself)",
+      "niche": "Family",
+      "angle": "Mom's revenge backfires: she takes the controller to punish the kid and ends up playing until 2 AM, then the kid sends her to do her homework",
+      "funny": true,
+      "hook_pattern": "[Person type] vs [other person type] using AI.",
+      "hook_line": "Nine hours. Homework, huh?",
+      "style": "Paper",
+      "why": "Owner-picked topic. Research shows GTA 6 family skits (22.1M, 16.7M) and mom/kid family moments do very well; one relatable struggle, an escalating gag and a role-reversal twist, with no game logos or footage."
+    },
+    "script": {
+      "title": "Mom vs the big open-world game",
+      "scenes": [
+        {
+          "narration": "Nine hours. Homework, huh?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "FAMILY #1: *Homework*",
+            "subtext": "",
+            "icon": "🎮",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "angry",
+              "sweating"
+            ],
+            "setting3d": "home",
+            "camera": "whip",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "mom",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "Mom, it's a very long essay. It's open world!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "The *essay*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "thinking",
+              "panicking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "kid",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "Give me that controller. Go do your actual homework.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Mom takes *over*",
+            "subtext": "",
+            "icon": "😤",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "smug",
+              "crying"
+            ],
+            "setting3d": "home",
+            "camera": "low_angle",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "mom",
+          "chapter": 0,
+          "sfx": [
+            "record_scratch"
+          ]
+        },
+        {
+          "narration": "Mom? It's two in the morning.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "*2 AM*",
+            "subtext": "",
+            "icon": "🌙",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "laughing",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "orbit",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "kid",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "Shh! I'm almost at the next mission. Five more minutes!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Five more *minutes*",
+            "subtext": "",
+            "icon": "🔥",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "laughing",
+              "sleeping"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "mom",
+          "chapter": 0,
+          "sfx": []
+        },
+        {
+          "narration": "Mom, dinner? Mom? Are you even blinking?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Who's *grounded* now?",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "sweating",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "closeup",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "kid",
+          "chapter": 0,
+          "sfx": [
+            "rimshot"
+          ]
+        },
+        {
+          "narration": "Mom, go finish your homework. Then maybe you can play.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Plot *twist*",
+            "subtext": "",
+            "icon": "📺",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "crying",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "kid",
+          "chapter": 0,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "",
+      "chapters": [],
+      "timer": false,
+      "voice": "mom",
+      "music_mood": "funny"
+    },
+    "sources": [],
+    "video": {
+      "seconds": 19.4,
+      "theme": "Paper",
+      "cover_ms": 1400,
+      "caption": "Mom confiscated the controller. Mom has not been seen since. 🎮 Comment the last thing you 'just checked' for five minutes. Follow for more FAMILY episodes!\n\n#family #momvskid #gaming #funny #skit #relatable",
+      "youtube_title": "Mom vs the new open-world game 💀 FAMILY #1"
+    },
+    "artifact": {
+      "run_id": "50860016035",
+      "name": "reel-2026-12-21-2"
+    },
+    "platforms": {}
   }
 ]
