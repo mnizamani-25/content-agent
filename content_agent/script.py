@@ -27,6 +27,7 @@ class Script(BaseModel):
     title: str
     scenes: list[Scene]
     sources_needed: list[str]  # factual claims made in the narration
+    voice: str = ""  # a voice preset name from config.yaml `voices` ("" = default_voice)
     music_mood: Literal["hype", "chill", "funny", "dramatic", "inspiring"]
 
 

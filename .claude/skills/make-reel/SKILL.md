@@ -13,6 +13,7 @@ Rendering makes no AI or paid calls, so you (Claude) can write and fix scripts d
 
 1. **Write the script** as JSON in `media/<slug>.json`, following `examples/script.json`:
    - `title`, `music_mood` (hype | chill | funny | dramatic | inspiring), `sources_needed` (factual claims).
+   - `voice`: a preset name from `voices` in `config.yaml`; pick by the video's mood (see each `use_for`).
    - `scenes`: 5–8 items, each `{"narration": "...", "visual": {...}}`. Narration max ~20 words, plain spoken English.
    - The first scene is the hook: pick a pattern from `data/hook_bank.json` (prefer `"status": "proven"`).
    - Read `data/lessons.md` and follow every lesson.

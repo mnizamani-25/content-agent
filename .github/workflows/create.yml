@@ -60,6 +60,20 @@ jobs:
         with:
           path: models
           key: kokoro-v1.0
+      - name: Install the expressive voice (Chatterbox, free, runs on the CPU)
+        if: steps.token.outputs.ready == 'true'
+        continue-on-error: true # without it, videos use the Kokoro voices
+        run: |
+          python -m venv ~/chatterbox
+          ~/chatterbox/bin/pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          ~/chatterbox/bin/pip install -q chatterbox-tts
+          echo "CHATTERBOX_PYTHON=$HOME/chatterbox/bin/python" >> "$GITHUB_ENV"
+      - name: Cache the expressive voice model
+        if: steps.token.outputs.ready == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: chatterbox-0.1.7
       - name: Write today's brief (no AI)
         id: brief
         if: steps.token.outputs.ready == 'true'
@@ -96,7 +110,7 @@ jobs:
                following the brief's strategy rules.
             3. Write the script to media/${{ env.POST_ID }}.json (same format as examples/script.json).
             4. Fact check: search the web for every item in sources_needed. Rewrite or cut anything you can't source.
-            5. Render (takes 3-8 minutes, run it in the foreground and wait): python -m content_agent render --script media/${{ env.POST_ID }}.json --theme <the theme you picked>
+            5. Render (takes 5-12 minutes, run it in the foreground and wait): python -m content_agent render --script media/${{ env.POST_ID }}.json --theme <the theme you picked>
             6. Frame check: grab stills from the middle of each scene with ffmpeg into media/ and look at them.
                Fix text that overflows, overlaps or is hard to read, then render again (at most 3 renders in total).
             7. Write media/${{ env.POST_ID }}.post.json with exactly these fields:

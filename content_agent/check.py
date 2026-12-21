@@ -27,7 +27,8 @@ def _video(cfg: Config) -> str:
     from . import render, scenes, tts
     from .scenes import SceneVisual
 
-    samples = tts.speak("Ready to make videos.", cfg.get("voice", "am_michael"))
+    v = tts.preset(cfg, None)
+    samples = tts.speak("Ready to make videos.", v.get("voice", tts.FALLBACK_VOICE), v.get("speed", 1.1))
     with tempfile.TemporaryDirectory() as d:
         page = scenes.scene_html(SceneVisual(layout="title", headline="Setup *works*", icon="✅"), cfg["themes"][0], [], 1.0, 0, 1)
         render.render([(page, 0.5)], Path(d) / "t.mp4")

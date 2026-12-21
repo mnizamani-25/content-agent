@@ -63,3 +63,15 @@ def test_build_real_video(tmp_path, monkeypatch):
     size = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                            "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout.strip()
     assert size == "1080,1920"
+
+
+def test_voice_presets_and_fallback(tmp_path, monkeypatch):
+    cfg = load_config()
+    assert tts.preset(cfg, "calm")["voice"] == "am_michael"
+    assert tts.preset(cfg, "nope")["name"] == cfg["default_voice"]
+    calls = []
+    monkeypatch.delenv("CHATTERBOX_PYTHON", raising=False)
+    monkeypatch.setattr(tts, "speak", lambda text, voice="", speed=1.0: calls.append(voice) or np.zeros(2400, np.float32))
+    tts.say("Hello there", tts.preset(cfg, "upbeat_hype"), tmp_path)  # Chatterbox missing: uses its Kokoro look-alike
+    tts.say("Hello there", tts.preset(cfg, "upbeat_hype"), tmp_path)  # second time comes from the cache
+    assert calls == ["am_fenrir"]

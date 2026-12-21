@@ -59,11 +59,12 @@ def build(script: Script, theme: dict, cfg: Config, work: Path, out: Path) -> li
     import soundfile as sf
 
     work.mkdir(parents=True, exist_ok=True)
-    voice, speed = cfg.get("voice", "am_michael"), float(cfg.get("voice_speed", 1.08))
+    voice = tts.preset(cfg, script.voice)
+    log.info("Voice: %s", voice["name"])
     audio_parts, pages, timeline, t = [], [], [], 0.0
     n = len(script.scenes)
     for i, scene in enumerate(script.scenes):
-        samples = tts.speak(scene.narration, voice, speed)
+        samples = tts.say(scene.narration, voice, work / "tts")
         spoken = len(samples) / tts.SAMPLE_RATE
         seconds = spoken + SCENE_PAD + (END_PAD if i == n - 1 else 0)
         words = tts.word_times(scene.narration, spoken)

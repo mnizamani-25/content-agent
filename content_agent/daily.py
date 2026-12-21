@@ -124,6 +124,10 @@ Today's research, YouTube Shorts beating their channel's average (ratio = views 
 
 ## 2. Script
 {rules}
+## 2b. Voice
+Set the script's `voice` field to one of these names, matching the video's mood (vary it between days):
+{chr(10).join(f"- `{v['name']}`: {v.get('use_for', '')}" for v in cfg.get("voices", []))}
+
 ## 3. Packaging
 Caption: 1-3 short lines, at most 2 emojis, no hashtag spam. {cta}
 Hashtags: 3-6, without '#'. YouTube title: under 90 characters.

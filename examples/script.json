@@ -1,23 +1,84 @@
 {
   "title": "Nobody texts their own girlfriend anymore",
+  "voice": "extra_hype",
   "music_mood": "funny",
   "sources_needed": [],
   "scenes": [
-    {"narration": "In this town, nobody texts their own girlfriend anymore.",
-     "visual": {"layout": "title", "headline": "Nobody texts their own *girlfriend* anymore", "icon": "📱", "mascot": "shocked"}},
-    {"narration": "He lets an AI chatbot write every message. She has no idea.",
-     "visual": {"layout": "chat", "headline": "He let AI *reply* for a week", "mascot": "smug",
-                "messages": [{"from_me": false, "text": "Why do you text so perfectly now?"},
-                             {"from_me": true, "text": "Just thoughtful I guess 😇"}]}},
-    {"narration": "Plot twist. She lets an AI chatbot reply too.",
-     "visual": {"layout": "title", "headline": "Plot twist: *so does she*", "icon": "🤖", "mascot": "shocked"}},
-    {"narration": "So now two chatbots are dating, and both humans are asleep.",
-     "visual": {"layout": "compare", "headline": "Who's *actually* dating?", "left_label": "The humans", "right_label": "The bots",
-                "items": ["Asleep", "No idea"], "right_items": ["Texting 24/7", "Planning a wedding"], "mascot": "happy"}},
-    {"narration": "Here's the real trick: use AI to help you say it better, not to say it for you.",
-     "visual": {"layout": "app", "headline": "Use it *like this*", "prompt": "Help me say this more kindly: I miss you",
-                "items": ["Keep your words, polish the tone", "Then hit send yourself"], "mascot": "thinking"}},
-    {"narration": "Follow for more AI tricks that actually help.",
-     "visual": {"layout": "title", "headline": "Follow for *more*", "icon": "👉", "mascot": "happy"}}
+    {
+      "narration": "In this town, nobody texts their own girlfriend anymore.",
+      "visual": {
+        "layout": "title",
+        "headline": "Nobody texts their own *girlfriend* anymore",
+        "icon": "📱",
+        "mascot": "shocked"
+      }
+    },
+    {
+      "narration": "He lets an AI chatbot write every message. She has no idea.",
+      "visual": {
+        "layout": "chat",
+        "headline": "He let AI *reply* for a week",
+        "mascot": "smug",
+        "messages": [
+          {
+            "from_me": false,
+            "text": "Why do you text so perfectly now?"
+          },
+          {
+            "from_me": true,
+            "text": "Just thoughtful I guess 😇"
+          }
+        ]
+      }
+    },
+    {
+      "narration": "Plot twist. She lets an AI chatbot reply too.",
+      "visual": {
+        "layout": "title",
+        "headline": "Plot twist: *so does she*",
+        "icon": "🤖",
+        "mascot": "shocked"
+      }
+    },
+    {
+      "narration": "So now two chatbots are dating, and both humans are asleep.",
+      "visual": {
+        "layout": "compare",
+        "headline": "Who's *actually* dating?",
+        "left_label": "The humans",
+        "right_label": "The bots",
+        "items": [
+          "Asleep",
+          "No idea"
+        ],
+        "right_items": [
+          "Texting 24/7",
+          "Planning a wedding"
+        ],
+        "mascot": "happy"
+      }
+    },
+    {
+      "narration": "Here's the real trick: use AI to help you say it better, not to say it for you.",
+      "visual": {
+        "layout": "app",
+        "headline": "Use it *like this*",
+        "prompt": "Help me say this more kindly: I miss you",
+        "items": [
+          "Keep your words, polish the tone",
+          "Then hit send yourself"
+        ],
+        "mascot": "thinking"
+      }
+    },
+    {
+      "narration": "Follow for more AI tricks that actually help.",
+      "visual": {
+        "layout": "title",
+        "headline": "Follow for *more*",
+        "icon": "👉",
+        "mascot": "happy"
+      }
+    }
   ]
 }

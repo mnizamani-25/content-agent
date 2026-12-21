@@ -109,8 +109,19 @@ themes:
 
 # Voiceover (free, runs locally). Voices: am_michael, am_adam, am_eric, am_liam, am_onyx,
 # af_heart, af_bella, af_nicole, af_sarah, bm_george, bf_emma, and more.
-voice: am_michael
-voice_speed: 1.08
+# Voices Claude can pick from for each video (numbers match the Voice samples workflow).
+# engine kokoro: fast. engine chatterbox: expressive, with an emotion level (exaggeration 0.25-1.0);
+# `like` copies the sound of a Kokoro voice. Without Chatterbox installed, those fall back to Kokoro.
+default_voice: upbeat
+voices:
+  - {name: calm, engine: kokoro, voice: am_michael, speed: 1.08, use_for: "#1 calm, clear explainer: money tips, serious or surprising facts"}
+  - {name: upbeat, engine: kokoro, voice: am_fenrir, speed: 1.12, use_for: "#2 upbeat all-rounder: AI tricks, tips, lists"}
+  - {name: friendly, engine: kokoro, voice: am_puck, speed: 1.12, use_for: "#3 light and friendly: life hacks, how-tos"}
+  - {name: casual, engine: kokoro, voice: am_liam, speed: 1.12, use_for: "#4 young and casual: relatable everyday stuff, POV"}
+  - {name: british, engine: kokoro, voice: bm_fable, speed: 1.10, use_for: "#5 British storyteller: stories, dry or ironic humor"}
+  - {name: hype, engine: chatterbox, exaggeration: 0.7, cfg_weight: 0.3, use_for: "#6 energetic: hype, wow moments, AI news people care about"}
+  - {name: extra_hype, engine: chatterbox, exaggeration: 1.0, cfg_weight: 0.3, use_for: "#7 over-the-top: funny skits, big reactions"}
+  - {name: upbeat_hype, engine: chatterbox, like: am_fenrir, exaggeration: 0.75, cfg_weight: 0.3, use_for: "#8 upbeat voice with more emotion: hooks that need punch"}
 
 # Target video length in seconds.
 target_seconds: 35
