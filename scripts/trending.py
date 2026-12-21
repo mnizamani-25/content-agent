@@ -17,6 +17,7 @@ import logging
 import re
 import sys
 import time
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -34,6 +35,7 @@ QUERIES = [
     "funny skit", "comedy skit shorts", "animated comedy", "3d animation funny", "relatable funny",
     "office skit", "customer service funny", "AI funny", "ChatGPT funny", "tech funny",
     "money tips", "how it works animation", "satisfying animation", "POV skit", "funny animation shorts",
+    "funny shorts", "comedy shorts", "life hacks", "did you know", "funny relatable",
 ]
 MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"]
 
@@ -69,6 +71,19 @@ the script, the timing, the camera, the voices, the captions or the length)
 ### Rewrite our first 3 seconds (2 options)"""
 
 
+PATTERNS = """Below are notes on the {n} most-viewed YouTube Shorts of the last month (comedy, skits,
+animation, AI/tech, money, how-it-works, satisfying). Find the patterns. Answer in Markdown:
+### The numbers (length, shots, how many are skits/animation/explainers, how many loop, how many have voice vs no voice; estimate from the notes)
+### 10 patterns the winners share (each with 2-3 example titles)
+### Hooks: the 8 most common first-2-second moves, with examples
+### Payoffs and endings that work
+### What's oversaturated or fading
+### For a faceless channel with 3D cartoon characters and CAD "how it works" cutaways: the 10 formats to make next, each with a one-line example
+
+Notes:
+{notes}"""
+
+
 def gemini(parts: list[dict], as_json: bool) -> str:
     import requests
 
@@ -102,26 +117,39 @@ def seconds(iso: str) -> int:
     return (int(m[1] or 0) * 3600 + int(m[2] or 0) * 60 + int(m[3] or 0)) if m else 0
 
 
+def english(sn: dict) -> bool:
+    lang = (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "")[:2]
+    if lang and lang != "en":
+        return False
+    letters = [c for c in sn.get("title", "") if c.isalpha()]
+    if letters and sum("LATIN" in unicodedata.name(c, "") for c in letters) / len(letters) < 0.9:
+        return False
+    # common romanized Hindi/Urdu/Indonesian words in titles of non-English skits
+    return not re.search(r"\b(ka|ki|ke|hai|nahi|mein|bhai|ji|wala|yang|dan|ini|punya|kya|aur)\b", sn.get("title", "").lower())
+
+
 def find(days: int) -> list[dict]:
     yt = youtube._service()
     after = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     ids: list[str] = []
     for q in QUERIES:
         res = yt.search().list(part="id", q=q, type="video", videoDuration="short", order="viewCount",
-                               publishedAfter=after, maxResults=25, relevanceLanguage="en", regionCode="US").execute()
+                               publishedAfter=after, maxResults=50, relevanceLanguage="en", regionCode="US").execute()
         ids += [i["id"]["videoId"] for i in res.get("items", [])]
     chart = yt.videos().list(part="id", chart="mostPopular", regionCode="US", maxResults=50).execute()
     ids += [v["id"] for v in chart.get("items", [])]
     ids = list(dict.fromkeys(ids))
     vids = []
     for k in range(0, len(ids), 50):
-        res = yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids[k:k + 50])).execute()
+        res = yt.videos().list(part="snippet,statistics,contentDetails,status", id=",".join(ids[k:k + 50])).execute()
         for v in res.get("items", []):
             sn, st = v["snippet"], v["statistics"]
             text = (sn.get("title", "") + " " + sn.get("description", "")[:300]).lower()
             if seconds(v["contentDetails"].get("duration")) > 180 or any(b in text for b in BLOCK):
                 continue
-            if sn.get("publishedAt", "") < after or sn.get("defaultAudioLanguage", "en")[:2] not in ("en", ""):
+            if sn.get("publishedAt", "") < after or v.get("status", {}).get("madeForKids") or not english(sn):
+                continue
+            if re.search(r"#(kids|toddler|nursery|forkids|kidsvideo|cartoonsforkids|learnenglish)\b", text):
                 continue
             views = int(st.get("viewCount", 0) or 0)
             vids.append({"id": v["id"], "url": f"https://youtube.com/shorts/{v['id']}", "title": sn.get("title", ""),
@@ -153,16 +181,37 @@ def main() -> int:
     log.info("Found %d top Shorts (top: %s views)", len(top), f"{top[0]['views']:,}" if top else 0)
     out = {"made": datetime.now(timezone.utc).isoformat(timespec="minutes"), "days": args.days, "top": top, "critiques": {}}
     save = lambda: (ROOT / "data" / "trending.json").write_text(json.dumps(out, indent=1))  # noqa: E731
+    old = {}
+    prev = ROOT / "data" / "trending.json"
+    if prev.exists():  # reuse notes from earlier runs, so a big run can finish over several days
+        for r in json.loads(prev.read_text()).get("top", []):
+            if r.get("notes"):
+                old[r["id"]] = r["notes"]
     if feature_ready("gemini"):
+        fails = 0
         for r in top:
+            if r["id"] in old:
+                r["notes"] = old[r["id"]]
+                continue
+            if fails >= 3:
+                continue  # free daily limits used up on every model: re-run tomorrow to finish
             try:
                 r["notes"] = json.loads(gemini([{"file_data": {"file_uri": r["url"]}}, {"text": WATCH}], True))
                 log.info("watched %s", r["title"][:70])
+                fails = 0
                 save()
             except Exception as e:
+                fails += "429" in str(e)
                 log.warning("couldn't watch %s: %s", r["url"], str(e)[:200])
             time.sleep(5)
-        notes = json.dumps([{"title": r["title"], "views": r["views"], **r.get("notes", {})} for r in top], indent=1)
+        watched = [r for r in top if r.get("notes")]
+        notes = json.dumps([{"title": r["title"], "views": r["views"], **r.get("notes", {})} for r in watched], indent=1)
+        if len(watched) >= 20:
+            try:
+                out["patterns"] = gemini([{"text": PATTERNS.format(n=len(watched), notes=notes)}], False)
+                save()
+            except Exception as e:
+                log.warning("pattern summary failed: %s", str(e)[:200])
         for path in args.ours:
             p = ROOT / path
             if not p.exists() or p.stat().st_size > 19_000_000:
@@ -170,7 +219,7 @@ def main() -> int:
                 continue
             try:
                 out["critiques"][p.name] = gemini([{"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(p.read_bytes()).decode()}},
-                                                   {"text": CRITIQUE.format(n=len(top), notes=notes)}], False)
+                                                   {"text": CRITIQUE.format(n=len(watched), notes=notes)}], False)
                 log.info("critiqued %s", p.name)
                 save()
             except Exception as e:
@@ -184,6 +233,8 @@ def main() -> int:
         n = r.get("notes", {})
         md.append(f"| {k} | {r['views']:,} | {r['likes']:,} | {r['seconds']}s | [{r['title'].replace('|', '/')[:70]}]({r['url']}) | "
                   f"{r['channel'].replace('|', '/')} | {n.get('why_it_went_viral', '').replace('|', '/').replace(chr(10), ' ')} |\n")
+    if out.get("patterns"):
+        md.append(f"\n## Patterns across the top {len([r for r in top if r.get('notes')])}\n\n{out['patterns'].strip()}\n")
     md.append("\n## Lessons from each\n\n")
     for k, r in enumerate(top, 1):
         n = r.get("notes")
