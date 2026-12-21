@@ -35,7 +35,7 @@ def test_no_buys_when_spy_below_50_day():
 def test_live_decide_sells_on_time_limit_and_caps_buys():
     from trading.engine import decide, MAX_ORDER
     up = list(np.linspace(100, 200, 260))
-    u = prepare({"SPY": _bars(up + [201] * 6), "XLK": _bars(up + [195, 190, 186, 183, 180, 178]),
+    u = prepare({"SPY": _bars(up + [201] * 6), "XLK": _bars(up + [201, 202, 203, 204, 199, 196]),
                  "XLF": _bars(up + [201] * 6)})
     last = u["SPY"]["d"][-1]
     hold = {"XLF": {"bought": u["SPY"]["d"][-12], "qty": 0.1}}
