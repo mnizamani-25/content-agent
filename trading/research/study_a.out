@@ -1,0 +1,115 @@
+Benchmarks (buy & hold):
+   SPY     -19.7%    23.7%    24.1%    15.7%     6.1%    52.7%  (2022, 2023, 2024, 2025, 2026, all 5 yrs)
+   IWM     -22.1%    14.1%    10.8%    10.4%     7.7%    19.3%  (2022, 2023, 2024, 2025, 2026, all 5 yrs)
+   IWC     -23.5%     6.6%    13.3%    19.3%     3.7%    17.2%  (2022, 2023, 2024, 2025, 2026, all 5 yrs)
+   GBTC    -76.5%   321.2%    98.7%   -10.6%   -49.3%    -0.4%  (2022, 2023, 2024, 2025, 2026, all 5 yrs)
+   UUP       8.0%    -3.5%     7.8%    -8.4%    12.6%    18.5%  (2022, 2023, 2024, 2025, 2026, all 5 yrs)
+   small-cap list: 126 stocks existing since 2022, median 5-yr return -45.8%, mean -25.3%
+
+===== ETF strategy, regime filters (each year, then all 5 years) =====
+ [none]
+   2022  trades   31  win  48.4%  avgW   2.14%  avgL   -3.01%  ret    -5.4%  maxDD   -9.8%
+   2023  trades   52  win  65.4%  avgW   1.50%  avgL   -1.99%  ret     4.9%  maxDD   -6.5%
+   2024  trades   84  win  69.0%  avgW   1.55%  avgL   -1.55%  ret    16.3%  maxDD   -8.3%
+   2025  trades   59  win  71.2%  avgW   1.75%  avgL   -3.50%  ret     2.6%  maxDD   -7.0%
+   2026  trades   64  win  62.5%  avgW   1.88%  avgL   -3.19%  ret    -1.5%  maxDD  -13.2%
+   ALL   trades  296  win  65.2%  avgW   1.72%  avgL   -2.57%  ret    21.8%  maxDD  -13.2%
+ [SPY>50d]
+   2022  trades   13  win  38.5%  avgW   1.67%  avgL   -1.45%  ret    -1.1%  maxDD   -5.1%
+   2023  trades   45  win  66.7%  avgW   1.43%  avgL   -2.19%  ret     3.2%  maxDD   -5.9%
+   2024  trades   74  win  68.9%  avgW   1.31%  avgL   -1.67%  ret     8.2%  maxDD   -8.3%
+   2025  trades   52  win  71.2%  avgW   1.77%  avgL   -3.58%  ret     1.9%  maxDD   -7.1%
+   2026  trades   48  win  66.7%  avgW   2.10%  avgL   -2.50%  ret     8.9%  maxDD   -6.3%
+   ALL   trades  236  win  66.5%  avgW   1.61%  avgL   -2.29%  ret    25.0%  maxDD   -8.3%
+ [BTC>50d]
+   2022  trades    2  win  50.0%  avgW   0.71%  avgL   -0.54%  ret     0.1%  maxDD   -0.5%
+   2023  trades   45  win  66.7%  avgW   1.46%  avgL   -1.86%  ret     5.2%  maxDD   -6.9%
+   2024  trades   63  win  65.1%  avgW   1.52%  avgL   -1.73%  ret     7.0%  maxDD   -8.3%
+   2025  trades   37  win  70.3%  avgW   1.75%  avgL   -2.33%  ret     6.7%  maxDD   -4.9%
+   2026  trades   29  win  58.6%  avgW   1.99%  avgL   -2.02%  ret     3.0%  maxDD   -6.3%
+   ALL   trades  178  win  65.2%  avgW   1.65%  avgL   -1.93%  ret    25.6%  maxDD   -8.3%
+ [dollar<50d]
+   2022  trades   11  win  36.4%  avgW   1.73%  avgL   -1.34%  ret    -0.7%  maxDD   -5.3%
+   2023  trades   29  win  72.4%  avgW   1.40%  avgL   -1.27%  ret     6.5%  maxDD   -2.8%
+   2024  trades   28  win  75.0%  avgW   1.53%  avgL   -2.09%  ret     3.5%  maxDD   -9.5%
+   2025  trades   36  win  69.4%  avgW   1.89%  avgL   -3.26%  ret     2.0%  maxDD   -7.0%
+   2026  trades   26  win  73.1%  avgW   2.47%  avgL   -2.44%  ret    10.2%  maxDD   -3.9%
+   ALL   trades  137  win  69.3%  avgW   1.82%  avgL   -2.17%  ret    30.2%  maxDD   -9.5%
+ [SPY>50d + BTC>50d]
+   2022  trades    2  win  50.0%  avgW   0.71%  avgL   -0.54%  ret     0.1%  maxDD   -0.5%
+   2023  trades   40  win  70.0%  avgW   1.35%  avgL   -2.07%  ret     4.2%  maxDD   -5.9%
+   2024  trades   59  win  64.4%  avgW   1.42%  avgL   -1.81%  ret     3.8%  maxDD   -8.3%
+   2025  trades   36  win  69.4%  avgW   1.75%  avgL   -2.33%  ret     6.1%  maxDD   -4.9%
+   2026  trades   29  win  58.6%  avgW   1.99%  avgL   -2.02%  ret     3.0%  maxDD   -6.3%
+   ALL   trades  167  win  65.3%  avgW   1.56%  avgL   -2.01%  ret    18.2%  maxDD   -8.3%
+ [SPY>50d + dollar<50d]
+   2022  trades    6  win  33.3%  avgW   2.97%  avgL   -0.22%  ret     1.7%  maxDD   -2.9%
+   2023  trades   26  win  69.2%  avgW   1.26%  avgL   -1.27%  ret     4.2%  maxDD   -2.8%
+   2024  trades   25  win  72.0%  avgW   0.98%  avgL   -2.09%  ret    -0.4%  maxDD   -9.5%
+   2025  trades   30  win  70.0%  avgW   1.88%  avgL   -3.33%  ret     1.4%  maxDD   -5.1%
+   2026  trades   23  win  69.6%  avgW   2.67%  avgL   -2.66%  ret     8.0%  maxDD   -5.0%
+   ALL   trades  114  win  67.5%  avgW   1.69%  avgL   -2.12%  ret    18.0%  maxDD   -9.5%
+ [SPY>200d]
+   2022  trades    8  win  12.5%  avgW   0.69%  avgL   -2.10%  ret    -4.6%  maxDD   -5.9%
+   2023  trades   48  win  62.5%  avgW   1.46%  avgL   -1.99%  ret     2.4%  maxDD   -6.5%
+   2024  trades   84  win  69.0%  avgW   1.55%  avgL   -1.55%  ret    16.3%  maxDD   -8.3%
+   2025  trades   54  win  72.2%  avgW   1.64%  avgL   -3.58%  ret     1.5%  maxDD   -7.0%
+   2026  trades   62  win  62.9%  avgW   1.92%  avgL   -2.86%  ret     2.5%  maxDD  -12.0%
+   ALL   trades  261  win  65.1%  avgW   1.65%  avgL   -2.36%  ret    22.3%  maxDD  -12.0%
+
+===== SMALL strategy, regime filters (each year, then all 5 years) =====
+ [none]
+   2022  trades   44  win  29.5%  avgW   9.93%  avgL   -8.92%  ret   -40.4%  maxDD  -46.1%
+   2023  trades   62  win  35.5%  avgW  13.59%  avgL   -7.76%  ret    -6.9%  maxDD  -39.6%
+   2024  trades   73  win  41.1%  avgW  11.49%  avgL   -9.64%  ret   -28.5%  maxDD  -41.6%
+   2025  trades   77  win  48.1%  avgW  13.67%  avgL   -9.71%  ret    34.5%  maxDD  -31.0%
+   2026  trades   70  win  50.0%  avgW  13.52%  avgL  -10.17%  ret    37.0%  maxDD  -20.3%
+   ALL   trades  332  win  41.3%  avgW  12.61%  avgL   -9.27%  ret   -45.3%  maxDD  -79.3%
+ [SPY>50d]
+   2022  trades   19  win  26.3%  avgW   6.43%  avgL   -9.30%  ret   -28.6%  maxDD  -32.3%
+   2023  trades   51  win  35.3%  avgW  14.36%  avgL   -7.69%  ret    -0.8%  maxDD  -32.5%
+   2024  trades   62  win  43.5%  avgW  11.64%  avgL   -8.69%  ret    -5.5%  maxDD  -25.1%
+   2025  trades   66  win  48.5%  avgW  13.87%  avgL   -9.01%  ret    44.6%  maxDD  -19.6%
+   2026  trades   51  win  51.0%  avgW  13.63%  avgL   -9.73%  ret    38.1%  maxDD  -20.8%
+   ALL   trades  253  win  42.7%  avgW  12.74%  avgL   -8.76%  ret     8.3%  maxDD  -56.5%
+ [BTC>50d]
+   2022  trades   13  win  23.1%  avgW  11.20%  avgL   -8.28%  ret   -16.1%  maxDD  -18.5%
+   2023  trades   56  win  32.1%  avgW  14.04%  avgL   -7.67%  ret   -13.2%  maxDD  -39.7%
+   2024  trades   62  win  40.3%  avgW  12.67%  avgL   -9.11%  ret   -13.3%  maxDD  -29.3%
+   2025  trades   49  win  61.2%  avgW  14.55%  avgL  -10.55%  ret   100.3%  maxDD  -22.0%
+   2026  trades   29  win  41.4%  avgW  12.35%  avgL   -8.50%  ret     0.2%  maxDD  -11.8%
+   ALL   trades  211  win  41.2%  avgW  13.31%  avgL   -8.70%  ret     7.0%  maxDD  -57.7%
+ [dollar<50d]
+   2022  trades   11  win  27.3%  avgW  14.65%  avgL   -7.95%  ret   -10.0%  maxDD  -13.0%
+   2023  trades   29  win  44.8%  avgW  14.26%  avgL   -7.18%  ret    26.4%  maxDD  -18.0%
+   2024  trades   31  win  38.7%  avgW  10.09%  avgL   -8.52%  ret   -16.2%  maxDD  -25.8%
+   2025  trades   54  win  38.9%  avgW  14.93%  avgL   -9.42%  ret    -9.4%  maxDD  -31.7%
+   2026  trades   30  win  43.3%  avgW  13.56%  avgL  -10.15%  ret    -2.4%  maxDD  -24.5%
+   ALL   trades  158  win  39.9%  avgW  13.11%  avgL   -8.87%  ret   -18.1%  maxDD  -44.8%
+ [SPY>50d + BTC>50d]
+   2022  trades   11  win  18.2%  avgW   8.24%  avgL   -9.85%  ret   -22.0%  maxDD  -23.3%
+   2023  trades   47  win  34.0%  avgW  14.71%  avgL   -7.79%  ret    -2.6%  maxDD  -32.5%
+   2024  trades   56  win  39.3%  avgW  12.36%  avgL   -8.56%  ret   -13.1%  maxDD  -30.1%
+   2025  trades   48  win  60.4%  avgW  14.99%  avgL  -10.02%  ret   106.3%  maxDD  -19.5%
+   2026  trades   29  win  34.5%  avgW  13.26%  avgL   -8.48%  ret    -8.9%  maxDD  -19.9%
+   ALL   trades  194  win  40.2%  avgW  13.61%  avgL   -8.67%  ret     0.1%  maxDD  -55.0%
+ [SPY>50d + dollar<50d]
+   2022  trades    6  win  33.3%  avgW  14.65%  avgL   -9.25%  ret    -2.8%  maxDD   -9.0%
+   2023  trades   27  win  37.0%  avgW  14.75%  avgL   -7.24%  ret     8.8%  maxDD  -23.2%
+   2024  trades   27  win  44.4%  avgW  10.63%  avgL   -8.19%  ret    -2.9%  maxDD  -18.9%
+   2025  trades   44  win  40.9%  avgW  14.89%  avgL   -8.77%  ret     3.5%  maxDD  -19.5%
+   2026  trades   27  win  48.1%  avgW  13.56%  avgL  -10.26%  ret     7.6%  maxDD  -22.2%
+   ALL   trades  134  win  42.5%  avgW  12.93%  avgL   -8.68%  ret     8.4%  maxDD  -31.1%
+ [SPY>200d]
+   2022  trades   13  win   7.7%  avgW  14.65%  avgL   -7.82%  ret   -24.1%  maxDD  -27.1%
+   2023  trades   59  win  32.2%  avgW  13.16%  avgL   -7.93%  ret   -21.8%  maxDD  -39.8%
+   2024  trades   73  win  41.1%  avgW  11.49%  avgL   -9.64%  ret   -28.5%  maxDD  -41.6%
+   2025  trades   68  win  50.0%  avgW  13.54%  avgL   -8.52%  ret    65.1%  maxDD  -28.0%
+   2026  trades   66  win  51.5%  avgW  13.48%  avgL  -10.22%  ret    42.6%  maxDD  -20.3%
+   ALL   trades  281  win  41.6%  avgW  12.81%  avgL   -8.93%  ret   -15.5%  maxDD  -73.8%
+
+===== Cross-market: same rules on Bitcoin funds and currency funds, 2022-2026 =====
+   btc  with dip-buy rules: trades   26  win  69.2%  avgW   4.77%  avgL   -2.73%  ret    22.9%  maxDD   -4.9%
+   btc  with breakout rules: trades   20  win  45.0%  avgW  13.88%  avgL   -6.34%  ret    18.4%  maxDD   -9.5%
+   fx   with dip-buy rules: trades   79  win  55.7%  avgW   0.55%  avgL   -0.86%  ret    -1.9%  maxDD   -4.4%
+   fx   with breakout rules: trades   36  win  19.4%  avgW   1.35%  avgL   -1.18%  ret    -7.5%  maxDD   -8.5%
