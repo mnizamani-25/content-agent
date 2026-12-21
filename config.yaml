@@ -113,6 +113,8 @@ themes:
 # engine kokoro: fast. engine chatterbox: expressive, with an emotion level (exaggeration 0.25-1.0);
 # `like` copies the sound of a Kokoro voice. Without Chatterbox installed, those fall back to Kokoro.
 default_voice: upbeat
+# Each character's voice when a script line is spoken by them (dialogue skits).
+cast: {guy: casual, boss: calm, bot: upbeat_hype}
 voices:
   - {name: calm, engine: kokoro, voice: am_michael, speed: 1.08, use_for: "#1 calm, clear explainer: money tips, serious or surprising facts"}
   - {name: upbeat, engine: kokoro, voice: am_fenrir, speed: 1.12, use_for: "#2 upbeat all-rounder: AI tricks, tips, lists"}

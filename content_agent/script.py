@@ -8,7 +8,7 @@ from __future__ import annotations
 import logging
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from . import llm
 from .config import Config
@@ -21,12 +21,18 @@ log = logging.getLogger(__name__)
 class Scene(BaseModel):
     narration: str  # what the voiceover says (max ~20 words)
     visual: SceneVisual  # what's on screen while it's said
+    speaker: Literal["narrator", "guy", "boss", "bot"] = "narrator"  # who says it (each character has a voice)
+    chapter: int = 0  # with the script's `chapters`: which chapter this scene is in (1 = first)
 
 
 class Script(BaseModel):
     title: str
     scenes: list[Scene]
     sources_needed: list[str]  # factual claims made in the narration
+    captions: Literal["classic", "punchy", "single"] = "classic"  # 3 words / 2 big words / 1 huge word at a time
+    series: str = ""  # small label at the top, e.g. "HOW NETFLIX WAS BUILT"
+    chapters: list[str] = Field(default_factory=list)  # 2-5 short chapter names shown as a timeline
+    timer: bool = False  # show a running stopwatch, for "speedrun" how-tos ("do X in 30 seconds")
     voice: str = ""  # a voice preset name from config.yaml `voices` ("" = default_voice)
     music_mood: Literal["hype", "chill", "funny", "dramatic", "inspiring"]
 
@@ -58,6 +64,16 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
 {layouts}
 - Never show invented numbers or results as if they were real. If a scene shows an example,
   label it on screen (e.g. subtext "example") or use obviously silly placeholder values.
+- Dialogue: set a scene's `speaker` to guy, boss or bot to have that character say the line in their own
+  voice (narrator = the main voice). Use it for banter skits; keep each line short and in character.
+- `captions`: "single" (one huge word at a time) suits storytime and skits, "punchy" (two big words) suits
+  fast hype, "classic" suits tips and lists.
+- Storytime: you may stretch a word for comedy ("sooo", "nooo") at most twice per video.
+- Company or "how it was built" stories: set `series` (e.g. "HOW NETFLIX WAS BUILT") and 3-4 `chapters`,
+  and give each scene its `chapter` number.
+- For a speedrun how-to, set `timer` to true and use `step` scenes for the steps.
+- You may end with a `comment` scene asking for a one-word comment (e.g. Comment *BRUH* if this got you).
+  Only promise to DM something if the brief says there's a guide to send.
 - List every factual claim (numbers, events, product features, quotes) in sources_needed.
 - If it's a funny video: a short skit with a clear twist; the humor comes from the situation, not from mocking anyone.
 """

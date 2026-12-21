@@ -12,8 +12,9 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Layout = Literal["title", "big_number", "chat", "list", "compare", "app", "chart", "quote"]
+Layout = Literal["title", "big_number", "chat", "list", "compare", "app", "chart", "quote", "story", "step", "comment"]
 Mood = Literal["happy", "shocked", "thinking", "smug", "sad", "none"]
+HumanMood = Literal["sleeping", "happy", "shocked", "thinking", "smug", "panicking", "crying", "sweating"]
 
 
 class ChatMessage(BaseModel):
@@ -35,6 +36,9 @@ class SceneVisual(BaseModel):
     messages: list[ChatMessage] = Field(default_factory=list)  # chat
     prompt: str = ""  # app: what gets typed into the AI box
     mascot: Mood = "happy"
+    human: HumanMood = "happy"  # story: the character's reaction
+    who: Literal["guy", "boss"] = "guy"  # story: the young guy with round glasses, or the white-haired boss
+    setting: Literal["night", "office"] = "night"  # story: his desk at night, or a bright office in the day
 
 
 LAYOUT_GUIDE = """Each scene's `visual` picks ONE layout:
@@ -46,6 +50,15 @@ LAYOUT_GUIDE = """Each scene's `visual` picks ONE layout:
 - app: a generic AI assistant window: `prompt` gets typed, then 1-3 response lines in `items`. Never name or imitate a real app's branding.
 - chart: 3-5 bars, `items` = labels, `values` = numbers. Only real, sourced numbers.
 - quote: one short line of text typed out in big letters (in `headline`).
+- story: a cartoon scene for skits: a guy with big round glasses at his desk at night, laptop glowing.
+  `who`: guy (young, big round glasses) or boss (white hair, tie). `setting`: night (desk at night) or office.
+  `human` is the reaction: sleeping, happy, shocked, thinking, smug, panicking, crying, sweating. `icon` is an optional prop
+  emoji on the desk that shakes (📱 for a buzzing phone, ☕, 💸). Headline is the line that sets the moment,
+  e.g. "When the AI works the *night shift*". Use 1-3 story scenes in a row to tell a mini-story.
+- step: one step of a how-to. `number` is the step number ("1"), headline is the action ("Open your camera
+  roll"), `icon` one emoji. Pair with the script's `timer` for a "speedrun" tutorial.
+- comment: the end card asking people to comment a word. headline like 'Comment *BRUH*', `prompt` is the
+  word typed into the comment box, `subtext` says why ("if this got you", "for the guide").
 Headline max ~8 words. Mark 1-2 key words with *asterisks* to highlight them.
 `mascot` is the channel's little robot's reaction: happy, shocked, thinking, smug, sad, or none.
 Use a different layout from the previous scene when you can; variety keeps people watching."""
@@ -62,6 +75,10 @@ def _rich(s: str) -> str:
         if not part:
             continue
         hl = part.startswith("*") and part.endswith("*")
+        lead = re.match(r"^[.,!?;:'’)]+", part) if not hl else None
+        if lead and out:  # punctuation right after a highlight sticks to it ("*50 videos*?")
+            out[-1] = out[-1].replace("</span>", _e(lead.group(0)) + "</span>")
+            part = part[lead.end():]
         for word in part.strip("*").split():
             cls = "w hl" if hl else "w"
             out.append(f'<span class="{cls}" style="animation-delay:{0.12 + i * 0.07:.2f}s">{_e(word)}</span>')
@@ -89,7 +106,18 @@ MASCOT = """
 </div>"""
 
 
-def _mid(v: SceneVisual, dur: float) -> str:
+def person(who: str, mood: str, talking: bool = False, extra: str = "") -> str:
+    zz = '<div class="zz"><i>z</i><i>z</i><i>Z</i></div>' if mood == "sleeping" else ""
+    tears = '<div class="tear l"></div><div class="tear r"></div>' if mood == "crying" else ""
+    sweat = '<div class="sweat"></div>' if mood in ("sweating", "panicking") else ""
+    tie = '<div class="tie"></div>' if who == "boss" else ""
+    return (f'<div class="guy who-{who} h-{mood}{" talk" if talking else ""}{extra}"><div class="hair"></div><div class="hface">'
+            f'<div class="glass l"><i></i></div><div class="glass r"><i></i></div><div class="bridge"></div>'
+            f'<div class="hmouth"></div><div class="blush l"></div><div class="blush r"></div>{tears}{sweat}</div>{zz}'
+            f'<div class="shirt">{tie}</div></div>')
+
+
+def _mid(v: SceneVisual, dur: float, talking: bool = False) -> str:
     L = v.layout
     if L == "title":
         return f'<div class="icon pop" style="animation-delay:.35s">{_e(v.icon) or "✨"}</div>'
@@ -133,41 +161,90 @@ def _mid(v: SceneVisual, dur: float) -> str:
             f'<div class="lab">{_e(lab)}</div></div>'
             for k, (lab, val) in enumerate(zip(v.items[:5], vals)))
         return f'<div class="chart">{bars}</div>'
+    if L == "story":
+        prop = f'<div class="prop">{_e(v.icon)}</div>' if v.icon else ""
+        window = ('<div class="window"><i class="moon"></i><b></b><b></b><b></b></div>' if v.setting == "night"
+                  else '<div class="window day"><u></u><u></u><u></u></div><div class="clock"><i></i></div>')
+        return (f'<div class="room set-{v.setting} pop">{window}{person(v.who, v.human, talking)}'
+                f'<div class="desk"></div><div class="laptop"><div class="screen"></div></div>{prop}</div>')
+    if L == "step":
+        return (f'<div class="stepwrap"><div class="stepcard pop"><span>STEP</span><b>{_e(v.number or "1")}</b></div>'
+                f'<div class="icon pop" style="animation-delay:.3s">{_e(v.icon) or "👉"}</div></div>')
+    if L == "comment":
+        return (f'<div class="cbox pop"><div class="av"></div><span class="type" data-start="0.6" data-text="{_e(v.prompt)}"></span>'
+                f'<span class="caret">|</span><b class="post">Post</b></div>')
     if L == "quote":
         return ""
     return ""
 
 
-def scene_html(v: SceneVisual, theme: dict, words: list[dict], dur: float, index: int, total: int) -> str:
-    """words: [{"w": "Hello", "s": 0.1, "e": 0.4}] relative to the scene start."""
-    big = v.layout in ("title", "quote")
+def scene_html(v: SceneVisual, theme: dict, words: list[dict], dur: float, index: int, total: int,
+               offset: float = 0.0, timer: bool = False, captions: str = "classic", speaker: str = "narrator",
+               series: str = "", chapters: list[str] | None = None, chapter: int = 0) -> str:
+    """words: [{"w": "Hello", "s": 0.1, "e": 0.4}] relative to the scene start.
+    offset: when this scene starts in the video. timer: show a running stopwatch (speedrun videos)."""
+    big = v.layout in ("title", "quote", "comment")
     headline = (f'<div class="headline quote"><span class="type" data-start="0.2" data-text="{_e(v.headline.replace("*", ""))}"></span></div>'
                 if v.layout == "quote" else f'<div class="headline">{_rich(v.headline)}</div>')
     sub = f'<div class="sub rise" style="animation-delay:.6s">{_e(v.subtext)}</div>' if v.subtext and v.layout != "big_number" else ""
     bubble = '<div class="think pop" style="animation-delay:.4s">…</div>' if v.mascot == "thinking" else ""
-    mascot = "" if v.mascot == "none" else MASCOT.format(mood=v.mascot, bubble=bubble)
+    mascot_mood = "happy" if v.mascot == "none" and speaker == "bot" else v.mascot
+    mascot = "" if mascot_mood == "none" else MASCOT.format(mood=mascot_mood, bubble=bubble)
+    if speaker == "bot":
+        mascot = mascot.replace('class="bot', 'class="bot talk', 1)
+    story_talk = v.layout == "story" and speaker in ("guy", "boss")
+    if speaker in ("guy", "boss") and not story_talk:  # the speaking character pops in at the bottom right
+        mascot += person(speaker, "happy", True, " cameo")
     progress = f'<div class="progress"><i style="width:{100 * (index + 1) / total:.1f}%"></i></div>'
+    if timer:
+        progress += f'<div class="timer" data-offset="{offset:.3f}">00:00</div>'
+    if v.layout == "story":
+        mascot = mascot.replace('class="bot', 'class="bot instory', 1)
+    top_extra = f'<div class="series">{_e(series)}</div>' if series else ""
+    if chapters:
+        dots = "".join(f'<div class="chap{" done" if k + 1 < chapter else ""}{" now" if k + 1 == chapter else ""}">'
+                       f'<i></i><span>{k + 1:02d} {_e(c)}</span></div>' for k, c in enumerate(chapters[:5]))
+        top_extra += f'<div class="chapters">{dots}</div>'
+    font = FONT_CSS() if captions in ("punchy", "single") else ""
     return PAGE.format(
         css=CSS, bg1=theme["bg1"], bg2=theme["bg2"], text=theme["text"], accent=theme["accent"],
         accent2=theme["accent2"], card=theme["card"], muted=theme.get("muted", "rgba(127,127,127,.8)"),
         cap=theme.get("caption", "#ffffff"), capline=theme.get("caption_outline", "#000000"),
-        topcls="top big" if big else "top", headline=headline, sub=sub, mid=_mid(v, dur),
-        mascot=mascot, progress=progress, words=json.dumps(words), js=JS,
+        topcls="top big" if big else "top", headline=headline, sub=sub, mid=_mid(v, dur, story_talk),
+        mascot=mascot, progress=progress + top_extra, words=json.dumps(words), js=JS,
+        capn={"classic": 3, "punchy": 2, "single": 1}.get(captions, 3), font=font,
+        stagecls=f"stage cap-{captions}" + (" has-ch" if chapters else ""),
     )
+
+
+_FONT = None
+
+
+def FONT_CSS() -> str:
+    """The Anton font (SIL Open Font License), embedded so pages need no network."""
+    global _FONT
+    if _FONT is None:
+        import base64
+        from pathlib import Path
+
+        path = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "Anton-Regular.ttf"
+        _FONT = ("@font-face{font-family:'Anton';src:url(data:font/ttf;base64,"
+                 + base64.b64encode(path.read_bytes()).decode() + ") format('truetype')}") if path.exists() else ""
+    return _FONT
 
 
 PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>
 :root{{--bg1:{bg1};--bg2:{bg2};--text:{text};--accent:{accent};--accent2:{accent2};--card:{card};--muted:{muted};--cap:{cap};--capline:{capline}}}
-{css}</style></head><body>
+{css}{font}</style></head><body>
 <div class="bg"></div><div class="grid"></div>
-<div class="stage">
+<div class="{stagecls}">
   <div class="{topcls}">{headline}{sub}</div>
   <div class="mid">{mid}</div>
   <div class="caps"></div>
   {mascot}
   {progress}
 </div>
-<script>window.WORDS={words};{js}</script></body></html>"""
+<script>window.WORDS={words};window.CAPN={capn};{js}</script></body></html>"""
 
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
@@ -269,6 +346,117 @@ body{font-family:'Inter','Inter Display','DejaVu Sans',sans-serif;color:var(--te
 .mood-sad .eye{height:28px;top:40px}
 .mood-sad .mouth{border-top:6px solid #fff;border-bottom:none;border-radius:30px 30px 0 0;bottom:18px}
 .mood-sad .arm.l,.mood-sad .arm.r{transform:rotate(4deg)}
+/* timer (speedrun) */
+.timer{position:absolute;left:50%;top:70px;transform:translateX(-50%);font-size:110px;font-weight:900;letter-spacing:2px;
+  font-variant-numeric:tabular-nums;padding:6px 40px;border-radius:30px;background:rgba(0,0,0,.55);color:#fff}
+.timer~*{}
+/* step */
+.stepwrap{display:flex;align-items:center;gap:60px}
+.stepcard{width:340px;height:340px;border-radius:60px;background:var(--accent);color:var(--bg1);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;box-shadow:0 30px 80px color-mix(in srgb,var(--accent) 40%,transparent)}
+.stepcard span{font-size:60px;font-weight:900;letter-spacing:6px}.stepcard b{font-size:200px;font-weight:900;line-height:.9}
+.stepwrap .icon{font-size:240px}
+/* comment end card */
+.cbox{width:900px;display:flex;align-items:center;gap:26px;background:#fff;color:#111;border-radius:70px;padding:30px 40px;
+  font-size:64px;font-weight:800;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.cbox .av{flex:none;width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.cbox .caret{color:#111}.cbox .post{margin-left:auto;font-size:52px;color:#2f7cf6}
+/* story: the guy at the desk, at night */
+.room{position:relative;width:960px;height:520px}
+.window{position:absolute;left:640px;top:-10px;width:300px;height:230px;border-radius:24px;border:14px solid color-mix(in srgb,var(--card) 70%,#000);
+  background:linear-gradient(#0b1230,#1d2a5c);overflow:hidden}
+.window .moon{position:absolute;right:50px;top:40px;width:80px;height:80px;border-radius:50%;background:#fff6c8;box-shadow:0 0 50px #fff6c8}
+.window b{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;animation:twinkle 1.6s ease-in-out infinite alternate}
+.window b:nth-of-type(1){left:50px;top:60px}.window b:nth-of-type(2){left:140px;top:150px;animation-delay:.5s}.window b:nth-of-type(3){left:240px;top:90px;animation-delay:1s}
+@keyframes twinkle{to{opacity:.2}}
+.guy{position:absolute;left:250px;top:10px;width:420px;height:470px}
+.guy .shirt{position:absolute;left:40px;top:300px;width:340px;height:240px;border-radius:120px 120px 0 0;background:#e9e9ef}
+.guy .hface{position:absolute;left:40px;top:40px;width:340px;height:300px;border-radius:48% 48% 46% 46%;background:#f4c9a1;
+  box-shadow:inset -18px -22px 0 rgba(0,0,0,.08);z-index:2}
+.guy .hair{position:absolute;left:30px;top:0;width:360px;height:150px;z-index:3;
+  background:radial-gradient(circle at 15% 70%,#3a2418 46px,transparent 47px),radial-gradient(circle at 35% 45%,#3a2418 56px,transparent 57px),
+  radial-gradient(circle at 60% 40%,#3a2418 60px,transparent 61px),radial-gradient(circle at 85% 65%,#3a2418 50px,transparent 51px)}
+.glass{position:absolute;top:110px;width:120px;height:120px;border-radius:50%;border:16px solid #151515;background:rgba(255,255,255,.35);overflow:hidden}
+.glass.l{left:38px}.glass.r{right:38px}
+.glass i{position:absolute;left:28px;top:24px;width:32px;height:40px;border-radius:50%;background:#1b1b1b;box-shadow:8px -6px 0 -4px #fff inset}
+.bridge{position:absolute;left:150px;top:160px;width:40px;height:14px;background:#151515}
+.hmouth{position:absolute;left:135px;top:240px;width:70px;height:28px;border:8px solid #6b2e22;border-top:none;border-radius:0 0 40px 40px}
+.blush{position:absolute;top:220px;width:50px;height:26px;border-radius:50%;background:rgba(255,120,120,.45)}
+.blush.l{left:30px}.blush.r{right:30px}
+.h-sleeping .glass i{height:6px;top:50px;border-radius:4px;box-shadow:none}
+.h-sleeping .hmouth{width:30px;left:155px;height:16px;border-radius:50%;border:7px solid #6b2e22}
+.h-sleeping{animation:snore 2.4s ease-in-out infinite}
+@keyframes snore{50%{transform:translateY(14px) rotate(-3deg)}}
+.zz{position:absolute;left:-40px;top:0;font-size:70px;font-weight:900;color:var(--text);z-index:4}
+.zz i{display:inline-block;animation:zz 1.8s ease-out infinite}.zz i:nth-child(2){animation-delay:.6s}.zz i:nth-child(3){animation-delay:1.2s}
+@keyframes zz{from{opacity:0;transform:translate(0,40px)}50%{opacity:1}to{opacity:0;transform:translate(30px,-50px)}}
+.h-shocked .glass i{width:44px;height:56px;left:22px;top:16px}
+.h-shocked .hmouth{width:56px;height:60px;left:142px;border:8px solid #6b2e22;border-radius:50%;background:#4a1d15}
+.h-shocked{animation:jolt .25s ease-in-out 3}
+@keyframes jolt{50%{transform:translateY(-30px)}}
+.h-panicking .glass i{width:40px;height:50px;left:26px;top:18px;animation:dart .3s steps(2) infinite}
+.h-panicking .hmouth{border-top:8px solid #6b2e22;border-bottom:none;border-radius:40px 40px 0 0;top:250px}
+.h-panicking{animation:shake .12s linear infinite}
+@keyframes dart{50%{transform:translateX(18px)}}
+.h-thinking .glass i{top:12px;left:44px}
+.h-thinking .hmouth{width:44px;height:0;left:150px;border-width:8px 0 0 0;border-radius:0}
+.h-smug .glass i{height:16px;top:44px}
+.h-smug .hmouth{border-radius:0 0 40px 0;left:150px}
+.h-happy .hmouth{width:90px;left:125px;height:40px}
+.desk{position:absolute;left:-40px;right:-40px;top:420px;height:120px;border-radius:20px;background:linear-gradient(#a86b3c,#7a4a26);z-index:5}
+.laptop{position:absolute;left:330px;top:355px;width:300px;height:72px;z-index:6}
+.laptop .screen{position:absolute;inset:0;border-radius:16px 16px 0 0;background:#2b2f3a;border:10px solid #c9ccd6;
+  box-shadow:0 -40px 120px color-mix(in srgb,var(--accent) 55%,transparent)}
+.prop{position:absolute;left:700px;top:290px;font-size:130px;z-index:7;animation:buzz .09s linear infinite}
+@keyframes buzz{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-5px,2px) rotate(-5deg)}75%{transform:translate(5px,-2px) rotate(5deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+/* caption styles */
+.cap-punchy .caps,.cap-single .caps{font-family:'Anton','DejaVu Sans Condensed',sans-serif;font-weight:400;letter-spacing:1px}
+.cap-punchy .caps{font-size:112px}
+.cap-single .caps{font-size:150px;top:1235px}
+.cap-single .caps .on{transform:none}
+/* talking */
+.talk .hmouth{animation:talk .16s ease-in-out infinite alternate}
+@keyframes talk{from{height:12px}to{height:46px}}
+.bot.talk .mouth{animation:botalk .16s ease-in-out infinite alternate}
+@keyframes botalk{from{height:8px}to{height:30px}}
+/* boss: white hair, tie, square glasses */
+.who-boss .hair{background:radial-gradient(circle at 18% 70%,#f1f1f1 50px,transparent 51px),radial-gradient(circle at 40% 45%,#f1f1f1 60px,transparent 61px),
+  radial-gradient(circle at 62% 42%,#f1f1f1 62px,transparent 63px),radial-gradient(circle at 84% 68%,#f1f1f1 52px,transparent 53px)}
+.who-boss .hface{background:#e9b48c}
+.who-boss .glass{border-radius:22px;height:100px;top:120px}
+.who-boss .shirt{background:#2d3242}
+.tie{position:absolute;left:150px;top:10px;width:40px;height:150px;background:#c8323a;clip-path:polygon(25% 0,75% 0,100% 80%,50% 100%,0 80%)}
+.tear{position:absolute;top:220px;width:26px;height:60px;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;background:#7fd3ff;animation:tear 1s ease-in infinite}
+.tear.l{left:70px}.tear.r{right:70px;animation-delay:.5s}
+@keyframes tear{from{transform:translateY(0);opacity:1}to{transform:translateY(90px);opacity:0}}
+.h-crying .hmouth{border-top:8px solid #6b2e22;border-bottom:none;border-radius:40px 40px 0 0;top:250px;width:80px;left:130px}
+.h-crying .glass i{height:10px;top:46px;border-radius:5px}
+.sweat{position:absolute;right:20px;top:40px;width:34px;height:52px;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;background:#9fe0ff;animation:tear 1.4s ease-in infinite}
+.h-sweating .hmouth{width:60px;height:0;left:140px;border-width:8px 0 0 0;border-radius:0}
+/* office setting */
+.set-office .window.day{background:linear-gradient(#bfe3ff,#e8f4ff)}
+.window.day u{position:absolute;bottom:0;width:70px;background:#7d8fb3}
+.window.day u:nth-child(1){left:20px;height:120px}.window.day u:nth-child(2){left:110px;height:170px}.window.day u:nth-child(3){left:200px;height:95px}
+.clock{position:absolute;left:40px;top:10px;width:120px;height:120px;border-radius:50%;background:#fff;border:10px solid #2d3242}
+.clock i{position:absolute;left:50px;top:18px;width:8px;height:44px;background:#2d3242;transform-origin:bottom;animation:tickt 6s steps(12) infinite}
+@keyframes tickt{to{transform:rotate(360deg)}}
+.set-office .laptop .screen{box-shadow:none}
+/* the speaking character's cameo in non-story scenes */
+.guy.cameo{left:auto;right:30px;top:1380px;transform:scale(.62);transform-origin:top right;position:absolute}
+.guy.cameo .shirt{height:160px}
+/* series label and chapter timeline */
+.series{position:absolute;left:0;right:0;top:150px;text-align:center;font-size:34px;font-weight:800;letter-spacing:6px;color:var(--muted)}
+.series:after{content:"";display:block;width:70px;height:6px;margin:16px auto 0;background:var(--accent);border-radius:3px}
+.has-ch .mid{height:450px}
+.chapters{position:absolute;left:60px;right:60px;top:1175px;display:flex;justify-content:space-between;
+  border-top:4px solid color-mix(in srgb,var(--muted) 45%,transparent)}
+.chap{position:relative;flex:1;padding-top:26px;font-size:24px;font-weight:800;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.chap i{position:absolute;left:0;top:-14px;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--muted) 60%,transparent)}
+.chap.done i,.chap.now i{background:var(--accent)}.chap.now{color:var(--text)}
+.chap.now i{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 30%,transparent)}
+.has-ch .caps{top:1265px}
+.bot.instory{left:auto;right:70px;transform:scale(1.15)}
 .think{position:absolute;left:210px;top:-10px;font-size:64px;font-weight:900;background:var(--card);border-radius:30px;padding:0 20px 18px;color:var(--text)}
 """
 
@@ -280,16 +468,18 @@ function fit(el,min){let fs=parseFloat(getComputedStyle(el).fontSize);const box=
   while((contentH(box)>box.clientHeight||tooWide(el))&&fs>min){fs-=4;el.style.fontSize=fs+'px'}}
 function fitAll(){document.querySelectorAll('.type').forEach(t=>{t.textContent=t.dataset.text});
   const h=document.querySelector('.headline');if(h)fit(h,52);
-  document.querySelectorAll('.bub,.row,.crow,.resp').forEach(e=>{let fs=parseFloat(getComputedStyle(e).fontSize);
+  document.querySelectorAll('.bub,.row,.crow,.resp,.cbox').forEach(e=>{let fs=parseFloat(getComputedStyle(e).fontSize);
     while(e.scrollWidth>e.clientWidth+2&&fs>26){fs-=2;e.style.fontSize=fs+'px'}});
   const mid=document.querySelector('.mid');const inner=mid&&mid.firstElementChild;
   if(inner){let s=1;while(inner.offsetHeight*s>mid.clientHeight&&s>.6){s-=.05}inner.style.zoom=s}
   document.querySelectorAll('.type').forEach(t=>{t.textContent=''})}
 function chunks(words){const out=[];let cur=[];words.forEach((w,i)=>{cur.push(i);
-  if(cur.length>=3||/[.,!?;:]$/.test(w.w)){out.push(cur);cur=[]}});if(cur.length)out.push(cur);return out}
+  if(cur.length>=(window.CAPN||3)||/[.,!?;:]$/.test(w.w)){out.push(cur);cur=[]}});if(cur.length)out.push(cur);return out}
 const CH=chunks(WORDS);
 function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
 window.tick=function(t){
+  const tm=document.querySelector('.timer');if(tm){const s=Math.floor(parseFloat(tm.dataset.offset)+t);
+    tm.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
   const caps=document.querySelector('.caps');let idx=-1;
   for(let i=0;i<WORDS.length;i++){if(t>=WORDS[i].s)idx=i}
   if(idx<0){caps.innerHTML=''}else{const c=CH.find(c=>c.includes(idx));

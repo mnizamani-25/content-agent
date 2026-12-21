@@ -29,6 +29,10 @@ SAMPLES = [
     SceneVisual(layout="chart", headline="Where the money *really* goes", mascot="sad",
                 items=["Rent", "Food", "Subs", "Fun"], values=[1400, 620, 180, 300]),
     SceneVisual(layout="quote", headline="Work smarter, not longer.", mascot="none"),
+    SceneVisual(layout="story", headline="When the AI works the *night shift*", human="sleeping", icon="📱", mascot="happy"),
+    SceneVisual(layout="story", headline="Wait, it posted *50 videos*?", human="shocked", mascot="smug"),
+    SceneVisual(layout="step", headline="Open your *camera roll*", number="2", icon="📸", mascot="none"),
+    SceneVisual(layout="comment", headline="Comment *BRUH*", prompt="BRUH", subtext="if this got you", mascot="happy"),
 ]
 
 cfg = load_config()
@@ -38,7 +42,7 @@ themes = cfg["themes"] if "--all" in sys.argv else cfg["themes"][:2]
 for theme in themes:
     for k, v in enumerate(SAMPLES):
         words = [{"w": w, "s": 0.1 + i * 0.3, "e": 0.4 + i * 0.3} for i, w in enumerate("this is what the captions look like".split())]
-        page = scenes.scene_html(v, theme, words, 4.0, k, len(SAMPLES))
-        dest = out_dir / f"{theme['name'].lower()}_{v.layout}.jpg"
+        page = scenes.scene_html(v, theme, words, 4.0, k, len(SAMPLES), offset=4.0, timer=v.layout == "step")
+        dest = out_dir / f"{theme['name'].lower()}_{v.layout}_{k}.jpg"
         render.still(page, 3.0, dest)
         print(dest)

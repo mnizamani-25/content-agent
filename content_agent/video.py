@@ -64,13 +64,16 @@ def build(script: Script, theme: dict, cfg: Config, work: Path, out: Path) -> li
     audio_parts, pages, timeline, t = [], [], [], 0.0
     n = len(script.scenes)
     for i, scene in enumerate(script.scenes):
-        samples = tts.say(scene.narration, voice, work / "tts")
+        who = scene.speaker if scene.speaker != "narrator" else ""
+        line_voice = tts.preset(cfg, (cfg.get("cast") or {}).get(who)) if who else voice
+        samples = tts.say(scene.narration, line_voice, work / "tts")
         spoken = len(samples) / tts.SAMPLE_RATE
         seconds = spoken + SCENE_PAD + (END_PAD if i == n - 1 else 0)
         words = tts.word_times(scene.narration, spoken)
         pad = np.zeros(int(round(seconds * tts.SAMPLE_RATE)) - len(samples), dtype=np.float32)
         audio_parts.append(np.concatenate([samples, pad]))
-        pages.append((scenes.scene_html(scene.visual, theme, words, seconds, i, n), seconds))
+        pages.append((scenes.scene_html(scene.visual, theme, words, seconds, i, n, t, script.timer, script.captions,
+                                       scene.speaker, script.series, script.chapters, scene.chapter), seconds))
         timeline.append({"index": i, "start": t, "end": t + seconds, "words": words})
         t += seconds
     (work / "timeline.json").write_text(json.dumps(timeline))

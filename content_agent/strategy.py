@@ -35,6 +35,13 @@ Rules:
   surprising things, "things nobody tells you"). Avoid developer topics and jargon (APIs, tokens,
   endpoints, MCP, models, benchmarks) unless you can explain it like a funny story.
 - Prefer research items with big views AND a big ratio; skip ones that only did well on a tiny niche channel.
+- Formats that are working right now (mix them up across days):
+  a mini-story skit with the guy at his desk and the robot ("When the AI works the night shift..."),
+  a "speedrun" how-to with a running stopwatch ("Do X in 30 seconds", step by step),
+  quick lists of tricks, dialogue skits where the guy, his boss and the robot banter in their own voices,
+  relatable storytime with escalating stakes ("First day at my job, and the AI..."),
+  "How [company] was built" stories with chapters (business days), and "X explained like a caveman"
+  (super simple words, a little dumb on purpose). Funny days are usually skits or storytime.
 - No medical, legal or investment advice framed as instructions; no claims about real people you can't back up.
 """
 
