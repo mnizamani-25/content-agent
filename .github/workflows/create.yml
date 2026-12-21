@@ -103,6 +103,8 @@ jobs:
                topic, niche, angle, funny (true/false), hook_pattern, hook_line, style (the theme name), why,
                caption, hashtags (list, no '#'), youtube_title, sources (list of URLs you used for the facts).
             Only write files inside media/. Don't change anything else in the repo.
+            Create files with the Write tool (not shell heredocs). Run each ffmpeg command on its own
+            (no cd, loops or &&). Leave the stills in media/; they're never saved.
 
       - name: What Claude was blocked from doing (if anything)
         if: always() && steps.claude.outputs.execution_file != ''
@@ -139,4 +141,10 @@ jobs:
           retention-days: 30
       - name: Save the agent's memory
         if: always() && steps.token.outputs.ready == 'true'
-        run: scripts/commit_state.sh "Daily reel ${{ env.POST_ID }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The Claude step signs git out when it ends; sign back in with this run's own token.
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          scripts/commit_state.sh "Daily reel ${{ env.POST_ID }}"
