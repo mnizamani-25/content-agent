@@ -876,5 +876,296 @@
       "name": "reel-2026-12-21-test-0009"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-21",
+    "date": "2026-12-21",
+    "status": "awaiting_approval",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Help Desk skit: the AI calls support because it can't count the R's in strawberry (chatbots read chunks, not letters)",
+      "niche": "AI & tech",
+      "angle": "Role-reversal call-center skit where the robot is the caller, ending with a simple tip: ask the chatbot to spell the word out first",
+      "funny": true,
+      "hook_pattern": "I asked AI to [funny or bold task]. It actually did it.",
+      "hook_line": "Help desk. The AI is calling. It's crying.",
+      "style": "Midnight",
+      "why": "Chat Cooked's strawberry skits hit 37x their channel average, and call-center role reversals lead our playbook. This is a fresh angle with a real takeaway, in a theme we haven't used in the last 14 videos."
+    },
+    "script": {
+      "title": "The AI called support about strawberries 💀",
+      "scenes": [
+        {
+          "narration": "Help desk. The AI is calling. It's crying.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "The AI called *support*",
+            "subtext": "",
+            "icon": "☎️",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "crying"
+            ],
+            "setting3d": "callcenter",
+            "camera": "whip",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "guy",
+          "chapter": 0
+        },
+        {
+          "narration": "A man asked me how many R's are in strawberry. I said two.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "How many *R's*?",
+            "subtext": "",
+            "icon": "🍓",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "thinking",
+              "sweating"
+            ],
+            "setting3d": "callcenter",
+            "camera": "push_in",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "bot",
+          "chapter": 0
+        },
+        {
+          "narration": "Sir, it's three. Straw. Ber. Ry. Count them.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "It's *three*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "shocked"
+            ],
+            "setting3d": "callcenter",
+            "camera": "orbit",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "guy",
+          "chapter": 0
+        },
+        {
+          "narration": "I don't see letters. I see chunks! Straw, berry. Where's the third R?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "I see *chunks*",
+            "subtext": "",
+            "icon": "🧩",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "thinking",
+              "panicking"
+            ],
+            "setting3d": "callcenter",
+            "camera": "shake",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "bot",
+          "chapter": 0
+        },
+        {
+          "narration": "Wait, that's actually true. Chatbots read words in chunks, not letters.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "The boss *knew*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "shocked",
+              "sweating"
+            ],
+            "setting3d": "callcenter",
+            "camera": "low_angle",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "boss",
+          "chapter": 0
+        },
+        {
+          "narration": "Tip: ask it to spell the word out first. Then count. It often helps.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Spell it *first*",
+            "subtext": "",
+            "icon": "✅",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot",
+              "guy"
+            ],
+            "moods": [
+              "smug",
+              "happy"
+            ],
+            "setting3d": "callcenter",
+            "camera": "closeup",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "bot",
+          "chapter": 0
+        },
+        {
+          "narration": "Comment the worst caller you've had. Follow for more help desk chaos.",
+          "visual": {
+            "layout": "comment",
+            "headline": "Comment *RRR*",
+            "subtext": "worst caller you've had",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "RRR",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": []
+          },
+          "speaker": "guy",
+          "chapter": 0
+        }
+      ],
+      "sources_needed": [
+        "Strawberry has three r's",
+        "Chatbots read text in chunks (tokens), not letters, which is why letter counting trips them up"
+      ],
+      "captions": "single",
+      "series": "",
+      "chapters": [],
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny"
+    },
+    "sources": [
+      "https://techcrunch.com/2024/08/27/why-ai-cant-spell-strawberry",
+      "https://arxiv.org/html/2412.18626v1",
+      "https://www.inc.com/kit-eaton/how-many-rs-in-strawberry-this-ai-cant-tell-you.html",
+      "https://dev.to/savannah_norem/how-many-rs-are-in-strawberry-and-do-llms-know-how-to-spell-2513"
+    ],
+    "video": {
+      "seconds": 28.2,
+      "theme": "Midnight",
+      "cover_ms": 1400,
+      "caption": "The AI called support because it can't count to three 🍓\nChatbots read chunks, not letters. Try asking it to spell the word out first.\nFollow for more help desk chaos.\n\n#ai #chatgpt #funny #techtips #helpdesk",
+      "youtube_title": "The AI called support about strawberries 💀"
+    },
+    "artifact": {
+      "run_id": "50792212131",
+      "name": "reel-2026-12-21"
+    },
+    "platforms": {}
   }
 ]
