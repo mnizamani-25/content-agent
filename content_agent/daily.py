@@ -67,6 +67,14 @@ def _research(cfg: Config) -> list[dict]:
         return []
 
 
+def _inspiration() -> str:
+    path = Path(__file__).resolve().parent.parent / "data" / "inspiration.md"
+    if not path.exists():
+        return "(not made yet: run the 'Study popular Shorts' workflow)"
+    text = path.read_text()
+    return "\n".join(line for line in text.splitlines() if not line.startswith("| ") and not line.startswith("|---"))[:12000]
+
+
 def brief(cfg: Config, dry_run: bool, topic: str | None) -> int:
     post_id = post_id_for(cfg, dry_run)
     if not post_id:
@@ -127,6 +135,9 @@ Today's research, YouTube Shorts beating their channel's average (ratio = views 
 
 What the top Shorts actually do (an AI watched them; copy the FORMAT, never their content or characters):
 {j(watched) if watched else "(not available today)"}
+
+Playbook from studying the most popular Shorts in our styles (data/inspiration.md; ideas there are ours to use):
+{_inspiration()}
 
 ## 2. Script
 {rules}
