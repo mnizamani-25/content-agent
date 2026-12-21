@@ -56,6 +56,8 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
 - Never use real brands' logos or imitate a real app's look; say "an AI chatbot", "a budgeting app", etc. on screen.
 
 {layouts}
+- Never show invented numbers or results as if they were real. If a scene shows an example,
+  label it on screen (e.g. subtext "example") or use obviously silly placeholder values.
 - List every factual claim (numbers, events, product features, quotes) in sources_needed.
 - If it's a funny video: a short skit with a clear twist; the humor comes from the situation, not from mocking anyone.
 """
