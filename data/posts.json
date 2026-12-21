@@ -1809,7 +1809,10 @@
       }
     },
     "posted_at": "2026-12-21T13:39:13.599274-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "handled_comment_ids": [
+      "UgzLI3LjuymGWfn8OvR4AaABAg"
+    ]
   },
   {
     "id": "2026-12-21-4",
