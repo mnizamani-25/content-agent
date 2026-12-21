@@ -1,0 +1,71 @@
+"""Strategy agent: picks today's topic, hook and style."""
+from __future__ import annotations
+
+import json
+
+from pydantic import BaseModel
+
+from . import llm, state
+from .config import Config
+
+
+class Plan(BaseModel):
+    topic: str
+    niche: str
+    angle: str  # the specific take that makes it worth watching
+    funny: bool
+    hook_pattern: str  # which proven hook pattern to use
+    hook_line: str  # the opening line, written for this topic
+    style: str  # one of the configured video style names
+    why: str  # one or two sentences: the evidence behind this pick
+
+
+SYSTEM = """You are the strategy agent for a faceless short-form video channel.
+Pick ONE topic for today's 30-45 second vertical video.
+
+Rules:
+- Prefer topics that clearly won for other creators (see the content map evidence) and that this channel hasn't made yet.
+- Use a hook pattern from the hook bank. Favor "proven" hooks; occasionally try a "testing" one.
+- Respect the lessons: they come from this channel's own flops.
+- Balance niches by their weights, and don't repeat the same niche 3 days in a row.
+- If today is a funny day, make it a comedic skit that still teaches or reveals something real.
+- Rotate visual styles; don't use the same style two days in a row.
+- No medical, legal or investment advice framed as instructions; no claims about real people you can't back up.
+"""
+
+
+def plan_today(cfg: Config) -> Plan:
+    today = cfg.now()
+    weekday = today.strftime("%a").lower()
+    funny = weekday in [d.lower()[:3] for d in cfg.get("funny_days", [])]
+    recent = state.posts()[-14:]
+    recent_summary = [
+        {"date": p.get("date"), "topic": p.get("plan", {}).get("topic"), "niche": p.get("plan", {}).get("niche"),
+         "style": p.get("plan", {}).get("style"), "result": p.get("result")}
+        for p in recent
+    ]
+    hooks = state.hook_bank()[-60:]
+    topics = state.content_map()["topics"][-80:]
+
+    prompt = f"""Today is {today:%A %B %d, %Y}. Funny day: {"YES" if funny else "no"}.
+
+Niches (name, weight, description):
+{json.dumps(cfg["niches"], indent=1)}
+
+Video styles: {json.dumps([s["name"] for s in cfg["video_styles"]])}
+
+Content map (topics that won elsewhere, and ours):
+{json.dumps(topics, indent=1, ensure_ascii=False)}
+
+Hook bank:
+{json.dumps(hooks, indent=1, ensure_ascii=False)}
+
+Our last 14 videos:
+{json.dumps(recent_summary, indent=1, ensure_ascii=False)}
+
+Lessons from our flops:
+{state.lessons() or "(none yet)"}
+"""
+    plan = llm.ask(Plan, SYSTEM, prompt, model=cfg.model, effort="high")
+    plan.funny = funny or plan.funny
+    return plan

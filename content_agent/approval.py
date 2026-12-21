@@ -1,0 +1,125 @@
+"""Phone approval through a Telegram bot.
+
+The morning run sends the finished reel to your Telegram with Approve / Skip buttons.
+Later runs read your tap. Nothing is posted without an Approve while approval is on.
+"""
+from __future__ import annotations
+
+import json
+import logging
+from pathlib import Path
+
+import requests
+
+from . import state
+from .config import Config, secret
+
+log = logging.getLogger(__name__)
+
+
+def _api(method: str, **kwargs):
+    url = f"https://api.telegram.org/bot{secret('TELEGRAM_BOT_TOKEN')}/{method}"
+    r = requests.post(url, timeout=120, **kwargs)
+    r.raise_for_status()
+    body = r.json()
+    if not body.get("ok"):
+        raise RuntimeError(f"Telegram {method} failed: {body}")
+    return body["result"]
+
+
+def notify(text: str) -> None:
+    if not (secret("TELEGRAM_BOT_TOKEN") and secret("TELEGRAM_CHAT_ID")):
+        log.info("Telegram not set up; message not sent: %s", text)
+        return
+    _api("sendMessage", data={"chat_id": secret("TELEGRAM_CHAT_ID"), "text": text})
+
+
+def send_for_approval(post: dict, video: Path, post_hour: int) -> None:
+    hour12 = f"{post_hour % 12 or 12}{'pm' if post_hour >= 12 else 'am'}"
+    caption = (
+        f"Today's reel is ready. Post it at {hour12}?\n\n"
+        f"{post['plan']['topic']} · {post['plan']['style']} · {post['video']['seconds']}s\n\n"
+        f"Caption:\n{post['video']['caption']}"
+    )[:1024]
+    markup = {"inline_keyboard": [[
+        {"text": "✅ Approve", "callback_data": f"approve:{post['id']}"},
+        {"text": "⏭ Skip", "callback_data": f"skip:{post['id']}"},
+    ]]}
+    with open(video, "rb") as f:
+        _api("sendVideo", data={
+            "chat_id": secret("TELEGRAM_CHAT_ID"), "caption": caption,
+            "reply_markup": json.dumps(markup), "supports_streaming": "true",
+        }, files={"video": f})
+
+
+def parse_updates(updates: list[dict], chat_id: str, latest_pending: str | None) -> dict[str, str]:
+    """Map post_id -> "approve" | "skip" from button taps or typed replies in your chat."""
+    decisions: dict[str, str] = {}
+    for u in updates:
+        cq = u.get("callback_query")
+        if cq and str(cq.get("message", {}).get("chat", {}).get("id")) == str(chat_id):
+            action, _, post_id = (cq.get("data") or "").partition(":")
+            if action in ("approve", "skip") and post_id:
+                decisions[post_id] = action
+            continue
+        msg = u.get("message")
+        if msg and str(msg.get("chat", {}).get("id")) == str(chat_id) and latest_pending:
+            text = (msg.get("text") or "").strip().lower()
+            if text in ("approve", "approved", "yes", "y", "post", "post it", "👍", "✅"):
+                decisions[latest_pending] = "approve"
+            elif text in ("skip", "no", "n", "don't post", "dont post"):
+                decisions[latest_pending] = "skip"
+    return decisions
+
+
+def read_decisions(all_posts: list[dict]) -> dict[str, str]:
+    """Read new Telegram updates and apply decisions to pending posts. Returns what changed."""
+    if not (secret("TELEGRAM_BOT_TOKEN") and secret("TELEGRAM_CHAT_ID")):
+        return {}
+    tg = state.load_json("telegram.json", {"offset": 0})
+    updates = _api("getUpdates", data={"offset": tg["offset"], "timeout": 0,
+                                        "allowed_updates": json.dumps(["message", "callback_query"])})
+    pending = [p for p in all_posts if p["status"] == "awaiting_approval"]
+    latest = pending[-1]["id"] if pending else None
+    decisions = parse_updates(updates, secret("TELEGRAM_CHAT_ID"), latest)
+
+    for u in updates:
+        if "callback_query" in u:
+            try:
+                _api("answerCallbackQuery", data={"callback_query_id": u["callback_query"]["id"], "text": "Got it"})
+            except Exception:
+                pass
+    if updates:
+        tg["offset"] = updates[-1]["update_id"] + 1
+        state.save_json("telegram.json", tg)
+
+    changed = {}
+    for post_id, decision in decisions.items():
+        post = state.find_post(all_posts, post_id)
+        if post and post["status"] == "awaiting_approval":
+            post["status"] = "approved" if decision == "approve" else "skipped"
+            post["approval"] = decision
+            changed[post_id] = decision
+    return changed
+
+
+def approval_required(all_posts: list[dict], cfg: Config) -> bool:
+    """While True, every post waits for your Approve.
+
+    mode auto_after: ask until the last N decided posts were all approved (no skips),
+    where N = auto_after_approvals. One skip resets the count.
+    """
+    a = cfg.get("approval", {})
+    mode = a.get("mode", "auto_after")
+    if mode == "always":
+        return True
+    if mode == "never":
+        return False
+    needed = int(a.get("auto_after_approvals", 12))
+    decided = [p for p in all_posts if p.get("approval") in ("approve", "skip")]
+    streak = 0
+    for p in reversed(decided):
+        if p["approval"] != "approve":
+            break
+        streak += 1
+    return streak < needed

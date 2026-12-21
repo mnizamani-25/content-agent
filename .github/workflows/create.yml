@@ -1,0 +1,50 @@
+name: Make today's reel
+
+on:
+  schedule:
+    - cron: "0 10 * * *" # 10:00 UTC = 5am Eastern (6am during daylight saving time)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Make the video but don't send it to Telegram"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: content-agent-state
+  cancel-in-progress: false
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg and fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt
+      - name: Make the reel
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RUNWAYML_API_SECRET: ${{ secrets.RUNWAYML_API_SECRET }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m content_agent create ${{ inputs.dry_run && '--dry-run' || '' }}
+      - name: Keep the video for the posting run
+        if: env.POST_ID != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ env.POST_ID }}
+          path: media/${{ env.POST_ID }}.mp4
+          retention-days: 30
+      - name: Save the agent's memory
+        if: always()
+        run: scripts/commit_state.sh "Daily reel ${{ env.POST_ID }}"

@@ -1,0 +1,203 @@
+"""Reply agent, analytics agent, and lesson agent."""
+from __future__ import annotations
+
+import logging
+import re
+import statistics
+from datetime import datetime, timedelta
+
+from pydantic import BaseModel
+
+from . import llm, state
+from .config import Config, feature_ready
+from .publishers import instagram, youtube
+
+log = logging.getLogger(__name__)
+
+
+# ---------- replies ----------
+
+class ReplyDecision(BaseModel):
+    comment_id: str
+    action: str  # "reply" or "ignore"
+    reply: str  # the reply text, or "" when ignoring
+
+
+class ReplyBatch(BaseModel):
+    decisions: list[ReplyDecision]
+
+
+REPLY_SYSTEM = """You reply to comments on a faceless educational/funny short-video channel, as the channel.
+- Reply to genuine questions, thoughtful comments and positive comments. Short (under 25 words), warm, specific.
+- If someone asks "is this real?" or doubts a fact, answer honestly using only the video's script and sources.
+- Ignore spam, bots, hate, harassment, links, and anything that would need a long or risky answer
+  (medical, legal, financial advice). Never argue. Never promise things. Never claim to be a human.
+"""
+
+
+def has_keyword(text: str, keyword: str) -> bool:
+    return re.search(rf"\b{re.escape(keyword)}\b", text, re.IGNORECASE) is not None
+
+
+def _platform_api(name: str):
+    return {"instagram": instagram, "youtube": youtube}[name]
+
+
+def run_replies(cfg: Config) -> int:
+    rc = cfg["replies"]
+    if not rc.get("enabled"):
+        return 0
+    all_posts = state.posts()
+    cutoff = cfg.now() - timedelta(days=14)
+    budget = int(rc.get("max_per_run", 20))
+    sent = 0
+    for post in all_posts:
+        if post["status"] != "posted" or datetime.fromisoformat(post["posted_at"]) < cutoff:
+            continue
+        handled = set(post.setdefault("handled_comment_ids", []))
+        for platform in ("instagram", "youtube"):
+            pinfo = post.get("platforms", {}).get(platform)
+            if not pinfo or not pinfo.get("id") or not feature_ready(platform) or budget <= 0:
+                continue
+            api = _platform_api(platform)
+            try:
+                new = [c for c in api.comments(pinfo["id"]) if c["id"] not in handled]
+            except Exception as e:
+                log.warning("Couldn't read %s comments: %s", platform, e)
+                continue
+            new = new[:budget]
+            if not new:
+                continue
+
+            # Keyword comments on Instagram get the guide by DM, plus a short public reply.
+            rest = []
+            for c in new:
+                if platform == "instagram" and rc.get("guide_url") and has_keyword(c["text"], rc["keyword"]):
+                    try:
+                        instagram.dm_commenter(c["id"], f"{rc['guide_message']}\n{rc['guide_url']}")
+                        instagram.reply(c["id"], "Sent! Check your DMs 📩")
+                        sent += 1
+                    except Exception as e:
+                        log.warning("Guide DM failed: %s", e)
+                    handled.add(c["id"])
+                else:
+                    rest.append(c)
+
+            if rest:
+                script = "\n".join(s["narration"] for s in post.get("script", {}).get("scenes", []))
+                prompt = f"Video script:\n{script}\n\nSources:\n{post.get('sources', [])}\n\nComments:\n" + "\n".join(
+                    f"[{c['id']}] @{c['author']}: {c['text']}" for c in rest)
+                batch = llm.ask(ReplyBatch, REPLY_SYSTEM, prompt, model=cfg.model, effort="low", max_tokens=6000)
+                for d in batch.decisions:
+                    if d.action == "reply" and d.reply.strip():
+                        try:
+                            api.reply(d.comment_id, d.reply.strip())
+                            sent += 1
+                        except Exception as e:
+                            log.warning("Reply failed: %s", e)
+                for c in rest:
+                    handled.add(c["id"])
+            budget = int(rc.get("max_per_run", 20)) - sent
+        post["handled_comment_ids"] = sorted(handled)
+    state.save_posts(all_posts)
+    log.info("Reply agent sent %d replies/DMs", sent)
+    return sent
+
+
+# ---------- analytics + hooks + lessons ----------
+
+class NewHooks(BaseModel):
+    hooks: list[str]  # 3 new hook lines to test, same pattern, different topics
+
+
+class Lesson(BaseModel):
+    lesson: str  # one sentence, a rule the strategy agent can follow, e.g. "Question hooks beat list hooks for you."
+    evidence: str
+
+
+def classify(views: int, normal: float | None, cfg: Config) -> str:
+    if not normal:
+        return "baseline"
+    ratio = views / normal
+    if ratio >= cfg["hit_multiplier"]:
+        return "hit"
+    if ratio <= cfg["flop_multiplier"]:
+        return "flop"
+    return "normal"
+
+
+def collect_stats(post: dict) -> dict:
+    out = {}
+    for platform, api_mod in (("instagram", instagram), ("youtube", youtube)):
+        pinfo = post.get("platforms", {}).get(platform)
+        if pinfo and pinfo.get("id") and feature_ready(platform):
+            try:
+                out[platform] = api_mod.stats(pinfo["id"])
+            except Exception as e:
+                log.warning("%s stats failed: %s", platform, e)
+    pinfo = post.get("platforms", {}).get("tiktok")
+    if pinfo and pinfo.get("id") and feature_ready("tiktok"):
+        from .publishers import tiktok
+        try:
+            out["tiktok"] = tiktok.stats(pinfo["id"])
+        except Exception as e:
+            log.warning("tiktok stats failed: %s", e)
+    return out
+
+
+def total_views(stats: dict) -> int:
+    return sum(int(s.get("views") or 0) for s in stats.values())
+
+
+def run_analytics(cfg: Config) -> list[dict]:
+    all_posts = state.posts()
+    now = cfg.now()
+    done = []
+    for post in all_posts:
+        if post["status"] != "posted" or post.get("result"):
+            continue
+        if now - datetime.fromisoformat(post["posted_at"]) < timedelta(days=cfg["analytics_after_days"]):
+            continue
+        stats = collect_stats(post)
+        if not stats:
+            continue
+        views = total_views(stats)
+        earlier = [p["stats_total_views"] for p in all_posts if p.get("result") and p["id"] != post["id"]][-10:]
+        normal = statistics.median(earlier) if len(earlier) >= 3 else None
+        post["stats"] = stats
+        post["stats_total_views"] = views
+        post["normal_views"] = normal
+        post["result"] = classify(views, normal, cfg)
+        done.append(post)
+        log.info("Analytics: %s -> %s (%d views, normal %s)", post["id"], post["result"], views, normal)
+
+        plan = post["plan"]
+        hooks = state.hook_bank()
+        if post["result"] == "hit":
+            hooks.append({"hook_text": plan["hook_line"], "pattern": plan["hook_pattern"], "topic": plan["topic"],
+                          "niche": plan["niche"], "why_it_works": f"Our hit: {views:,} views vs normal {normal:,.0f}",
+                          "source": "own_hit", "source_url": post["platforms"].get("instagram", {}).get("url"),
+                          "status": "proven"})
+            new = llm.ask(NewHooks, "You write short-video hooks.",
+                          f"This hook pattern won for us: {plan['hook_pattern']}\nExample: {plan['hook_line']}\n"
+                          f"Write 3 new hook lines with the same pattern for different topics in: "
+                          f"{', '.join(n['name'] for n in cfg['niches'])}.", model=cfg.model, effort="low", max_tokens=3000)
+            for h in new.hooks:
+                hooks.append({"hook_text": h, "pattern": plan["hook_pattern"], "topic": "", "niche": "",
+                              "why_it_works": "variant of an own hit", "source": "variant", "status": "testing"})
+            state.save_hook_bank(hooks)
+        elif post["result"] == "flop":
+            ratio = views / normal if normal else 0
+            lesson = llm.ask(Lesson, "You find the single most likely reason a short video underperformed. "
+                                     "Compare it with the channel's hits. Write one rule to follow next time.",
+                             f"Flop ({ratio:.1f}x normal): {plan}\nScript: {post.get('script')}\nStats: {stats}\n\n"
+                             f"Recent hits: {[p['plan'] for p in all_posts if p.get('result') == 'hit'][-5:]}",
+                             model=cfg.model, effort="medium", max_tokens=3000)
+            state.add_lesson(f"- **{post['date']}** ({ratio:.1f}x normal) {lesson.lesson} _Evidence: {lesson.evidence}_")
+
+        cm = state.content_map()
+        cm["topics"].append({"topic": plan["topic"], "niche": plan["niche"], "made_by_us": True,
+                             "date": post["date"], "result": post["result"], "views": views})
+        state.save_content_map(cm)
+    state.save_posts(all_posts)
+    return done

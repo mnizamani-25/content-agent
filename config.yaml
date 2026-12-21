@@ -1,0 +1,84 @@
+# Content agent settings. Edit this file to change what the agent makes and when.
+
+# Your local time zone (IANA name). Posting and the daily schedule use it.
+# Examples: America/New_York, America/Chicago, America/Denver, America/Los_Angeles
+timezone: America/New_York
+
+# Local time to post each day (24-hour clock).
+post_hour: 19
+
+# What the channel is about. weight = how often the strategy agent picks it.
+niches:
+  - name: AI & tech
+    weight: 3
+    description: AI tools, ChatGPT/Claude tricks, AI news, tech that changes daily life
+  - name: Business & money
+    weight: 2
+    description: side hustles, entrepreneurship, personal finance, how money works
+
+# Funny videos: on these days the video is a comedic skit in one of the niches above.
+funny_days: [fri, sat]
+
+# Instagram accounts the research agent studies (10 is a good number).
+# Use usernames without the @. Pick accounts in your niche that post reels often.
+research_accounts:
+  - replace_me_1
+  - replace_me_2
+
+# How many recent reels to read per account, and what counts as an outlier:
+# a reel with at least `outlier_multiplier` times that account's median views.
+reels_per_account: 30
+outlier_multiplier: 10
+# If nothing hits 10x, still learn from reels at least this many times the median.
+outlier_fallback_multiplier: 3
+
+# Visual styles the video agent rotates through.
+video_styles:
+  - name: Blocky 3D
+    prompt: blocky voxel 3D render, bright toy-like colors, soft studio lighting
+  - name: Cats
+    prompt: cute expressive cartoon cats as the characters, Pixar-like 3D animation
+  - name: Stick figures
+    prompt: hand-drawn black stick figures on off-white paper, simple doodle animation
+  - name: Linocut
+    prompt: linocut print style, bold black carved lines, two-color ink on paper
+  - name: Claymation
+    prompt: claymation stop-motion look, handmade clay characters, warm light
+
+# Target video length in seconds.
+target_seconds: 35
+
+# Approval before posting. The agent asks you on Telegram until it has
+# `auto_after_approvals` approved posts in a row with no skips, then posts on its own.
+# Set `mode: always` to always ask, or `mode: never` to never ask.
+approval:
+  mode: auto_after
+  auto_after_approvals: 12
+
+# Platforms to post to. A platform is skipped automatically until its secrets are added.
+platforms:
+  instagram: true
+  tiktok: true
+  youtube: true
+
+# TikTok only allows public posts after TikTok approves your developer app.
+# Until then keep SELF_ONLY (posts are private; you make them public in the app).
+tiktok_privacy: SELF_ONLY
+
+# Comment replies and the "comment a keyword, get a guide in your DMs" feature.
+replies:
+  enabled: true
+  max_per_run: 20
+  keyword: AGENT
+  # What gets DMed to people who comment the keyword. Leave guide_url empty to turn DMs off.
+  guide_message: "Here's the guide you asked for 👇"
+  guide_url: ""
+
+# Analytics: check each post this many days after posting.
+analytics_after_days: 3
+# Compared with your normal (median of your recent posts):
+hit_multiplier: 2.0
+flop_multiplier: 0.5
+
+# Claude model used by the agents.
+model: claude-opus-5-5
