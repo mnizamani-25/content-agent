@@ -1,0 +1,12 @@
+{
+  "live_start": "2026-12-21",
+  "halt_drawdown": 0.15,
+  "halt_reset_date": null,
+  "deposit_rule": {
+    "lookback_days": 14,
+    "min_closed_trades": 3,
+    "min_win_rate": 0.6,
+    "max_drawdown": 0.05,
+    "suggest_amount": 25
+  }
+}

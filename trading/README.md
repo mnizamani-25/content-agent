@@ -27,3 +27,13 @@ python -m trading.daily --bars <get_equity_historicals JSON for engine.UNIVERSE>
 ```
 The paper account is rebuilt each run from `daily.START` ($75), so no state is stored.
 Ask for bars from about 15 months before today, so the 200-day average is filled in.
+
+## Live trading safeguards (`review.py`, `config.json`)
+Rebuilt each run from the account's filled orders since `live_start`.
+- **Automatic stop:** when the strategy's P&L falls 15% (`halt_drawdown`) from its peak, measured against
+  the money in the account, new buys stop; sells continue. To resume, set `halt_reset_date` to the
+  resume date.
+- **Add-money rule:** in the last 14 days, at least 3 closed trades, at least 60% won, a profit, and less
+  than a 5% drawdown. The weekly summary then suggests a $25 deposit. It never moves money.
+- **Weekly summary:** `python -m trading.review ... --weekly` adds what the rules did on paper since
+  `live_start`, and the dollar-filter version (UUP below its 50-day average), which is watched but not traded.

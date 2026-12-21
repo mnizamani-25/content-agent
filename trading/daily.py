@@ -52,6 +52,7 @@ def main(argv=None):
     ap.add_argument("--live", metavar="HOLDINGS_JSON",
                     help='live mode: {"SYM": {"bought": "YYYY-MM-DD", "qty": 0.1}} of strategy ETFs held now')
     ap.add_argument("--buying-power", type=float, help="live mode: settled buying power in dollars")
+    ap.add_argument("--halted", action="store_true", help="live mode: automatic stop is on, no new buys")
     a = ap.parse_args(argv)
     bars = read_bars(a.bars)
     missing = [s for s in UNIVERSE if s not in bars]
@@ -62,7 +63,7 @@ def main(argv=None):
         if a.buying_power is None:
             sys.exit("--buying-power is required with --live")
         holdings = {s: h for s, h in json.load(open(a.live)).items() if s in UNIVERSE}
-        print(json.dumps(decide(u, holdings, a.buying_power), indent=1))
+        print(json.dumps(decide(u, holdings, a.buying_power, halted=a.halted), indent=1))
         return
     st = simulate(u, a.start)
     if a.json:

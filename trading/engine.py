@@ -73,7 +73,7 @@ def entry_score(x, i, p):
 MAX_ORDER = 30.0  # hard cap on any single buy, whatever the account size
 
 
-def decide(u, holdings, buying_power, p=RULES):
+def decide(u, holdings, buying_power, p=RULES, halted=False):
     """Live orders for the next open from the latest completed bars.
 
     holdings: {symbol: {"bought": "YYYY-MM-DD", "qty": float}} for this strategy's ETFs only.
@@ -98,12 +98,14 @@ def decide(u, holdings, buying_power, p=RULES):
     equity = buying_power + value
     slots = p["maxpos"] - (len(holdings) - len(sells))
     buys = []
-    if not regime_ok(u, last, p["regime"]):
+    if halted:
+        notes.append("AUTOMATIC STOP is on (account fell 15% from its peak): no new buys")
+    elif not regime_ok(u, last, p["regime"]):
         notes.append("SPY below its 50-day average: no new buys")
     else:
         cands = []
         for s, x in u.items():
-            if s in holdings or x["d"][-1] != last:
+            if s in holdings or s not in UNIVERSE or x["d"][-1] != last:
                 continue
             v = entry_score(x, len(x["d"]) - 1, p)
             if v is not None:
@@ -158,7 +160,7 @@ def simulate(u, start, cash=75.0, p=RULES):
             cands = []
             for s, x in u.items():
                 i = x["idx"].get(d)
-                if s in pos or i is None:
+                if s in pos or i is None or s not in UNIVERSE:
                     continue
                 v = entry_score(x, i, p)
                 if v is not None:
