@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import logging
 import subprocess
+import time
 from pathlib import Path
 from typing import Literal
 
@@ -168,6 +169,9 @@ Make {count} clips.
   "Chat broke him"), not a summary. No clickbait the clip doesn't pay off.
 - Prefer moments with big reactions (the loud moments below), funny exchanges, hot takes, fails, wins.
 - Skip anything hateful, sexual, about minors, private info, or that the rules forbid.
+- Gameplay streams (GTA 6 etc.): the best clips are the streamer's reaction to chaos (police chases, physics
+  fails, crashes, wild NPCs, chat trolling them). Avoid long story cutscenes and ending spoilers, which campaigns
+  and Rockstar both dislike; a clip is the streamer's moment, not a replay of the game's story.
 
 ## Loud moments (seconds where the audio jumps: yelling, laughing, hype)
 {json.dumps(loud)}
@@ -297,13 +301,21 @@ SOURCES = ROOT / "data" / "clip_sources.yaml"
 DONE = ROOT / "data" / "clips_done.json"
 
 
-def sources() -> list[dict]:
+def sources(today: str | None = None) -> list[dict]:
+    """Sources with permission written down and not past their end date, least recently clipped first."""
+    import datetime as dt
     import yaml
 
     if not SOURCES.exists():
         return []
+    today = today or dt.date.today().isoformat()
     raw = yaml.safe_load(SOURCES.read_text()) or {}
-    return [s for s in raw.get("sources") or [] if s.get("url") and s.get("permission")]
+    live = [s for s in raw.get("sources") or [] if s.get("url") and s.get("permission")
+            and not (s.get("expires") and str(s["expires"]) < today)]
+    last = {}
+    for info in done().values():
+        last[info.get("source")] = max(last.get(info.get("source"), ""), info.get("at", ""))
+    return sorted(live, key=lambda s: last.get(s.get("name", s["url"]), ""))
 
 
 def done() -> dict:
@@ -311,8 +323,10 @@ def done() -> dict:
 
 
 def mark_done(video_url: str, info: dict) -> None:
+    import datetime as dt
+
     d = done()
-    d[video_url] = info
+    d[video_url] = {**info, "at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")}
     DONE.write_text(json.dumps(d, indent=1))
 
 
@@ -331,7 +345,8 @@ def newest_videos(channel_url: str, n: int = 5) -> list[dict]:
         if url and not url.startswith("http"):
             url = e.get("webpage_url") or url
         if url:
-            vids.append({"url": url, "title": e.get("title"), "duration": e.get("duration")})
+            vids.append({"url": url, "title": e.get("title"), "duration": e.get("duration"),
+                         "timestamp": e.get("timestamp") or e.get("release_timestamp")})
     return vids
 
 
@@ -369,6 +384,9 @@ def next_job(max_minutes: int = 40) -> dict | None:
                 continue
             if (v.get("duration") or 0) and v["duration"] < 60:
                 continue
+            age_h = s.get("max_age_hours", 72)
+            if v.get("timestamp") and time.time() - v["timestamp"] > age_h * 3600:
+                continue  # old streams: clips from them are rarely accepted and the moment has passed
             start, end = "", ""
             if not v.get("duration") or v["duration"] > max_minutes * 60:
                 start, end = busiest_window(v["url"], WORK, s.get("window_minutes", max_minutes))

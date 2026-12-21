@@ -7,6 +7,8 @@
 #   Twitch clips:        https://www.twitch.tv/NAME/clips?filter=clips&range=7d
 #   Kick:                https://kick.com/NAME/videos
 # count: clips per video. window_minutes: for long streams, only the busiest stretch this long is used.
+# expires: the campaign's end date (YYYY-MM-DD); skipped after that. max_age_hours: skip streams older than this (72).
+# Each run clips one new stream, taking turns between sources. Runs 3 times a day.
 
 sources: []
 #  - name: Example streamer
@@ -16,3 +18,5 @@ sources: []
 #    rules: "Clips 15-60 s. No clips of sponsors. Tag #example."
 #    count: 3
 #    window_minutes: 40
+#    expires: 2027-01-15
+#    max_age_hours: 48
