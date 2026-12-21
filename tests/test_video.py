@@ -118,3 +118,29 @@ def test_clip_captions(tmp_path):
     assert "Dialogue: 0,0:00:00.50," in ass and "Chat broke him" in ass
     assert "vstack" in clipper._layout_filter(clip, 1920, 1080)
     assert clipper._ts(3725.5) == "1:02:05.50"
+
+
+def test_several_reels_a_day(monkeypatch):
+    import datetime as dt
+    from content_agent import __main__ as cli, daily, state
+    from content_agent.config import load_config
+
+    cfg = load_config()
+    day = cfg.now().date().isoformat()
+    posts = [{"id": day, "date": day, "status": "posted", "posted_at": cfg.now().replace(hour=12).isoformat()},
+             {"id": f"{day}-2", "date": day, "status": "approved", "video": {}, "platforms": {}}]
+    monkeypatch.setattr(state, "posts", lambda: posts)
+    assert daily.post_id_for(cfg, False) is None
+    assert daily.post_id_for(cfg, False, extra=True) == f"{day}-3"
+
+    saved = []
+    monkeypatch.setattr(state, "save_posts", lambda p: saved.append(True))
+    monkeypatch.setattr(cli.approval, "read_decisions", lambda p: {})
+    picked = []
+    monkeypatch.setattr(cli, "feature_ready", lambda f: (picked.append(f), False)[1])
+    monkeypatch.setattr(cli.approval, "notify", lambda t: None)
+    for hour, expect_post in ((11, False), (13, False), (16, True)):
+        picked.clear()
+        monkeypatch.setattr(type(cfg), "now", lambda self, h=hour, base=cfg.now(): base.replace(hour=h, minute=30))
+        cli.cmd_post(cfg, now=False)
+        assert bool(picked) == expect_post, hour

@@ -37,7 +37,7 @@ def notify(text: str) -> None:
 def send_for_approval(post: dict, video: Path, post_hour: int) -> None:
     hour12 = f"{post_hour % 12 or 12}{'pm' if post_hour >= 12 else 'am'}"
     caption = (
-        f"Today's reel is ready. Post it at {hour12}?\n\n"
+        f"New reel ({post['id']}) is ready. Post it in the next slot (from {hour12})?\n\n"
         f"{post['plan']['topic']} · {post['plan']['style']} · {post['video']['seconds']}s\n\n"
         f"Caption:\n{post['video']['caption']}"
     )[:1024]

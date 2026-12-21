@@ -91,7 +91,7 @@ def cmd_create(cfg, dry_run: bool, topic: str | None = None) -> int:
         log.info("Dry run: video at %s", out)
     elif needs_ok:
         if feature_ready("telegram"):
-            approval.send_for_approval(post, out, cfg["post_hour"])
+            approval.send_for_approval(post, out, min(cfg.get("post_hours") or [cfg["post_hour"]]))
         else:
             log.warning("Approval is required but Telegram isn't set up; the reel won't post until you approve it.")
     else:
@@ -110,27 +110,40 @@ def _ensure_video(post: dict) -> Path:
     return path
 
 
+def _slots(cfg) -> list[int]:
+    return sorted(cfg.get("post_hours") or [cfg["post_hour"]])
+
+
 def cmd_post(cfg, now: bool) -> int:
+    """Post the oldest approved, not-yet-posted reel. One per run, so several reels a day go out spaced apart:
+    at each hour in post_hours (or right away with --now)."""
+    import datetime as dt
+
     local = cfg.now()
-    # Post at post_hour, or later the same evening if GitHub ran the timer late.
-    if not now and local.hour < cfg["post_hour"]:
-        log.info("Not post time yet (%s local); skipping.", local.strftime("%H:%M"))
-        return 0
     all_posts = state.posts()
     approval.read_decisions(all_posts)
-    today = local.date().isoformat()
-    post = next((p for p in all_posts if p["date"] == today), None)
+    today = local.date()
+    recent = [p for p in all_posts if p["status"] not in ("dry_run",)
+              and dt.date.fromisoformat(p["date"]) >= today - dt.timedelta(days=3)]
+    # Waiting for approval for more than 2 days: give up on it.
+    for p in all_posts:
+        if p["status"] == "awaiting_approval" and dt.date.fromisoformat(p["date"]) < today - dt.timedelta(days=2):
+            p["status"] = "expired"
+    if not now:
+        slot = max((h for h in _slots(cfg) if h <= local.hour), default=None)
+        if slot is None:
+            log.info("Not post time yet (%s local); skipping.", local.strftime("%H:%M"))
+            state.save_posts(all_posts)
+            return 0
+        slot_start = local.replace(hour=slot, minute=0, second=0, microsecond=0)
+        if any(p.get("posted_at") and dt.datetime.fromisoformat(p["posted_at"]) >= slot_start for p in all_posts):
+            log.info("Already posted in the %s:00 slot.", slot)
+            state.save_posts(all_posts)
+            return 0
+    post = next((p for p in sorted(recent, key=lambda p: p["id"]) if p["status"] == "approved"), None)
     if not post:
-        log.info("No reel for today.")
-        state.save_posts(all_posts)
-        return 0
-    if post["status"] == "awaiting_approval":
-        post["status"] = "expired"
-        state.save_posts(all_posts)
-        approval.notify("Today's reel wasn't approved in time, so it wasn't posted.")
-        return 0
-    if post["status"] != "approved":
-        log.info("Today's reel is %s; nothing to post.", post["status"])
+        waiting = [p["id"] for p in recent if p["status"] == "awaiting_approval"]
+        log.info("Nothing approved to post%s.", f" ({len(waiting)} waiting for approval)" if waiting else "")
         state.save_posts(all_posts)
         return 0
 
@@ -171,7 +184,7 @@ def cmd_post(cfg, now: bool) -> int:
     post["post_errors"] = errors
     state.save_posts(all_posts)
     lines = [f"{k}: {r.get('url') or 'posted'}" for k, r in results.items()] + [f"{k} FAILED: {e[:150]}" for k, e in errors.items()]
-    approval.notify("Posted today's reel.\n" + "\n".join(lines) if results else "Posting failed.\n" + "\n".join(lines))
+    approval.notify(f"Posted: {v.get('youtube_title') or post['id']}\n" + "\n".join(lines) if results else "Posting failed.\n" + "\n".join(lines))
     return 0 if results or not errors else 1
 
 
@@ -190,7 +203,7 @@ def cmd_engage(cfg) -> int:
     changed = approval.read_decisions(all_posts)
     state.save_posts(all_posts)
     for post_id, decision in changed.items():
-        approval.notify(f"✅ Approved. It'll post at {cfg['post_hour']}:00." if decision == "approve" else "⏭ Skipped. Nothing will post today.")
+        approval.notify("✅ Approved. It'll go out in the next post slot." if decision == "approve" else "⏭ Skipped. Nothing will post today.")
     if feature_ready("claude"):
         engage.run_replies(cfg)
         engage.run_analytics(cfg)
@@ -203,6 +216,7 @@ def main(argv=None) -> int:
     p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render", "clip-prep", "clip-render", "clip-auto", "clip-done"])
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--now", action="store_true")
+    p.add_argument("--extra", action="store_true", help="brief: make another real video even if today's exists")
     p.add_argument("--topic", help="make a video about this instead of letting the strategy agent pick")
     p.add_argument("--script", help="render: path to a script JSON file")
     p.add_argument("--out", help="render: output .mp4 path")
@@ -239,7 +253,7 @@ def main(argv=None) -> int:
         return check.run(cfg)
     if args.command in ("brief", "finish"):
         from . import daily
-        return daily.brief(cfg, args.dry_run, args.topic) if args.command == "brief" else daily.finish(cfg)
+        return daily.brief(cfg, args.dry_run, args.topic, args.extra) if args.command == "brief" else daily.finish(cfg)
     if args.command == "create":
         return cmd_create(cfg, args.dry_run, args.topic)
     if args.command == "post":

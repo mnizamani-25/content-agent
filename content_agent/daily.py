@@ -46,14 +46,20 @@ def _env(name: str, value: str) -> None:
                 f.write(f"{name}={value}\n" if var == "GITHUB_ENV" else f"{name.lower()}={value}\n")
 
 
-def post_id_for(cfg: Config, dry_run: bool) -> str | None:
-    """Today's post id, or None if today's real reel already exists."""
+def post_id_for(cfg: Config, dry_run: bool, extra: bool = False) -> str | None:
+    """Today's post id, or None if today's real reel already exists (unless extra: then today-2, today-3...)."""
     today = cfg.now().date().isoformat()
     if dry_run:
         return f"{today}-test-{cfg.now():%H%M}"
-    if any(p["date"] == today and p["status"] not in ("failed", "dry_run") for p in state.posts()):
+    taken = {p["id"] for p in state.posts() if p["date"] == today and p["status"] not in ("failed", "dry_run")}
+    if not taken:
+        return today
+    if not extra:
         return None
-    return today
+    n = 2
+    while f"{today}-{n}" in taken:
+        n += 1
+    return f"{today}-{n}"
 
 
 def _research(cfg: Config) -> list[dict]:
@@ -80,8 +86,8 @@ def _inspiration() -> str:
     return "\n\n".join(out)[:24000] or "(not made yet: run the 'Study popular Shorts' workflow)"
 
 
-def brief(cfg: Config, dry_run: bool, topic: str | None) -> int:
-    post_id = post_id_for(cfg, dry_run)
+def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False) -> int:
+    post_id = post_id_for(cfg, dry_run, extra)
     if not post_id:
         log.info("Today's reel already exists; nothing to do.")
         _env("SKIP", "true")
@@ -221,7 +227,7 @@ def finish(cfg: Config) -> int:
                                      f"Caption:\n{post['video']['caption']}")
     elif needs_ok:
         if feature_ready("telegram"):
-            approval.send_for_approval(post, out, cfg["post_hour"])
+            approval.send_for_approval(post, out, min(cfg.get("post_hours") or [cfg["post_hour"]]))
         else:
             log.warning("Approval is required but Telegram isn't set up; the reel won't post until you approve it.")
     else:

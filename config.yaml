@@ -6,6 +6,8 @@ timezone: America/Chicago
 
 # Local time to post each day (24-hour clock).
 post_hour: 19
+# With several approved reels, one goes out at each of these hours (Central), oldest first.
+post_hours: [12, 16, 19]
 
 # The channel's name and personality. Every video is written in this voice.
 channel:

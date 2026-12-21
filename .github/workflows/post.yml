@@ -1,11 +1,9 @@
-name: Post today's reel
+name: Post approved reels
 
 on:
   schedule:
-    # Runs at both times so 7pm local is covered with and without daylight saving time.
-    # The agent only posts when it's actually post_hour in your time zone.
-    - cron: "0 0 * * *" # 7pm Central during daylight saving time
-    - cron: "0 1 * * *" # 7pm Central in winter
+    # Every hour from noon to 9pm Central; the agent posts one approved reel per slot in post_hours.
+    - cron: "5 17-23,0-3 * * *"
   workflow_dispatch:
     inputs:
       now:
