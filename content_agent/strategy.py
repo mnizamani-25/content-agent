@@ -50,6 +50,10 @@ Rules:
   Once or twice a week: a "How it actually works" CAD cutaway (the cutaway layout) of an everyday machine
   with glowing energy flowing through it: car engine, jet engine, electric car motor, fridge, AC, solar
   panel, phone battery, toilet flush, espresso machine. Never weapons, weapon parts or suppressors.
+- Follow data/playbook.md (in the brief): start mid-action, 15-30 seconds, escalate, end on a twist or a loop.
+  Help Desk skits are role reversals (the robot scams the scammer, support "built different") or the
+  impossible customer. Cutaways show the inside of everyday things, journeys or "spot the mistake".
+  Comedy is one relatable struggle with one physical gag.
 - No medical, legal or investment advice framed as instructions; no claims about real people you can't back up.
 """
 

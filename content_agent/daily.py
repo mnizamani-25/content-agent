@@ -68,11 +68,13 @@ def _research(cfg: Config) -> list[dict]:
 
 
 def _inspiration() -> str:
-    path = Path(__file__).resolve().parent.parent / "data" / "inspiration.md"
-    if not path.exists():
-        return "(not made yet: run the 'Study popular Shorts' workflow)"
-    text = path.read_text()
-    return "\n".join(line for line in text.splitlines() if not line.startswith("| ") and not line.startswith("|---"))[:12000]
+    data = Path(__file__).resolve().parent.parent / "data"
+    out = [(data / "playbook.md").read_text()] if (data / "playbook.md").exists() else []
+    path = data / "inspiration.md"
+    if path.exists():
+        text = path.read_text()
+        out.append("\n".join(line for line in text.splitlines() if not line.startswith("| ") and not line.startswith("|---")))
+    return "\n\n".join(out)[:16000] or "(not made yet: run the 'Study popular Shorts' workflow)"
 
 
 def brief(cfg: Config, dry_run: bool, topic: str | None) -> int:
