@@ -60,3 +60,23 @@ password is "password".
 4. Short titles with one emoji (💀 😭 🤣 🤯).
 5. End a cutaway with a question or a "spot the mistake"; end a skit with "Comment the worst caller you've had".
 6. Never weapons, real brands' logos, real people's voices or kids-targeted content.
+
+# Top 100 Shorts of the last 30 days (Dec 2026): what changes for us
+From data/trending.md (100 most-viewed Shorts in comedy, animation, AI/tech, money, how-it-works; 80 watched by Gemini).
+- 70% of the watched ones are skits (43 live-action, 13 animated). Explainers are only 2. Teach inside a joke, not a lecture.
+- Length: 24 are 15s or less, 27 are 16-30s. Default to 12-25 seconds; one joke, one payoff.
+- 61 of 80 use sound effects and 50 use music or a trending sound. Ours have neither: always add whooshes, pops,
+  record scratches, cash registers and a music bed.
+- Hooks that repeat: a text label naming a type of person ("That one friend who...", "When your dad is..."),
+  "X vs Y" (summer vs winter, pink vs black, live action vs cartoon), "POV:", "Did you know...", "What if...",
+  "Wait for it...", or starting mid-action with something already going wrong.
+- Payoffs: absurd escalation into a transformation (Takis snack, 41M), a reversal (customer service "final boss"),
+  a zoom-out reveal (mom is planet Earth), a physical gag right on the beat.
+- Series with numbers win: "Grim Reaper vs the Angel episode 89", "ChatGPT gone wrong series", "Part 3". Number ours.
+- Our niches are in the top 100: customer service jokes in 8-12 seconds (17.6M, 9.3M); ChatGPT chat-screen comedy
+  ("Proving ChatGPT wrong" 11.8M, "bro said theoretically" 8.6M, "ChatGPT gone wrong" 22.5M); 3D satisfying loops
+  (star becomes a saw 71.5M, Lego vortex 41M, notification bells 20M, cute 3D traffic light 13M).
+- GTA 6 shows up 3 times, and none are raw clips: a family skit about GTA 6 gameplay (22.1M), a dad/mom skit about the
+  PS5 and GTA 6 (16.7M), a "ranking funniest GTA 6 moments" list (14.2M). Family series idea: "Mom vs GTA 6" with our
+  own characters (never Rockstar's characters, logos or footage).
+- Only ~10 loop and ~11 end with a call to action: end on the punchline; a comment prompt can go in the caption.
