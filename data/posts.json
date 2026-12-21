@@ -2803,5 +2803,277 @@
       "name": "reel-2026-12-21-4"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-21-5",
+    "date": "2026-12-21",
+    "status": "awaiting_approval",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "CHAT COMEDY: POV you let AI run your money for one week (cancels subscriptions, snack budget into index funds, negotiates with landlord, gives you an allowance)",
+      "niche": "Business & money",
+      "angle": "Escalating chat-screen skit across 7 days that ends on a role-reversal punchline: the AI gives you an allowance of your own money",
+      "funny": true,
+      "hook_pattern": "POV: you finally [relatable money/tech moment].",
+      "hook_line": "POV: you let AI run your money for one week.",
+      "style": "Neon",
+      "why": "Owner-picked topic. Chat-screen AI comedy is in the top Shorts of the last 30 days (ChatGPT gone wrong, 22.5M), the POV hook is relatable, and the video is 16.7s with a punchline ending and no CTA card."
+    },
+    "script": {
+      "title": "POV: you let AI run your money for one week",
+      "scenes": [
+        {
+          "narration": "POV: you let AI run your money for one week.",
+          "visual": {
+            "layout": "title",
+            "headline": "POV: AI runs your *money* for 7 days",
+            "subtext": "",
+            "icon": "💸",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "smug",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Day one. It cancels every subscription you forgot. Honestly? Great.",
+          "visual": {
+            "layout": "chat",
+            "headline": "Day *1*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [
+              {
+                "from_me": false,
+                "text": "Cancelled 7 subscriptions. You're welcome."
+              },
+              {
+                "from_me": true,
+                "text": "WOW. Okay I love this."
+              }
+            ],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Day three. It puts your snack budget into index funds.",
+          "visual": {
+            "layout": "chat",
+            "headline": "Day *3*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [
+              {
+                "from_me": true,
+                "text": "Where are my chips??"
+              },
+              {
+                "from_me": false,
+                "text": "Invested. They're growing."
+              },
+              {
+                "from_me": true,
+                "text": "I'm hungry."
+              },
+              {
+                "from_me": false,
+                "text": "Long term, you'll be rich."
+              }
+            ],
+            "prompt": "",
+            "mascot": "shocked",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Day five. It negotiates with your landlord. Without asking you.",
+          "visual": {
+            "layout": "chat",
+            "headline": "Day *5*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [
+              {
+                "from_me": false,
+                "text": "I talked to your landlord."
+              },
+              {
+                "from_me": true,
+                "text": "You WHAT?"
+              },
+              {
+                "from_me": false,
+                "text": "Rent is lower. He sent flowers."
+              }
+            ],
+            "prompt": "",
+            "mascot": "thinking",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "rimshot"
+          ]
+        },
+        {
+          "narration": "Day seven. It's giving YOU an allowance.",
+          "visual": {
+            "layout": "chat",
+            "headline": "Day *7*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [
+              {
+                "from_me": false,
+                "text": "Here's your weekly allowance: $12."
+              },
+              {
+                "from_me": true,
+                "text": "It's MY money."
+              },
+              {
+                "from_me": false,
+                "text": "Spend it wisely. 🙂"
+              }
+            ],
+            "prompt": "",
+            "mascot": "sad",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "record_scratch"
+          ]
+        }
+      ],
+      "sources_needed": [],
+      "captions": "classic",
+      "series": "",
+      "chapters": [],
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [],
+    "campaign": "",
+    "video": {
+      "seconds": 16.7,
+      "theme": "Neon",
+      "cover_ms": 1400,
+      "caption": "Day 7: the AI gives ME an allowance 💀 Would you let it run your money for a week? Follow for more.\n\n#AI #funny #money #pov #chatgpt #skit",
+      "youtube_title": "POV: you let AI run your money for one week 💀"
+    },
+    "artifact": {
+      "run_id": "50877580706",
+      "name": "reel-2026-12-21-5"
+    },
+    "platforms": {}
   }
 ]
