@@ -11,6 +11,12 @@ on:
       top:
         description: "How many top Shorts to study"
         default: "15"
+      queries:
+        description: "Optional: your own comma-separated searches (e.g. GTA 6 funny, GTA 6 clips)"
+        default: ""
+      name:
+        description: "Optional: name for the results file (data/<name>.md)"
+        default: "trending"
 
 permissions:
   contents: write
@@ -37,8 +43,9 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python scripts/trending.py --days "${{ inputs.days }}" --top "${{ inputs.top }}" --ours $(cat ours.txt)
-          cat data/trending.md >> "$GITHUB_STEP_SUMMARY" || true
+          python scripts/trending.py --days "${{ inputs.days }}" --top "${{ inputs.top }}" \
+            --queries "${{ inputs.queries }}" --name "${{ inputs.name }}" --ours $(cat ours.txt)
+          cat "data/${{ inputs.name }}.md" >> "$GITHUB_STEP_SUMMARY" || true
       - name: Save to memory
         if: always()
         run: bash scripts/commit_state.sh "What's popular now"

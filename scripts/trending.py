@@ -128,16 +128,17 @@ def english(sn: dict) -> bool:
     return not re.search(r"\b(ka|ki|ke|hai|nahi|mein|bhai|ji|wala|yang|dan|ini|punya|kya|aur)\b", sn.get("title", "").lower())
 
 
-def find(days: int) -> list[dict]:
+def find(days: int, queries: list[str] = QUERIES, chart: bool = True) -> list[dict]:
     yt = youtube._service()
     after = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     ids: list[str] = []
-    for q in QUERIES:
+    for q in queries:
         res = yt.search().list(part="id", q=q, type="video", videoDuration="short", order="viewCount",
                                publishedAfter=after, maxResults=50, relevanceLanguage="en", regionCode="US").execute()
         ids += [i["id"]["videoId"] for i in res.get("items", [])]
-    chart = yt.videos().list(part="id", chart="mostPopular", regionCode="US", maxResults=50).execute()
-    ids += [v["id"] for v in chart.get("items", [])]
+    if chart:
+        res = yt.videos().list(part="id", chart="mostPopular", regionCode="US", maxResults=50).execute()
+        ids += [v["id"] for v in res.get("items", [])]
     ids = list(dict.fromkeys(ids))
     vids = []
     for k in range(0, len(ids), 50):
@@ -145,7 +146,7 @@ def find(days: int) -> list[dict]:
         for v in res.get("items", []):
             sn, st = v["snippet"], v["statistics"]
             text = (sn.get("title", "") + " " + sn.get("description", "")[:300]).lower()
-            if seconds(v["contentDetails"].get("duration")) > 180 or any(b in text for b in BLOCK):
+            if seconds(v["contentDetails"].get("duration")) > 180 or (chart and any(b in text for b in BLOCK)):
                 continue
             if sn.get("publishedAt", "") < after or v.get("status", {}).get("madeForKids") or not english(sn):
                 continue
@@ -172,17 +173,20 @@ def main() -> int:
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--top", type=int, default=15)
     ap.add_argument("--ours", nargs="*", default=[])
+    ap.add_argument("--queries", default="", help="comma-separated searches instead of the default ones")
+    ap.add_argument("--name", default="trending", help="output name: data/<name>.md and .json")
     args = ap.parse_args()
     load_config()
     if not feature_ready("youtube"):
         log.error("YouTube secrets are missing")
         return 1
-    top = find(args.days)[: args.top]
+    qs = [q.strip() for q in args.queries.split(",") if q.strip()]
+    top = find(args.days, qs or QUERIES, chart=not qs)[: args.top]
     log.info("Found %d top Shorts (top: %s views)", len(top), f"{top[0]['views']:,}" if top else 0)
     out = {"made": datetime.now(timezone.utc).isoformat(timespec="minutes"), "days": args.days, "top": top, "critiques": {}}
-    save = lambda: (ROOT / "data" / "trending.json").write_text(json.dumps(out, indent=1))  # noqa: E731
+    save = lambda: (ROOT / "data" / f"{args.name}.json").write_text(json.dumps(out, indent=1))  # noqa: E731
     old = {}
-    prev = ROOT / "data" / "trending.json"
+    prev = ROOT / "data" / f"{args.name}.json"
     if prev.exists():  # reuse notes from earlier runs, so a big run can finish over several days
         for r in json.loads(prev.read_text()).get("top", []):
             if r.get("notes"):
@@ -243,8 +247,8 @@ def main() -> int:
                       f"lesson: {n.get('lesson', '')}\n\n")
     for name, text in out["critiques"].items():
         md.append(f"\n## Our video vs the top Shorts: {name}\n\n{text.strip()}\n")
-    (ROOT / "data" / "trending.md").write_text("".join(md))
-    log.info("Wrote data/trending.md")
+    (ROOT / "data" / f"{args.name}.md").write_text("".join(md))
+    log.info("Wrote data/%s.md", args.name)
     return 0
 
 
