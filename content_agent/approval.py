@@ -52,6 +52,13 @@ def send_for_approval(post: dict, video: Path, post_hour: int) -> None:
         }, files={"video": f})
 
 
+def send_video(video: Path, caption: str) -> None:
+    """Send a video with no buttons (used for test runs)."""
+    with open(video, "rb") as f:
+        _api("sendVideo", data={"chat_id": secret("TELEGRAM_CHAT_ID"), "caption": caption[:1024],
+                                "supports_streaming": "true"}, files={"video": f})
+
+
 def parse_updates(updates: list[dict], chat_id: str, latest_pending: str | None) -> dict[str, str]:
     """Map post_id -> "approve" | "skip" from button taps or typed replies in your chat."""
     decisions: dict[str, str] = {}

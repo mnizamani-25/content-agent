@@ -1,6 +1,8 @@
 """Command line entry point.
 
-    python -m content_agent create    # research -> strategy -> script -> fact check -> video -> approval
+    python -m content_agent brief     # daily run on your Claude subscription: write today's brief
+    python -m content_agent finish    #   ...then, after Claude Code made the video: save it, send for approval
+    python -m content_agent create    # same daily run on the API key instead: research -> strategy -> script -> fact check -> video -> approval
     python -m content_agent post      # at post time: publish today's approved reel
     python -m content_agent engage    # read approvals, reply to comments, run analytics
     python -m content_agent status    # show which features are set up
@@ -8,8 +10,8 @@
     python -m content_agent render --script reel.json --out reel.mp4 [--theme Paper]
                                       # build a video from a script file, no AI calls (free)
 
-Add --dry-run to create to skip Telegram and keep the video local.
-Add --topic "..." to create to pick the topic yourself.
+Add --dry-run to create or brief for a test video that is never posted.
+Add --topic "..." to create or brief to pick the topic yourself.
 Add --now to post to skip the post-time check.
 """
 from __future__ import annotations
@@ -30,7 +32,7 @@ log = logging.getLogger("content_agent")
 def cmd_status(cfg) -> None:
     for feature in REQUIRED:
         ok = feature_ready(feature)
-        print(f"{'✅' if ok else '❌'} {feature:10s}" + ("" if ok else f"  missing: {', '.join(missing(feature))}"))
+        print(f"{'✅' if ok else '❌'} {feature:12s}" + ("" if ok else f"  missing: {', '.join(missing(feature))}"))
     print(f"\nApproval required for next post: {approval.approval_required(state.posts(), cfg)}")
 
 
@@ -195,7 +197,7 @@ def cmd_engage(cfg) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="content_agent")
-    p.add_argument("command", choices=["create", "post", "engage", "status", "check", "render"])
+    p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render"])
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--now", action="store_true")
     p.add_argument("--topic", help="make a video about this instead of letting the strategy agent pick")
@@ -212,6 +214,9 @@ def main(argv=None) -> int:
     if args.command == "check":
         from . import check
         return check.run(cfg)
+    if args.command in ("brief", "finish"):
+        from . import daily
+        return daily.brief(cfg, args.dry_run, args.topic) if args.command == "brief" else daily.finish(cfg)
     if args.command == "create":
         return cmd_create(cfg, args.dry_run, args.topic)
     if args.command == "post":

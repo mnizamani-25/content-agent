@@ -1,0 +1,201 @@
+"""The daily run on your Claude subscription (Claude Code in GitHub Actions).
+
+    python -m content_agent brief  [--dry-run] [--topic "..."]
+        Writes media/brief.md: everything Claude Code needs to plan and write today's video.
+    (Claude Code then writes media/<id>.json and media/<id>.post.json, renders and checks the video.)
+    python -m content_agent finish [--dry-run]
+        Checks Claude's files, saves today's post and sends it to Telegram for approval.
+
+Neither command calls the Claude API, so the daily video uses no API credits.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+from pathlib import Path
+
+from pydantic import BaseModel, ValidationError
+
+from . import approval, research, state, video
+from .config import MEDIA_DIR, Config, feature_ready
+from .scenes import LAYOUT_GUIDE
+from .script import SCRIPT_SYSTEM, Script
+from .strategy import SYSTEM as STRATEGY_RULES
+from .strategy import Plan
+
+log = logging.getLogger(__name__)
+
+BRIEF = MEDIA_DIR / "brief.md"
+TODAY = MEDIA_DIR / "today.json"  # {"post_id", "dry_run", "topic"}, shared by brief and finish
+
+
+class PostDetails(Plan):
+    """What Claude Code writes to media/<id>.post.json: the plan, the packaging and the sources."""
+
+    caption: str  # 1-3 short lines, ends with the call to action
+    hashtags: list[str]  # 3-6, without '#'
+    youtube_title: str  # under 90 characters
+    sources: list[str]  # a URL for every factual claim
+
+
+def _env(name: str, value: str) -> None:
+    for var in ("GITHUB_ENV", "GITHUB_OUTPUT"):
+        if os.environ.get(var):
+            with open(os.environ[var], "a") as f:
+                f.write(f"{name}={value}\n" if var == "GITHUB_ENV" else f"{name.lower()}={value}\n")
+
+
+def post_id_for(cfg: Config, dry_run: bool) -> str | None:
+    """Today's post id, or None if today's real reel already exists."""
+    today = cfg.now().date().isoformat()
+    if dry_run:
+        return f"{today}-test-{cfg.now():%H%M}"
+    if any(p["date"] == today and p["status"] not in ("failed", "dry_run") for p in state.posts()):
+        return None
+    return today
+
+
+def _research(cfg: Config) -> list[dict]:
+    if not feature_ready("youtube"):
+        return []
+    try:
+        return [{k: r[k] for k in ("account", "url", "views", "account_median", "ratio", "caption")}
+                for r in research.youtube_outliers(cfg)]
+    except Exception as e:  # research failing shouldn't stop today's video
+        log.warning("YouTube research failed: %s", e)
+        return []
+
+
+def brief(cfg: Config, dry_run: bool, topic: str | None) -> int:
+    post_id = post_id_for(cfg, dry_run)
+    if not post_id:
+        log.info("Today's reel already exists; nothing to do.")
+        _env("SKIP", "true")
+        return 0
+    MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+    TODAY.write_text(json.dumps({"post_id": post_id, "dry_run": dry_run, "topic": topic or ""}))
+    _env("POST_ID", post_id)
+
+    now = cfg.now()
+    funny = now.strftime("%a").lower() in [d.lower()[:3] for d in cfg.get("funny_days", [])]
+    seconds = cfg.get("target_seconds", 35)
+    keyword, guide = cfg["replies"]["keyword"], bool(cfg["replies"].get("guide_url"))
+    recent = [
+        {"date": p.get("date"), "topic": p.get("plan", {}).get("topic"), "niche": p.get("plan", {}).get("niche"),
+         "style": p.get("plan", {}).get("style"), "hook": p.get("plan", {}).get("hook_pattern"), "result": p.get("result")}
+        for p in state.posts()[-14:] if p.get("status") != "dry_run"
+    ]
+    outliers = _research(cfg)
+    rules = SCRIPT_SYSTEM.format(n_scenes=max(5, round(seconds / 5)), seconds=seconds, keyword=keyword, layouts=LAYOUT_GUIDE)
+    cta = (f'End the caption with: Comment "{keyword}" and I\'ll DM you the guide.' if guide
+           else "End the caption with a short call to follow.")
+    j = lambda x: json.dumps(x, indent=1, ensure_ascii=False)  # noqa: E731
+
+    BRIEF.write_text(f"""# Today's video brief
+
+Post id: **{post_id}**{"  (test run)" if dry_run else ""}
+Today: {now:%A %B %d, %Y}. Funny day: {"YES: make it a comedic skit" if funny else "no"}.
+{f"The owner picked today's topic: **{topic}**. Plan the video around it." if topic else "Pick today's topic yourself."}
+
+## 1. Plan (strategy)
+{STRATEGY_RULES}
+Niches (name, weight, description):
+{j(cfg["niches"])}
+
+Themes to choose from (the `style` field): {", ".join(t["name"] for t in cfg["themes"])}
+
+Our last 14 videos (don't repeat a topic; balance niches; rotate themes):
+{j(recent) if recent else "(none yet)"}
+
+Content map (topics that won elsewhere, and ours):
+{j(state.content_map()["topics"][-60:])}
+
+Hook bank (prefer "proven"; sometimes try a "testing" one):
+{j(state.hook_bank()[-60:])}
+
+Lessons from our flops (follow all of them):
+{state.lessons() or "(none yet)"}
+
+Today's research, YouTube Shorts beating their channel's average (ratio = views / channel average):
+{j(outliers) if outliers else "(YouTube isn't connected yet: search the web for what's trending in these niches this week)"}
+
+## 2. Script
+{rules}
+## 3. Packaging
+Caption: 1-3 short lines, at most 2 emojis, no hashtag spam. {cta}
+Hashtags: 3-6, without '#'. YouTube title: under 90 characters.
+""")
+    log.info("Brief written to %s for post %s", BRIEF, post_id)
+    return 0
+
+
+def _read(path: Path, model: type[BaseModel]):
+    if not path.exists():
+        raise SystemExit(f"Claude didn't write {path}")
+    try:
+        return model.model_validate_json(path.read_text())
+    except ValidationError as e:
+        raise SystemExit(f"{path} isn't valid: {e}")
+
+
+def finish(cfg: Config) -> int:
+    if not TODAY.exists():
+        log.info("No brief for today; nothing to finish.")
+        return 0
+    today = json.loads(TODAY.read_text())
+    post_id, dry_run = today["post_id"], today["dry_run"]
+    script: Script = _read(MEDIA_DIR / f"{post_id}.json", Script)
+    details: PostDetails = _read(MEDIA_DIR / f"{post_id}.post.json", PostDetails)
+
+    out = MEDIA_DIR / f"{post_id}.mp4"
+    work = MEDIA_DIR / f"work-{post_id}"
+    timeline_file = work / "timeline.json"
+    script_file = MEDIA_DIR / f"{post_id}.json"
+    fresh = out.exists() and timeline_file.exists() and out.stat().st_mtime >= script_file.stat().st_mtime
+    if fresh:
+        timeline = json.loads(timeline_file.read_text())
+    else:  # Claude didn't render the final script, so render it now
+        log.info("Rendering %s", out)
+        timeline = video.build(script, video.theme_for(cfg, details.style), cfg, work, out)
+
+    all_posts = state.posts()
+    needs_ok = approval.approval_required(all_posts, cfg)
+    tags = " ".join("#" + h.lstrip("#") for h in details.hashtags)
+    plan = Plan(**{k: getattr(details, k) for k in Plan.model_fields})
+    post = {
+        "id": post_id,
+        "date": cfg.now().date().isoformat(),
+        "status": "dry_run" if dry_run else ("awaiting_approval" if needs_ok else "approved"),
+        "approval": None if needs_ok else "auto",
+        "made_with": "claude-subscription",
+        "plan": plan.model_dump(),
+        "script": script.model_dump(),
+        "sources": details.sources,
+        "video": {
+            "seconds": round(video.duration_of(out), 1),
+            "theme": video.theme_for(cfg, details.style)["name"],
+            "cover_ms": video.cover_ms(timeline),
+            "caption": f"{details.caption}\n\n{tags}",
+            "youtube_title": details.youtube_title[:100],
+        },
+        "artifact": {"run_id": os.environ.get("GITHUB_RUN_ID"), "name": f"reel-{post_id}"},
+        "platforms": {},
+    }
+    all_posts.append(post)
+    state.save_posts(all_posts)
+
+    if dry_run:
+        log.info("Test run: video at %s", out)
+        if feature_ready("telegram"):
+            approval.send_video(out, f"🧪 Test video (made on your Claude subscription, won't be posted)\n\n"
+                                     f"{plan.topic} · {details.style} · {post['video']['seconds']}s\n\n"
+                                     f"Caption:\n{post['video']['caption']}")
+    elif needs_ok:
+        if feature_ready("telegram"):
+            approval.send_for_approval(post, out, cfg["post_hour"])
+        else:
+            log.warning("Approval is required but Telegram isn't set up; the reel won't post until you approve it.")
+    else:
+        approval.notify(f"Today's reel is ready and will post automatically at {cfg['post_hour']}:00: {plan.topic}")
+    return 0

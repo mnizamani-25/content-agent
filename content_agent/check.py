@@ -69,7 +69,11 @@ def _tiktok(cfg: Config) -> str:
     return f"@{info.get('creator_username')} (allowed privacy: {', '.join(info.get('privacy_level_options', []))})"
 
 
-CHECKS = {"claude": _claude, "video": _video, "research": _research, "telegram": _telegram,
+def _subscription(cfg: Config) -> str:
+    return "token saved; the daily video run uses your Claude plan (no API credits)"
+
+
+CHECKS = {"subscription": _subscription, "claude": _claude, "video": _video, "research": _research, "telegram": _telegram,
           "instagram": _instagram, "youtube": _youtube, "tiktok": _tiktok}
 
 
@@ -77,15 +81,16 @@ def run(cfg: Config) -> int:
     failures = 0
     for feature in REQUIRED:
         if not feature_ready(feature):
-            note = "  (optional, paid; YouTube research is free)" if feature == "research" else ""
-            print(f"⬜ {feature:10s} not set up yet (needs {', '.join(missing(feature))}){note}")
+            note = {"research": "  (optional, paid; YouTube research is free)",
+                    "claude": "  (only for comment replies and analytics)"}.get(feature, "")
+            print(f"⬜ {feature:12s} not set up yet (needs {', '.join(missing(feature))}){note}")
             continue
         try:
-            print(f"✅ {feature:10s} {CHECKS[feature](cfg)}")
+            print(f"✅ {feature:12s} {CHECKS[feature](cfg)}")
         except Exception as e:
             failures += 1
             msg = str(e).replace("\n", " ")[:300]
-            print(f"❌ {feature:10s} secret is set but the check failed: {type(e).__name__}: {msg}")
+            print(f"❌ {feature:12s} secret is set but the check failed: {type(e).__name__}: {msg}")
     accounts = [a for a in cfg["research_accounts"] if not a.startswith("replace_me")]
     print(f"\nYouTube research queries: {len(cfg.get('research_queries', []))}, Instagram research accounts: {len(accounts)}")
     print(f"Time zone: {cfg['timezone']}, posting at {cfg['post_hour']}:00")

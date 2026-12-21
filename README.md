@@ -44,7 +44,8 @@ Add secrets in GitHub: **Settings → Secrets and variables → Actions → New 
 
 | # | What | Secrets | Unlocks |
 |---|---|---|---|
-| 1 | Claude API key ([console.anthropic.com](https://console.anthropic.com)) | `ANTHROPIC_API_KEY` | every agent |
+| 1 | Claude subscription token: on your computer run `claude setup-token` (Claude Code, signed in with your Pro/Max plan) | `CLAUDE_CODE_OAUTH_TOKEN` | the daily video (research, plan, script, fact check, frame check) on your plan |
+| 1b | Claude API key ([console.anthropic.com](https://console.anthropic.com)), uses credits | `ANTHROPIC_API_KEY` | comment replies and analytics only |
 | 2 | Telegram bot (see below) | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | approval on your phone |
 | 3 | Google Cloud project with YouTube Data API (free) | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | free research, plus posting, replies, analytics on YouTube |
 | 4 | Instagram Business/Creator account + Meta app | `IG_USER_ID`, `IG_ACCESS_TOKEN` | posting, replies, DMs, analytics on Instagram |
@@ -83,5 +84,7 @@ Preview every layout: `python scripts/preview.py`.
 
 - Video: free (open-source voice and animation on GitHub's machines).
 - Research: free through YouTube's API quota; Apify (optional) charges per reel scraped.
-- Claude: the daily run uses your API key, typically a few Claude calls per video plus web searches for fact checking.
+- Claude: the daily video runs on your Claude subscription (counts toward your plan's usage limits, no API credits).
+  Only comment replies and analytics use the API key. `python -m content_agent create` is the older
+  all-API version of the daily run, if you ever want it.
 - GitHub Actions: free on a public repo, and within the free allowance on a private one.

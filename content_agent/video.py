@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import json
 import logging
 import random
 import subprocess
@@ -71,6 +72,7 @@ def build(script: Script, theme: dict, cfg: Config, work: Path, out: Path) -> li
         pages.append((scenes.scene_html(scene.visual, theme, words, seconds, i, n), seconds))
         timeline.append({"index": i, "start": t, "end": t + seconds, "words": words})
         t += seconds
+    (work / "timeline.json").write_text(json.dumps(timeline))
     voice_wav = work / "voice.wav"
     sf.write(voice_wav, np.concatenate(audio_parts), tts.SAMPLE_RATE)
 
@@ -110,9 +112,13 @@ def package(script: Script, cfg: Config) -> dict:
     return {"caption": f"{p.caption}\n\n{tags}", "youtube_title": p.youtube_title}
 
 
+def cover_ms(timeline: list[dict]) -> int:
+    """The cover frame: the hook scene, once its words are in."""
+    first = timeline[0]
+    return int(min(first["end"] - 0.1, first["start"] + 1.4) * 1000)
+
+
 def make_video(plan: Plan, script: Script, cfg: Config, work: Path, out: Path) -> dict:
     theme = theme_for(cfg, plan.style)
     timeline = build(script, theme, cfg, work, out)
-    first = timeline[0]
-    cover_ms = int(min(first["end"] - 0.1, first["start"] + 1.4) * 1000)  # hook scene, once its words are in
-    return {"seconds": round(duration_of(out), 1), "theme": theme["name"], "cover_ms": cover_ms, **package(script, cfg)}
+    return {"seconds": round(duration_of(out), 1), "theme": theme["name"], "cover_ms": cover_ms(timeline), **package(script, cfg)}

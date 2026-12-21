@@ -1,0 +1,70 @@
+"""The subscription daily run: brief -> (Claude Code writes files) -> finish, with no API calls."""
+import json
+import shutil
+import subprocess
+
+import pytest
+
+from content_agent import daily, llm, state
+from content_agent.config import load_config
+
+
+@pytest.fixture
+def sandbox(tmp_path, monkeypatch):
+    media, data = tmp_path / "media", tmp_path / "data"
+    data.mkdir()
+    for name, value in {"posts.json": [], "hook_bank.json": [], "content_map.json": {"topics": []}}.items():
+        (data / name).write_text(json.dumps(value))
+    (data / "lessons.md").write_text("")
+    monkeypatch.setattr(daily, "MEDIA_DIR", media)
+    monkeypatch.setattr(daily, "BRIEF", media / "brief.md")
+    monkeypatch.setattr(daily, "TODAY", media / "today.json")
+    monkeypatch.setattr(state, "DATA_DIR", data)
+    for k in ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "YT_CLIENT_ID", "GITHUB_ENV", "GITHUB_OUTPUT"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(llm, "ask", lambda *a, **k: pytest.fail("the subscription run must not call the API"))
+    return media
+
+
+def test_brief_skips_when_todays_reel_exists(sandbox, tmp_path, monkeypatch):
+    cfg = load_config()
+    out = tmp_path / "out.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    state.save_posts([{"id": "x", "date": cfg.now().date().isoformat(), "status": "approved"}])
+    assert daily.brief(cfg, False, None) == 0
+    assert "skip=true" in out.read_text() and not (sandbox / "brief.md").exists()
+    assert daily.post_id_for(cfg, True).startswith(cfg.now().date().isoformat() + "-test-")  # test runs still go
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_brief_then_finish(sandbox):
+    cfg = load_config()
+    daily.brief(cfg, True, "AI tools that save an hour a day")
+    text = (sandbox / "brief.md").read_text()
+    assert "AI tools that save an hour a day" in text and "layout" in text
+    post_id = json.loads((sandbox / "today.json").read_text())["post_id"]
+
+    # What Claude Code leaves behind: script, post details, a rendered video and its timeline.
+    (sandbox / f"{post_id}.json").write_text(open("examples/script.json").read())
+    (sandbox / f"{post_id}.post.json").write_text(json.dumps({
+        "topic": "AI tools", "niche": "AI & tech", "angle": "a", "funny": False, "hook_pattern": "h",
+        "hook_line": "l", "style": "Paper", "why": "w", "caption": "Try these.", "hashtags": ["#ai", "tools"],
+        "youtube_title": "3 AI tools", "sources": ["https://example.com"],
+    }))
+    work = sandbox / f"work-{post_id}"
+    work.mkdir()
+    (work / "timeline.json").write_text(json.dumps([{"index": 0, "start": 0, "end": 3.0, "words": []}]))
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=108x192:d=2", str(sandbox / f"{post_id}.mp4")], check=True)
+
+    assert daily.finish(cfg) == 0
+    post = state.posts()[-1]
+    assert post["id"] == post_id and post["status"] == "dry_run" and post["made_with"] == "claude-subscription"
+    assert post["video"]["caption"].endswith("#ai #tools") and post["video"]["cover_ms"] == 1400
+    assert post["plan"]["style"] == "Paper" and post["sources"] == ["https://example.com"]
+
+
+def test_finish_explains_missing_files(sandbox):
+    cfg = load_config()
+    daily.brief(cfg, True, None)
+    with pytest.raises(SystemExit, match="didn't write"):
+        daily.finish(cfg)

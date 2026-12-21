@@ -1,12 +1,15 @@
 name: Make today's reel
 
+# Runs on your Claude subscription (Pro/Max) through Claude Code, not on API credits.
+# Needs the CLAUDE_CODE_OAUTH_TOKEN secret (make it with `claude setup-token` on your computer).
+
 on:
   schedule:
     - cron: "0 11 * * *" # 11:00 UTC = 5am Central (6am during daylight saving time)
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Make the video but don't send it to Telegram"
+        description: "Test video: send it to Telegram as a test, never post it"
         type: boolean
         default: false
       topic:
@@ -16,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # lets the Claude Code action sign in to GitHub as the Claude app
 
 concurrency:
   group: content-agent-state
@@ -26,39 +30,92 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - name: Is the subscription token saved?
+        id: token
+        env:
+          TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::Add the CLAUDE_CODE_OAUTH_TOKEN secret (Settings -> Secrets and variables -> Actions) to make videos."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.token.outputs.ready == 'true'
       - uses: actions/setup-python@v5
+        if: steps.token.outputs.ready == 'true'
         with:
           python-version: "3.12"
           cache: pip
       - name: Install video tools (ffmpeg, fonts, headless browser)
+        if: steps.token.outputs.ready == 'true'
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg fonts-inter fonts-noto-color-emoji fonts-dejavu-core
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
       - name: Cache the free voice model
+        if: steps.token.outputs.ready == 'true'
         uses: actions/cache@v4
         with:
           path: models
           key: kokoro-v1.0
-      - name: Make the reel
+      - name: Write today's brief (no AI)
+        id: brief
+        if: steps.token.outputs.ready == 'true'
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TOPIC: ${{ inputs.topic }}
-        run: python -m content_agent create ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.topic != '' && '--topic "$TOPIC"' || '' }}
+        run: python -m content_agent brief ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.topic != '' && '--topic "$TOPIC"' || '' }}
+
+      # Claude Code on your subscription does the research, plan, script, fact check and frame check.
+      # It only gets the files and tools below: no other secrets are in this step.
+      - name: Claude makes the video (your subscription)
+        if: steps.token.outputs.ready == 'true' && steps.brief.outputs.skip != 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: >-
+            --permission-mode default
+            --max-turns 80
+            --allowedTools "Read,Glob,Grep,WebSearch,WebFetch,Write(media/**),Edit(media/**),Bash(python -m content_agent render:*),Bash(ffmpeg:*),Bash(ffprobe:*)"
+          prompt: |
+            You are the content agent for a faceless short-video channel. Make today's video.
+            Post id: ${{ env.POST_ID }}
+
+            1. Read media/brief.md (today's rules, niches, hook bank, lessons, past videos and research)
+               and .claude/skills/make-reel/SKILL.md (how scripts and rendering work). Look at examples/script.json.
+            2. Research: search the web for what's working this week in these niches, then plan ONE video
+               following the brief's strategy rules.
+            3. Write the script to media/${{ env.POST_ID }}.json (same format as examples/script.json).
+            4. Fact check: search the web for every item in sources_needed. Rewrite or cut anything you can't source.
+            5. Render: python -m content_agent render --script media/${{ env.POST_ID }}.json --theme <the theme you picked>
+            6. Frame check: grab stills from the middle of each scene with ffmpeg into media/ and look at them.
+               Fix text that overflows, overlaps or is hard to read, then render again (at most 3 renders in total).
+            7. Write media/${{ env.POST_ID }}.post.json with exactly these fields:
+               topic, niche, angle, funny (true/false), hook_pattern, hook_line, style (the theme name), why,
+               caption, hashtags (list, no '#'), youtube_title, sources (list of URLs you used for the facts).
+            Only write files inside media/. Don't change anything else in the repo.
+
+      - name: Save the video and send it for approval (no AI)
+        id: finish
+        if: steps.token.outputs.ready == 'true' && steps.brief.outputs.skip != 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m content_agent finish
       - name: Keep the video for the posting run
-        if: env.POST_ID != ''
+        if: steps.finish.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: reel-${{ env.POST_ID }}
-          path: media/${{ env.POST_ID }}.mp4
+          path: |
+            media/${{ env.POST_ID }}.mp4
+            media/${{ env.POST_ID }}.json
+            media/${{ env.POST_ID }}.post.json
           retention-days: 30
       - name: Save the agent's memory
-        if: always()
+        if: always() && steps.token.outputs.ready == 'true'
         run: scripts/commit_state.sh "Daily reel ${{ env.POST_ID }}"

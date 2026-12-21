@@ -32,5 +32,7 @@ Rendering makes no AI or paid calls, so you (Claude) can write and fix scripts d
   `python scripts/preview.py` (writes `previews/*.jpg`).
 
 ## Posting
-The daily GitHub Actions pipeline does research, writing, approval on Telegram and posting.
-To post a video made here instead, the user can run the **Make today's reel** workflow with a topic.
+The **Make today's reel** workflow runs Claude Code on the owner's Claude subscription: it writes
+`media/brief.md`, Claude follows this skill to make `media/<id>.json`, renders it, and writes
+`media/<id>.post.json` (plan, caption, hashtags, youtube_title, sources). `python -m content_agent finish`
+then saves the post and sends it to Telegram. To post a video made here, run that workflow with a topic.
