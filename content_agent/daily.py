@@ -150,6 +150,12 @@ What the top Shorts actually do (an AI watched them; copy the FORMAT, never thei
 Playbook from studying the most popular Shorts in our styles (data/inspiration.md; ideas there are ours to use):
 {_inspiration()}
 
+## 1b. Paid campaigns we've joined
+When today's topic is for a campaign (the owner's topic says so, or you pick one: at most every other day),
+follow its format and rules exactly, put its caption_must_include text in the caption, and set the script's
+`soundtrack` to its sound_url.
+{j(cfg.get("campaigns") or []) if cfg.get("campaigns") else "(none)"}
+
 ## 2. Script
 {rules}
 ## 2b. Voice

@@ -48,6 +48,10 @@ class SceneVisual(BaseModel):
     camera: Camera = "push_in"
     parts: list[Part] = Field(default_factory=list)
     flows: list[Flow] = Field(default_factory=list)
+    # game-screen overlay (when the script's `hud` is on)
+    wanted: int = 0  # 0-5 wanted stars lit in this scene
+    objective: str = ""  # mission text at the bottom, e.g. "Get the *milk* before mom gets home"
+    banner: Literal["", "passed", "wasted", "busted"] = ""  # big end banner in this scene (usually the last)
 
 
 LAYOUT_GUIDE = """Each scene's `visual` picks ONE layout:
@@ -71,6 +75,9 @@ LAYOUT_GUIDE = """Each scene's `visual` picks ONE layout:
 Headline max ~8 words. Mark 1-2 key words with *asterisks* to highlight them.
 `mascot` is the channel's little robot's reaction: happy, shocked, thinking, smug, sad, or none.
 Use a different layout from the previous scene when you can; variety keeps people watching.
+Game-screen videos (script `hud: true`): every scene gets a mini-map, health bar and wanted stars, like an
+open-world game. Per scene set `wanted` (0-5 stars, raise it as things escalate), `objective` (the mission line,
+one *highlighted* word) and on the last scene `banner`: passed (MISSION PASSED), wasted, or busted.
 
 """ + GUIDE
 
@@ -191,7 +198,7 @@ def _mid(v: SceneVisual, dur: float, talking: bool = False) -> str:
 
 def scene_html(v: SceneVisual, theme: dict, words: list[dict], dur: float, index: int, total: int,
                offset: float = 0.0, timer: bool = False, captions: str = "classic", speaker: str = "narrator",
-               series: str = "", chapters: list[str] | None = None, chapter: int = 0) -> str:
+               series: str = "", chapters: list[str] | None = None, chapter: int = 0, hud: bool = False) -> str:
     """words: [{"w": "Hello", "s": 0.1, "e": 0.4}] relative to the scene start.
     offset: when this scene starts in the video. timer: show a running stopwatch (speedrun videos)."""
     big = v.layout in ("title", "quote", "comment")
@@ -219,7 +226,9 @@ def scene_html(v: SceneVisual, theme: dict, words: list[dict], dur: float, index
         dots = "".join(f'<div class="chap{" done" if k + 1 < chapter else ""}{" now" if k + 1 == chapter else ""}">'
                        f'<i></i><span>{k + 1:02d} {_e(c)}</span></div>' for k, c in enumerate(chapters[:5]))
         top_extra += f'<div class="chapters">{dots}</div>'
-    font = FONT_CSS() if captions in ("punchy", "single") else ""
+    font = FONT_CSS() if captions in ("punchy", "single") or hud else ""
+    if hud:
+        progress += hud_html(v, dur)
     return PAGE.format(
         css=CSS, bg1=theme["bg1"], bg2=theme["bg2"], text=theme["text"], accent=theme["accent"],
         accent2=theme["accent2"], card=theme["card"], muted=theme.get("muted", "rgba(127,127,127,.8)"),
@@ -228,8 +237,58 @@ def scene_html(v: SceneVisual, theme: dict, words: list[dict], dur: float, index
         mascot=mascot, progress=progress + top_extra, words=json.dumps(words), js=JS,
         capn={"classic": 3, "punchy": 2, "single": 1}.get(captions, 3), font=font,
         stagecls=f"stage cap-{captions}" + (" has-ch" if chapters else "") + (" l3d" if is3d else ""),
-        extra=script_tag(v, dur, speaker) if is3d else "", css3d=CSS3D if is3d else "",
+        extra=script_tag(v, dur, speaker) if is3d else "", css3d=(CSS3D if is3d else "") + (HUD_CSS if hud else ""),
     )
+
+
+def hud_html(v: SceneVisual, dur: float) -> str:
+    """An open-world-game screen: mini-map, health/armor, wanted stars, mission text, end banner.
+    Drawn from scratch (no game assets)."""
+    stars = "".join(f'<i class="{"on" if k < v.wanted else ""}">★</i>' for k in range(5))
+    obj = f'<div class="hobj rise" style="animation-delay:.3s">{_rich(v.objective)}</div>' if v.objective else ""
+    banner = ""
+    if v.banner:
+        text, cls = {"passed": ("MISSION PASSED", "passed"), "wasted": ("WASTED", "wasted"), "busted": ("BUSTED", "busted")}[v.banner]
+        sub = '<div class="hsub">RESPECT +</div>' if v.banner == "passed" else ""
+        delay = max(0.2, min(dur * 0.45, dur - 1.4))
+        banner = f'<div class="hban {cls}" style="animation-delay:{delay:.2f}s"><b>{text}</b>{sub}</div>'
+        if v.banner in ("wasted", "busted"):
+            banner += f'<style>#gl,.mid,.top{{animation:gray .6s {delay:.2f}s both}}</style>'
+    return (f'<div class="hud"><div class="hmap"><div class="hroads"></div><div class="harrow">▲</div></div>'
+            f'<div class="hbars"><i class="hp"></i><i class="ar"></i></div><div class="hstars{" hot" if v.wanted else ""}">{stars}</div></div>'
+            f'{obj}{banner}')
+
+
+HUD_CSS = """
+.hud{position:absolute;inset:0;pointer-events:none;z-index:40}
+.hmap{position:absolute;left:56px;bottom:250px;width:300px;height:300px;border-radius:50%;overflow:hidden;
+  border:8px solid rgba(0,0,0,.65);background:#3d4a3f;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.hroads{position:absolute;inset:-60%;background:
+  linear-gradient(90deg,transparent 47%,#c9c3b3 47%,#c9c3b3 53%,transparent 53%),
+  linear-gradient(0deg,transparent 30%,#c9c3b3 30%,#c9c3b3 35%,transparent 35%,transparent 70%,#c9c3b3 70%,#c9c3b3 74%,transparent 74%),
+  linear-gradient(35deg,transparent 60%,#9fd4ff 60%,#9fd4ff 75%,transparent 75%),#55705a;animation:mapspin 9s linear infinite}
+@keyframes mapspin{to{transform:rotate(60deg) translateY(40px)}}
+.harrow{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:54px;color:#fff;text-shadow:0 0 6px #000}
+.hbars{position:absolute;left:56px;bottom:214px;width:300px;display:flex;gap:8px}
+.hbars i{height:18px;border:3px solid rgba(0,0,0,.7);border-radius:4px}
+.hbars .hp{flex:1.4;background:#5fd16b}.hbars .ar{flex:1;background:#5aa9ff}
+.hstars{position:absolute;right:56px;top:92px;font-size:64px;letter-spacing:2px}
+.hstars i{font-style:normal;color:rgba(0,0,0,.45);-webkit-text-stroke:3px rgba(255,255,255,.75)}
+.hstars i.on{color:#fff;-webkit-text-stroke:3px #000;text-shadow:0 0 12px rgba(255,255,255,.8)}
+.hstars.hot i.on{animation:blink .5s steps(2) infinite}
+@keyframes blink{50%{color:#ffd84d}}
+.hobj{position:absolute;left:80px;right:80px;bottom:640px;text-align:center;font-family:'Anton','Inter',sans-serif;
+  font-size:58px;color:#fff;text-shadow:0 0 4px #000,0 4px 0 #000,3px 3px 0 #000,-3px 3px 0 #000;z-index:41}
+.hobj .hl{color:#ffd84d}
+.hban{position:absolute;left:0;right:0;top:760px;text-align:center;z-index:42;animation:banin .5s cubic-bezier(.2,1.5,.4,1) both}
+.hban b{display:block;font-family:'Anton','Inter',sans-serif;font-weight:400;font-size:150px;letter-spacing:4px;
+  -webkit-text-stroke:6px #000;paint-order:stroke fill}
+.hban.passed b{color:#ffd84d}.hban.wasted b{color:#e63946}.hban.busted b{color:#5aa9ff}
+.hban .hsub{font-family:'Anton','Inter',sans-serif;font-size:64px;color:#fff;-webkit-text-stroke:4px #000;paint-order:stroke fill}
+.hban.wasted,.hban.busted{background:linear-gradient(transparent,rgba(0,0,0,.55) 30%,rgba(0,0,0,.55) 70%,transparent);padding:30px 0}
+@keyframes banin{from{transform:scale(1.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes gray{to{filter:grayscale(1) brightness(.75)}}
+"""
 
 
 _FONT = None

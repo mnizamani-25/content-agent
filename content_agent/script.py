@@ -19,10 +19,11 @@ log = logging.getLogger(__name__)
 
 
 class Scene(BaseModel):
-    narration: str  # what the voiceover says (max ~20 words)
+    narration: str = ""  # what the voiceover says (max ~20 words)
     visual: SceneVisual  # what's on screen while it's said
     speaker: Literal["narrator", "guy", "boss", "bot", "customer", "mom", "kid"] = "narrator"  # who says it (each character has a voice)
     chapter: int = 0  # with the script's `chapters`: which chapter this scene is in (1 = first)
+    seconds: float = 0.0  # soundtrack videos only: how long this scene lasts (cut on the beat, e.g. 1.5-3)
     # extra sound effects at the start of this scene (on top of automatic ones): whoosh, pop, ding, boing,
     # record_scratch, cash, fail (sad trombone), thud, tick, keyboard, sparkle, buzzer, tada, drumroll,
     # swoosh_up, bonk, rimshot, alarm. Use 0-2 per scene, on the beat that's funny.
@@ -40,6 +41,10 @@ class Script(BaseModel):
     timer: bool = False  # show a running stopwatch, for "speedrun" how-tos ("do X in 30 seconds")
     voice: str = ""  # a voice preset name from config.yaml `voices` ("" = default_voice)
     music_mood: Literal["hype", "chill", "funny", "dramatic", "inspiring"]
+    hud: bool = False  # open-world game screen over every scene (mini-map, wanted stars, mission text, end banner)
+    soundtrack: str = ""  # path to a song file to use as the ONLY audio (music edits, e.g. a campaign's official song).
+    # With a soundtrack there's no voiceover: each scene lasts `seconds`, and `narration` is optional on-screen text.
+    soundtrack_start: float = 0.0  # where in the song to start (seconds), e.g. at the hook or the drop
 
     @model_validator(mode="after")
     def _family_cast_stays_separate(self):

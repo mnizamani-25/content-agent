@@ -40,3 +40,10 @@ The **Make today's reel** workflow runs Claude Code on the owner's Claude subscr
 `media/brief.md`, Claude follows this skill to make `media/<id>.json`, renders it, and writes
 `media/<id>.post.json` (plan, caption, hashtags, youtube_title, sources). `python -m content_agent finish`
 then saves the post and sends it to Telegram. To post a video made here, run that workflow with a topic.
+
+## Game-screen music edits (campaigns)
+Set `"hud": true` for an open-world-game screen (mini-map, health, wanted stars, `objective` per scene and a
+`banner` of passed / wasted / busted on the last scene). Set `"soundtrack"` to a song file or link (e.g. a
+campaign's official sound) for a music-only edit: no voiceover, each scene lasts its `seconds` (cut on the beat),
+`narration` is optional on-screen text, `soundtrack_start` picks where in the song to begin.
+New 3D sets: `street` (city street, palm trees, red car) and `store` (supermarket).

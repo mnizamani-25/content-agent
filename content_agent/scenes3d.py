@@ -17,7 +17,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 Character = Literal["guy", "boss", "bot", "customer", "mom", "kid"]
-Set3D = Literal["office", "callcenter", "home", "stage"]
+Set3D = Literal["office", "callcenter", "home", "stage", "street", "store"]
 Camera = Literal["push_in", "orbit", "whip", "shake", "low_angle", "closeup"]
 
 
@@ -49,7 +49,8 @@ GUIDE = """3D layouts (rendered for free, look like a 3D cartoon or a CAD animat
   FAMILY SERIES ONLY: mom (brown hair in a bun, pink top) and kid (about 8, spiky hair, yellow shirt), set at
   home; never mix them with the other characters or put them in Help Desk/office videos. `moods`: one per
   cast member, from: happy, shocked, angry, panicking, crying, sleeping, thinking, smug, laughing, sweating.
-  `setting3d`: office, callcenter (headsets, cubicles, HELP DESK sign), home (couch, TV), stage (spotlight).
+  `setting3d`: office, callcenter (headsets, cubicles, HELP DESK sign), home (couch, TV), stage (spotlight),
+  street (sunny city street, palm trees, a red car), store (supermarket shelves, counter).
   `camera`: push_in (slow zoom), orbit, whip (fast swing in, for a cut), shake (big moments), low_angle
   (dramatic), closeup (on the speaker's face, for the punchline). The scene's `speaker` must be in the
   cast to get lip sync. `icon` is an optional emoji that floats above them (☎️, 💸, 🔥). Headline is
@@ -268,6 +269,27 @@ function buildSet(s){
     scene.add(mesh(new THREE.PlaneGeometry(1.66,.88),basic('#7fd6ff'),0,2.5,-2.91));
     const lamp=mesh(new THREE.ConeGeometry(.35,.4,24,1,true),toon('#fff1b8'),2.5,1.9,-1.6,.03);scene.add(lamp);
     scene.add(mesh(new THREE.CylinderGeometry(.03,.03,1.7,8),toon('#22252e'),2.5,.85,-1.6))}
+  if(s==='street'){scene.background=col('#ffb27a');scene.fog=new THREE.Fog(0xffb27a,10,26);
+    const ground=mesh(new THREE.PlaneGeometry(40,40),toon('#6f7480'),0,0,0);ground.rotation.x=-Math.PI/2;scene.add(ground);
+    const walk=mesh(new THREE.PlaneGeometry(40,2.2),toon('#d8d2c4'),0,.01,-2.4);walk.rotation.x=-Math.PI/2;scene.add(walk);
+    for(let k=-6;k<=6;k++){const ln=mesh(new THREE.PlaneGeometry(.9,.12),basic('#ffe066'),k*2,.02,1.2);ln.rotation.x=-Math.PI/2;scene.add(ln)}
+    const tones=['#f7a1c4','#7fd6ff','#ffd27f','#b8f2c2','#c9b6ff','#ff9f7f'];
+    for(let k=-4;k<=4;k++){const h=2.6+((k*7+9)%5)*.7,b=mesh(new THREE.BoxGeometry(2.1,h,1.6),toon(tones[(k+9)%6]),k*2.4,h/2,-4.4,.02);scene.add(b);
+      for(let r=0;r<Math.floor(h/.9);r++)for(const wx of[-.5,.5])scene.add(mesh(new THREE.PlaneGeometry(.42,.5),basic('#fff6d8'),k*2.4+wx,.8+r*.9,-3.59))}
+    for(const x of[-3.4,3.4,-7,7]){const tr=mesh(new THREE.CylinderGeometry(.09,.13,2.8,10),toon('#8a5a3a'),x,1.4,-2.9,.02);tr.rotation.z=.08;scene.add(tr);
+      for(let k=0;k<6;k++){const lf=mesh(new THREE.ConeGeometry(.16,1.3,8),toon('#2fa35a'),x+Math.cos(k)*.5,2.75,-2.9+Math.sin(k)*.5,.02);
+        lf.rotation.set(Math.sin(k)*1.2,0,Math.cos(k)*1.2);scene.add(lf)}}
+    const car=new THREE.Group();car.position.set(-2.6,0,.4);
+    car.add(mesh(new THREE.BoxGeometry(2.2,.55,1.05),toon('#e63946'),0,.5,0,.02));car.add(mesh(new THREE.BoxGeometry(1.2,.45,.95),toon('#e63946'),-.1,.98,0,.02));
+    car.add(mesh(new THREE.PlaneGeometry(1.1,.36),basic('#9fd4ff'),-.1,.98,.48));
+    for(const wx of[-.7,.7])for(const wz of[-.52,.52]){const w=mesh(new THREE.CylinderGeometry(.24,.24,.18,18),toon('#22252e'),wx,.24,wz,.02);w.rotation.x=Math.PI/2;car.add(w)}
+    scene.add(car);window.CAR=car}
+  if(s==='store'){scene.background=col('#e8f4ff');room('#eef6ff','#cfd8e3');
+    const boxes=['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93','#ff924c'];
+    for(const x of[-2.3,2.3])for(let r=0;r<4;r++){scene.add(mesh(new THREE.BoxGeometry(1.8,.06,.6),toon('#9aa5b1'),x,.35+r*.62,-2.5,.02));
+      for(let k=0;k<5;k++)scene.add(mesh(new THREE.BoxGeometry(.26,.42,.3),toon(boxes[(k+r+(x>0?3:0))%6]),x-.7+k*.35,.6+r*.62,-2.45,.015))}
+    const sg=sign('SUPERMARKET',2.6,.45,'#2a9d8f','#ffffff');sg.position.set(0,2.6,-2.97);scene.add(sg);
+    scene.add(mesh(new THREE.BoxGeometry(1.4,.9,.6),toon('#f4a261'),0,.45,-1.9,.02))}
   if(s==='stage'){scene.background=col('#120d1f');room('#1d1430','#2a1f3d');
     const spot=mesh(new THREE.CircleGeometry(2.3,48),basic('#fff3c4',{transparent:true,opacity:.28}),0,.01,0);spot.rotation.x=-Math.PI/2;scene.add(spot);
     for(const s2 of[-1,1])for(let k=0;k<6;k++)scene.add(mesh(new THREE.CylinderGeometry(.28,.28,9,12),toon('#b3182f'),s2*(2.4+k*.35),4.5,-2.6+k*.1))}

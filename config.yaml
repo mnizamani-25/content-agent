@@ -184,3 +184,21 @@ sound_effects: true
 generated_music: true
 music_volume: 0.3
 sfx_volume: 0.7
+
+# Paid campaigns the daily videos can make content for (the brief shows them to the agent).
+# Only list campaigns you've joined. Their song is downloaded at render time, never stored here.
+campaigns:
+  - name: "AURIX232 - GTA 6"
+    where: "Content Rewards (Artist Influence), joined 2026-12-21"
+    song: '"GTA 6" by AURIX232'
+    sound_url: "https://www.tiktok.com/t/ZP9abuYYfnJdC-KSUcd/"
+    pays: "$1 per 1K views on YouTube, TikTok and IG, max $150 a clip"
+    caption_must_include: "#GTA6 #AURIX232"
+    format: >-
+      Lane B "real life as GTA 6": a funny everyday moment (groceries, traffic, work, rent) shown as an
+      open-world game: script hud true, soundtrack = sound_url, no voiceover, 4-7 scenes of 1.5-3 s cut to the beat,
+      wanted stars rising as it escalates, a mission objective per scene, and a MISSION PASSED / WASTED / BUSTED
+      ending. 3D skit with guy/boss/customer (not mom/kid) on street, store, office or home sets.
+    rules: >-
+      English only. No NSFW, mean or misleading content, no real crime. Don't post the same video on two accounts.
+      No Rockstar footage, logos or characters: everything is our own animation.
