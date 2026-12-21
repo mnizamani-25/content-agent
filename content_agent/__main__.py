@@ -9,6 +9,8 @@
     python -m content_agent check     # test each connected service with a small call
     python -m content_agent render --script reel.json --out reel.mp4 [--theme Paper]
                                       # build a video from a script file, no AI calls (free)
+    python -m content_agent clip-prep --url URL [--count 3] [--rules "..."] [--start 1:00:00 --end 1:30:00]
+    python -m content_agent clip-render   # after Claude wrote media/clips/plan.json: cut, reframe, caption, send
 
 Add --dry-run to create or brief for a test video that is never posted.
 Add --topic "..." to create or brief to pick the topic yourself.
@@ -197,13 +199,18 @@ def cmd_engage(cfg) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="content_agent")
-    p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render"])
+    p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render", "clip-prep", "clip-render"])
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--now", action="store_true")
     p.add_argument("--topic", help="make a video about this instead of letting the strategy agent pick")
     p.add_argument("--script", help="render: path to a script JSON file")
     p.add_argument("--out", help="render: output .mp4 path")
     p.add_argument("--theme", help="render: theme name from config.yaml")
+    p.add_argument("--url", help="clip-prep: video link (Twitch/Kick VOD or clip, Drive/Dropbox link, file path)")
+    p.add_argument("--count", type=int, default=3, help="clip-prep: how many clips")
+    p.add_argument("--rules", default="", help="clip-prep: the campaign's rules / credit line")
+    p.add_argument("--start", default="", help="clip-prep: only download from here (e.g. 1:02:00)")
+    p.add_argument("--end", default="", help="clip-prep: only download up to here")
     args = p.parse_args(argv)
     cfg = load_config()
     if args.command == "status":
@@ -211,6 +218,13 @@ def main(argv=None) -> int:
         return 0
     if args.command == "render":
         return cmd_render(cfg, args.script, args.out, args.theme)
+    if args.command in ("clip-prep", "clip-render"):
+        from . import clipper
+        if args.command == "clip-prep":
+            clipper.prep(cfg, args.url, args.count, args.rules, args.start, args.end)
+        else:
+            clipper.send(clipper.render(cfg))
+        return 0
     if args.command == "check":
         from . import check
         return check.run(cfg)

@@ -90,3 +90,14 @@ Preview every layout: `python scripts/preview.py`.
   Only comment replies and analytics use the API key. `python -m content_agent create` is the older
   all-API version of the daily run, if you ever want it.
 - GitHub Actions: free on a public repo, and within the free allowance on a private one.
+
+## Clipping (separate from the daily videos)
+
+Actions → **Clip a stream or video** → paste a link (Twitch/Kick VOD or clip, Google Drive/Dropbox link from a
+clipping campaign, or a direct .mp4), how many clips, and the campaign's rules. It downloads the video, transcribes it
+for free (faster-whisper), finds the loud moments, and Claude (your subscription) picks the best ones. Then each clip
+is cut to 9:16 (blurred fit, center crop, or facecam-over-gameplay), gets word-by-word captions and a hook title, and
+is sent to Telegram and saved to the `previews` branch. Nothing is posted automatically.
+
+Only clip content you have permission to use (clipping campaigns, streamers who allow it, your own footage), credit
+the creator, and post clips on a separate account from your original-content channel.

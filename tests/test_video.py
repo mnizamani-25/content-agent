@@ -107,3 +107,14 @@ def test_sound_effects_and_music(tmp_path):
     for mood in sfx.STYLES:
         y, _ = sf.read(sfx.music(mood, 5.0, tmp_path / f"{mood}.wav"))
         assert 0.3 < np.max(np.abs(y)) <= 0.81
+
+
+def test_clip_captions(tmp_path):
+    from content_agent import clipper
+
+    words = [{"w": w, "s": 10 + i * 0.4, "e": 10.3 + i * 0.4} for i, w in enumerate("chat is not ready for this".split())]
+    clip = clipper.Clip(start=9.5, end=13, title="Chat broke him", caption="c", layout="stack", cam=[0.7, 0.0, 0.3, 0.3])
+    ass = clipper.captions_ass(words, clip, tmp_path / "c.ass").read_text()
+    assert "Dialogue: 0,0:00:00.50," in ass and "Chat broke him" in ass
+    assert "vstack" in clipper._layout_filter(clip, 1920, 1080)
+    assert clipper._ts(3725.5) == "1:02:05.50"

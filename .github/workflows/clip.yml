@@ -1,0 +1,124 @@
+name: Clip a stream or video
+
+# Turns a long video into vertical Shorts with captions and a hook title.
+# Only clip what you're allowed to: a clipping campaign's source files, a streamer who allows
+# clipping, or your own footage. Runs on your Claude subscription, not API credits.
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Link to the video (Twitch/Kick VOD or clip, Google Drive/Dropbox link, direct .mp4)"
+        type: string
+        required: true
+      count:
+        description: "How many clips"
+        type: number
+        default: 3
+      rules:
+        description: "Campaign rules or credit line (e.g. 'credit @name in caption, no clips over 60 s')"
+        type: string
+        default: ""
+      start:
+        description: "Optional: only use the video from here (e.g. 1:05:00)"
+        type: string
+        default: ""
+      end:
+        description: "Optional: ...up to here (e.g. 1:35:00). Keep long VODs to 30-60 minute windows."
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  clip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      URL: ${{ inputs.url }}
+      RULES: ${{ inputs.rules }}
+      START: ${{ inputs.start }}
+      END: ${{ inputs.end }}
+      COUNT: ${{ inputs.count }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install tools (ffmpeg, yt-dlp, whisper)
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-color-emoji
+          pip install -r requirements.txt
+      - name: Cache the transcription model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-base-en
+      - name: Download, transcribe and write the clip brief (no AI)
+        run: python -m content_agent clip-prep --url "$URL" --count "$COUNT" --rules "$RULES" --start "$START" --end "$END"
+
+      - name: Claude picks the moments (your subscription)
+        id: claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: >-
+            --permission-mode acceptEdits
+            --max-turns 60
+            --allowedTools "Read,Glob,Grep,LS,Write,Edit,Bash(python -m content_agent clip-render:*),Bash(ffmpeg:*),Bash(ffprobe:*),Bash(ls:*)"
+            --disallowedTools "Edit(content_agent/**),Edit(data/**),Edit(.github/**),Edit(scripts/**),Write(content_agent/**),Write(data/**),Write(.github/**),Write(scripts/**)"
+          settings: '{"env": {"BASH_DEFAULT_TIMEOUT_MS": "900000", "BASH_MAX_TIMEOUT_MS": "1200000"}}'
+          prompt: |
+            You are a short-form video clipper. Read media/clips/brief.md and look at media/clips/frame-1.jpg ... frame-4.jpg.
+            Pick the best moments and write media/clips/plan.json in this shape (see the Clip class in content_agent/clipper.py):
+            {"source_title": "...", "credit": "...", "clips": [{"start": 812.4, "end": 841.0, "title": "hook, 3-8 words",
+              "caption": "1-2 lines + the credit the rules ask for", "hashtags": ["..."], "layout": "fit|center|stack",
+              "focus_x": 0.5, "cam": [x, y, w, h], "why": "..."}]}
+            Layouts: "stack" when the frames show a facecam over gameplay (cam = the facecam box as fractions of the frame,
+            focus_x = where the action is in the gameplay); "center" when it's one person filling the frame; otherwise "fit".
+            Start each clip half a second before the first word of the moment, end right after the payoff.
+            Then run: python -m content_agent clip-render
+            Check one still from the first seconds of each clip with ffmpeg (into media/clips/). If the facecam crop or
+            focus is wrong, fix plan.json and render again (at most 2 renders). Only write files inside media/clips/.
+
+      - name: What Claude was blocked from doing (if anything)
+        if: always() && steps.claude.outputs.execution_file != ''
+        env:
+          LOG: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          python - <<'PY'
+          import json, os
+          data = json.load(open(os.environ["LOG"]))
+          items = data if isinstance(data, list) else [data]
+          result = next((m for m in reversed(items) if isinstance(m, dict) and m.get("type") == "result"), {})
+          for d in result.get("permission_denials") or []:
+              print("-", d.get("tool_name"), json.dumps(d.get("tool_input"))[:300])
+          print("Claude's last message:", str(result.get("result", ""))[:1500])
+          PY
+      - name: Send the clips to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import json
+          from content_agent import clipper
+          clipper.send(json.load(open("media/clips/clips.json"))["clips"])
+          PY
+      - name: Save the clips to the previews branch
+        run: |
+          id="clips-$(date -u +%Y%m%d-%H%M)"
+          d=$(mktemp -d)
+          cp media/clips/clip-*.mp4 media/clips/clips.json media/clips/plan.json "$d"/
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch origin previews 2>/dev/null && git checkout -B previews FETCH_HEAD || git checkout --orphan previews
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p "previews/$id" && cp "$d"/* "previews/$id/"
+          git add -f "previews/$id"
+          git -c user.name="content-agent[bot]" -c user.email="content-agent@users.noreply.github.com" commit -qm "Clips $id"
+          git push origin previews
+          echo "Saved to previews/$id"
