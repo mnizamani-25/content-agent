@@ -96,7 +96,7 @@ jobs:
                following the brief's strategy rules.
             3. Write the script to media/${{ env.POST_ID }}.json (same format as examples/script.json).
             4. Fact check: search the web for every item in sources_needed. Rewrite or cut anything you can't source.
-            5. Render (takes 2-5 minutes, run it in the foreground and wait): python -m content_agent render --script media/${{ env.POST_ID }}.json --theme <the theme you picked>
+            5. Render (takes 3-8 minutes, run it in the foreground and wait): python -m content_agent render --script media/${{ env.POST_ID }}.json --theme <the theme you picked>
             6. Frame check: grab stills from the middle of each scene with ffmpeg into media/ and look at them.
                Fix text that overflows, overlaps or is hard to read, then render again (at most 3 renders in total).
             7. Write media/${{ env.POST_ID }}.post.json with exactly these fields:

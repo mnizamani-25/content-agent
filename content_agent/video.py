@@ -77,7 +77,7 @@ def build(script: Script, theme: dict, cfg: Config, work: Path, out: Path) -> li
     sf.write(voice_wav, np.concatenate(audio_parts), tts.SAMPLE_RATE)
 
     silent = work / "silent.mp4"
-    render.render(pages, silent)
+    render.render(pages, silent, int(cfg.get("fps", render.FPS)))
 
     track = pick_music(script.music_mood)
     if track:

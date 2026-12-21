@@ -98,6 +98,8 @@ voice_speed: 1.08
 
 # Target video length in seconds.
 target_seconds: 35
+# Frames per second. 60 looks smoother on phones; 30 renders twice as fast.
+fps: 60
 
 # Approval before posting. The agent asks you on Telegram until it has
 # `auto_after_approvals` approved posts in a row with no skips, then posts on its own.

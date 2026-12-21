@@ -8,17 +8,18 @@ from pathlib import Path
 
 log = logging.getLogger(__name__)
 
-FPS = 30
+FPS = 60  # default; config.yaml `fps` overrides
 SEEK = """t => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; }); window.tick(t); }"""
 
 
-def render(pages: list[tuple[str, float]], out: Path) -> None:
-    """pages: [(html, seconds)]. Writes a silent 1080x1920 video."""
+def render(pages: list[tuple[str, float]], out: Path, fps: int = FPS) -> None:
+    """pages: [(html, seconds)]. Writes a silent 1080x1920 video at `fps` frames per second."""
     from playwright.sync_api import sync_playwright
 
     ff = subprocess.Popen(
-        ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(out)],
+        ["ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-",
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+         "-profile:v", "high", "-level", "4.2", "-r", str(fps), "-g", str(fps * 2), str(out)],
         stdin=subprocess.PIPE,
     )
     try:
@@ -28,9 +29,9 @@ def render(pages: list[tuple[str, float]], out: Path) -> None:
                 page = browser.new_page(viewport={"width": 1080, "height": 1920})  # fresh page: no state leaks between scenes
                 page.set_content(html, wait_until="load")
                 page.evaluate("() => document.fonts.ready.then(() => fitAll())")
-                frames = max(1, round(seconds * FPS))
+                frames = max(1, round(seconds * fps))
                 for i in range(frames):
-                    page.evaluate(SEEK, i / FPS)
+                    page.evaluate(SEEK, i / fps)
                     ff.stdin.write(page.screenshot(type="jpeg", quality=90))
                 page.close()
                 log.info("Rendered scene %d/%d (%d frames)", k + 1, len(pages), frames)
