@@ -3085,5 +3085,340 @@
       "name": "reel-2026-12-21-5"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-22",
+    "date": "2026-12-22",
+    "status": "awaiting_approval",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Help Desk #1 skit: customer demands a refund on a free app; free apps make money from ads, in-app purchases and data",
+      "niche": "Business & money",
+      "angle": "Impossible customer role-reversal: the robot gives a 0% off coupon, with a real tip to check free apps' permissions",
+      "funny": false,
+      "hook_pattern": "POV: you finally [relatable money/tech moment].",
+      "hook_line": "POV: refund on a free app",
+      "style": "Sunset",
+      "why": "Impossible-customer call-center skits are a proven format, 'free app' is relatable to teens and parents, and it teaches how free apps make money. New topic, new theme (Sunset), and Business & money follows an AI & tech heavy stretch."
+    },
+    "script": {
+      "title": "Help Desk #1: Refund on a free app",
+      "scenes": [
+        {
+          "narration": "I want a refund on my free app!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "POV: refund on a *free* app",
+            "subtext": "",
+            "icon": "☎️",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "angry",
+              "sweating"
+            ],
+            "setting3d": "callcenter",
+            "camera": "closeup",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Ma'am, it cost zero dollars. I can refund you zero dollars.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Refund: *$0.00*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "thinking",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "thinking",
+              "angry"
+            ],
+            "setting3d": "callcenter",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Then I want my time back. And my data!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "She wants *everything*",
+            "subtext": "",
+            "icon": "💸",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "angry",
+              "panicking"
+            ],
+            "setting3d": "callcenter",
+            "camera": "whip",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "record_scratch"
+          ]
+        },
+        {
+          "narration": "Fun fact! Free apps make money from ads, in-app buys, and learning what you tap.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "How *free* apps get paid",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "smug",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "callcenter",
+            "camera": "orbit",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "So you're not the customer. You're the product?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Wait. *I'm* the product?",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "boss"
+            ],
+            "moods": [
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "callcenter",
+            "camera": "shake",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Tip: check which permissions your free apps have. Location, contacts, microphone. Turn off what they don't need.",
+          "visual": {
+            "layout": "list",
+            "headline": "Free app *checkup*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "Check location access",
+              "Check contacts access",
+              "Check microphone access"
+            ],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "thinking",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Sir, your refund is ready. It's a coupon for zero percent off. Comment the worst caller you've had!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Coupon: *0% off*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot",
+              "guy"
+            ],
+            "moods": [
+              "laughing",
+              "laughing"
+            ],
+            "setting3d": "callcenter",
+            "camera": "low_angle",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "rimshot"
+          ]
+        }
+      ],
+      "sources_needed": [
+        "Free apps make money from ads, in-app purchases and subscriptions",
+        "Free apps often collect behavior and device data to target ads"
+      ],
+      "captions": "single",
+      "series": "",
+      "chapters": [],
+      "timer": false,
+      "voice": "extra_hype",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://adapty.io/blog/how-do-free-apps-make-money/",
+      "https://www.appsflyer.com/resources/guides/app-monetization",
+      "https://buildfire.com/how-do-free-apps-make-money/"
+    ],
+    "campaign": "",
+    "video": {
+      "seconds": 28.1,
+      "theme": "Sunset",
+      "cover_ms": 1400,
+      "caption": "He wanted a refund on a free app. The robot had a coupon 😂 Check which permissions your free apps have. Comment the worst caller you've had! Follow for more Help Desk.\n\n#helpdesk #funny #apps #money #tech",
+      "youtube_title": "Refund on a FREE app? Help Desk #1 💀"
+    },
+    "artifact": {
+      "run_id": "51046878240",
+      "name": "reel-2026-12-22"
+    },
+    "platforms": {}
   }
 ]
