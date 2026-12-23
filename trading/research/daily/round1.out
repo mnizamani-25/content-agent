@@ -1,0 +1,73 @@
+Current bot, train win 66.0% |   43 trades/yr | avg +0.23% (win +1.24 / loss -1.74, worst -15) | PF 1.38 |  +3.5%/yr | maxDD   -9% | Sharpe 0.47 | choices on  20% of days, orders on  24%
+Current bot, unseen win 62.7% |   47 trades/yr | avg -0.17% (win +1.02 / loss -2.16, worst -12) | PF 0.79 |  -2.5%/yr | maxDD  -19% | Sharpe -0.32 | choices on  28% of days, orders on  29%
+85500 settings tried on 2009-2015 in 38s
+1255 pass the quality bar in training
+
+== highest win rate | common settings in top 200:
+    ind [('ibs', 53), ('rsi2+ibs', 50), ('rsi2', 48), ('z20', 19)]
+    thr [('40', 126), ('30', 60), ('20', 14)]
+    trend [('50>200', 155), ('200', 31), ('none', 12), ('50+200', 2)]
+    uni [('all', 77), ('base+inv', 71), ('base', 52)]
+    regime [('none', 200)]
+    rank [('osc', 120), ('vol', 80)]
+    exit [('none', 200)]
+    maxhold [('20', 193), ('10', 7)]
+    take [('0.005', 121), ('0.01', 78), ('0.0', 1)]
+    stop [('0.08', 76), ('nan', 66), ('0.05', 58)]
+    maxpos [('5', 130), ('3', 70)]
+   top-200 average: train win 76.3% PF 1.28 CAGR 8.1%  ->  UNSEEN win 72.4% PF 0.99 CAGR -0.8%, profitable 43%
+  * ind=ibs thr=40 trend=50>200 uni=base+inv regime=none rank=osc exit=none maxhold=20 take=0.005 maxpos=3
+     train  win 80.3% |   89 trades/yr | avg +0.25% (win +1.28 / loss -3.95, worst -21) | PF 1.33 |  +8.1%/yr | maxDD  -20% | Sharpe 0.61 | choices on  93% of days, orders on  52%
+     UNSEEN win 72.0% |   79 trades/yr | avg -0.25% (win +1.17 / loss -3.88, worst -17) | PF 0.77 |  -6.7%/yr | maxDD  -28% | Sharpe -0.46 | choices on  93% of days, orders on  46%
+  * ind=rsi2+ibs thr=30 trend=50>200 uni=base+inv regime=none rank=vol exit=none maxhold=20 take=0.005 maxpos=3
+     train  win 78.6% |   88 trades/yr | avg +0.28% (win +1.46 / loss -4.09, worst -24) | PF 1.32 |  +8.3%/yr | maxDD  -15% | Sharpe 0.56 | choices on  80% of days, orders on  51%
+     UNSEEN win 73.8% |   84 trades/yr | avg -0.33% (win +1.23 / loss -4.73, worst -23) | PF 0.73 |  -9.9%/yr | maxDD  -31% | Sharpe -0.61 | choices on  85% of days, orders on  49%
+  * ind=ibs thr=30 trend=50>200 uni=base+inv regime=none rank=osc exit=none maxhold=20 take=0.005 maxpos=3
+     train  win 79.7% |   86 trades/yr | avg +0.21% (win +1.32 / loss -4.12, worst -21) | PF 1.25 |  +6.5%/yr | maxDD  -16% | Sharpe 0.53 | choices on  86% of days, orders on  52%
+     UNSEEN win 75.7% |   81 trades/yr | avg -0.04% (win +1.09 / loss -3.55, worst -17) | PF 0.96 |  -1.4%/yr | maxDD  -23% | Sharpe -0.05 | choices on  88% of days, orders on  47%
+
+== highest profit factor | common settings in top 200:
+    ind [('ibs', 56), ('rsi2+ibs', 48), ('rsi2', 39), ('crsi', 32)]
+    thr [('40', 107), ('30', 76), ('20', 17)]
+    trend [('50>200', 176), ('none', 20), ('200', 4)]
+    uni [('all', 92), ('base+inv', 60), ('base', 48)]
+    regime [('none', 200)]
+    rank [('osc', 141), ('vol', 59)]
+    exit [('none', 165), ('rsi70', 18), ('ibs', 10), ('sma5', 7)]
+    maxhold [('20', 166), ('10', 34)]
+    take [('0.02', 71), ('0.01', 68), ('0.005', 38), ('nan', 12)]
+    stop [('0.08', 94), ('nan', 54), ('0.05', 52)]
+    maxpos [('5', 133), ('3', 67)]
+   top-200 average: train win 69.6% PF 1.31 CAGR 9.3%  ->  UNSEEN win 64.8% PF 0.94 CAGR -2.0%, profitable 28%
+  * ind=ibs thr=30 trend=50>200 uni=base regime=none rank=osc exit=none maxhold=20 take=0.01 stop=0.05 maxpos=3
+     train  win 75.5% |   84 trades/yr | avg +0.40% (win +1.79 / loss -3.88, worst -10) | PF 1.42 | +12.8%/yr | maxDD  -12% | Sharpe 1.08 | choices on  82% of days, orders on  50%
+     UNSEEN win 71.5% |   83 trades/yr | avg +0.08% (win +1.72 / loss -4.03, worst -10) | PF 1.07 |  +3.4%/yr | maxDD  -12% | Sharpe 0.34 | choices on  84% of days, orders on  47%
+  * ind=ibs thr=40 trend=50>200 uni=base+inv regime=none rank=osc exit=none maxhold=20 take=0.02 stop=0.08 maxpos=5
+     train  win 68.3% |   97 trades/yr | avg +0.48% (win +2.66 / loss -4.21, worst -16) | PF 1.36 | +10.6%/yr | maxDD  -15% | Sharpe 0.88 | choices on  93% of days, orders on  53%
+     UNSEEN win 59.5% |   88 trades/yr | avg -0.28% (win +2.32 / loss -4.09, worst -12) | PF 0.83 |  -4.4%/yr | maxDD  -21% | Sharpe -0.34 | choices on  93% of days, orders on  49%
+  * ind=crsi thr=40 trend=50>200 uni=all regime=none rank=osc exit=none maxhold=20 take=0.01 stop=0.08 maxpos=5
+     train  win 73.1% |  112 trades/yr | avg +0.37% (win +1.73 / loss -3.34, worst -23) | PF 1.41 |  +9.5%/yr | maxDD  -14% | Sharpe 0.90 | choices on  92% of days, orders on  57%
+     UNSEEN win 68.9% |  108 trades/yr | avg -0.09% (win +1.67 / loss -4.00, worst -11) | PF 0.93 |  -0.9%/yr | maxDD  -15% | Sharpe -0.03 | choices on  95% of days, orders on  55%
+
+== highest Sharpe | common settings in top 200:
+    ind [('ibs', 69), ('rsi2+ibs', 56), ('rsi2', 35), ('rsi3', 19)]
+    thr [('40', 92), ('30', 78), ('20', 26), ('10', 4)]
+    trend [('50>200', 159), ('none', 35), ('200', 6)]
+    uni [('all', 108), ('base+inv', 54), ('base', 38)]
+    regime [('none', 200)]
+    rank [('osc', 143), ('vol', 57)]
+    exit [('none', 169), ('ibs', 20), ('rsi70', 7), ('sma5', 4)]
+    maxhold [('20', 108), ('10', 59), ('5', 33)]
+    take [('0.02', 74), ('0.01', 67), ('nan', 30), ('0.005', 27)]
+    stop [('0.08', 90), ('0.05', 87), ('nan', 23)]
+    maxpos [('5', 112), ('3', 88)]
+   top-200 average: train win 65.9% PF 1.31 CAGR 10.2%  ->  UNSEEN win 61.1% PF 0.94 CAGR -1.6%, profitable 30%
+  * ind=ibs thr=40 trend=50>200 uni=base+inv regime=none rank=osc exit=none maxhold=20 take=0.01 stop=0.05 maxpos=5
+     train  win 76.3% |  151 trades/yr | avg +0.38% (win +1.78 / loss -4.11, worst -20) | PF 1.39 | +13.2%/yr | maxDD  -12% | Sharpe 1.14 | choices on  93% of days, orders on  67%
+     UNSEEN win 70.5% |  138 trades/yr | avg -0.01% (win +1.69 / loss -4.06, worst -10) | PF 0.99 |  -0.1%/yr | maxDD  -13% | Sharpe 0.05 | choices on  93% of days, orders on  64%
+  * ind=rsi2+ibs thr=40 trend=50>200 uni=all regime=none rank=osc exit=none maxhold=20 take=0.005 stop=0.08 maxpos=3
+     train  win 76.8% |   86 trades/yr | avg +0.35% (win +1.29 / loss -2.79, worst -15) | PF 1.53 | +11.5%/yr | maxDD  -13% | Sharpe 1.09 | choices on  95% of days, orders on  53%
+     UNSEEN win 69.5% |   81 trades/yr | avg -0.27% (win +1.09 / loss -3.36, worst -12) | PF 0.74 |  -6.7%/yr | maxDD  -19% | Sharpe -0.55 | choices on  95% of days, orders on  50%
+  * ind=ibs thr=20 trend=50>200 uni=all regime=none rank=osc exit=none maxhold=10 take=0.01 stop=0.05 maxpos=3
+     train  win 63.4% |   95 trades/yr | avg +0.27% (win +1.51 / loss -1.89, worst -10) | PF 1.39 | +10.1%/yr | maxDD  -13% | Sharpe 1.08 | choices on  83% of days, orders on  55%
+     UNSEEN win 60.6% |   99 trades/yr | avg +0.10% (win +1.65 / loss -2.28, worst -8) | PF 1.11 |  +4.1%/yr | maxDD  -13% | Sharpe 0.43 | choices on  81% of days, orders on  58%

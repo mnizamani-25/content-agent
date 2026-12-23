@@ -1,0 +1,58 @@
+150 of 966 settings were also profitable in 2022-23
+A top win rate = ind=ibs thr=50 trend=50>200 uni=eq regime=none rank=mom exit=none maxhold=30 take=0.005 stop=0.1 maxpos=3 guard=none vsize=1
+B survivor = ind=ibs thr=50 trend=50>200 uni=eq regime=none rank=mom exit=none maxhold=30 take=0.005 stop=0.1 maxpos=3 guard=none vsize=1
+C current bot = ind=rsi2 thr=10 trend=50+200 uni=base regime=spy50 exit=rsi70 maxhold=10 maxpos=3
+D current, no SPY filter = ind=rsi2 thr=10 trend=50+200 uni=base regime=none exit=rsi70 maxhold=10 maxpos=3
+
+######## 2009-2023 (training years)
+  Holding SPY: +13.6%/yr, maxDD -34%, Sharpe 0.79
+  A top win rate
+     win 84.5% |   93 trades/yr | avg +0.36% (win +1.40 / loss -5.27, worst -15) | PF 1.44 |  +9.0%/yr | maxDD  -19% | Sharpe 0.71 | choices on  81% of days, orders on  45%
+     bought while SPY < 50-day: 362 trades, win 82.0%, avg +0.47%, PF 1.50 | avg trade 90% range +0.22% to +0.49% | beyond-market return +1.9%/yr (t=0.8, beta 0.53)
+     with double trading cost: +5.0%/yr
+     random picks, same exits: win 83.5%, PF 1.31, +6.6%/yr | strategy beats 100% of them on profit
+  B survivor
+     win 84.5% |   93 trades/yr | avg +0.36% (win +1.40 / loss -5.27, worst -15) | PF 1.44 |  +9.0%/yr | maxDD  -19% | Sharpe 0.71 | choices on  81% of days, orders on  45%
+     bought while SPY < 50-day: 362 trades, win 82.0%, avg +0.47%, PF 1.50 | avg trade 90% range +0.22% to +0.49% | beyond-market return +1.9%/yr (t=0.8, beta 0.53)
+     with double trading cost: +5.0%/yr
+     random picks, same exits: win 83.5%, PF 1.31, +6.6%/yr | strategy beats 100% of them on profit
+  C current bot
+     win 65.6% |   45 trades/yr | avg +0.16% (win +1.29 / loss -1.98, worst -15) | PF 1.24 |  +2.4%/yr | maxDD  -23% | Sharpe 0.33 | choices on  23% of days, orders on  25%
+     bought while SPY < 50-day: 0 trades, win nan%, avg +nan%, PF nan | avg trade 90% range +0.02% to +0.30% | beyond-market return +0.4%/yr (t=0.2, beta 0.16)
+     with double trading cost: +0.9%/yr
+     random picks, same exits: win 60.0%, PF 1.03, +1.2%/yr | strategy beats 75% of them on profit
+  D current, no SPY filter
+     win 65.8% |   53 trades/yr | avg +0.16% (win +1.41 / loss -2.25, worst -18) | PF 1.20 |  +2.7%/yr | maxDD  -27% | Sharpe 0.32 | choices on  28% of days, orders on  31%
+     bought while SPY < 50-day: 135 trades, win 66.7%, avg +0.13%, PF 1.11 | avg trade 90% range +0.00% to +0.30% | beyond-market return -0.1%/yr (t=-0.0, beta 0.22)
+     with double trading cost: +0.9%/yr
+     random picks, same exits: win 60.2%, PF 1.01, +0.2%/yr | strategy beats 91% of them on profit
+
+######## 2024-2026 (FINAL EXAM, unseen)
+  Holding SPY: +17.9%/yr, maxDD -19%, Sharpe 1.10
+  A top win rate
+     win 80.5% |  104 trades/yr | avg +0.35% (win +1.69 / loss -5.21, worst -20) | PF 1.34 |  +8.6%/yr | maxDD  -22% | Sharpe 0.67 | choices on  92% of days, orders on  45%
+     bought while SPY < 50-day: 64 trades, win 81.2%, avg +0.13%, PF 1.09 | avg trade 90% range -0.02% to +0.70% | beyond-market return -2.1%/yr (t=-0.4, beta 0.64)
+     with double trading cost: +10.2%/yr
+     random picks, same exits: win 81.4%, PF 1.30, +6.1%/yr | strategy beats 73% of them on profit
+  B survivor
+     win 80.5% |  104 trades/yr | avg +0.35% (win +1.69 / loss -5.21, worst -20) | PF 1.34 |  +8.6%/yr | maxDD  -22% | Sharpe 0.67 | choices on  92% of days, orders on  45%
+     bought while SPY < 50-day: 64 trades, win 81.2%, avg +0.13%, PF 1.09 | avg trade 90% range -0.02% to +0.70% | beyond-market return -2.1%/yr (t=-0.4, beta 0.64)
+     with double trading cost: +10.2%/yr
+     random picks, same exits: win 81.4%, PF 1.30, +6.1%/yr | strategy beats 73% of them on profit
+  C current bot
+     win 69.6% |   57 trades/yr | avg +0.45% (win +1.62 / loss -2.23, worst -13) | PF 1.67 |  +8.9%/yr | maxDD   -8% | Sharpe 0.90 | choices on  32% of days, orders on  32%
+     bought while SPY < 50-day: 0 trades, win nan%, avg +nan%, PF nan | avg trade 90% range +0.10% to +0.77% | beyond-market return +5.8%/yr (t=1.0, beta 0.18)
+     with double trading cost: +6.9%/yr
+     random picks, same exits: win 60.5%, PF 1.22, +6.9%/yr | strategy beats 71% of them on profit
+  D current, no SPY filter
+     win 68.4% |   70 trades/yr | avg +0.37% (win +1.68 / loss -2.47, worst -13) | PF 1.48 |  +9.5%/yr | maxDD  -13% | Sharpe 0.84 | choices on  41% of days, orders on  39%
+     bought while SPY < 50-day: 42 trades, win 61.9%, avg -0.21%, PF 0.85 | avg trade 90% range +0.04% to +0.69% | beyond-market return +4.1%/yr (t=0.7, beta 0.32)
+     with double trading cost: +7.1%/yr
+     random picks, same exits: win 59.9%, PF 1.08, +3.3%/yr | strategy beats 93% of them on profit
+
+By period (win% / yearly return):
+  A top win rate             09-12 84%/ +6.3%  13-15 87%/ +6.4%  16-18 85%/ +5.3%  19-21 86%/+25.4%  22-23 80%/ +1.3%  24-26 80%/ +8.6%
+  B survivor                 09-12 84%/ +6.3%  13-15 87%/ +6.4%  16-18 85%/ +5.3%  19-21 86%/+25.4%  22-23 80%/ +1.3%  24-26 80%/ +8.6%
+  C current bot              09-12 72%/ +5.1%  13-15 60%/ +0.6%  16-18 63%/ -2.5%  19-21 69%/ +6.2%  22-23 61%/ +0.6%  24-26 70%/ +8.9%
+  D current, no SPY filter   09-12 71%/ +4.3%  13-15 63%/ +3.9%  16-18 60%/ -4.4%  19-21 69%/ +7.2%  22-23 63%/ +1.6%  24-26 68%/ +9.5%
+  Holding SPY                09-12     +14.0%  13-15     +13.7%  16-18      +9.4%  19-21     +25.9%  22-23      +1.5%  24-26     +17.9%

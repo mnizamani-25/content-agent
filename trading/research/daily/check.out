@@ -1,0 +1,29 @@
+2009 2023 independent: trades 1398 win 84.5% total +261.5%  | simulator: trades 1398 win 84.5% total +261.5%
+2024 2026 independent: trades 307 win 80.5% total +27.6%  | simulator: trades 307 win 80.5% total +27.6%
+
+winner 18 years: win 83.8% |   95 trades/yr | avg +0.36% (win +1.45 / loss -5.27, worst -20) | PF 1.42 |  +9.0%/yr | maxDD  -22% | Sharpe 0.71 | choices on  83% of days, orders on  45%
+  by year 2009:+13% 2010:+6% 2011:-6% 2012:+13% 2013:+23% 2014:-1% 2015:+2% 2016:+4% 2017:+16% 2018:-4% 2019:+19% 2020:+30% 2021:+27% 2022:-11% 2023:+14% 2024:+5% 2025:+2% 2026:+21%
+  15% stop would have fired 4 times | break-even win rate 78.5% | weeks with an order 80%, longest gap without one 96 trading days | days with a pick when SPY is weak 78%, strong 85%
+  exam result if started on 30 different days in early 2024: +5.9% to +10.0% a year, middle +8.1%
+
+current bot 18 years: win 66.3% |   47 trades/yr | avg +0.22% (win +1.36 / loss -2.03, worst -15) | PF 1.32 |  +3.4%/yr | maxDD  -23% | Sharpe 0.43 | choices on  24% of days, orders on  27%
+  by year 2009:+0% 2010:+8% 2011:-0% 2012:+13% 2013:+0% 2014:+8% 2015:-3% 2016:+5% 2017:+2% 2018:-13% 2019:-1% 2020:+11% 2021:+8% 2022:-1% 2023:+2% 2024:+7% 2025:+12% 2026:+6%
+  15% stop would have fired 1 times | break-even win rate 59.8% | weeks with an order 64%, longest gap without one 104 trading days | days with a pick when SPY is weak 0%, strong 34%
+  exam result if started on 30 different days in early 2024: +6.1% to +9.0% a year, middle +7.8%
+
+December 2026: picks at the close | orders that morning | held at the close
+2026-12-01 5 ['XLV', 'XLP', 'XLE', 'XLF', 'ARKK'] | ['buy XLV'] | {'XLE': '-4.2%', 'SPY': '-3.5%', 'XLV': '-1.4%'}
+2026-12-02 4 ['XLE', 'XLF', 'SPY', 'SMH'] | [] | {'XLE': '-3.4%', 'SPY': '-3.5%', 'XLV': '+0.2%'}
+2026-12-03 2 ['XLE', 'ARKK'] | [] | {'XLE': '-4.6%', 'SPY': '-3.5%', 'XLV': '-0.5%'}
+2026-12-04 9 ['XBI', 'XLP', 'XLF', 'XLY', 'DIA'] | [] | {'XLE': '-4.5%', 'SPY': '-4.9%', 'XLV': '+1.1%'}
+2026-12-07 9 ['XLV', 'XLP', 'XLE', 'XLF', 'XLY'] | ['sell XLV', 'buy XBI'] | {'XLE': '-5.1%', 'SPY': '-5.8%', 'XBI': '-0.7%'}
+2026-12-08 3 ['XLV', 'XBI', 'XLP'] | [] | {'XLE': '-4.9%', 'SPY': '-5.4%', 'XBI': '-3.2%'}
+2026-12-09 2 ['XLV', 'XLF'] | [] | {'XLE': '-4.6%', 'SPY': '-5.4%', 'XBI': '-1.4%'}
+2026-12-10 12 ['XLV', 'XBI', 'XLP', 'XLE', 'XLF'] | [] | {'XLE': '-6.2%', 'SPY': '-8.1%', 'XBI': '-3.9%'}
+2026-12-11 9 ['XLV', 'XBI', 'XLP', 'XLF', 'XLY'] | [] | {'XLE': '-10.7%', 'SPY': '-7.9%', 'XBI': '-4.0%'}
+2026-12-14 11 ['XLV', 'XBI', 'XLP', 'XLY', 'XLF'] | ['sell XLE', 'buy XLV'] | {'SPY': '-8.9%', 'XBI': '-4.3%', 'XLV': '-0.6%'}
+2026-12-15 10 ['XLV', 'XBI', 'XLP', 'XLY', 'XLF'] | [] | {'SPY': '-10.1%', 'XBI': '-4.8%', 'XLV': '-2.0%'}
+2026-12-16 0 [] | ['sell SPY', 'buy XLP'] | {'XBI': '-3.9%', 'XLV': '-1.8%', 'XLP': '+0.8%'}
+2026-12-17 0 [] | ['sell XLP'] | {'XBI': '-1.4%', 'XLV': '-1.0%'}
+2026-12-18 1 ['XBI'] | [] | {'XBI': '-2.7%', 'XLV': '-0.8%'}
+2026-12-21 3 ['XBI', 'XLP', 'XLY'] | [] | {'XBI': '-2.9%', 'XLV': '-0.8%'}
