@@ -3424,8 +3424,8 @@
   {
     "id": "2026-12-23",
     "date": "2026-12-23",
-    "status": "awaiting_approval",
-    "approval": null,
+    "status": "approved",
+    "approval": "approve",
     "made_with": "claude-subscription",
     "plan": {
       "topic": "Help Desk #2 skit: customer furious that an AI chatbot made up a fake book; chatbots pick likely next words and have no built-in fact checker, so check sources",
