@@ -3424,7 +3424,7 @@
   {
     "id": "2026-12-23",
     "date": "2026-12-23",
-    "status": "approved",
+    "status": "posted",
     "approval": "approve",
     "made_with": "claude-subscription",
     "plan": {
@@ -3750,6 +3750,13 @@
       "run_id": "51322030458",
       "name": "reel-2026-12-23"
     },
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "id": "whFVV9iIinE",
+        "url": "https://youtube.com/shorts/whFVV9iIinE"
+      }
+    },
+    "posted_at": "2026-12-23T07:24:43.804935-06:00",
+    "post_errors": {}
   }
 ]
