@@ -1,0 +1,15 @@
+pool of 100: 13398 screeners tried, 5706 helped in every training block (5s)
+Trained on 2000-2008. Top 6:
+  N=100 score 4.03  any            rsi2<30                      trending(adx>20) rank mom+dip            edge +0.66%/pick (t +4.7) | up 56% | raw +0.72% | ≥3 names on 96% of days, avg 19
+  N=100 score 3.89  any            z20<-1                       trending(adx>20) rank mom+dip            edge +0.65%/pick (t +4.8) | up 55% | raw +0.70% | ≥3 names on 93% of days, avg 16
+  N=100 score 3.86  any            rsi2<30                      trending(adx>20) rank mom+fib+macdlow    edge +0.65%/pick (t +4.6) | up 55% | raw +0.70% | ≥3 names on 96% of days, avg 19
+  N=100 score 3.84  mom12up        rsi2<30                      trending(adx>20) rank mom+dip            edge +0.67%/pick (t +4.6) | up 56% | raw +0.73% | ≥3 names on 84% of days, avg 11
+  N=100 score 3.79  any            rsi2<30                      trending(adx>20) rank mom+rsi2+ret5+ibs  edge +0.62%/pick (t +4.5) | up 56% | raw +0.68% | ≥3 names on 96% of days, avg 19
+  N=100 score 3.77  any            macd_below_signal            trending(adx>20) rank mom+dip            edge +0.59%/pick (t +4.5) | up 55% | raw +0.63% | ≥3 names on 99% of days, avg 29
+UNSEEN 2009-2013:
+  picked: any            rsi2<30                      trending(adx>20) rank mom+dip            edge +0.24%/pick (t +1.5) | up 56% | raw +0.56% | ≥3 names on 89% of days, avg 17
+  top 20 screeners on unseen years: 20/20 still beat the pool, median edge +0.21%/pick
+
+real	0m9.021s
+user	0m18.865s
+sys	0m1.089s

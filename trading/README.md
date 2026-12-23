@@ -11,6 +11,8 @@ Separate from the video pipeline. Research and a daily paper-trading report for 
 
 Robinhood screener: "Bot - ETF Dip Buy (RSI2)" covers the buy rule except the SPY filter.
 
+Later studies, neither live: `research/daily/` (ETFs without the SPY filter) and `research/stocks/` (single-stock screener and rules).
+
 ## Backtests (`research/`, daily bars from Robinhood, 2022-01 to 2026-12, $75 start)
 | | win rate | result | worst drop |
 |---|---|---|---|

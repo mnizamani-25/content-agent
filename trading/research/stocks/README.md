@@ -1,0 +1,42 @@
+# Stock screener and stock strategy study (Dec 2026): not live
+
+Question: is there a screener plus rules for single stocks (not only ETFs) with choices most days?
+
+**Data:** Robinhood daily bars, Sep 1999 to 2026-12-21. 229 companies for tuning, 110 more kept aside for `transfer.py`.
+`data.py` repairs splits the feed missed before 2008 and removes wrong prints. Paths come from `STOCK_BARS`.
+Only the 100 most-traded names *on that day* can be picked. Signals on the close, buys and sells at the next open, next-day cash settlement,
+costs per side 0.30% before April 2001, 0.12% to 2004, 0.08% to 2009, 0.05% after. Dividends are not counted.
+
+| Step | Trained on | Then tested on unseen |
+|---|---|---|
+| `round_screen.py` / `round_strat.py` 1 | 2000-2008 | 2009-2013 |
+| 2 | 2000-2013 | 2014-2018 |
+| 3 | 2000-2018 | 2019-2023 |
+| final | 2000-2023 | `final.py`: 2024-2026, opened once |
+
+**Screener** (saved in Robinhood as "Bot - Stock Trend Dip"): price a month ago above a year ago, ADX(14) > 20, RSI(2) < 30.
+Rank = 12-month momentum + half weight on the dip (RSI 2 and 5-day fall) + half weight on MACD being under its signal line.
+Robinhood's scanner counts only about half to two-thirds of full volume, so its $450M cutoff is loose on purpose; the exact top-100 cut belongs in code.
+
+**Rules (main):** 3 positions, smaller above 2% daily volatility; sell at the next open after RSI(2) > 90, a close 6% above cost, 10% below cost, or 20 trading days.
+
+| Unseen years chained, 2009-2026 | Per year | Win rate |
+|---|---|---|
+| Tuning list (229 stocks) | +15.8% | 68.7% |
+| Wider list (339), rules frozen: the fairest number | +14.2% | 67.2% |
+| Random picks, same exits, wider list | +6.2% | |
+| SPY, price only (dividends add about 2%) | +12.5% | |
+
+Locked exam 2024-2026, tuning list: +22.3%/yr, 63.3% wins, worst drop -16% (SPY +15.7% price only, -19%). Wider list: +20.4%, 61%, -27%.
+
+**Indicators asked about** (`ablate.py`, 2009-2026 extra 5-day return per pick): screener +0.23%; Fibonacci 38-62% zone -0.04%; sitting on a Fibonacci level +0.04%;
+MACD bullish cross 0.00%; adding or dropping MACD in the ranking makes no real difference.
+
+**Weak points**
+- Companies that went bankrupt or were bought are missing from the feed, which flatters any dip-buying rule.
+- The stock list was written from memory in 2026. Using only the 2008 giants, the main rule trails SPY in 2014-2018, 2019-2023 and 2024-2026.
+- The 2000-2008 training results (+50%/yr) are not believable as a forecast: the edge has shrunk to about a third since.
+- Round 1 was run three times: after adding era costs and a worst-block score, and after fixing tie-breaking. This was before the exam was opened.
+- `league.py` shows every period at once, so the 2009-2023 "unseen" windows are only unseen by the tuning code.
+
+Checks: `check.py` is a separate rebuild and matches all 1,144 trades in three periods. `nolook.py` rebuilds 9,360 indicator values without future data, none differ.

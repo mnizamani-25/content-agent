@@ -1,0 +1,35 @@
+Screener: {'screen': ('mom12up', 'rsi2<30', 'trending(adx>20)', 'mix mom1 dip0.5 vol0 macd0.5 fib0'), 'N': 100} 
+Main rule: exit=rsi90 maxhold=20 take=0.06 stop=0.1 maxpos=3 vsize=0.02 
+Backup  : exit=rsi70 maxhold=20 take=0.03 stop=0.1 maxpos=3 vsize=0.02
+
+=== LOCKED EXAM 2024-2026 ===
+main    win 63.3% |   89 trades/yr | avg +1.14% (win +6.33 / loss -7.81, worst -21) | PF 1.40 | +22.3%/yr | maxDD  -16% | Sharpe 1.07 | choices on  99% of days, orders on  36%
+        by year {'2024': '+25%', '2025': '+37%', '2026': '+7%'}
+        random picks, same exits: median +8.1%/yr (middle 80%: -0.7 to +19.9), win 67% | beats 93% of random runs
+backup  win 66.5% |  154 trades/yr | avg +0.63% (win +3.71 / loss -5.51, worst -24) | PF 1.34 | +18.4%/yr | maxDD  -15% | Sharpe 0.94 | choices on  99% of days, orders on  57%
+        by year {'2024': '+18%', '2025': '+38%', '2026': '+1%'}
+        random picks, same exits: median +3.0%/yr (middle 80%: -5.3 to +13.8), win 63% | beats 95% of random runs
+        SPY held, price only: +15.7%/yr, maxDD -19% | whole pool held equally: +17.8%/yr, maxDD -19%
+        screener edge +0.31% per pick over 5 days (t +1.1)
+
+=== ALL UNSEEN YEARS CHAINED (each round's 70% rule on its own unseen years, then the exam) ===
+main: +15.8%/yr over 18 years, win 68.7% of 1724 trades
+backup: +15.3%/yr over 18 years, win 65.1% of 3072 trades
+SPY held, price only: +12.4%/yr, maxDD -34% | whole pool held equally: +14.0%/yr, maxDD -35%
+
+=== TRYING TO BREAK IT ===
+Only companies that were already giants in 2008 (removes hindsight in the stock list, not bankruptcies):
+  2009-2013: main +26.7%/yr win 67% DD -25% | backup +21.4%/yr win 64% | SPY held, price only: +15.4%/yr, maxDD -27% | whole pool held equally: +19.1%/yr, maxDD -33%
+  2014-2018: main +3.1%/yr win 72% DD -24% | backup +2.3%/yr win 63% | SPY held, price only: +6.2%/yr, maxDD -20% | whole pool held equally: +5.1%/yr, maxDD -21%
+  2019-2023: main +3.6%/yr win 66% DD -30% | backup -0.6%/yr win 65% | SPY held, price only: +13.7%/yr, maxDD -34% | whole pool held equally: +11.6%/yr, maxDD -39%
+  2024-2026: main +13.6%/yr win 65% DD -15% | backup +17.5%/yr win 67% | SPY held, price only: +15.7%/yr, maxDD -19% | whole pool held equally: +11.3%/yr, maxDD -16%
+Higher trading costs (exam): 0.05%/side main +22.3 backup +18.4 | 0.10%/side main +19.8 backup +13.9 | 0.20%/side main +16.6 backup +5.8 | 0.30%/side main +12.0 backup -0.0
+main: best 5 stocks ['PANW', 'GLW', 'AMD', 'HOOD', 'SHOP']; without them +25.6%/yr
+   bought while SPY was under its 50-day average: 78 trades, win 69%, avg +2.17%
+backup: best 5 stocks ['MU', 'UAL', 'WDC', 'GLW', 'MRVL']; without them +10.8%/yr
+   bought while SPY was under its 50-day average: 124 trades, win 69%, avg +0.94%
+Luck check, 200 reruns each skipping a random 20% of signals (exam, main): middle 80% +15.7 to +34.1%/yr, median +25.0
+
+real	0m24.987s
+user	0m23.523s
+sys	0m1.838s

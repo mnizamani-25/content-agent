@@ -1,0 +1,13 @@
+339 stocks
+final screener                      2000-08 +0.69%  2009-16 +0.23%  2017-26 +0.28%  | 2009-26 +0.26% (t +2.6), names on 82% of days
+without RSI filter                  2000-08 +0.58%  2009-16 +0.15%  2017-26 +0.37%  | 2009-26 +0.27% (t +2.7), names on 97% of days
+without MACD in ranking             2000-08 +0.69%  2009-16 +0.27%  2017-26 +0.30%  | 2009-26 +0.29% (t +2.8), names on 82% of days
+without ADX trend strength          2000-08 +0.47%  2009-16 +0.15%  2017-26 +0.19%  | 2009-26 +0.17% (t +1.7), names on 90% of days
+without yearly momentum             2000-08 +0.60%  2009-16 +0.15%  2017-26 +0.14%  | 2009-26 +0.14% (t +1.4), names on 93% of days
++ Fibonacci depth in ranking        2000-08 +0.63%  2009-16 +0.20%  2017-26 +0.26%  | 2009-26 +0.24% (t +2.4), names on 82% of days
++ must be at Fib 38-62% zone        2000-08 -0.02%  2009-16 -0.03%  2017-26 -0.09%  | 2009-26 -0.07% (t -0.6), names on 48% of days
++ must sit on a Fib level           2000-08 +0.07%  2009-16 +0.01%  2017-26 +0.11%  | 2009-26 +0.07% (t +0.5), names on 38% of days
+MACD bullish cross instead of RSI   2000-08 -0.10%  2009-16 -0.02%  2017-26 -0.11%  | 2009-26 -0.07% (t -0.7), names on 57% of days
+classic RSI(14)<45 instead          2000-08 +0.33%  2009-16 +0.16%  2017-26 +0.22%  | 2009-26 +0.20% (t +2.1), names on 85% of days
+2026-12-21 100th most-traded: $824M a day
+picks on that close: [('LLY', 1.71, 0.9, 22.5), ('KO', 1.69, 27.9, 21.5), ('MDT', 1.16, 15.7, 22.3)]

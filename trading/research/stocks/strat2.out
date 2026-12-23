@@ -1,0 +1,25 @@
+Screener: {'screen': ('any', 'macd_below_signal', 'trending(adx>20)', 'mix mom0.5 dip1 vol0 macd0.5 fib0'), 'N': 100}
+2016 rule sets on 2000-2013 (13s); 100% made money.  SPY held, price only: +1.9%/yr, maxDD -56% | whole pool held equally: +7.2%/yr, maxDD -55%
+
+best risk-adjusted: 1932 qualify
+  rule: exit=rsi70 maxhold=40 take=0.03 stop=0.15 maxpos=5 vsize=0
+  trained: win 67.1% |  227 trades/yr | avg +0.66% (win +2.83 / loss -3.78, worst -29) | PF 1.53 | +31.6%/yr | maxDD  -39% | Sharpe 1.22 | choices on 100% of days, orders on  79%
+  UNSEEN : win 65.5% |  214 trades/yr | avg +0.40% (win +2.09 / loss -2.83, worst -20) | PF 1.41 | +17.0%/yr | maxDD  -15% | Sharpe 1.01 | choices on 100% of days, orders on  76%
+  random picks, same exits: +1.5%/yr (middle 80%: -2.9 to +8.1), win 63% | screener beats 100% of random runs
+  top 10 on unseen years: median +16.6%/yr
+
+best with win rate 60%+: 1573 qualify
+  rule: exit=rsi70 maxhold=40 take=0.03 stop=0.15 maxpos=5 vsize=0
+  trained: win 67.1% |  227 trades/yr | avg +0.66% (win +2.83 / loss -3.78, worst -29) | PF 1.53 | +31.6%/yr | maxDD  -39% | Sharpe 1.22 | choices on 100% of days, orders on  79%
+  UNSEEN : win 65.5% |  214 trades/yr | avg +0.40% (win +2.09 / loss -2.83, worst -20) | PF 1.41 | +17.0%/yr | maxDD  -15% | Sharpe 1.01 | choices on 100% of days, orders on  76%
+  random picks, same exits: +1.5%/yr (middle 80%: -2.9 to +8.1), win 63% | screener beats 100% of random runs
+  top 10 on unseen years: median +16.6%/yr
+
+best with win rate 70%+: 214 qualify
+  rule: exit=rsi90 maxhold=40 take=0.06 maxpos=5 guard=spy200 vsize=0
+  trained: win 72.0% |   64 trades/yr | avg +1.60% (win +4.11 / loss -4.85, worst -35) | PF 2.18 | +21.8%/yr | maxDD  -22% | Sharpe 1.33 | choices on  61% of days, orders on  33%
+  UNSEEN : win 71.1% |   84 trades/yr | avg +0.82% (win +3.13 / loss -4.86, worst -20) | PF 1.58 | +11.1%/yr | maxDD  -25% | Sharpe 0.72 | choices on  86% of days, orders on  44%
+  random picks, same exits: +2.3%/yr (middle 80%: -2.7 to +4.9), win 68% | screener beats 100% of random runs
+  top 10 on unseen years: median +10.9%/yr
+
+Unseen years: SPY held, price only: +6.2%/yr, maxDD -20% | whole pool held equally: +6.6%/yr, maxDD -21%

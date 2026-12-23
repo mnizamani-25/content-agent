@@ -1,0 +1,14 @@
+Screener: {'screen': ('mom12up', 'rsi2<30', 'trending(adx>20)', 'mix mom1 dip0.5 vol0 macd0.5 fib0'), 'N': 100}
+3456 rule sets on 2000-2023 (33s); 100% made money.  SPY held, price only: +5.3%/yr, maxDD -56% | whole pool held equally: +8.8%/yr, maxDD -55%
+
+best risk-adjusted: 3329 qualify
+  rule: exit=rsi70 maxhold=20 take=0.03 stop=0.1 maxpos=3 vsize=0.02
+  trained: win 69.0% |  144 trades/yr | avg +0.74% (win +3.08 / loss -4.46, worst -26) | PF 1.54 | +27.1%/yr | maxDD  -24% | Sharpe 1.33 | choices on  94% of days, orders on  61%
+
+best with win rate 60%+: 2472 qualify
+  rule: exit=rsi70 maxhold=20 take=0.03 stop=0.1 maxpos=3 vsize=0.02
+  trained: win 69.0% |  144 trades/yr | avg +0.74% (win +3.08 / loss -4.46, worst -26) | PF 1.54 | +27.1%/yr | maxDD  -24% | Sharpe 1.33 | choices on  94% of days, orders on  61%
+
+best with win rate 70%+: 155 qualify
+  rule: exit=rsi90 maxhold=20 take=0.06 stop=0.1 maxpos=3 vsize=0.02
+  trained: win 70.3% |   77 trades/yr | avg +1.37% (win +5.11 / loss -7.46, worst -22) | PF 1.62 | +26.6%/yr | maxDD  -22% | Sharpe 1.29 | choices on  94% of days, orders on  38%
