@@ -1,41 +1,46 @@
-# ETF dip-buy trading bot
+# Stock trend-dip trading bot
 
-Separate from the video pipeline. Research and a daily paper-trading report for a small
-($75) Robinhood account.
+Separate from the video pipeline. Trades a small ($75) Robinhood account every weekday morning.
+It replaced the ETF dip-buy bot (`engine.py`, retired) on 2026-12-23, before that bot had placed any order.
 
-## Rules
-- **Buy** an ETF from `engine.UNIVERSE` when its 2-day RSI is below 10, it closed above its 50- and
-  200-day averages, and SPY closed above its 50-day average. Fill at the next open.
-- **Sell** when the 2-day RSI goes above 70, or after 10 trading days. Fill at the next open.
-- At most 3 positions, each about a third of the account.
+## Rules (`stocks.py`)
+- **Pool:** the 100 stocks with the most dollars traded a day (60-day median), taken from `stock_pool.json`.
+- **Buy** when the price a month ago is above the price a year ago, ADX(14) is above 20 and the 2-day RSI is below 30.
+  Best score first: 12-month momentum, plus half weight on the dip, plus half weight on MACD being below its signal line.
+- **Size:** at most 3 positions, each about a third of the account, less in stocks that move more than 2% a day. At most $30 an order.
+- **Sell** when the 2-day RSI is above 90, a close is 6% above or 10% below cost, or after 20 trading days.
+- Decided on one day's close, traded the next morning. There is no market filter. A stock sold that morning can be bought back if it still passes.
 
-Robinhood screener: "Bot - ETF Dip Buy (RSI2)" covers the buy rule except the SPY filter.
+Robinhood screener: "Bot - Stock Trend Dip" shows roughly the same list on the phone. The bot does its own exact ranking.
 
-Later studies, neither live: `research/daily/` (ETFs without the SPY filter) and `research/stocks/` (single-stock screener and rules).
-
-## Backtests (`research/`, daily bars from Robinhood, 2022-01 to 2026-12, $75 start)
-| | win rate | result | worst drop |
+## Backtests (`research/stocks/`, daily bars, costs included, dividends not)
+| | a year | trades won | worst drop |
 |---|---|---|---|
-| these rules | 67% | $94 (+25%) | -8% |
-| SPY buy and hold | - | $115 (+53%) | about -25% |
+| 2009 to 2026, 339 stocks, only years the tuning had not seen | +14.2% | 67% | -28% (these exact rules, all years) |
+| 2024 to 2026, same list | +20.4% | 61% | -27% |
+| SPY 2009 to 2026, price only | +12.5% | - | - |
 
-- Re-tuning every 6 months did not reliably beat these fixed rules.
-- The same rules made money on Bitcoin funds (69% wins), and lost money on currency funds.
-- The small-cap breakout strategy lost money over 5 years (-45%) and was dropped.
+With today's most-traded names added (379 stocks) the exact rules gave +16.1% a year from 2009, 66% won, worst drop -29%.
+Using only the giants of 2008 they trail SPY from 2014 on. These lists only hold companies that still exist, so real results are likely to be lower.
+A 15% automatic stop would have paused buying about 12 times from 2009 to 2026.
 
-## Daily report
+## The morning run
 ```
-python -m trading.daily --bars <get_equity_historicals JSON for engine.UNIVERSE>
+python3 -m trading.daily --today YYYY-MM-DD --portfolio p.json --positions pos.json --quote spy.json --orders o.json --bars b1.json --bars b2.json --bars b3.json
 ```
-The paper account is rebuilt each run from `daily.START` ($75), so no state is stored.
-Ask for bars from about 15 months before today, so the 200-day average is filled in.
+The files are Robinhood's answers from get_portfolio, get_equity_positions, get_equity_quotes (SPY), get_equity_orders (all orders since
+`live_start`, not only the bot's) and get_equity_historicals (daily, SPY and every stock in `stock_pool.json`, about 19 months).
+It prints the sells and buys. It prints `"ok": false` and no orders if prices are old or missing, or if it already traded that day.
+Shares the owner bought by hand are never sold, and those stocks are not bought.
 
-## Live trading safeguards (`review.py`, `config.json`)
+## Safeguards (`review.py`, `config.json`)
 Rebuilt each run from the account's filled orders since `live_start`.
 - **Automatic stop:** when the strategy's P&L falls 15% (`halt_drawdown`) from its peak, measured against
-  the money in the account, new buys stop; sells continue. To resume, set `halt_reset_date` to the
-  resume date.
+  the money in the account, new buys stop; sells continue. To resume, set `halt_reset_date` to the resume date.
 - **Add-money rule:** in the last 14 days, at least 3 closed trades, at least 60% won, a profit, and less
   than a 5% drawdown. The weekly summary then suggests a $25 deposit. It never moves money.
-- **Weekly summary:** `python -m trading.review ... --weekly` adds what the rules did on paper since
-  `live_start`, and the dollar-filter version (UUP below its 50-day average), which is watched but not traded.
+- **Weekly summary:** `python3 -m trading.review ... --weekly` adds what the same rules did on paper since `live_start`,
+  and says when the stock list is older than 90 days and needs a refresh.
+
+## Checks
+`tests/test_trading_stocks.py`. The live code was also run against the research engine for 2013 to 2026: 1,165 trades, all identical.

@@ -1,5 +1,5 @@
 {
-  "live_start": "2026-12-21",
+  "live_start": "2026-12-23",
   "halt_drawdown": 0.15,
   "halt_reset_date": null,
   "deposit_rule": {

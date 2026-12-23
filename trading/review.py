@@ -2,9 +2,8 @@
 
 Rebuilt every run from Robinhood's filled orders, so no state is stored.
 
-  python -m trading.review --orders <get_equity_orders JSON> [--orders more.json]
-                           --bars <historicals JSON> [--bars ...] --value <account value>
-                           [--today YYYY-MM-DD] [--weekly]
+  python3 -m trading.review --orders <get_equity_orders JSON> [--orders more.json]
+                            --bars <historicals JSON> [--bars ...] --value <account value> [--today YYYY-MM-DD] [--weekly]
 
 Automatic stop: if the strategy's P&L has fallen `halt_drawdown` (15%) from its peak, measured
 against the money in the account, new buys stop (sells continue) until halt_reset_date in
@@ -17,34 +16,35 @@ deposits are always made by the user.
 import argparse, datetime, json, os
 from collections import defaultdict, deque
 
-from trading.daily import read_bars
-from trading.engine import RULES, UNIVERSE, prepare, simulate
+from trading.stocks import POOL, prepare, simulate
 
 CONFIG = os.path.join(os.path.dirname(__file__), "config.json")
 FILLED = {"filled", "partially_filled_rest_cancelled", "partially_filled"}
 
 
-def read_orders(paths):
+def read_orders(paths, since=""):
+    """Every order created from `since`, oldest first. "bot" is False for orders the owner made by hand."""
     out, seen = [], set()
     for path in paths:
         raw = json.load(open(path))
-        for o in raw.get("data", raw).get("orders", []):
-            if o["id"] in seen:
+        for o in raw.get("data", raw)["orders"]:
+            if o["id"] in seen or o["created_at"][:10] < since:
                 continue
             seen.add(o["id"])
-            qty = float(o.get("cumulative_quantity") or 0)
-            if o.get("state") not in FILLED or qty <= 0 or not o.get("average_price"):
-                continue
-            out.append(dict(symbol=o["symbol"], side=o["side"], qty=qty, px=float(o["average_price"]),
-                            date=(o.get("last_transaction_at") or o["created_at"])[:10],
-                            ts=o.get("last_transaction_at") or o["created_at"]))
+            filled = o.get("state") in FILLED and o.get("average_price")
+            ts = o.get("last_transaction_at") or o["created_at"]
+            out.append(dict(symbol=o["symbol"], side=o["side"], qty=float(o.get("cumulative_quantity") or 0) if filled else 0.0,
+                            px=float(o["average_price"]) if filled else 0.0, date=ts[:10], ts=ts, day=o["created_at"][:10],
+                            bot=o.get("agent_initiated") is not False))
     return sorted(out, key=lambda o: o["ts"])
 
 
 def match_trades(fills):
-    """FIFO-match buys and sells per symbol. Returns closed trades and open lots."""
+    """FIFO-match the bot's buys with any later sells per symbol. Returns closed trades and open lots."""
     lots, closed = defaultdict(deque), []
     for f in fills:
+        if f["qty"] <= 0 or (f["side"] == "buy" and not f.get("bot", True)):
+            continue
         if f["side"] == "buy":
             lots[f["symbol"]].append(dict(qty=f["qty"], px=f["px"], date=f["date"]))
             continue
@@ -55,7 +55,7 @@ def match_trades(fills):
             closed.append(dict(symbol=f["symbol"], bought=lot["date"], sold=f["date"], qty=q, buy_px=lot["px"],
                                sell_px=f["px"], pnl=q * (f["px"] - lot["px"]), ret=f["px"] / lot["px"] - 1))
             lot["qty"] -= q; left -= q
-            if lot["qty"] <= 1e-9:
+            if lot["qty"] <= 1e-6:
                 lots[f["symbol"]].popleft()
     return closed, {s: list(v) for s, v in lots.items() if v}
 
@@ -69,7 +69,7 @@ def window(closed, today, days):
 
 
 def review(fills, last_close, value, today, cfg):
-    fills = [f for f in fills if f["symbol"] in UNIVERSE and f["date"] >= cfg["live_start"]]
+    fills = [f for f in fills if f["date"] >= cfg["live_start"]]
     closed, open_lots = match_trades(fills)
     unreal = sum(l["qty"] * (last_close.get(s, l["px"]) - l["px"]) for s, ls in open_lots.items() for l in ls)
     realized = sum(x["pnl"] for x in closed)
@@ -97,18 +97,11 @@ def review(fills, last_close, value, today, cfg):
                 suggest_deposit=r["suggest_amount"] if deposit else 0)
 
 
-def weekly_extras(u, start):
-    """What the rules would have done on paper since live start, with and without the dollar filter."""
-    plain = simulate(u, start)  # UUP, if present, is only read as a filter, never traded
-    shadow = simulate(u, start, p=dict(RULES, regime=[("UUP", 50, "below")])) if "UUP" in u else None
-    return plain, shadow
-
-
 def pct(x):
     return "n/a" if x is None else f"{x * 100:.0f}%"
 
 
-def text(rv, plain=None, shadow=None):
+def text(rv, paper=None):
     L = [f"Strategy review, {rv['today']}",
          f"Account ${rv['value']:.2f} | money in ${rv['money_in']:.2f} | P&L ${rv['pnl']:+.2f} "
          f"(realized ${rv['realized']:+.2f}, open ${rv['unrealized']:+.2f})",
@@ -129,13 +122,10 @@ def text(rv, plain=None, shadow=None):
                  f"${rv['suggest_deposit']} (your choice, in the Robinhood app).")
     else:
         L.append("Add-money rule: not met this time.")
-    if plain is not None:
-        n = len(plain["trades"]); w = sum(t["ret"] > 0 for t in plain["trades"])
-        L.append(f"Backtest rules on paper since start: ${plain['equity']:.2f} from $75, {n} trades, "
-                 f"{w} won. Live and paper should be close; a big gap means something is off.")
-    if shadow is not None:
-        n = len(shadow["trades"]); w = sum(t["ret"] > 0 for t in shadow["trades"])
-        L.append(f"Dollar-filter version on paper (watch only): ${shadow['equity']:.2f}, {n} trades, {w} won.")
+    if paper is not None:
+        n = len(paper["trades"]); w = sum(x["ret"] > 0 for x in paper["trades"])
+        L.append(f"Same rules on paper since start: ${paper['equity']:.2f} from $75, {n} trades, {w} won. "
+                 "Live and paper should be close; a big gap means something is off.")
     return "\n".join(L)
 
 
@@ -145,21 +135,23 @@ def main(argv=None):
     ap.add_argument("--bars", action="append", required=True)
     ap.add_argument("--value", type=float, required=True, help="account total value now")
     ap.add_argument("--today", default=datetime.date.today().isoformat())
-    ap.add_argument("--weekly", action="store_true", help="add paper and dollar-filter comparisons")
+    ap.add_argument("--weekly", action="store_true", help="add the paper comparison and the age of the stock list")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
+    from trading.daily import read_bars
     cfg = json.load(open(CONFIG))
     bars = read_bars(a.bars)
     last_close = {s: rows[-1][4] for s, rows in bars.items() if rows}
-    rv = review(read_orders(a.orders), last_close, a.value, a.today, cfg)
-    plain = shadow = None
-    if a.weekly:
-        u = prepare({s: b for s, b in bars.items() if s in UNIVERSE or s == "UUP"})
-        plain, shadow = weekly_extras(u, cfg["live_start"])
+    rv = review(read_orders(a.orders, cfg["live_start"]), last_close, a.value, a.today, cfg)
+    paper = simulate(prepare({s: b for s, b in bars.items() if s in POOL or s == "SPY"}), cfg["live_start"]) if a.weekly else None
     if a.json:
-        print(json.dumps(rv, indent=1, default=float))
-    else:
-        print(text(rv, plain, shadow))
+        print(json.dumps(dict(rv, paper=paper), indent=1, default=float))
+        return
+    print(text(rv, paper))
+    if a.weekly:
+        made = json.load(open(os.path.join(os.path.dirname(__file__), "stock_pool.json")))["as_of"]
+        age = (datetime.date.fromisoformat(a.today) - datetime.date.fromisoformat(made)).days
+        print(f"Stock list made {made} ({age} days ago)." + (" It is time to refresh it: ask Claude to update the stock list." if age > 90 else ""))
 
 
 if __name__ == "__main__":

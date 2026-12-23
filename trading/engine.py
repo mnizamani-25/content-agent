@@ -1,5 +1,7 @@
 """ETF dip-buy strategy: indicators, rules and a day-by-day simulator.
 
+RETIRED on 2026-12-23: the live bot now runs trading/stocks.py. Kept for the older research and its rsi/sma helpers.
+
 Rules (chosen in trading/research, 2022-2026 backtests):
   Buy  an ETF when its 2-day RSI < 10, it closes above its 50- and 200-day averages,
        and SPY closes above its own 50-day average. Fill at the next open.
