@@ -1,0 +1,27 @@
+matches main engine: True
+REAL hourly prices, one year
+                                 %/yr  win%  avgW  avgL  worst  drop tr/yr <-12%/yr
+once a day, as now              +44.1  61.7  +8.2  -8.7  -19.7   -10   120     12.0 | no price for a check: 0 | trades 120 day stops 0 day profits 0
+once at noon as well            +27.7  66.7  +6.5 -10.3  -21.7    -9   127     13.1 | no price for a check: 0 | trades 126 day stops 20 day profits 41
+10am, noon, 2pm as well         +22.6  67.7  +6.2 -10.2  -16.2   -10   124     13.1 | no price for a check: 5 | trades 124 day stops 28 day profits 49
+every hour                      +21.6  66.9  +6.3  -9.8  -16.2   -11   128     10.0 | no price for a check: 15 | trades 127 day stops 30 day profits 55
+every hour, stop loss only      +37.9  63.1  +8.0  -9.4  -16.1   -10   131     10.0 | no price for a check: 18 | trades 130 day stops 33 day profits 0
+every hour, take profit only    +30.5  66.7  +6.4  -9.3  -20.0   -10   123     12.0 | no price for a check: 15 | trades 123 day stops 0 day profits 55
+exact broker orders             +27.4  66.9  +5.8  -9.0  -16.8   -12   152      3.0 | no price for a check: 0 | trades 151 day stops 41 day profits 77
+60 reruns, each without a random 15% of stocks: average
+                                 %/yr  win%  avgW  avgL  worst  drop tr/yr <-12%/yr
+once a day, as now              +28.0  61.4  +8.1  -9.0  -19.7   -13   117     13.6 | beats now in 0% of reruns
+once at noon as well            +17.0  64.4  +6.9 -10.3  -21.2   -13   123     13.6 | beats now in 18% of reruns
+10am, noon, 2pm as well         +19.6  65.9  +6.3  -9.9  -17.7   -13   127     11.8 | beats now in 25% of reruns
+every hour                      +19.9  65.6  +6.3  -9.7  -17.6   -13   129     10.3 | beats now in 20% of reruns
+every hour, stop loss only      +16.1  60.0  +7.9  -9.6  -17.5   -14   124     10.4 | beats now in 10% of reruns
+every hour, take profit only    +35.2  67.9  +6.5  -9.3  -20.0   -11   123     13.1 | beats now in 70% of reruns
+exact broker orders             +16.4  65.4  +5.6  -8.9  -16.7   -13   143      2.6 | beats now in 22% of reruns
+every passing stock as its own trade: 3028 trades
+once a day, as now             avg +0.86%  win 62.6%  avg loss -8.1%  worst -31%  lost >12%: 8.9%  | vs now +0.00% a trade (+/- 0.00)
+once at noon as well           avg +0.50%  win 62.6%  avg loss -8.8%  worst -31%  lost >12%: 9.1%  | vs now -0.36% a trade (+/- 0.53)
+10am, noon, 2pm as well        avg +0.53%  win 63.5%  avg loss -8.7%  worst -31%  lost >12%: 6.6%  | vs now -0.32% a trade (+/- 0.52)
+every hour                     avg +0.45%  win 63.3%  avg loss -8.7%  worst -31%  lost >12%: 5.8%  | vs now -0.40% a trade (+/- 0.55)
+every hour, stop loss only     avg +0.33%  win 60.5%  avg loss -8.7%  worst -31%  lost >12%: 6.3%  | vs now -0.52% a trade (+/- 0.57)
+every hour, take profit only   avg +0.92%  win 65.2%  avg loss -8.1%  worst -31%  lost >12%: 8.2%  | vs now +0.06% a trade (+/- 0.26)
+exact broker orders            avg +0.38%  win 63.7%  avg loss -8.1%  worst -27%  lost >12%: 1.5%  | vs now -0.47% a trade (+/- 0.65)

@@ -40,3 +40,12 @@ MACD bullish cross 0.00%; adding or dropping MACD in the ranking makes no real d
 - `league.py` shows every period at once, so the 2009-2023 "unseen" windows are only unseen by the tuning code.
 
 Checks: `check.py` is a separate rebuild and matches all 1,144 trades in three periods. `nolook.py` rebuilds 9,360 indicator values without future data, none differ.
+
+**Checking positions during the day** (`hr_*.py`, Dec 2026). Question: sell at +6% / -10% when an hourly check sees it, instead of judging the close once a day?
+Robinhood only has real hourly prices for the last year, and refuses stop, limit and OCO orders on fractional shares.
+- Real hourly prices, Dec 22 2025 to Dec 21 2026: hourly +21.6%, once a day +44.1%. In 60 reruns without a random 15% of stocks: +19.9% against +28.0%, hourly better in 20%.
+- 2009-2026, hours modelled from each day's open, high, low and close (shapes borrowed from real days of other stocks): 120 reruns, hourly +19.8%/yr against
+  +18.8%, better in 63%, 80% of gaps between -2.2 and +4.2 points. Per signal it is 0.15% a trade worse. On the last year the model gave +23.0% where real prices
+  gave +19.9%, so it flatters hourly checks by more than the gap it finds.
+- What does change: win rate +1.4 points, losses beyond 12% fall from 5.8 to 3.5 a year. Worst trade (-28% to -26%) and worst drop (-27%) barely move: they come from overnight gaps.
+- Decision: not switched on. Taking only profits hourly looked best (+1.6 points, better in 77%) but was the pick of six variants and is no better per signal.
