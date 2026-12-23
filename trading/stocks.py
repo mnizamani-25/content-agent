@@ -4,7 +4,7 @@ Pool  the 100 most-traded stocks that day (60-day median dollar volume) from sto
 Buy   when the price a month ago is above the price a year ago, ADX(14) > 20 and the 2-day RSI < 30. Best score first:
       12-month momentum, plus half weight on the dip (2-day RSI and 5-day fall), plus half weight on MACD being under its signal.
       At most 3 positions, each about a third of the account, smaller in stocks that move more than 2% a day.
-Sell  when the 2-day RSI > 90, a close is 6% above or 10% below cost, or after 20 trading days.
+Sell  when the 2-day RSI > 90, a close is 4% above or 10% below cost, or after 20 trading days.
 Everything is decided on a day's close and traded the next morning.
 """
 import json, os
@@ -13,7 +13,7 @@ import numpy as np
 from trading.engine import rsi, sma
 
 POOL = json.load(open(os.path.join(os.path.dirname(__file__), "stock_pool.json")))["symbols"]
-RULES = dict(top=100, adx_min=20, rsi_in=30, rsi_out=90, take=0.06, stop=0.10, maxhold=20, maxpos=3, vol_target=0.02, vol_floor=0.4, slip=0.0005)
+RULES = dict(top=100, adx_min=20, rsi_in=30, rsi_out=90, take=0.04, stop=0.10, maxhold=20, maxpos=3, vol_target=0.02, vol_floor=0.4, slip=0.0005)
 MAX_ORDER = 30.0   # hard cap on any single buy, whatever the account size
 NEED = 253         # bars of history before a stock can be bought
 

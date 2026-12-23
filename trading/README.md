@@ -1,6 +1,6 @@
 # Stock trend-dip trading bot
 
-Separate from the video pipeline. Trades a small ($75) Robinhood account every weekday morning.
+Separate from the video pipeline. Trades a small ($75) Robinhood account once every weekday.
 It replaced the ETF dip-buy bot (`engine.py`, retired) on 2026-12-23, before that bot had placed any order.
 
 ## Rules (`stocks.py`)
@@ -8,7 +8,7 @@ It replaced the ETF dip-buy bot (`engine.py`, retired) on 2026-12-23, before tha
 - **Buy** when the price a month ago is above the price a year ago, ADX(14) is above 20 and the 2-day RSI is below 30.
   Best score first: 12-month momentum, plus half weight on the dip, plus half weight on MACD being below its signal line.
 - **Size:** at most 3 positions, each about a third of the account, less in stocks that move more than 2% a day. At most $30 an order.
-- **Sell** when the 2-day RSI is above 90, a close is 6% above or 10% below cost, or after 20 trading days.
+- **Sell** when the 2-day RSI is above 90, a close is 4% above or 10% below cost, or after 20 trading days.
 - Decided on one day's close, traded the next morning. There is no market filter. A stock sold that morning can be bought back if it still passes.
 
 Robinhood screener: "Bot - Stock Trend Dip" shows roughly the same list on the phone. The bot does its own exact ranking.
@@ -16,15 +16,19 @@ Robinhood screener: "Bot - Stock Trend Dip" shows roughly the same list on the p
 ## Backtests (`research/stocks/`, daily bars, costs included, dividends not)
 | | a year | trades won | worst drop |
 |---|---|---|---|
-| 2009 to 2026, 339 stocks, only years the tuning had not seen | +14.2% | 67% | -28% (these exact rules, all years) |
-| 2024 to 2026, same list | +20.4% | 61% | -27% |
+| These rules, 2009 to 2026, 339 stocks | +18.8% | 69% | -28% |
+| Same, last three years | +20.2% | 67% | -26% |
+| The cautious number: +6% sell line, only years the tuning had not seen | +14.2% | 67% | -28% |
 | SPY 2009 to 2026, price only | +12.5% | - | - |
 
-With today's most-traded names added (379 stocks) the exact rules gave +16.1% a year from 2009, 66% won, worst drop -29%.
+With today's most-traded names added (379 stocks) these rules gave +21.8% a year from 2009, 70% won, worst drop -29%.
+The sell line moved from +6% to +4% on 2026-12-23: more wins, but trade by trade it earns about the same, so don't count on the extra return.
 Using only the giants of 2008 they trail SPY from 2014 on. These lists only hold companies that still exist, so real results are likely to be lower.
-A 15% automatic stop would have paused buying about 12 times from 2009 to 2026.
+A 15% automatic stop would have paused buying about 9 times from 2009 to 2026.
 
-## The morning run
+## The daily run
+A scheduled Claude task runs this at 9:41 AM ET, and again at 12:41 PM ET as a backup. The second run only trades if the first one did not:
+the script refuses to place orders when the bot already has orders that day.
 ```
 python3 -m trading.daily --today YYYY-MM-DD --portfolio p.json --positions pos.json --quote spy.json --orders o.json --bars b1.json --bars b2.json --bars b3.json
 ```
@@ -43,4 +47,4 @@ Rebuilt each run from the account's filled orders since `live_start`.
   and says when the stock list is older than 90 days and needs a refresh.
 
 ## Checks
-`tests/test_trading_stocks.py`. The live code was also run against the research engine for 2013 to 2026: 1,165 trades, all identical.
+`tests/test_trading_stocks.py`. The live code was also run against the research engine for 2013 to 2026: 1,265 trades, all identical.

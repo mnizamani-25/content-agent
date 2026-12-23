@@ -1,4 +1,4 @@
-"""The morning run of the stock strategy: reads saved Robinhood answers and prints today's orders as JSON.
+"""The daily run of the stock strategy: reads saved Robinhood answers and prints today's orders as JSON.
 
   python3 -m trading.daily --today 2026-12-23 --portfolio p.json --positions pos.json --quote spy.json
                            --orders o1.json [--orders ...] --bars b1.json [--bars ...]

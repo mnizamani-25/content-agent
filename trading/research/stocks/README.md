@@ -65,7 +65,7 @@ Robinhood only has real hourly prices for the last year, and refuses stop, limit
 
 These share the hindsight of the stock list: read the gaps between plans, not the levels.
 - **+4% instead of +6%** (`ex_tp.py`, `ex_grid.py`): second best of 60 plans on 2009-2017, then better in 81% of reruns on 2018-2026 and in 13 of 17 years. Win rate +2 to +7 points in every period tried.
-  Trade by trade it gives up 0.04% (t -1.7) and is 0.6 days shorter, so expect more wins and about the same return, not the extra 2 points. Touched +6% but unsold falls from 7.5% to 1.9%. Not switched on.
+  Trade by trade it gives up 0.04% (t -1.7) and is 0.6 days shorter, so expect more wins and about the same return, not the extra 2 points. Touched +6% but unsold falls from 7.5% to 1.9%. Switched on 2026-12-23; `ex_new.py` has every period and year with the live rule.
 - **Missed mornings** (`ex_rel.py`): 5% missed costs 0.3 points a year, 10% costs 0.6, a week down four times a year 0.3. All inside the noise; a backup run that catches 9 in 10 brings it to zero.
 - **Whole shares** (`ex_fin.py`): the middle share price is $196, so a third of the account buys a whole share in 1% of trades at $75, 51% at $1,000 and 80% at $2,000.
 
