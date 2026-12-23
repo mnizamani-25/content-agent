@@ -3757,6 +3757,7 @@
       }
     },
     "posted_at": "2026-12-23T07:24:43.804935-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "handled_comment_ids": []
   }
 ]
