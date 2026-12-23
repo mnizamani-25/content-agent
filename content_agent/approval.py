@@ -12,7 +12,7 @@ from pathlib import Path
 import requests
 
 from . import state
-from .config import Config, secret
+from .config import DATA_DIR, Config, secret
 
 log = logging.getLogger(__name__)
 
@@ -79,23 +79,80 @@ def parse_updates(updates: list[dict], chat_id: str, latest_pending: str | None)
     return decisions
 
 
+DECISIONS = DATA_DIR / "decisions"
+
+
+def get_updates(offset: int | None, timeout: int) -> list[dict]:
+    data = {"timeout": timeout, "allowed_updates": json.dumps(["message", "callback_query"])}
+    if offset is not None:
+        data["offset"] = offset
+    return _api("getUpdates", data=data)
+
+
+def save_decision(post_id: str, decision: str) -> None:
+    """The listener writes each tap to its own file, so it never edits posts.json while another run does."""
+    import datetime as dt
+    DECISIONS.mkdir(parents=True, exist_ok=True)
+    (DECISIONS / f"{post_id}.json").write_text(json.dumps(
+        {"id": post_id, "decision": decision, "at": dt.datetime.now(dt.timezone.utc).isoformat()}) + "\n")
+
+
+def apply_decision_files(all_posts: list[dict]) -> dict[str, str]:
+    """Apply taps the listener saved, then remove the files. Returns what changed."""
+    changed = {}
+    for f in sorted(DECISIONS.glob("*.json")) if DECISIONS.exists() else []:
+        try:
+            d = json.loads(f.read_text())
+        except ValueError:
+            d = {}
+        post = state.find_post(all_posts, d.get("id", ""))
+        if post and post["status"] == "awaiting_approval" and d.get("decision") in ("approve", "skip"):
+            post["status"] = "approved" if d["decision"] == "approve" else "skipped"
+            post["approval"] = d["decision"]
+            changed[post["id"]] = d["decision"]
+        f.unlink()
+    return changed
+
+
+def mark_tapped(update: dict, label: str) -> None:
+    """Answer a button tap at once and swap the buttons for a label, so the tap visibly landed."""
+    cq = update.get("callback_query") or {}
+    if not cq:
+        return
+    try:
+        _api("answerCallbackQuery", data={"callback_query_id": cq["id"], "text": label})
+    except Exception:
+        pass
+    msg = cq.get("message") or {}
+    if msg.get("message_id"):
+        try:
+            _api("editMessageReplyMarkup", data={
+                "chat_id": msg["chat"]["id"], "message_id": msg["message_id"],
+                "reply_markup": json.dumps({"inline_keyboard": [[{"text": label, "callback_data": "done"}]]})})
+        except Exception:
+            pass
+
+
 def read_decisions(all_posts: list[dict]) -> dict[str, str]:
-    """Read new Telegram updates and apply decisions to pending posts. Returns what changed."""
+    """Apply taps saved by the listener, plus any Telegram updates it hasn't read. Returns what changed.
+    Taps the listener saved are already confirmed in Telegram; only the ones read here need a reply."""
+    apply_decision_files(all_posts)
     if not (secret("TELEGRAM_BOT_TOKEN") and secret("TELEGRAM_CHAT_ID")):
         return {}
     tg = state.load_json("telegram.json", {"offset": 0})
-    updates = _api("getUpdates", data={"offset": tg["offset"], "timeout": 0,
-                                        "allowed_updates": json.dumps(["message", "callback_query"])})
+    try:
+        updates = get_updates(tg["offset"] or None, 0)
+    except Exception as e:  # e.g. 409 while the listener is long-polling: it has the taps
+        log.info("Telegram updates not read here (%s); the listener handles them.", e)
+        return {}
     pending = [p for p in all_posts if p["status"] == "awaiting_approval"]
     latest = pending[-1]["id"] if pending else None
     decisions = parse_updates(updates, secret("TELEGRAM_CHAT_ID"), latest)
 
     for u in updates:
         if "callback_query" in u:
-            try:
-                _api("answerCallbackQuery", data={"callback_query_id": u["callback_query"]["id"], "text": "Got it"})
-            except Exception:
-                pass
+            action = (u["callback_query"].get("data") or "").partition(":")[0]
+            mark_tapped(u, "✅ Approved, posting now" if action == "approve" else "⏭ Skipped" if action == "skip" else "Got it")
     if updates:
         tg["offset"] = updates[-1]["update_id"] + 1
         state.save_json("telegram.json", tg)

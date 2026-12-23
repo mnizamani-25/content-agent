@@ -8,6 +8,9 @@ timezone: America/Chicago
 post_hour: 19
 # With several approved reels, one goes out at each of these hours (Central), oldest first.
 post_hours: [12, 16, 19]
+# Post an approved reel the moment you tap Approve (the Telegram listener starts the upload).
+# Set to false to hold approved reels for the post_hours slots instead.
+post_on_approval: true
 
 # The channel's name and personality. Every video is written in this voice.
 channel:

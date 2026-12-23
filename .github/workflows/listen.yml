@@ -1,0 +1,37 @@
+name: Telegram listener
+
+# Waits on Telegram all day so an Approve tap is answered within seconds and the upload starts at once.
+# Each run listens for 3h20m; a new one starts every 3 hours and waits its turn, so there's no gap.
+on:
+  schedule:
+    - cron: "40 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: telegram-listener
+  cancel-in-progress: false
+
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 230
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Listen for approvals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git config user.name "content-agent[bot]"
+          git config user.email "content-agent@users.noreply.github.com"
+          python -m content_agent listen --minutes 200

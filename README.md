@@ -9,7 +9,7 @@ needs to be running on your computer.
 | Time (your time zone) | What runs | |
 |---|---|---|
 | ~5–6am | **Make today's reel** | Research → outliers → hooks → strategy → script → fact check → video → frame check → cover + caption → sends it to your Telegram |
-| whenever you're free | **You** | Tap **✅ Approve** or **⏭ Skip** in Telegram |
+| whenever you're free | **You** | Tap **✅ Approve** or **⏭ Skip** in Telegram. The Telegram listener answers within seconds and uploads an approved reel right away (`post_on_approval` in config.yaml) |
 | every 2 hours | **Approvals, replies and analytics** | Confirms your tap, replies to comments, DMs the guide to anyone who comments the keyword, checks posts that are 3 days old |
 | 7pm | **Post today's reel** | Posts the approved reel to every platform that's set up, then messages you the links |
 

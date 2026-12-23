@@ -139,8 +139,36 @@ def test_several_reels_a_day(monkeypatch):
     picked = []
     monkeypatch.setattr(cli, "feature_ready", lambda f: (picked.append(f), False)[1])
     monkeypatch.setattr(cli.approval, "notify", lambda t: None)
+    cfg.raw["post_on_approval"] = False
     for hour, expect_post in ((11, False), (13, False), (16, True)):
         picked.clear()
         monkeypatch.setattr(type(cfg), "now", lambda self, h=hour, base=cfg.now(): base.replace(hour=h, minute=30))
         cli.cmd_post(cfg, now=False)
         assert bool(picked) == expect_post, hour
+
+
+def test_approve_tap_posts_right_away(monkeypatch, tmp_path):
+    from content_agent import __main__ as cli, approval, state
+    from content_agent.config import load_config
+
+    cfg = load_config()
+    day = cfg.now().date().isoformat()
+    posts = [{"id": day, "date": day, "status": "awaiting_approval", "video": {"youtube_title": "t", "caption": "c", "cover_ms": 0}, "platforms": {}},
+             {"id": f"{day}-2", "date": day, "status": "awaiting_approval", "video": {}, "platforms": {}}]
+    monkeypatch.setattr(approval, "DECISIONS", tmp_path)
+    approval.save_decision(day, "approve")
+    approval.save_decision(f"{day}-2", "skip")
+    monkeypatch.setattr(state, "posts", lambda: posts)
+    monkeypatch.setattr(state, "save_posts", lambda p: None)
+    monkeypatch.setattr(approval, "secret", lambda k: "")
+    monkeypatch.setattr(cli, "feature_ready", lambda f: f == "youtube")
+    monkeypatch.setattr(cli, "_ensure_video", lambda p: tmp_path / "v.mp4")
+    sent = []
+    monkeypatch.setattr(cli.approval, "notify", sent.append)
+    from content_agent.publishers import youtube
+    monkeypatch.setattr(youtube, "publish", lambda *a: {"url": "https://youtu.be/x"})
+    monkeypatch.setattr(type(cfg), "now", lambda self, base=cfg.now(): base.replace(hour=7, minute=5))  # before any slot
+    cli.cmd_post(cfg, now=False)
+    assert posts[0]["status"] == "posted" and posts[1]["status"] == "skipped"
+    assert not list(tmp_path.glob("*.json"))
+    assert any("youtu.be/x" in m for m in sent)

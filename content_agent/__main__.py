@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 from . import approval, engage, research, script as script_agent, state, strategy, video
-from .config import MEDIA_DIR, REQUIRED, feature_ready, load_config, missing
+from .config import MEDIA_DIR, REQUIRED, feature_ready, load_config, missing, secret
 
 log = logging.getLogger("content_agent")
 
@@ -115,20 +115,20 @@ def _slots(cfg) -> list[int]:
 
 
 def cmd_post(cfg, now: bool) -> int:
-    """Post the oldest approved, not-yet-posted reel. One per run, so several reels a day go out spaced apart:
-    at each hour in post_hours (or right away with --now)."""
+    """Post approved, not-yet-posted reels. With post_on_approval (the default) every approved reel goes out
+    right away; otherwise one per run, at each hour in post_hours (or right away with --now)."""
     import datetime as dt
 
     local = cfg.now()
     all_posts = state.posts()
     _confirm(approval.read_decisions(all_posts))
     today = local.date()
-    recent = [p for p in all_posts if p["status"] not in ("dry_run",)
-              and dt.date.fromisoformat(p["date"]) >= today - dt.timedelta(days=3)]
     # Waiting for approval for more than 2 days: give up on it.
     for p in all_posts:
         if p["status"] == "awaiting_approval" and dt.date.fromisoformat(p["date"]) < today - dt.timedelta(days=2):
             p["status"] = "expired"
+    if cfg.get("post_on_approval", True):
+        now = True
     if not now:
         slot = max((h for h in _slots(cfg) if h <= local.hour), default=None)
         if slot is None:
@@ -140,21 +140,39 @@ def cmd_post(cfg, now: bool) -> int:
             log.info("Already posted in the %s:00 slot.", slot)
             state.save_posts(all_posts)
             return 0
-    post = next((p for p in sorted(recent, key=lambda p: p["id"]) if p["status"] == "approved"), None)
-    if not post:
-        waiting = [p["id"] for p in recent if p["status"] == "awaiting_approval"]
+    return _post_approved(cfg, all_posts, every=now)
+
+
+def _approved(cfg, all_posts: list[dict]) -> list[dict]:
+    import datetime as dt
+    today = cfg.now().date()
+    return [p for p in sorted(all_posts, key=lambda p: p["id"]) if p["status"] == "approved"
+            and dt.date.fromisoformat(p["date"]) >= today - dt.timedelta(days=3)]
+
+
+def _post_approved(cfg, all_posts: list[dict], every: bool) -> int:
+    """Post the approved reels (all of them, or just the oldest), saving posts.json after each."""
+    todo = _approved(cfg, all_posts)
+    if not todo:
+        waiting = [p["id"] for p in all_posts if p["status"] == "awaiting_approval"]
         log.info("Nothing approved to post%s.", f" ({len(waiting)} waiting for approval)" if waiting else "")
         state.save_posts(all_posts)
         return 0
-
-    from .publishers import instagram, tiktok, youtube
-
     ready = [n for n in ("instagram", "tiktok", "youtube") if cfg["platforms"].get(n) and feature_ready(n)]
     if not ready:
         log.info("No platforms connected yet; nothing to post.")
         state.save_posts(all_posts)
-        approval.notify("Today's reel is approved, but no platform is connected yet, so nothing was posted.")
+        approval.notify("A reel is approved, but no platform is connected yet, so nothing was posted.")
         return 0
+    failed = False
+    for post in todo if every else todo[:1]:
+        failed |= not _publish(cfg, post)
+        state.save_posts(all_posts)
+    return 1 if failed else 0
+
+
+def _publish(cfg, post: dict) -> bool:
+    from .publishers import instagram, tiktok, youtube
 
     path = _ensure_video(post)
     v = post["video"]
@@ -182,10 +200,100 @@ def cmd_post(cfg, now: bool) -> int:
         post["status"] = "posted"
         post["posted_at"] = cfg.now().isoformat()
     post["post_errors"] = errors
-    state.save_posts(all_posts)
     lines = [f"{k}: {r.get('url') or 'posted'}" for k, r in results.items()] + [f"{k} FAILED: {e[:150]}" for k, e in errors.items()]
-    approval.notify(f"Posted: {v.get('youtube_title') or post['id']}\n" + "\n".join(lines) if results else "Posting failed.\n" + "\n".join(lines))
-    return 0 if results or not errors else 1
+    title = v.get("youtube_title") or post["id"]
+    approval.notify(f"Posted: {title}\n" + "\n".join(lines) if results
+                    else f"Posting {title} failed. I'll retry every hour.\n" + "\n".join(lines))
+    return bool(results) or not errors
+
+
+def _git(*args: str) -> bool:
+    import subprocess
+    return subprocess.run(["git", *args], capture_output=True, text=True).returncode == 0
+
+
+def _queued_state_runs() -> int:
+    """Runs waiting in the shared content-agent-state queue. GitHub keeps only one waiting run and cancels
+    the older one, so the listener never adds a second (that could cancel the morning video)."""
+    import subprocess
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    out = subprocess.run(["gh", "api", f"repos/{repo}/actions/runs?per_page=30", "--jq",
+                          '[.workflow_runs[] | select(.status=="queued" or .status=="pending" or .status=="waiting"'
+                          ' or .status=="requested") | select(.path | test("(create|engage|post|clip).yml"))] | length'],
+                         capture_output=True, text=True)
+    return int(out.stdout.strip() or 0) if out.returncode == 0 else 1
+
+
+def _start_post_run() -> bool:
+    import subprocess
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    r = subprocess.run(["gh", "workflow", "run", "post.yml", "-R", repo, "-f", "now=true"], capture_output=True, text=True)
+    if r.returncode:
+        log.warning("Couldn't start a post run: %s", r.stderr.strip()[:300])
+    return r.returncode == 0
+
+
+def cmd_listen(cfg, minutes: float) -> int:
+    """Wait on Telegram for taps and act on them within seconds: confirm the tap, save it, start the upload."""
+    import subprocess
+    import time
+
+    if not (secret("TELEGRAM_BOT_TOKEN") and secret("TELEGRAM_CHAT_ID")):
+        log.info("Telegram not set up.")
+        return 0
+    chat = secret("TELEGRAM_CHAT_ID")
+    deadline = time.time() + minutes * 60
+    offset, need_post = None, False
+    while time.time() < deadline:
+        if need_post and _queued_state_runs() == 0:
+            need_post = not _start_post_run()
+        left = int(deadline - time.time())
+        try:
+            updates = approval.get_updates(offset, max(1, min(50 if not need_post else 20, left)))
+        except Exception as e:  # another run read updates at the same moment (409), or a network blip
+            log.info("getUpdates: %s", str(e)[:200])
+            time.sleep(10)
+            continue
+        if not updates:
+            continue
+        offset = updates[-1]["update_id"] + 1
+        _git("pull", "--rebase", "--quiet")
+        all_posts = state.posts()
+        pending = [p for p in all_posts if p["status"] == "awaiting_approval"]
+        decisions = approval.parse_updates(updates, chat, pending[-1]["id"] if pending else None)
+        saved = {}
+        for pid, d in decisions.items():
+            post = state.find_post(all_posts, pid)
+            if post and post["status"] == "awaiting_approval":
+                approval.save_decision(pid, d)
+                saved[pid] = d
+        for u in updates:
+            cq = u.get("callback_query")
+            if not cq or str(cq.get("message", {}).get("chat", {}).get("id")) != str(chat):
+                continue
+            action, _, pid = (cq.get("data") or "").partition(":")
+            post = state.find_post(all_posts, pid) if pid else None
+            if pid in saved:
+                label = "✅ Approved, posting now" if action == "approve" else "⏭ Skipped"
+            elif post:
+                label = f"Already {post['status'].replace('_', ' ')}"
+            else:
+                label = "Got it"
+            approval.mark_tapped(u, label)
+        if not saved:
+            continue
+        r = subprocess.run(["scripts/commit_state.sh", "Approval from Telegram"], capture_output=True, text=True)
+        if r.returncode:
+            log.error("Couldn't save the taps: %s", r.stderr[-300:])
+            approval.notify("I got your tap but couldn't save it. The next hourly run will pick it up.")
+        for pid, d in saved.items():
+            approval.notify(f"✅ Approved {pid}. Uploading it now; you'll get the link in a few minutes." if d == "approve"
+                            else f"⏭ Skipped {pid}. It won't be posted.")
+        if any(d == "approve" for d in saved.values()):
+            need_post = True
+    if need_post and _queued_state_runs() == 0:
+        _start_post_run()
+    return 0
 
 
 def cmd_render(cfg, script_path: str, out: str, theme: str | None) -> int:
@@ -200,7 +308,7 @@ def cmd_render(cfg, script_path: str, out: str, theme: str | None) -> int:
 
 def _confirm(changed: dict[str, str]) -> None:
     for post_id, decision in changed.items():
-        approval.notify(f"✅ Approved {post_id}. It goes out in the next post slot (12, 4 or 7pm)." if decision == "approve"
+        approval.notify(f"✅ Approved {post_id}. Uploading it now." if decision == "approve"
                         else f"⏭ Skipped {post_id}. It won't be posted.")
 
 
@@ -209,6 +317,8 @@ def cmd_engage(cfg) -> int:
     changed = approval.read_decisions(all_posts)
     state.save_posts(all_posts)
     _confirm(changed)
+    if cfg.get("post_on_approval", True) and _approved(cfg, all_posts):
+        _post_approved(cfg, all_posts, every=True)
     if feature_ready("claude"):
         engage.run_replies(cfg)
         engage.run_analytics(cfg)
@@ -219,8 +329,9 @@ def cmd_engage(cfg) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="content_agent")
-    p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render", "clip-prep", "clip-render", "clip-auto", "clip-done"])
+    p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render", "clip-prep", "clip-render", "clip-auto", "clip-done", "listen"])
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--minutes", type=float, default=200, help="listen: how long to wait on Telegram")
     p.add_argument("--now", action="store_true")
     p.add_argument("--extra", action="store_true", help="brief: make another real video even if today's exists")
     p.add_argument("--topic", help="make a video about this instead of letting the strategy agent pick")
@@ -264,6 +375,8 @@ def main(argv=None) -> int:
         return cmd_create(cfg, args.dry_run, args.topic)
     if args.command == "post":
         return cmd_post(cfg, args.now)
+    if args.command == "listen":
+        return cmd_listen(cfg, args.minutes)
     return cmd_engage(cfg)
 
 
