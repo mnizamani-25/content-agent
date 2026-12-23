@@ -3420,5 +3420,336 @@
       "name": "reel-2026-12-22"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-23",
+    "date": "2026-12-23",
+    "status": "awaiting_approval",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Help Desk #2 skit: customer furious that an AI chatbot made up a fake book; chatbots pick likely next words and have no built-in fact checker, so check sources",
+      "niche": "AI & tech",
+      "angle": "Impossible customer vs the help desk: why AI sounds confident when it's wrong, and the one habit that fixes it (ask for sources, click them)",
+      "funny": false,
+      "hook_pattern": "Stop using [popular tool] like this.",
+      "hook_line": "Your AI made up a book! My teacher says it doesn't exist!",
+      "style": "Midnight",
+      "why": "Everyday school/work pain (AI inventing sources), told as a Help Desk series skit with one gag and a twist, ending on a comment prompt. Midnight follows Sunset, and the niche is AI & tech after a money video."
+    },
+    "script": {
+      "title": "Help Desk #2: the AI made up a book",
+      "scenes": [
+        {
+          "narration": "Your AI made up a book! My teacher says it doesn't exist!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Help Desk *#2*",
+            "subtext": "",
+            "icon": "📚",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "angry",
+              "shocked"
+            ],
+            "setting3d": "callcenter",
+            "camera": "whip",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Ma'am, it's not lying. It's guessing the next word.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "It's not lying. It's *guessing*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "sweating",
+              "angry"
+            ],
+            "setting3d": "callcenter",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It picks whatever word sounds likely. Not what's true. There's no fact checker inside.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "No *fact checker* inside",
+            "subtext": "",
+            "icon": "🎲",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot",
+              "guy"
+            ],
+            "moods": [
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "callcenter",
+            "camera": "orbit",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "So it sounds super confident, even when it's totally wrong!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Confident. *Wrong.*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "laughing",
+              "shocked"
+            ],
+            "setting3d": "callcenter",
+            "camera": "shake",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Then what do I do?! Check anything important. Ask for sources, then click them.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Ask for *sources*. Click them.",
+            "subtext": "",
+            "icon": "🔗",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "panicking",
+              "happy"
+            ],
+            "setting3d": "callcenter",
+            "camera": "low_angle",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Fine. Bot, give me the real book title. Sure! It's called, Trust Me, Bro.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Trust Me, *Bro*",
+            "subtext": "",
+            "icon": "📖",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot",
+              "customer",
+              "boss"
+            ],
+            "moods": [
+              "smug",
+              "angry",
+              "laughing"
+            ],
+            "setting3d": "callcenter",
+            "camera": "closeup",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "record_scratch"
+          ]
+        },
+        {
+          "narration": "Comment the worst thing an AI ever made up. Follow for Help Desk three!",
+          "visual": {
+            "layout": "comment",
+            "headline": "Comment *BRUH*",
+            "subtext": "if AI ever made stuff up",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "BRUH",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "AI chatbots work by scoring which word is likely to come next",
+        "Chatbots have no built-in fact checker, so wrong answers can sound confident"
+      ],
+      "captions": "single",
+      "series": "",
+      "chapters": [],
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.technologyreview.com/2024/06/18/1093440/what-causes-ai-hallucinate-chatbots/",
+      "https://www.techradar.com/computing/artificial-intelligence/the-surprising-reason-chatgpt-and-other-ai-tools-make-things-up-and-why-its-not-just-a-glitch",
+      "https://cacm.acm.org/practice/gpts-and-hallucination"
+    ],
+    "campaign": "",
+    "video": {
+      "seconds": 29.2,
+      "theme": "Midnight",
+      "cover_ms": 1400,
+      "caption": "Help Desk #2: when your AI makes up a book 📚 It's not lying, it's guessing the next word, so always check the sources. Comment the worst thing an AI ever made up. Follow for Help Desk #3!\n\n#AI #ChatGPT #helpdesk #techtips #funny",
+      "youtube_title": "The AI made up a book 💀 Help Desk #2"
+    },
+    "artifact": {
+      "run_id": "51322030458",
+      "name": "reel-2026-12-23"
+    },
+    "platforms": {}
   }
 ]
