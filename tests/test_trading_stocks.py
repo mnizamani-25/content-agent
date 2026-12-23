@@ -135,16 +135,21 @@ def test_position_check_reports_and_never_trades(world):
     assert set(out) == {"ok", "send", "text"} and out["ok"] and out["send"]                    # nothing in it could be read as an order
     assert "If it closes here, the bot sells it" in line[a] and ("sharp bounce" in line[a] or "target hit" in line[a]) and "stop hit" in line[c]
     assert "Sells after a close above" in line[b] and "day 4 of 20" in line[b] and "did not fill" in line["KO"]
+    assert out["text"].startswith("Afternoon check, ") and " 2:41 PM C" in out["text"] and "Orders today: none." in out["text"]      # 19:41 UTC in October
     assert "The market has closed, so the bot sells it" in glance(world, {a: 0.05}, late=120)[0]["text"]
+    sold = dict(symbol="KO", side="sell", qty=1, px=9, date=days[k + 1], ts="z", day=days[k + 1], bot=True)
+    noon = glance(world, {b: 0.0}, late=-180, extra=[sold])[0]["text"]
+    assert noon.startswith("Midday check, ") and " 11:41 AM C" in noon and "Orders today: sold KO." in noon
 
 
 def test_position_check_stays_quiet_or_says_why(world, capsys):
     _, days, u, day = world; s = stocks.POOL[0]
     assert glance(world, {s: 0.0}, spy_day=day)[0] == dict(ok=True, send=False, text="The market is closed today.")
-    assert not glance(world, {}, positions=[])[0]["send"]                                      # no positions, nothing to tell
+    none = glance(world, {}, positions=[])[0]
+    assert none["ok"] and none["send"] and "no open positions" in none["text"] and "Orders today: none." in none["text"]
     assert "no longer shows it" in glance(world, {s: 0.0}, positions=[])[0]["text"]
     with pytest.raises(ValueError):
         glance(world, {s: 0.0}, stale=1)                                                       # old daily prices
     from trading.check import main
     assert main(["--today", "2026-12-23"] + [x for k in ("portfolio", "positions", "quotes", "orders", "bars") for x in ("--" + k, "/nope.json")]) == 1
-    out = json.loads(capsys.readouterr().out); assert not out["ok"] and out["send"] and "Nothing was bought or sold" in out["text"]
+    out = json.loads(capsys.readouterr().out); assert not out["ok"] and out["send"] and "placed no orders" in out["text"]

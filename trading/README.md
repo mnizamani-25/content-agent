@@ -27,8 +27,13 @@ Using only the giants of 2008 they trail SPY from 2014 on. These lists only hold
 A 15% automatic stop would have paused buying about 9 times from 2009 to 2026.
 
 ## The daily run
-A scheduled Claude task runs this at 9:41 AM ET, and again at 12:41 PM ET as a backup. The second run only trades if the first one did not:
-the script refuses to place orders when the bot already has orders that day. At 3:41 PM ET the same task takes a look at every position (below).
+A scheduled Claude task runs three times each weekday. Times are US Central, the owner's clock, in the messages too (the market is open 8:30 AM to 3 PM Central).
+- **8:41 AM:** sells, then buys.
+- **11:41 AM:** the backup. It only trades if the morning run did not: the script refuses to place orders when the bot already has orders that day.
+  With nothing to trade it sends a position check (below).
+- **2:41 PM:** a position check.
+
+Every run sends one Telegram message on a day the market is open.
 ```
 python3 -m trading.daily --today YYYY-MM-DD --portfolio p.json --positions pos.json --quote spy.json --orders o.json --bars b1.json --bars b2.json --bars b3.json
 ```
@@ -37,13 +42,13 @@ The files are Robinhood's answers from get_portfolio, get_equity_positions, get_
 It prints the sells and buys. It prints `"ok": false` and no orders if prices are old or missing, or if it already traded that day.
 Shares the owner bought by hand are never sold, and those stocks are not bought.
 
-**The position check (`check.py`)** at 3:41 PM ET sends each position's gain and sell lines to Telegram, and says which ones the next morning run
+**The position check (`check.py`)** gives the day's orders, each position's gain and sell lines, and which ones the next morning run
 would sell if the day closed there. It never trades: looking 2, 3 or 4 times a day, or every hour, and selling on the spot earned 1 to 4 points a
 year less than selling the morning after the close (2009 to 2026, `research/stocks/README.md`).
 ```
 python3 -m trading.check --today YYYY-MM-DD --portfolio p.json --positions pos.json --quotes q.json --orders o.json --bars b.json
 ```
-Here the quotes and daily prices cover SPY and every stock held.
+Here the quotes and daily prices cover SPY and every stock held. With nothing held, leave out `--bars`.
 
 ## Safeguards (`review.py`, `config.json`)
 Rebuilt each run from the account's filled orders since `live_start`.
