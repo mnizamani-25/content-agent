@@ -1,0 +1,30 @@
+60 exit plans. Sorted by 2009-2017 (the tuning years); right side = later years, never used to choose
+                                             2009-17: %/yr win% <-12%/yr drop | 2018-26: %/yr win% <-12%/yr drop  beats now in
+closing rules +6/-13%                                 +18.5   70      3.7  -22 |          +18.9   67     10.2  -27   36%
+closing rules +4/-10%                                 +18.4   71      3.2  -22 |          +23.7   69      7.7  -27   81%
+both rest +5/-10%                                     +18.2   70      0.5  -22 |          +14.6   69      1.8  -30   10%
+now                                                   +17.8   69      3.3  -23 |          +20.3   65      8.2  -26    0%
+closing rules +4/-13%                                 +17.7   71      4.0  -23 |          +22.7   70      9.6  -27   74%
+emergency stop -20% rests + rules now                 +17.7   69      3.3  -23 |          +19.2   65      8.5  -27    0%
+emergency stop -25% rests + rules now                 +17.6   69      3.3  -23 |          +20.0   66      8.1  -26   10%
+profit +5% rests at broker                            +17.5   71      3.1  -22 |          +18.0   71      7.7  -26   31%
+closing rules +6% / no stop                           +17.5   69      1.8  -23 |          +17.5   68      5.0  -29   15%
+stop -20% rests, no closing stop                      +17.4   69      2.3  -24 |          +17.8   68      8.0  -31   26%
+closing rules +4% / no stop                           +17.4   70      1.8  -23 |          +21.8   70      4.7  -27   72%
+closing rules +4/-7%                                  +17.3   69      1.6  -21 |          +22.4   65      5.3  -29   71%
+profit +10% rests at broker                           +17.3   69      3.4  -25 |          +18.3   65      8.0  -25   26%
+profit +6% rests at broker                            +16.8   70      3.2  -23 |          +22.2   71      7.2  -25   71%
+stop -8% rests, no closing stop                       +10.6   65      0.5  -27 |          +15.6   58      1.1  -31   14%
+both rest +6/-8%                                      +10.1   66      0.4  -27 |          +14.5   63      1.1  -31    8%
+trailing stop 8% rests, no target                     +10.1   58      0.3  -29 |          +13.9   51      0.8  -32    4%
+both rest +10/-8%                                     +10.1   64      0.4  -28 |          +14.8   58      0.8  -28    8%
+rank of the current rules: 2009-17 4  2018-26 10 of 60
+do the tuning years predict the later years? correlation of plans 0.60
+
+most wins in 2009-17:
+profit +4% rests at broker                            +15.6   72      3.4  -26 |          +17.0   74      6.8  -25   19%
+profit +5% rests at broker                            +17.5   71      3.1  -22 |          +18.0   71      7.7  -26   31%
+closing rules +4/-10%                                 +18.4   71      3.2  -22 |          +23.7   69      7.7  -27   81%
+closing rules +4/-13%                                 +17.7   71      4.0  -23 |          +22.7   70      9.6  -27   74%
+both rest +5/-15%                                     +16.4   71      4.1  -23 |          +14.7   72     11.6  -29    9%
+both rest +5/-12%                                     +16.8   71      7.4  -22 |          +17.0   71     17.0  -28   21%

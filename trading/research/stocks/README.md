@@ -49,3 +49,31 @@ Robinhood only has real hourly prices for the last year, and refuses stop, limit
   gave +19.9%, so it flatters hourly checks by more than the gap it finds.
 - What does change: win rate +1.4 points, losses beyond 12% fall from 5.8 to 3.5 a year. Worst trade (-28% to -26%) and worst drop (-27%) barely move: they come from overnight gaps.
 - Decision: not switched on. Taking only profits hourly looked best (+1.6 points, better in 77%) but was the pick of six variants and is no better per signal.
+
+**When a stock crosses a line, and who could hold the exit for us** (`ex_*.py`, Dec 2026). 54,788 trades (every passing stock, every day, 2009-2026) and 100-150 reruns without a random 15% of stocks.
+- Closed above +6%: sold next morning at +8.3% on average, 19% under +6%, 0.8% at a loss. Closed below -10%: sold at -11.8% on average, 13% worse than -15%, 2.8% worse than -20%.
+- Only touched +6% (7.5% of trades): kept, 83% still won, average +4.9%. Only touched -10% (8.1%): kept, average -7.2%, 56% did better than -10%.
+- Looking again at the open and keeping what came back inside the lines: no gain (+18.9%/yr both ways).
+
+| Plan, 2009-2026 | Per year | Win rate | Losses over 12% a year | Worst drop |
+|---|---|---|---|---|
+| Now: +6% / -10% judged on the close, sold next morning | +18.9% | 67.2% | 5.8 | -27% |
+| +4% / -10% judged on the close | +21.0% | 69.8% | 5.5 | -27% |
+| +6% and -10% rest at the broker | +17.6% | 68.1% | 1.1 | -29% |
+| -10% stop rests at the broker | +16.2% | 64.5% | 1.2 | -30% |
+| Decide and trade just before the close | +16.0% | 67.6% | 5.6 | -30% |
+
+These share the hindsight of the stock list: read the gaps between plans, not the levels.
+- **+4% instead of +6%** (`ex_tp.py`, `ex_grid.py`): second best of 60 plans on 2009-2017, then better in 81% of reruns on 2018-2026 and in 13 of 17 years. Win rate +2 to +7 points in every period tried.
+  Trade by trade it gives up 0.04% (t -1.7) and is 0.6 days shorter, so expect more wins and about the same return, not the extra 2 points. Touched +6% but unsold falls from 7.5% to 1.9%. Not switched on.
+- **Missed mornings** (`ex_rel.py`): 5% missed costs 0.3 points a year, 10% costs 0.6, a week down four times a year 0.3. All inside the noise; a backup run that catches 9 in 10 brings it to zero.
+- **Whole shares** (`ex_fin.py`): the middle share price is $196, so a third of the account buys a whole share in 1% of trades at $75, 51% at $1,000 and 80% at $2,000.
+
+Brokers, checked Dec 23 2026 through web search and their published packages (their sites are not reachable from here):
+- Robinhood: take profit / stop loss orders are whole shares only, and its order preview refuses stop and limit orders on fractions.
+- Alpaca: stop and limit orders on fractions, for that day only; one order per share, no OCO or bracket on fractions. API keys, no minimum. Its Claude Live connector cannot place orders.
+- Public: limit orders on fractions ($5 minimum), brackets whole shares only. Trades through its own link, not through the listed Claude connector.
+- Webull: fractions by market order only through the API; its Claude connector drafts orders that a person confirms.
+- Interactive Brokers: fractions not supported in its API; hands-off AI trading needs 10 reviewed trades of $100 or more first and a new sign-off every 7 days.
+- eToro: its API can attach a stop and a target to an order, but US access is not confirmed and its Claude connector only reads.
+- Zapier has an Alpaca app but no Robinhood app, and its scheduler is not in the free plan.
