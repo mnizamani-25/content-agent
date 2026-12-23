@@ -104,3 +104,20 @@ Brokers, checked Dec 23 2026 through web search and their published packages (th
 - **Earnings** (`id_earn.py`, real report dates for 2018 and 2021-2024): a report in the first days of holding doubles the big losses (9.5% of trades against 4.4%), but skipping those stocks did not help the account.
 - **Learning model** (`id_learn.py`): sorted trades no better than a coin toss in 2012-2017 and slightly better after (AUC 0.53-0.54). The account did not gain.
 - About 140 tries means the best few look better than they are. Read the verdicts, not the decimals.
+
+**How many times a day should the bot look at its positions?** (`ck_*.py`, Dec 23 2026). The live rule (+4% / -10%, judged on the close, sold next morning) plus extra looks that sell on the spot when a line is crossed.
+Real hourly prices for Dec 22 2025 to Dec 21 2026 (the feed only has filler before that), and 2009-2026 with modelled hours: the same model gave the last year's gaps to within 0.05% a trade of the real hours (`ck_model.out`).
+Averages of reruns without a random 15% of stocks; 379 stocks, so compare the rows and not the levels.
+
+| Looks a day | 2009-2026: per year / won / worst drop | better than now in | the bot's own 161 stocks | last year, real hours |
+|---|---|---|---|---|
+| 1 (now) | +20.8 / 70 / -27 | | +18.6 | +40.3 |
+| 2 (and 1pm) | +18.1 / 70 / -28 | 12% | +17.3 | +35.5 |
+| 3 (and 1pm, 3pm) | +18.0 / 70 / -29 | 16% | +17.0 | +40.0 |
+| 4 (and 12, 2, 3pm) | +18.1 / 71 / -28 | 19% | +17.1 | +31.6 |
+| every hour | +16.9 / 71 / -30 | 8% | +16.7 | +19.0 |
+
+- Taking only profits at the extra looks: +17.0 to +18.2. Only losses: +19.9 to +20.3 in 2009-2026, but clearly worse on the last year's real hours (+22.6 to +29.3 against +40.3).
+- Why: a stock past +4% at a look was sold on the spot at +5.3% on average, and at +5.6% by waiting for the next morning. One past -10% went at -11.7% on the spot and -11.0% by waiting. Same sign in 2009-2017 and 2018-2026.
+- An emergency brake that only day looks use (-8% to -25%) and higher profit lines (+6% to +15%) did not beat the live rule either (`ck_brake.out`). Nor did any single hour from 10am to 3pm.
+- Decision: the extra run at 3:41 PM looks and reports (`trading/check.py`), it does not sell.
