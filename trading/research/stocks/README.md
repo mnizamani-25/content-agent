@@ -77,3 +77,30 @@ Brokers, checked Dec 23 2026 through web search and their published packages (th
 - Interactive Brokers: fractions not supported in its API; hands-off AI trading needs 10 reviewed trades of $100 or more first and a new sign-off every 7 days.
 - eToro: its API can attach a stop and a target to an order, but US access is not confirmed and its Claude connector only reads.
 - Zapier has an Alpaca app but no Robinhood app, and its scheduler is not in the free plan.
+
+**What raises the win rate and the profit?** (`id_*.py`, Dec 23 2026). About 140 changes, each tried alone on top of the live rule, picked from published research and from the bot's own weak spots.
+379 stocks, 24 to 40 reruns without a random 15% of stocks; the second list (339 stocks) for the best ones. Each cell: per year / win rate / worst drop.
+
+| Change | 2009-2017 | 2018-2026 | Verdict |
+|---|---|---|---|
+| Live rule | +18.3 / 71 / -23 | +23.8 / 69 / -27 | |
+| Buy half a slot more, once, after a close 5% under cost | +21.2 / 74 / -23 | +25.7 / 72 / -30 | best find, see below |
+| Full size when the VIX is over 20 | +18.9 / 71 / -24 | +30.6 / 69 / -34 | more return, more risk |
+| Sell line +2% | +17.8 / 74 / -22 | +25.2 / 73 / -22 | more wins, but behind live once costs double |
+| Sell line +1% | +18.2 / 77 / -22 | +23.6 / 75 / -23 | same, more so |
+| 4 or 5 positions instead of 3 | +19.6, +19.8 | +22.6, +21.2 | no real difference |
+| 1 or 2 positions | +15.2, +15.8 | +22.2, +22.3 | worse |
+| Half now, half later (never more than a slot) | +14 to +15 / 77-78 | +18 to +20 / 75 | more wins, less money |
+| Wait for a further 1% dip that day | +19.9 | +19.1 | no |
+| Stop at -5% instead of -10% | +16.8 / 66 | +26.5 / 62 | fewer wins, no steady gain |
+| Idle cash in SPY, after costs | +19.6 / 71 / -24 | +23.2 / 69 / -35 | no |
+| Learning model that skips the worst 20% | +15.5 (2012-17) against +18.5 | +23.5 against +23.9 | no |
+| Skip stocks around earnings reports | 2018: -14.4 against -5.5 | 2021-24: +16.8 against +19.0 | no |
+
+- **The extra buy** (`extra`, `lists`): on 2009-2026 it adds 2 to 3 points a year on both lists and 3 points of win rate (70 to 73). The extra money earned +1.1% to +1.3% a trade by itself (t 3.2 to 4.4).
+  Weak spots: worst drop 2 to 5 points deeper, worst single day -9.9% against -8.0%, up to half the account in one falling stock. On the 339 list it was not better in 2018-2026 (45% of reruns) or in the last
+  year, and on the big companies of 2008 it added nothing after 2017. Not switched on; needs the owner's yes.
+- **Market fear** (`fear`): dips bought with the VIX under 15 earned +0.2 to +0.4% and won 65-66%; over 20 they earned +1.2 to +1.6% and won about 73%. True in both halves, as the liquidity research says.
+- **Earnings** (`id_earn.py`, real report dates for 2018 and 2021-2024): a report in the first days of holding doubles the big losses (9.5% of trades against 4.4%), but skipping those stocks did not help the account.
+- **Learning model** (`id_learn.py`): sorted trades no better than a coin toss in 2012-2017 and slightly better after (AUC 0.53-0.54). The account did not gain.
+- About 140 tries means the best few look better than they are. Read the verdicts, not the decimals.

@@ -54,7 +54,8 @@ def test_each_sell_rule(world):
     _, days, u, day = world; k = days.index(day)
     s = next(s for s in stocks.POOL if 40 < u[s]["rsi2"][k] < 80); c = u[s]["c"][k]
     sells = lambda px, bought: decide(u, {s: dict(bought=bought, qty=0.1, px=px)}, 0.0, day)["sells"]
-    assert sells(c, days[k - 3]) == [] and sells(c / 1.07, days[k - 3]) == [s] and sells(c / 0.89, days[k - 3]) == [s]
+    assert sells(c, days[k - 3]) == [] and sells(c / 1.035, days[k - 3]) == [] and sells(c / 1.045, days[k - 3]) == [s]      # the +4% line
+    assert sells(c / 0.91, days[k - 3]) == [] and sells(c / 0.89, days[k - 3]) == [s]                                       # the -10% line
     assert sells(c, days[k - 18]) == [] and sells(c, days[k - 19]) == [s]
     hot = next(s for s in stocks.POOL if u[s]["rsi2"][k] > 90)
     assert decide(u, {hot: dict(bought=days[k - 1], qty=0.1, px=u[hot]["c"][k])}, 0.0, day)["sells"] == [hot]

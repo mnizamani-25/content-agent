@@ -1,0 +1,16 @@
+2018 stocks with at least 3 known report dates: 299 | 2021 stocks with at least 3 known report dates: 342 | 2022 stocks with at least 3 known report dates: 352 | 2023 stocks with at least 3 known report dates: 352 | 2024 stocks with at least 3 known report dates: 354 | 
+check: average size of the move on report days 2.1 times normal, other days 0.8
+14972 trades with known dates; all: avg +0.67%, won 68%, lost over 12%: 4.8%
+report in the last 5 days (dip may be bad news)      9% of trades  avg +0.85 against +0.65 (t +0.5)  won 67% / 68%  lost over 12%: 3.5% / 4.9%
+report due within 5 days                             7% of trades  avg +0.56 against +0.68 (t -0.3)  won 64% / 68%  lost over 12%: 7.3% / 4.6%
+report lands in our first 5 days of holding          8% of trades  avg +0.31 against +0.70 (t -1.0)  won 63% / 68%  lost over 12%: 9.5% / 4.4%
+report due within 10 days                           15% of trades  avg +0.48 against +0.70 (t -0.6)  won 65% / 68%  lost over 12%: 8.3% / 4.2%
+report 6 to 10 days away                             8% of trades  avg +0.41 against +0.69 (t -0.7)  won 67% / 68%  lost over 12%: 9.3% / 4.4%
+no report 5 days either side                        84% of trades  avg +0.66 against +0.72 (t -0.2)  won 68% / 66%  lost over 12%: 4.7% / 5.2%
+                                                  |  2018-18: %/yr  win  drop  >12%L Shrp better |  2021-24: %/yr  win  drop  >12%L Shrp better |
+live                                              |           -5.5   64   -19    2.7 -0.23    0%  |          +19.0   69   -26    7.9 0.94    0%  |
+skip 5 days after a report                        |           -2.3   66   -16    3.6 -0.05   70%  |          +17.8   69   -26    7.6 0.90   42%  |
+skip when a report is due in 5 days               |          -14.8   62   -24    3.3 -0.81    5%  |          +18.1   69   -29    7.2 0.92   42%  |
+skip when it lands in our first 5 days            |          -14.0   61   -22    3.9 -0.74    8%  |          +17.9   69   -29    6.9 0.92   48%  |
+skip when a report is due in 10 days              |          -13.4   62   -22    3.1 -0.71   10%  |          +17.5   69   -28    6.8 0.91   35%  |
+skip both sides                                   |          -14.4   64   -23    5.2 -0.76   12%  |          +16.8   69   -29    7.2 0.86   30%  |
