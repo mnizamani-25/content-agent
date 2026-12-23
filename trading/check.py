@@ -25,10 +25,12 @@ def look(now, today, portfolio, positions, quotes, orders, bars, cfg):
     if spy.astimezone(NY).date().isoformat() != today:
         return dict(ok=True, send=False, text="The market is closed today.")
     shut = (now - spy).total_seconds() > 900                         # no SPY trade for 15 minutes: the market has closed (early)
-    live = {s: float(r["quote"]["last_trade_price"]) for s, r in q.items()}
+    over = {s for s, r in q.items() if r["close"]["date"] == today}  # after an early close the official close can already be today's
+    live = {s: float(r["close"]["price"] if s in over else r["quote"]["last_trade_price"]) for s, r in q.items()}
+    before = {s: r["quote"].get("previous_close_date") if s in over else r["close"]["date"] for s, r in q.items()}      # the last full day before today
     held = [p["symbol"] for p in positions if float(p["quantity"]) > 0]
     fills = [o for o in orders if o["qty"] > 0]; lots = match_trades(fills)[1]; ours = [s for s in held if s in lots]
-    old = [s for s in ours if s not in live or s not in bars or bars[s][-1][0] != q[s]["close"]["date"]]
+    old = [s for s in ours if s not in live or s not in bars or bars[s][-1][0] != before[s]]
     if old:
         raise ValueError("no current price or price history for " + ", ".join(old))
     u = prepare({s: b + [[today] + [live[s]] * 4 + [0.0]] for s, b in bars.items() if s in live})      # today's price so far stands in for the close

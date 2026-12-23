@@ -116,12 +116,15 @@ def test_missing_file_means_no_orders(capsys):
     assert out["ok"] is False and out["buys"] == out["sells"] == []
 
 
-def glance(world, moves, late=0, spy_day=None, extra=(), positions=None, stale=0):
+def glance(world, moves, late=0, spy_day=None, extra=(), positions=None, stale=0, over=False):
     """Run the look-only position check on the day after `day`, with prices moved by `moves` since the last close (cost = last close)."""
     bars, days, u, day = world; k = days.index(day); today = days[k + 1]; c = {s: u[s]["c"][k] for s in moves}; names = ["SPY", *moves]
     at = datetime.datetime.fromisoformat(f"{today}T19:41:00+00:00")
     quotes = [{"symbol": s, "quote": {"last_trade_price": str(c.get(s, 100) * (1 + moves.get(s, 0))), "venue_last_trade_time": f"{spy_day or today}T19:40:30.123456789Z"},
                "close": {"date": day}} for s in names]
+    if over:                                                                                       # the official close is out: today's, at the moved price
+        for x in quotes:
+            x["close"] = {"date": today, "price": x["quote"]["last_trade_price"]}; x["quote"].update(previous_close_date=day, last_trade_price="1")
     orders = [dict(symbol=s, side="buy", qty=0.1, px=c[s], date=days[k - 2], ts=days[k - 2], day=days[k - 2], bot=True) for s in moves] + list(extra)
     held = [{"symbol": s, "quantity": "0.1", "average_buy_price": str(c[s])} for s in moves] if positions is None else positions
     pf = {"total_value": "75", "cash": "20", "buying_power": {"buying_power": "20"}}; b = {s: cut(bars, days[k - stale])[s] for s in names}
@@ -137,6 +140,8 @@ def test_position_check_reports_and_never_trades(world):
     assert "Sells after a close above" in line[b] and "day 4 of 20" in line[b] and "did not fill" in line["KO"]
     assert out["text"].startswith("Afternoon check, ") and " 2:41 PM C" in out["text"] and "Orders today: none." in out["text"]      # 19:41 UTC in October
     assert "The market has closed, so the bot sells it" in glance(world, {a: 0.05}, late=120)[0]["text"]
+    early = glance(world, {a: 0.05, b: 0.0}, late=120, over=True)[0]["text"]                       # an early close, with the official price already out
+    assert "up 5.0%" in early and "The market has closed, so the bot sells it" in early and f"{b}: ${u[b]['c'][k]:.2f}, " in early
     sold = dict(symbol="KO", side="sell", qty=1, px=9, date=days[k + 1], ts="z", day=days[k + 1], bot=True)
     noon = glance(world, {b: 0.0}, late=-180, extra=[sold])[0]["text"]
     assert noon.startswith("Midday check, ") and " 11:41 AM C" in noon and "Orders today: sold KO." in noon
@@ -150,6 +155,8 @@ def test_position_check_stays_quiet_or_says_why(world, capsys):
     assert "no longer shows it" in glance(world, {s: 0.0}, positions=[])[0]["text"]
     with pytest.raises(ValueError):
         glance(world, {s: 0.0}, stale=1)                                                       # old daily prices
+    with pytest.raises(ValueError):
+        glance(world, {s: 0.0}, stale=1, over=True)
     from trading.check import main
     assert main(["--today", "2026-12-23"] + [x for k in ("portfolio", "positions", "quotes", "orders", "bars") for x in ("--" + k, "/nope.json")]) == 1
     out = json.loads(capsys.readouterr().out); assert not out["ok"] and out["send"] and "placed no orders" in out["text"]
