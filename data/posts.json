@@ -3759,5 +3759,336 @@
     "posted_at": "2026-12-23T07:24:43.804935-06:00",
     "post_errors": {},
     "handled_comment_ids": []
+  },
+  {
+    "id": "2026-12-24",
+    "date": "2026-12-24",
+    "status": "awaiting_approval",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Help Desk #3 skit: the robot answers a fake package-delivery text scammer; fake delivery texts are the most reported text scam, so check tracking in the store's app instead of tapping the link",
+      "niche": "Business & money",
+      "angle": "Role reversal: the robot scams the scammer with a 'coupon for ten percent off feelings', then a quick real tip for holiday package season",
+      "funny": false,
+      "hook_pattern": "POV: you finally [relatable money/tech moment].",
+      "hook_line": "Christmas Eve. A text says my package is stuck and I owe two dollars. Click here!",
+      "style": "Neon",
+      "why": "Role-reversal support skits are the biggest call-center format in the playbook, and holiday package season makes the delivery-text scam instantly relatable. The tip is simple and sourced."
+    },
+    "script": {
+      "title": "Help Desk #3: the robot answers the package scammer",
+      "scenes": [
+        {
+          "narration": "Christmas Eve. A text says my package is stuck and I owe two dollars. Click here!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Package *stuck*? Pay $2!",
+            "subtext": "",
+            "icon": "📦",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "thinking"
+            ],
+            "setting3d": "callcenter",
+            "camera": "whip",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Wait. Let me answer this one, boss.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "The robot takes the *call*",
+            "subtext": "",
+            "icon": "☎️",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "smug",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "callcenter",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Hello, scammer! Your package fee needs gift cards? How many? Oh, I'll send a coupon for ten percent off feelings.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Scammer wants *gift cards*",
+            "subtext": "",
+            "icon": "🎁",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "smug",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "smug",
+              "angry"
+            ],
+            "setting3d": "callcenter",
+            "camera": "closeup",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "rimshot"
+          ]
+        },
+        {
+          "narration": "Sir, this is the worst call of my career! Please just click the link!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Scammer is *losing it*",
+            "subtext": "",
+            "icon": "🔥",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "laughing",
+              "panicking"
+            ],
+            "setting3d": "callcenter",
+            "camera": "shake",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Here's the real tip. Fake delivery texts were the most reported text scam, according to the FTC.",
+          "visual": {
+            "layout": "title",
+            "headline": "Fake delivery texts = *#1* reported text scam",
+            "subtext": "",
+            "icon": "📱",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "shocked",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Don't tap the link. Open the store's app or website you ordered from, and check tracking there.",
+          "visual": {
+            "layout": "list",
+            "headline": "Do *this* instead",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "Don't tap the link",
+              "Open the store's app",
+              "Check tracking there"
+            ],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "thinking",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "The robot is still on hold with the scammer. Follow for Help Desk part four!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Robot is *still* on the call",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "happy"
+            ],
+            "setting3d": "callcenter",
+            "camera": "orbit",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "tada"
+          ]
+        }
+      ],
+      "sources_needed": [
+        "Fake package delivery texts were the most reported text scam (FTC)",
+        "Don't click links in a surprise delivery text; check the store site or app you ordered from (FTC)",
+        "Real carriers don't demand gift cards or surprise fees by text"
+      ],
+      "captions": "single",
+      "series": "HELP DESK #3",
+      "chapters": [],
+      "timer": false,
+      "voice": "extra_hype",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://consumer.ftc.gov/blog/2020/12/fa-la-la-la-fake",
+      "https://www.ftc.gov/system/files/ftc_gov/pdf/spotlight-top-text-scams.pdf",
+      "https://www.aarp.org/money/scams-fraud/fake-usps-ups-smishing-texts/",
+      "https://bfsfcu.org/learn/package-scams.html"
+    ],
+    "campaign": "",
+    "video": {
+      "seconds": 33.8,
+      "theme": "Neon",
+      "cover_ms": 1400,
+      "caption": "The robot took the scammer's call so you don't have to 😂 Got a surprise 'package stuck' text? Don't tap it. Check tracking in the store's app. Comment the worst scam text you've gotten. Follow for Help Desk #4!\n\n#scamalert #helpdesk #packagescam #moneytips #funny",
+      "youtube_title": "The robot answered the package scammer 💀 Help Desk #3"
+    },
+    "artifact": {
+      "run_id": "51576939446",
+      "name": "reel-2026-12-24"
+    },
+    "platforms": {}
   }
 ]
