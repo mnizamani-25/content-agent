@@ -880,7 +880,7 @@
   {
     "id": "2026-12-21",
     "date": "2026-12-21",
-    "status": "awaiting_approval",
+    "status": "expired",
     "approval": null,
     "made_with": "claude-subscription",
     "plan": {
@@ -1171,7 +1171,7 @@
   {
     "id": "2026-12-21-2",
     "date": "2026-12-21",
-    "status": "awaiting_approval",
+    "status": "expired",
     "approval": null,
     "made_with": "claude-subscription",
     "plan": {
@@ -1817,7 +1817,7 @@
   {
     "id": "2026-12-21-4",
     "date": "2026-12-21",
-    "status": "awaiting_approval",
+    "status": "expired",
     "approval": null,
     "made_with": "claude-subscription",
     "plan": {
@@ -2817,7 +2817,7 @@
   {
     "id": "2026-12-21-5",
     "date": "2026-12-21",
-    "status": "awaiting_approval",
+    "status": "expired",
     "approval": null,
     "made_with": "claude-subscription",
     "plan": {
@@ -3763,8 +3763,8 @@
   {
     "id": "2026-12-24",
     "date": "2026-12-24",
-    "status": "awaiting_approval",
-    "approval": null,
+    "status": "posted",
+    "approval": "approve",
     "made_with": "claude-subscription",
     "plan": {
       "topic": "Help Desk #3 skit: the robot answers a fake package-delivery text scammer; fake delivery texts are the most reported text scam, so check tracking in the store's app instead of tapping the link",
@@ -4089,6 +4089,13 @@
       "run_id": "51576939446",
       "name": "reel-2026-12-24"
     },
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "id": "A72UetZzN9M",
+        "url": "https://youtube.com/shorts/A72UetZzN9M"
+      }
+    },
+    "posted_at": "2026-12-24T08:31:51.301613-06:00",
+    "post_errors": {}
   }
 ]
