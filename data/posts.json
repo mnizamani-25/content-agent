@@ -1812,7 +1812,17 @@
     "post_errors": {},
     "handled_comment_ids": [
       "UgzLI3LjuymGWfn8OvR4AaABAg"
-    ]
+    ],
+    "stats": {
+      "youtube": {
+        "views": 961,
+        "likes": 5,
+        "comments": 2
+      }
+    },
+    "stats_total_views": 961,
+    "normal_views": null,
+    "result": "baseline"
   },
   {
     "id": "2026-12-21-4",
