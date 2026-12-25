@@ -46,12 +46,12 @@ jobs:
         if: always()
         run: bash scripts/commit_state.sh "Learned a skill from YouTube"
       - name: Tell Telegram
-        if: always() && (failure() || inputs.last)
+        if: always() && (failure() || cancelled() || inputs.last)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           URLS: ${{ inputs.urls }}
-          FAILED: ${{ failure() }}
+          FAILED: ${{ job.status != 'success' }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           python - <<'PY'
