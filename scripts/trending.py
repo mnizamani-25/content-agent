@@ -16,7 +16,6 @@ import logging
 import re
 import sys
 import time
-import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -27,7 +26,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from content_agent import gemini, skills  # noqa: E402
 from content_agent.config import feature_ready, load_config  # noqa: E402
 from content_agent.publishers import youtube  # noqa: E402
-from inspire import BLOCK  # noqa: E402
+from inspire import BLOCK, english, for_kids  # noqa: E402
 
 log = logging.getLogger("trending")
 
@@ -88,17 +87,6 @@ def seconds(iso: str) -> int:
     return (int(m[1] or 0) * 3600 + int(m[2] or 0) * 60 + int(m[3] or 0)) if m else 0
 
 
-def english(sn: dict) -> bool:
-    lang = (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "")[:2]
-    if lang and lang != "en":
-        return False
-    letters = [c for c in sn.get("title", "") if c.isalpha()]
-    if letters and sum("LATIN" in unicodedata.name(c, "") for c in letters) / len(letters) < 0.9:
-        return False
-    # common romanized Hindi/Urdu/Indonesian words in titles of non-English skits
-    return not re.search(r"\b(ka|ki|ke|hai|nahi|mein|bhai|ji|wala|yang|dan|ini|punya|kya|aur)\b", sn.get("title", "").lower())
-
-
 def find(days: int, queries: list[str] = QUERIES, chart: bool = True) -> list[dict]:
     yt = youtube._service()
     after = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -119,9 +107,7 @@ def find(days: int, queries: list[str] = QUERIES, chart: bool = True) -> list[di
             text = (sn.get("title", "") + " " + sn.get("description", "")[:300]).lower()
             if seconds(v["contentDetails"].get("duration")) > 180 or (chart and any(b in text for b in BLOCK)):
                 continue
-            if sn.get("publishedAt", "") < after or v.get("status", {}).get("madeForKids") or not english(sn):
-                continue
-            if re.search(r"#(kids|toddler|nursery|forkids|kidsvideo|cartoonsforkids|learnenglish)\b", text):
+            if sn.get("publishedAt", "") < after or for_kids(v) or not english(sn):
                 continue
             views = int(st.get("viewCount", 0) or 0)
             vids.append({"id": v["id"], "url": f"https://youtube.com/shorts/{v['id']}", "title": sn.get("title", ""),

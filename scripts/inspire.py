@@ -11,8 +11,10 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import sys
 import time
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -57,14 +59,33 @@ PLAYBOOK = """You are a short-form video strategist. Below are notes on the most
 "{theme}" style. Our channel (funbruhhs) makes 3D cartoon comedy skits with 4 characters (a young guy with
 round glasses, his white-haired boss, a friendly robot, a customer with curly orange hair; sets: office,
 call center, living room, stage) and CAD see-through "how it works" machine animations with glowing energy
-flow. Never weapons. Write a playbook in Markdown:
-## What the winners have in common (6-10 bullets: hooks, length, pacing, joke structure, visuals, audio, captions, endings)
-## Hook formulas that work (5 fill-in-the-blank templates with an example each)
-## 10 original video ideas for our channel (each: title, the hook line, 3-5 beats, the punchline or reveal, which characters/set or which machine)
-## Mistakes to avoid (3-5 bullets)
+flow. Never weapons. Skip notes that have nothing to do with that style. Write a playbook in Markdown, 450 words
+at most, in plain words, with nothing in it that would be true of any video:
+### What the winners have in common (5-7 bullets: hooks, length, pacing, joke structure, audio, endings; name the Shorts that do it)
+### Hook formulas that work (5 fill-in-the-blank templates, one line each)
+### 5 original video ideas for our channel (one line each: the hook line, then the twist or reveal)
+### Mistakes to avoid (3 bullets)
 
 Notes:
 {notes}"""
+
+
+def english(sn: dict) -> bool:
+    lang = (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "")[:2]
+    if lang and lang != "en":
+        return False
+    letters = [c for c in sn.get("title", "") if c.isalpha()]
+    if letters and sum("LATIN" in unicodedata.name(c, "") for c in letters) / len(letters) < 0.9:
+        return False
+    # common romanized Hindi/Urdu/Indonesian words in titles of non-English skits
+    return not re.search(r"\b(ka|ki|ke|hai|nahi|mein|bhai|ji|wala|yang|dan|ini|punya|kya|aur)\b", sn.get("title", "").lower())
+
+
+def for_kids(v: dict) -> bool:
+    """We don't make videos for kids, so theirs have nothing to teach us."""
+    text = v["snippet"].get("title", "") + " " + v["snippet"].get("description", "")[:300]
+    return v.get("status", {}).get("madeForKids") or bool(
+        re.search(r"#(kids|toddler|nursery|forkids|kidsvideo|cartoonsforkids|learnenglish)\b|\b(nursery|rhymes?|baby songs?)\b", text, re.I))
 
 
 def search(yt, queries: list[str], after: str) -> list[dict]:
@@ -76,11 +97,11 @@ def search(yt, queries: list[str], after: str) -> list[dict]:
     ids = list(dict.fromkeys(ids))
     out = []
     for k in range(0, len(ids), 50):
-        res = yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids[k:k + 50])).execute()
+        res = yt.videos().list(part="snippet,statistics,contentDetails,status", id=",".join(ids[k:k + 50])).execute()
         for v in res.get("items", []):
             title = v["snippet"].get("title", "")
             text = (title + " " + v["snippet"].get("description", "")[:300]).lower()
-            if any(b in text for b in BLOCK):
+            if any(b in text for b in BLOCK) or for_kids(v) or not english(v["snippet"]):
                 continue
             st = v["statistics"]
             views = int(st.get("viewCount", 0) or 0)

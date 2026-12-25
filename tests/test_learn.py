@@ -220,7 +220,11 @@ def test_chat_sessions_and_sub_agents_are_told_to_read_them():
     text = (ROOT / "CLAUDE.md").read_text()  # Claude Code gives this to every session and sub-agent in the repo
     line = text[text.index("read its rulebook"):text.index("- To make")]
     assert "data/skills/<job>.md" in line and "sub-agent" in line
-    assert all(job in line for job in skills.JOBS)
+    assert all(job in line for job in skills.JOBS) and "never reuse them" in line
+
+
+def test_agents_know_examples_are_not_ideas_to_reuse(taught):
+    assert "never reuse them" in skills.section("strategy")
 
 
 def test_nothing_is_added_before_anything_is_learned(home):

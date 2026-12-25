@@ -58,7 +58,8 @@ def section(*jobs: str) -> str:
     if not parts:
         return ""
     return ("\n\nWhat we learned from YouTube videos about this job. Follow these too; if one clashes with the "
-            "instructions above, the instructions above win.\n" + "\n\n".join(parts) + "\n")
+            "instructions above, the instructions above win. Examples in quotes only show what a rule means: "
+            "come up with your own, never reuse them.\n" + "\n\n".join(parts) + "\n")
 
 
 # ---------- the videos ----------

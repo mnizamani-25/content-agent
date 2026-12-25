@@ -4,8 +4,9 @@ Daily short-video pipeline (research → strategy → script → fact check → 
 approval → posting → replies → analytics). See README.md.
 
 - **Before you do a job for this channel, read its rulebook**, `data/skills/<job>.md`: research, strategy, script, visuals,
-  sound, packaging, clips, replies or analytics. It's what we learned from YouTube videos, and it applies to sub-agents
-  too: if you're a sub-agent, read the rulebooks for your task before you start; if you start one, tell it which to read.
+  sound, packaging, clips, replies or analytics. It's what we learned from YouTube videos (examples in quotes only show
+  what a rule means: come up with your own, never reuse them). It applies to sub-agents too: if you're a sub-agent, read
+  the rulebooks for your task before you start; if you start one, tell it which to read.
 - To make or change a video in chat, use the `make-reel` skill (`.claude/skills/make-reel/SKILL.md`). To teach the agents
   from a YouTube link, use the `learn-from-youtube` skill.
 - Videos are animated HTML scenes (`content_agent/scenes.py`) recorded by headless Chromium
