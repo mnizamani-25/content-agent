@@ -27,7 +27,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from content_agent.studio import act, cast, sets, shapes  # noqa: E402
+from content_agent.studio import act, cast, machines, sets, shapes, workshop  # noqa: E402
 
 FACE_LINE = {"closeup": .42, "medium": .38, "two": .40, "low": .38, "wide": .44, "over": .40, "insert": .47}  # how far down the picture the face is
 LENS = {"closeup": 78, "medium": 58, "two": 50, "low": 42, "wide": 34, "over": 58, "insert": 70}
@@ -52,13 +52,18 @@ class Studio:
         self.accent = job.get("accent", "#ff7a5c")
         self.world = set(job.get("world") or [])  # what's true in the whole video: night, christmas
         scenes = job["scenes"]
-        for sc in scenes:
+        self.machines = {}  # number of the scene: the machine on the table
+        for i, sc in enumerate(scenes):
+            if act.is_machine(sc):
+                self._set("workshop")
+                self.machines[i] = self._machine(sc["visual"])
+                continue
             self._set(sc["visual"].get("setting3d", "office"))
             for shot in sc["visual"].get("shots") or []:
                 if "@" in shot:
                     self._set(shot.split("@")[1])
         self.takes = act.make_takes(scenes)
-        self.shots = act.plan_shots(self.takes, [s["visual"] for s in scenes])
+        self.shots = act.plan_shots(self.takes, scenes)
         self.perf = {(t.index, m.who): act.Performance(m, t) for t in self.takes for m in t.members}
         for t in self.takes:
             for m in t.members:
@@ -112,7 +117,7 @@ class Studio:
         if name in self.places:
             return
         root = shapes.empty(f"set-{name}")
-        self.places[name] = place = sets.SETS.get(name, sets.office)(root, self.accent)
+        self.places[name] = place = workshop.room(root, self.accent, workshop.WALLS[self.job.get("seed", 0) % len(workshop.WALLS)]) if name == "workshop" else sets.SETS.get(name, sets.office)(root, self.accent)
         bpy.context.view_layer.update()  # or Blender doesn't know yet where the newest things stand
         keep = {id(o) for part, _ in place.parts for o in sets._all(part)}
         body = shapes.empty("fixed", root)
@@ -124,6 +129,14 @@ class Studio:
         sets.fuse(body)
         self.roots[name] = root
         self.lamps[name] = [(self._lamp(*x), x[4]) for x in place.lights]
+
+    def _machine(self, visual):
+        """The same machine in several scenes is built once."""
+        key = json.dumps([[{**p, "label": ""} for p in visual.get("parts") or []], visual.get("flows")])
+        self.built = getattr(self, "built", {})
+        if key not in self.built:
+            self.built[key] = workshop.Built(machines.Machine(visual), self.accent)
+        return self.built[key]
 
     def _person(self, who, setting):
         key = (who, setting == "callcenter" and who == "guy")
@@ -161,6 +174,15 @@ class Studio:
     # ----- one moment -----
     def _pose(self, take, t):
         """Put everyone in place for time t (seconds into the video)."""
+        if take.index in self.machines:
+            self.machines[take.index].pose(t)  # by the video's clock, so nothing jumps at a cut
+            pos, target, self.cam.data.lens = self.now.view.camera(t)
+            self.cam.location = pos
+            self.cam.rotation_euler = (Vector(target) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+            self.cam.data.dof.focus_distance = float(np.linalg.norm(pos - target))
+            self.eye.location, self.eye.rotation_euler = Vector(pos) * .55 + Vector((0, 0, .5)), self.cam.rotation_euler
+            bpy.context.view_layer.update()
+            return
         local = t - take.start
         loud = float(np.interp(t * self.loud_rate, np.arange(len(self.loud)), self.loud))
         for m in take.members:
@@ -263,7 +285,28 @@ class Studio:
         pos.z = max(.25, min(2.45, pos.z))
         return pos, target, lens
 
+    def _start_machine(self, shot):
+        """Nothing but the machine on its table. The camera goes around it, so every picture is drawn whole."""
+        built, self.now, self.plate, self.moving = self.machines[shot.scene], shot, None, []
+        for n, root in self.roots.items():
+            show(root, n == "workshop")
+            for lamp, power in self.lamps[n]:
+                lamp.hide_render, lamp.data.energy = n != "workshop", power
+        for f in self.people.values():
+            show(f.root, False)
+        for g in [*self.things.values(), *[b.root for b in self.built.values()]]:
+            show(g, g is built.root)
+        self.roots["workshop"].location.z = built.m.floor - .10
+        air = self.places["workshop"].air
+        self.air.inputs[0].default_value, self.air.inputs[1].default_value = (*shapes.rgb(air[0]), 1), air[1]
+        self.shine.hide_render, self.eye.data.energy = True, 60  # looks into the housings
+        self.cam.data.dof.use_dof, self.cam.data.dof.aperture_fstop = True, 5.6
+
     def start_shot(self, shot):
+        if shot.view:
+            return self._start_machine(shot)
+        for b in getattr(self, "built", {}).values():
+            show(b.root, False)
         take, where = self.takes[shot.scene], shot.place or self.takes[shot.scene].setting
         people = [] if shot.place else list(take.members)
         state = self.world | {q.split("@")[0] for q in take.state if q.endswith("@" + where) or ("@" not in q and where == take.setting)}
@@ -370,7 +413,7 @@ class Studio:
         if shot is not self.now:
             self.start_shot(shot)
         self._pose(self.takes[shot.scene], t)
-        return self._lay(self.plate.copy(), self._box())
+        return self._render(None) if shot.view else self._lay(self.plate.copy(), self._box())
 
     def _lay(self, img, box):
         """Draw this part of the picture and lay it in."""

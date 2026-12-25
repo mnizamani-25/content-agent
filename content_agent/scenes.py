@@ -47,7 +47,7 @@ class SceneVisual(BaseModel):
     cast: list[Character] = Field(default_factory=list)
     moods: list[SkitMood] = Field(default_factory=list)
     setting3d: Set3D = "office"
-    camera: Camera = "push_in"
+    camera: Camera = "push_in"  # both 3D layouts
     # skit3d staging, one entry per cast member (see scenes3d.GUIDE)
     actions: list[str] = Field(default_factory=list)  # what they do with their hands: "point", or "phone+shrug" (one after the other)
     holds: list[str] = Field(default_factory=list)  # what's in their hands: "phone", "tablet:dead", "gift"...

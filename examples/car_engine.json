@@ -1,0 +1,118 @@
+{
+ "title": "How a car engine actually works",
+ "voice": "casual",
+ "music_mood": "inspiring",
+ "captions": "single",
+ "machine": [
+  {"shape": "box", "size": [2.9, 2.3, 1.8], "pos": [0, -1.75, 0], "color": "#4d7fb8", "solid": false, "label": "Engine block"},
+  {"shape": "cylinder", "size": [1.02, 2.5], "pos": [0, 0.72, 0], "color": "#aeb7c4", "solid": false, "label": "Cylinder"},
+  {"shape": "box", "size": [2.5, 0.55, 1.7], "pos": [0, 2.3, 0], "color": "#4d7fb8", "solid": false},
+  {"shape": "cylinder", "size": [0.88, 0.72], "pos": [0, 0.62, 0], "color": "#e4e8ee", "solid": true, "move": [0, 0.72, 0], "speed": 0.9, "label": "Piston"},
+  {"shape": "cylinder", "size": [0.9, 0.06], "pos": [0, 0.82, 0], "color": "#4a5261", "solid": true, "move": [0, 0.72, 0], "speed": 0.9},
+  {"shape": "cylinder", "size": [0.9, 0.06], "pos": [0, 0.66, 0], "color": "#4a5261", "solid": true, "move": [0, 0.72, 0], "speed": 0.9},
+  {"shape": "box", "size": [0.3, 1.75, 0.2], "pos": [0, -0.6, 0.12], "color": "#aeb7c4", "solid": true, "move": [0, 0.72, 0], "speed": 0.9},
+  {"shape": "gear", "size": [0.98, 0.26, 20], "pos": [0, -1.75, -0.2], "color": "#f2b233", "solid": true, "spin": 0.9, "label": "Crankshaft"},
+  {"shape": "cylinder", "size": [0.24, 0.7], "pos": [0, -1.75, 0.05], "rot": [90, 0, 0], "color": "#4a5261", "solid": true, "spin": 0.9},
+  {"shape": "cylinder", "size": [0.07, 1.2], "pos": [-0.5, 2.45, 0.1], "color": "#3f8ef0", "solid": true, "move": [0, -0.12, 0], "speed": 0.45},
+  {"shape": "cylinder", "size": [0.28, 0.08], "pos": [-0.5, 1.86, 0.1], "color": "#3f8ef0", "solid": true, "move": [0, -0.12, 0], "speed": 0.45},
+  {"shape": "cylinder", "size": [0.07, 1.2], "pos": [0.5, 2.45, 0.1], "color": "#e8483f", "solid": true, "move": [0, 0.12, 0], "speed": 0.45},
+  {"shape": "cylinder", "size": [0.28, 0.08], "pos": [0.5, 1.86, 0.1], "color": "#e8483f", "solid": true, "move": [0, 0.12, 0], "speed": 0.45},
+  {"shape": "cylinder", "size": [0.13, 0.75], "pos": [0, 2.75, 0.1], "color": "#e4e8ee", "solid": true, "label": "Spark plug"},
+  {"shape": "cylinder", "size": [0.05, 0.5], "pos": [0, 2.15, 0.1], "color": "#4a5261", "solid": true},
+  {"shape": "pipe", "size": [0.32], "points": [ [-2.9, 3.15, 0], [-2.0, 2.95, 0], [-1.25, 2.35, 0] ], "color": "#3f8ef0", "solid": false},
+  {"shape": "pipe", "size": [0.32], "points": [ [1.25, 2.35, 0], [2.0, 2.95, 0], [2.9, 3.15, 0] ], "color": "#e8483f", "solid": false}
+ ],
+ "scenes": [
+  {
+   "narration": "This thing *explodes* two thousand times a minute.",
+   "speaker": "narrator",
+   "how": "amazed, like telling a friend a secret",
+   "visual": {
+    "layout": "cutaway",
+    "headline": "How a car engine *actually works*",
+    "camera": "orbit",
+    "flows": [
+     {"points": [ [-2.95, 3.15, 0.05], [-2.0, 2.95, 0.05], [-1.2, 2.35, 0.05], [-0.6, 2.05, 0.3], [-0.35, 1.65, 0.3] ], "color": "#7fd6ff", "speed": 0.45},
+     {"points": [ [0.35, 1.65, 0.3], [0.6, 2.05, 0.3], [1.2, 2.35, 0.05], [2.0, 2.95, 0.05], [2.95, 3.15, 0.05] ], "color": "#ff7a30", "speed": 0.45}
+    ]
+   }
+  },
+  {
+   "narration": "First it breathes in air and a mist of *fuel*.",
+   "speaker": "narrator",
+   "how": "calm, curious",
+   "visual": {
+    "layout": "cutaway",
+    "headline": "",
+    "camera": "push_in",
+    "flows": [
+     {"points": [ [-2.95, 3.15, 0.05], [-2.0, 2.95, 0.05], [-1.2, 2.35, 0.05], [-0.6, 2.05, 0.3], [-0.35, 1.65, 0.3] ], "color": "#7fd6ff", "speed": 0.45, "label": "Air and fuel"}
+    ]
+   }
+  },
+  {
+   "narration": "The *piston* squeezes all of it into a tiny space.",
+   "speaker": "narrator",
+   "how": "building up, a little tense",
+   "visual": {
+    "layout": "cutaway",
+    "headline": "",
+    "camera": "low_angle",
+    "flows": []
+   }
+  },
+  {
+   "narration": "Then the spark plug does its *one* job.",
+   "speaker": "narrator",
+   "how": "dry, almost whispering",
+   "pause": 0.25,
+   "visual": {
+    "layout": "cutaway",
+    "headline": "",
+    "camera": "closeup",
+    "flows": []
+   }
+  },
+  {
+   "narration": "[boom] The piston slams down and spins the *crankshaft*.",
+   "speaker": "narrator",
+   "how": "big and excited",
+   "visual": {
+    "layout": "cutaway",
+    "headline": "",
+    "camera": "whip",
+    "flows": []
+   }
+  },
+  {
+   "narration": "The *exhaust* pushes the smoke out the back.",
+   "speaker": "narrator",
+   "how": "easy, matter-of-fact",
+   "visual": {
+    "layout": "cutaway",
+    "headline": "",
+    "camera": "push_in",
+    "flows": [
+     {"points": [ [0.35, 1.65, 0.3], [0.6, 2.05, 0.3], [1.2, 2.35, 0.05], [2.0, 2.95, 0.05], [2.95, 3.15, 0.05] ], "color": "#ff7a30", "speed": 0.45, "label": "Exhaust"}
+    ]
+   }
+  },
+  {
+   "narration": "And that spin turns your wheels. Now do it *again*.",
+   "speaker": "narrator",
+   "how": "smiling, quick",
+   "visual": {
+    "layout": "cutaway",
+    "headline": "",
+    "camera": "orbit",
+    "flows": [
+     {"points": [ [-2.95, 3.15, 0.05], [-2.0, 2.95, 0.05], [-1.2, 2.35, 0.05], [-0.6, 2.05, 0.3], [-0.35, 1.65, 0.3] ], "color": "#7fd6ff", "speed": 0.45},
+     {"points": [ [0.35, 1.65, 0.3], [0.6, 2.05, 0.3], [1.2, 2.35, 0.05], [2.0, 2.95, 0.05], [2.95, 3.15, 0.05] ], "color": "#ff7a30", "speed": 0.45}
+    ]
+   }
+  }
+ ],
+ "sources_needed": [
+  "A four-cylinder engine at about 1,000 turns a minute fires about 2,000 times a minute"
+ ]
+}

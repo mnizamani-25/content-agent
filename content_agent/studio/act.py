@@ -11,6 +11,8 @@ from dataclasses import dataclass, field, replace
 
 import numpy as np
 
+from . import machines
+
 # Hand positions are measured from the waist, for a grown-up: x to the right of the picture, y away from the camera, z up.
 # h: where the wrist is, f: where the back of the hand faces, d: where the fingers point (0 0 0 = along the arm).
 UP, AWAY, FLAT = (0, .1, 1), (0, 1, 0), (0, -.2, 1)
@@ -97,6 +99,7 @@ class Shot:
     place: str = ""  # a cutaway to another set, without people ("insert tree@home")
     lit: bool = False  # the moment before the lights go out: still show them on
     titled: bool = False  # the opening title is on screen: keep eyes out from under it
+    view: object = None  # a machine on its table: how the camera goes around it (machines.View)
 
 
 @dataclass
@@ -387,10 +390,20 @@ def mouth(words: list, t: float, loud: float) -> tuple[float, float]:
 # ----- shots -----
 
 
-def plan_shots(takes: list[Take], visuals: list[dict]) -> list[Shot]:
+def is_machine(scene: dict) -> bool:
+    return scene["visual"].get("layout") == "cutaway"
+
+
+def plan_shots(takes: list[Take], scenes: list[dict]) -> list[Shot]:
     """Cuts: about every two seconds, never the same framing twice in a row, and a reaction close-up on the big moments."""
     shots: list[Shot] = []
-    for take, v in zip(takes, visuals):
+    for take, sc in zip(takes, scenes):
+        v = sc["visual"]
+        if is_machine(sc):
+            for view in machines.views(machines.Machine(v), {**sc, "index": take.index}, lambda n: _cut_times(take, n)):  # noqa: B023
+                shots.append(Shot(view.start, view.end, "machine", "", take.index, (1.0, 1.0), 1.0 if v.get("camera") == "shake" and view.start == take.start else 0.0,
+                                  v.get("camera") == "whip" and view.start == take.start, view=view))
+            continue
         d, who = take.end - take.start, [m.who for m in take.members]
         lead = take.speaker if take.speaker in who else (who[0] if who else "")
         other = next((w for w in who if w != lead), "")
@@ -470,9 +483,9 @@ def make_takes(scenes: list[dict]) -> list[Take]:
     takes, last = [], {}
     for i, sc in enumerate(scenes):
         v = sc["visual"]
-        cast = list(v.get("cast") or [])[:3]
+        cast = [] if is_machine(sc) else list(v.get("cast") or [])[:3]
         spots = place_cast(cast, MARKS.get(v.get("setting3d"), MARKS["office"]))
-        take = Take(i, sc["start"], sc["end"], v.get("setting3d", "office"), sc["words"], speaker=sc.get("speaker", ""), state=list(v.get("state") or []))
+        take = Take(i, sc["start"], sc["end"], "workshop" if is_machine(sc) else v.get("setting3d", "office"), sc["words"], speaker=sc.get("speaker", ""), state=list(v.get("state") or []))
 
         def pick(key, k, default=""):
             seq = v.get(key) or []

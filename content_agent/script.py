@@ -13,6 +13,8 @@ from pydantic import BaseModel, model_validator, Field
 from . import llm, skills
 from .config import Config
 from .scenes import LAYOUT_GUIDE, SceneVisual
+from .scenes3d import Part
+from .studio.machines import names
 from .strategy import Plan
 
 log = logging.getLogger(__name__)
@@ -40,6 +42,7 @@ class Script(BaseModel):
     captions: Literal["classic", "punchy", "single"] = "classic"  # 3 words / 2 big words / 1 huge word at a time
     series: str = ""  # small label at the top, e.g. "HOW NETFLIX WAS BUILT"
     world: list[Literal["night", "christmas"]] = Field(default_factory=list)  # skit3d: true in the whole video (dark windows; a tree and lights)
+    machine: list[Part] = Field(default_factory=list)  # "how it works" videos: the machine, described once. Every cutaway scene shows it.
     chapters: list[str] = Field(default_factory=list)  # 2-5 short chapter names shown as a timeline
     timer: bool = False  # show a running stopwatch, for "speedrun" how-tos ("do X in 30 seconds")
     voice: str = ""  # a voice preset name from config.yaml `voices` ("" = default_voice)
@@ -48,6 +51,16 @@ class Script(BaseModel):
     soundtrack: str = ""  # path to a song file to use as the ONLY audio (music edits, e.g. a campaign's official song).
     # With a soundtrack there's no voiceover: each scene lasts `seconds`, and `narration` is optional on-screen text.
     soundtrack_start: float = 0.0  # where in the song to start (seconds), e.g. at the hook or the drop
+
+    @model_validator(mode="after")
+    def _every_cutaway_shows_the_machine(self):
+        for sc in self.scenes:
+            if sc.visual.layout == "cutaway" and not sc.visual.parts:
+                if not self.machine:
+                    raise ValueError("a cutaway scene needs the script's `machine` (a list of parts)")
+                said = sc.narration.replace("*", " ").split()  # only what's named in this scene gets its label
+                sc.visual.parts = [p if names(p.label, said) else p.model_copy(update={"label": ""}) for p in self.machine]
+        return self
 
     @model_validator(mode="after")
     def _family_cast_stays_separate(self):

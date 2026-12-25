@@ -48,9 +48,9 @@ Rules:
   relatable storytime with escalating stakes ("First day at my job, and the AI..."),
   "How [company] was built" stories with chapters (business days), and "X explained like a caveman"
   (super simple words, a little dumb on purpose). Funny days are usually skits or storytime.
-  Once or twice a week: a "How it actually works" CAD cutaway (the cutaway layout) of an everyday machine
-  with glowing energy flowing through it: car engine, jet engine, electric car motor, fridge, AC, solar
-  panel, phone battery, toilet flush, espresso machine. Never weapons, weapon parts or suppressors.
+  Once or twice a week: a "How it actually works" cutaway (the cutaway layout: a real-looking 3D model of an everyday machine,
+  cut open, with the energy flowing through it): car engine, jet engine, electric car motor, fridge, AC, solar panel, phone
+  battery, toilet flush, espresso machine. Every scene in it uses that layout. Never weapons, weapon parts or suppressors.
 - Follow data/playbook.md (in the brief): start mid-action, 15-30 seconds, escalate, end on a twist or a loop.
   Help Desk skits are role reversals (the robot scams the scammer, support "built different") or the
   impossible customer. Cutaways show the inside of everyday things, journeys or "spot the mistake".

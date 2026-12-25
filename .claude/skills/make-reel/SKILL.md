@@ -15,7 +15,8 @@ room tone and music are mixed in. All free: no AI or paid calls, so you (Claude)
    topic, `packaging.md` for the title and caption). They're what we learned from YouTube videos. Check the script against
    them before you film.
 1. **Write the script** as JSON in `media/<slug>.json`. Follow `examples/helpdesk_christmas.json` for a skit (the format we
-   make most) and `examples/script.json` for tips, lists and stories without characters:
+   make most), `examples/car_engine.json` for "how it works" (a machine cut open) and `examples/script.json` for tips,
+   lists and stories without characters:
    - `title`, `music_mood` (hype | chill | funny | dramatic | inspiring), `sources_needed` (factual claims).
    - `voice`: the narrator, a preset name from `voices` in `config.yaml`; pick by the video's mood (see each `use_for`).
      Characters have their own voices.

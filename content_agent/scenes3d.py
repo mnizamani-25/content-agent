@@ -3,8 +3,11 @@
 Two layouts:
 - skit3d: cartoon 3D characters (guy, boss, bot, customer) acting in a set (office, call center, home,
   stage), with moods, lip sync on the speaker's words and camera moves. For comedy skits.
-- cutaway: a CAD-style see-through machine built from simple parts, with glowing energy flowing through
-  it along paths and labels popping in. For "how it works" videos (engines, turbines, appliances).
+- cutaway: a machine that's cut open, built from simple parts, with glowing energy flowing through it along
+  paths and labels popping in. For "how it works" videos (engines, turbines, appliances).
+
+The real pictures come from our studio in Blender (studio/). What's drawn here is the simple version for a
+computer that doesn't have Blender.
 
 Everything is a function of the scene time t (window.tick), so frames are exact and repeatable.
 """
@@ -22,14 +25,17 @@ Camera = Literal["push_in", "orbit", "whip", "shake", "low_angle", "closeup"]
 
 
 class Part(BaseModel):
-    shape: Literal["box", "cylinder", "sphere", "cone", "torus"]
+    shape: Literal["box", "cylinder", "sphere", "cone", "torus", "gear", "fan", "coil", "pipe"]
     # box [width, height, depth]; cylinder [radius, height]; sphere [radius]; cone [radius, height];
-    # torus [ring radius, tube radius]. Keep the whole machine within about -3..3 on each axis.
+    # torus [ring radius, tube radius]; gear [radius, thickness, teeth]; fan [radius, depth, blades];
+    # coil (a spring or a winding) [radius, height, turns]; pipe [radius], along `points`.
+    # Keep the whole machine within about -3..3 on each axis.
     size: list[float] = Field(default_factory=lambda: [1, 1, 1])
+    points: list[list[float]] = Field(default_factory=list)  # pipe only: 2+ [x, y, z] points it goes through (added to pos)
     pos: list[float] = Field(default_factory=lambda: [0, 0, 0])
     rot: list[float] = Field(default_factory=lambda: [0, 0, 0])  # degrees around x, y, z
     color: str = "#8fb7ff"
-    solid: bool = False  # false = see-through glass with bright edges (the CAD look); true = opaque
+    solid: bool = False  # false = a housing, cut open at the front so you see what's inside; true = a solid part
     label: str = ""  # max 3 words; pops in with a line to the part
     spin: float = 0  # turns per second around the part's own axis (gears, fans, turbines, crankshafts)
     move: list[float] = Field(default_factory=list)  # [dx, dy, dz]: slides back and forth (pistons, valves)
@@ -83,12 +89,29 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   "closeup customer", "wide", "low boss" (from below, powerful), "over guy", "insert tablet" (a close look at a thing they
   hold), "insert tree@home" (something in another room). The best use: cut to the listener's face halfway a line.
   `camera`: shake (a big moment) or whip (a fast swing into the scene), at most twice per video. Otherwise leave it.
-- cutaway: a see-through CAD model of a machine with glowing energy flowing through it. Build it from up
-  to 30 `parts` (box/cylinder/sphere/cone/torus with size, pos, rot in degrees, color, label, spin for
-  spinning parts, move for sliding parts) and 1-4 `flows` (points along the path, color, label). Units:
-  fit the machine inside -3..3. Example piston: cylinder size [0.6,1.2] pos [0,1,0] with move [0,0.5,0].
-  Labels max 3 words. Use for "how it works" topics: car engine, jet engine, electric motor, fridge,
-  AC unit, solar panel, battery, toilet flush, coffee machine. Never weapons or weapon parts.""".replace("{poses}", _poses())
+- cutaway: a real-looking model of a machine, cut open, on a table in a photo studio. The camera drifts around it, moves in on
+  the part you're talking about, and shows a part's label on the word that names it. ONE SCENE = ONE SENTENCE about ONE thing
+  (2-4 seconds). examples/car_engine.json is a complete one: read it for how a machine is built, then build yours from scratch.
+  Describe the machine ONCE, in the script's `machine`: a list of 8-25 parts (more real parts look better than a few big ones).
+  The scenes leave `parts` empty. x = right, y = up, z = towards us; fit it inside -3..3: we scale it to fill the picture.
+  box [width, height, depth], sphere [radius], and upright ones: cylinder [radius, height], cone [radius, height], coil [radius,
+  height, turns] (a spring or a winding); rot [0, 0, 90] lays those down, [90, 0, 0] points them at us. Facing us already:
+  gear [radius, thickness, teeth], fan [radius, depth, blades], torus [ring radius, tube radius]. pipe [radius] runs smoothly
+  through its `points`, and so does what flows in it.
+  `solid`: false for anything you look INTO (housing, tank, cylinder, pipe): its front half is cut away, so everything inside
+  shows. true for what's inside or outside it (piston, rotor, valve, screw, handle). Never put something behind a solid part.
+  `color`: greys look like metal, colours like plastic. Give parts that do different jobs clearly different colours, and use
+  the flow's colour family for its pipe (blue = cold, red or orange = hot, yellow = electricity).
+  `move` [dx, dy, dz] slides back and forth `speed` times a second (piston: [0, 0.5, 0]), `spin` = turns per second (0.3-1.5).
+  Things that work together move together: a piston and its rod get the same `move` and `speed`.
+  `label`: the part's name, at most 3 words. It only shows in the scenes whose narration says that name, so use the same words,
+  and name one or two parts per scene.
+  In each scene's `visual`: `flows`, 1-3 of them with 3-6 points each: through the open housings and pipes, never through a
+  solid part. `speed` 0.3-0.6. A flow's `label` shows in the scene it's in.
+  `headline` only on the first scene ("How a fridge *actually works*"). `camera`: push_in, orbit (the first scene), low_angle
+  (big and powerful), closeup (starts on the detail), whip or shake at most once.
+  Topics: car engine, jet engine, electric motor, fridge, AC unit, solar panel, battery, toilet flush, coffee machine. Never
+  weapons or weapon parts.""".replace("{poses}", _poses())
 
 
 _LIB = None
@@ -341,6 +364,10 @@ function buildCutaway(){
     else if(p.shape==='cylinder')geo=new THREE.CylinderGeometry(s[0]||.5,s[0]||.5,s[1]||1,40);
     else if(p.shape==='sphere')geo=new THREE.SphereGeometry(s[0]||.5,32,20);
     else if(p.shape==='cone')geo=new THREE.ConeGeometry(s[0]||.5,s[1]||1,40);
+    else if(p.shape==='gear'||p.shape==='fan'){geo=new THREE.CylinderGeometry(s[0]||.5,s[0]||.5,s[1]||.25,s[2]||14);geo.rotateX(Math.PI/2)}
+    else if(p.shape==='coil'){const r=s[0]||.5,h=s[1]||1,n=s[2]||7,q=[];for(let k=0;k<=n*12;k++)q.push(new THREE.Vector3(r*Math.cos(k*D*30),h*(k/(n*12)-.5),r*Math.sin(k*D*30)));
+      geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q),n*20,r*.12,8,false)}
+    else if(p.shape==='pipe'){const q=p.points.length>1?p.points:[[0,-.5,0],[0,.5,0]];geo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q.map(a=>new THREE.Vector3(a[0],a[1],a[2]))),64,s[0]||.15,16,false)}
     else geo=new THREE.TorusGeometry(s[0]||.6,s[1]||.12,16,64);
     const m=new THREE.Mesh(geo,p.solid?new THREE.MeshStandardMaterial({color:col(p.color),metalness:.5,roughness:.35})
       :new THREE.MeshStandardMaterial({color:col(p.color),transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide,metalness:.2,roughness:.4}));
@@ -404,8 +431,8 @@ window.tick=function(t){prev(t);
   chars.forEach((c,i)=>animate(c.C,c.mood,c.talk,t,i));
   if(window.ICON){const I=window.ICON;I.position.set(I.at[0],I.at[1]+.05*Math.sin(t*3),.3);I.material.rotation=.12*Math.sin(t*4)}
   if(window.CLOCKHAND)window.CLOCKHAND.rotation.z=-t*1.5;
-  if(window.CAD){for(const x of CAD.parts){const p=x.p;if(p.spin)x.m.rotation.y=t*p.spin*Math.PI*2;
-      if(p.move&&p.move.length===3){const k=Math.sin(t*p.speed*Math.PI*2);x.m.position.set(p.move[0]*k,p.move[1]*k,p.move[2]*k)}}
+  if(window.CAD){for(const x of CAD.parts){const p=x.p;if(p.spin)x.m.rotation[['gear','fan','torus'].includes(p.shape)?'z':'y']=t*p.spin*Math.PI*2;
+      if(p.move&&p.move.length===3){const k=Math.sin(t*p.speed*Math.PI*2);x.holder.position.set(p.pos[0]+p.move[0]*k,p.pos[1]+p.move[1]*k,p.pos[2]+p.move[2]*k)}}
     for(const x of CAD.flows){x.dots.forEach((d,k)=>{const u=((t*x.f.speed+k/x.dots.length)%1);x.curve.getPointAt(u,d.position);
       d.material.opacity=Math.min(1,Math.min(u,1-u)*8)})}}
   setCam(t);R.render(scene,cam);

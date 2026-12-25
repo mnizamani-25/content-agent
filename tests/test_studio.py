@@ -13,7 +13,7 @@ from content_agent import align, gemini, sound, tts, voices
 from content_agent.config import load_config
 from content_agent.scenes import SceneVisual
 from content_agent.script import Scene, Script
-from content_agent.studio import act, director, moods
+from content_agent.studio import act, director, machines, moods
 
 SAMPLE = Path("examples/helpdesk_christmas.json")
 needs_ffmpeg = pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
@@ -29,7 +29,7 @@ def scene(start, end, speaker="guy", **visual) -> dict:
 
 
 def shots_of(*scenes) -> list[act.Shot]:
-    return act.plan_shots(act.make_takes(list(scenes)), [s["visual"] for s in scenes])
+    return act.plan_shots(act.make_takes(list(scenes)), list(scenes))
 
 
 # ----- the words -----
@@ -136,6 +136,75 @@ def test_a_card_is_gone_before_the_camera_cuts_to_a_face(tmp_path):
     for cut, end in ((None, "0:00:06.50"), (6.2, "0:00:06.20"), (5.3, "0:00:06.00")):  # long enough to read, whatever happens
         text = director.captions(script, [{**s, "cut": cut} if cut else s], tmp_path / "c.ass").read_text()
         assert f"Dialogue: 2,0:00:05.00,{end}," in text
+
+
+# ----- machines -----
+PUMP = [{"shape": "box", "size": [3, 4, 2], "color": "#4d7fb8", "label": "Housing"},
+        {"shape": "cylinder", "size": [.8, .7], "pos": [0, 1, 0], "solid": True, "move": [0, .6, 0], "speed": 1, "label": "Piston"},
+        {"shape": "gear", "size": [.9, .3, 16], "pos": [0, -1.2, .3], "solid": True, "spin": 1, "label": "Drive gear"},
+        {"shape": "pipe", "size": [.3], "points": [[-3, 2.5, 0], [-2, 2.3, 0], [-1, 1.8, 0]], "color": "#3f8ef0"},
+        {"shape": "coil", "size": [.4, 1, 6], "pos": [1, 1, 0], "solid": True}, {"shape": "fan", "size": [.7, .3, 7], "pos": [1, -1, 0], "solid": True, "spin": 1}]
+WATER = [{"points": [[-3, 2.5, 0], [-2, 2.3, 0], [-1, 1.8, 0], [0, 1.6, 0]], "color": "#6fd0ff", "label": "Water in"}]
+
+
+def machine_scene(start, end, text, **visual):
+    said = text.split()
+    words = [{"w": w, "s": round(.1 + (end - start - .3) * k / len(said), 2), "e": round(.1 + (end - start - .3) * (k + .8) / len(said), 2)} for k, w in enumerate(said)]
+    v = SceneVisual(layout="cutaway", headline="", **{"parts": PUMP, "flows": WATER, **visual}).model_dump()
+    return {"start": start, "end": end, "index": 0, "speaker": "narrator", "words": words, "visual": v}
+
+
+@pytest.mark.parametrize("camera", ["push_in", "orbit", "whip", "shake", "low_angle", "closeup"])
+def test_a_machine_stays_in_the_picture_and_its_labels_on_their_parts(camera):
+    s = machine_scene(4, 8.5, "Water comes in here and then the piston pushes it all down to the gear", camera=camera)
+    m = machines.Machine(s["visual"])
+    shots = act.plan_shots(act.make_takes([s]), [s])
+    assert [x.kind for x in shots] == ["machine", "machine"] and shots[0].start == 4 and shots[-1].end == 8.5 and shots[0].end == shots[1].start
+    whole = shots[1 if camera == "closeup" else 0].view
+    corners = [whole.seen(c, t) for t in (whole.start + .4, whole.end) for p in m.parts for c in p.corners()]
+    assert all(-90 < x < 1170 and 150 < y < 1330 for x, y in corners), (min(corners), max(corners))
+    tags = machines.labels(m, s, [x.view for x in shots], director.FONTS / "Fredoka-Bold.ttf")
+    said = {w["w"]: 4 + w["s"] for w in s["words"]}
+    first = {b["text"]: b["start"] for b in reversed(tags)}
+    assert abs(first["Piston"] - said["piston"]) < .11 and abs(first["Water in"] - said["Water"]) < .11, first
+    for b in tags:
+        assert b["w"] / 2 < b["x"] < 1080 - b["w"] / 2 and 250 < b["y"] < 1250 and 4 <= b["start"] < b["end"] <= 8.5, b
+        view = next(x.view for x in shots if x.start <= b["start"] < x.end)
+        if b["text"] == "Piston":  # the line follows it up and down
+            ys = [q[2] for q in b["line"]]
+            t, x, y = b["line"][len(b["line"]) // 2]
+            assert max(ys) - min(ys) > 60 and abs(view.seen(m.parts[1].where(t), t)[1] - y) < 45
+    busy = [(a, b) for i, a in enumerate(tags) for b in tags[i + 1:] if a["start"] < b["end"] - .01 and b["start"] < a["end"] - .01]
+    assert not [1 for a, b in busy if abs(a["x"] - b["x"]) < (a["w"] + b["w"]) / 2 and abs(a["y"] - b["y"]) < (a["h"] + b["h"]) / 2], "labels on top of each other"
+
+
+def test_every_machine_gets_the_same_size_and_keeps_moving_through_cuts():
+    small = [{**p, "size": [q / 10 for q in p["size"][:2]] + (p["size"][2:] if p["shape"] in ("gear", "fan", "coil") else [q / 10 for q in p["size"][2:]]), "pos": [q / 10 for q in p.get("pos", [0, 0, 0])],
+              "move": [q / 10 for q in p.get("move", [])], "points": [[q / 10 for q in w] for w in p.get("points", [])]} for p in PUMP]
+    big, tiny = (machines.Machine({"parts": x, "flows": []}) for x in (PUMP, small))
+    for a, b in zip(big.parts, tiny.parts):
+        assert np.allclose(a.half, b.half, atol=1e-6) and np.allclose(a.where(1.3), b.where(1.3), atol=1e-6), a.shape
+    dots = machines.Machine({"parts": PUMP, "flows": WATER}).flows[0].dots
+    assert max(np.linalg.norm(p[0] - q[0]) for p, q in zip(dots(1.0), dots(1.0 + 1 / 30)) if p[2] == q[2] == 1) < .06  # slow enough to follow
+
+
+def test_the_machine_is_described_once_and_labelled_where_its_named():
+    script = Script.model_validate_json(Path("examples/car_engine.json").read_text())
+    shown = [[p.label for p in sc.visual.parts if p.label] for sc in script.scenes]
+    assert all(len(sc.visual.parts) == len(script.machine) for sc in script.scenes) and max(map(len, shown)) <= 2, shown
+    assert shown[2] == ["Piston"] and shown[3] == ["Spark plug"] and "Crankshaft" in shown[4]
+    assert director.can_film(script)
+    broken = json.loads(Path("examples/car_engine.json").read_text())
+    broken["machine"] = []
+    with pytest.raises(ValidationError, match="needs the script's `machine`"):
+        Script.model_validate(broken)
+
+
+def test_a_machine_without_parts_or_words_doesnt_break_anything():
+    s = machine_scene(0, 3, "One two three", parts=[{"shape": "sphere", "size": []}], flows=[{"points": [[0, 0, 0]]}])
+    shots = act.plan_shots(act.make_takes([s]), [s])
+    assert len(shots) == 1 and machines.labels(machines.Machine(s["visual"]), s, [shots[0].view], director.FONTS / "Fredoka-Bold.ttf") == []
+    assert machines.Machine({"parts": [], "flows": WATER}).flows
 
 
 def test_every_frame_is_filmed_exactly_once():

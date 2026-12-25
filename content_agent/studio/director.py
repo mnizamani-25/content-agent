@@ -4,7 +4,7 @@
     film()   the 3D shots, in Blender's own Python (shoot.py). Several computers can each take a part.
     join()   parts + sound + captions = the finished video
 
-Scenes with the skit3d layout are filmed in 3D; every other layout is an animated page (scenes.py), recorded in plan().
+Scenes with the skit3d or cutaway layout are filmed in 3D; every other layout is an animated page (scenes.py), recorded in plan().
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import numpy as np
 
 from .. import align, sound, tts, voices
 from ..config import ROOT, Config
-from . import act
+from . import act, machines
 
 log = logging.getLogger(__name__)
 
@@ -43,7 +43,7 @@ def fingerprint(script_file: Path) -> str:
 
 
 def is_3d(scene) -> bool:
-    return scene.visual.layout == "skit3d"
+    return scene.visual.layout == "skit3d" or scene.visual.layout == "cutaway" and bool(scene.visual.parts)
 
 
 def can_film(script) -> bool:
@@ -89,8 +89,9 @@ def plan(script, theme: dict, cfg: Config, job: Path, in_3d: bool = True, pages:
         words = [{**w, "s": round(w["s"] + LEAD, 3), "e": round(w["e"] + LEAD, 3), "p": [[p, round(a + LEAD, 3), round(b + LEAD, 3)] for p, a, b in w.get("p", [])],
                   **({"key": 1} if k < len(keys) and keys[k] else {})} for k, w in enumerate(words)]
         solid = in_3d and is_3d(sc)
+        place = "" if not solid else "workshop" if sc.visual.layout == "cutaway" else sc.visual.setting3d
         scenes.append({"index": i, "start": round(t, 4), "end": round(t + d, 4), "speaker": sc.speaker, "narration": text, "words": words,
-                       "visual": sc.visual.model_dump(), "solid": solid, "place": sc.visual.setting3d if solid else ""})
+                       "visual": sc.visual.model_dump(), "solid": solid, "place": place})
         if text:
             tracks.append((t + LEAD, audio, i))
         for k, name in cues:
@@ -99,24 +100,30 @@ def plan(script, theme: dict, cfg: Config, job: Path, in_3d: bool = True, pages:
         t += d
     total = round(t, 4)
     loud = _loudness(tracks, total)
-    data = {"fps": fps, "size": SIZE, "samples": 5, "accent": theme.get("accent2", "#ff7a5c"), "world": list(script.world), "seconds": total, "loud": loud, "loud_rate": 100,
+    data = {"fps": fps, "size": SIZE, "samples": 5, "accent": theme.get("accent2", "#ff7a5c"), "world": list(script.world), "seconds": total, "loud": loud, "loud_rate": 100, "seed": sum(map(ord, script.title)) % 1000,
             "scenes": [s for s in scenes if s["solid"]], "flat": [s["index"] for s in scenes if not s["solid"]],
             "timeline": [{k: s[k] for k in ("index", "start", "end", "words")} for s in scenes]}
     takes = act.make_takes(data["scenes"])
-    shots = act.plan_shots(takes, [s["visual"] for s in data["scenes"]])
+    shots = act.plan_shots(takes, data["scenes"])
     where = {s["index"]: take for s, take in zip(data["scenes"], takes)}
     pan = {i: next((max(-1, min(1, m.at[0] / .7)) for m in where[i].members if m.speaks), 0.0) if i in where else 0.0 for i in range(len(scenes))}
     more, foley = _noises(takes, shots)
+    tags = {}
+    for s, take in zip(data["scenes"], takes):
+        if act.is_machine(s):
+            tags[s["index"]] = machines.labels(machines.Machine(s["visual"]), {**s, "index": take.index}, [x.view for x in shots if x.scene == take.index], FONTS / "Fredoka-Bold.ttf",
+                                               top=430 if s["index"] == 0 and s["visual"]["headline"].strip() else 300)
+            more += [(b["start"], "pop") for b in tags[s["index"]]]
     for i, (s, sc) in enumerate(zip(scenes, script.scenes)):
         if not s["solid"]:
             from .. import sfx
             marks += [c for c in sfx.cues_for_scene(sc, s["start"], s["end"] - s["start"], script.scenes[i - 1] if i else None) if c[1] not in sc.sfx]
     from ..video import pick_music
-    sound.build([(at, a, pan[i], scenes[i]["place"]) for at, a, i in tracks], scenes, marks + more, foley, script.music_mood, total, job / "sound.wav",
+    sound.build([(at, a, pan[i], scenes[i]["place"].replace("workshop", "")) for at, a, i in tracks], scenes, marks + more, foley, script.music_mood, total, job / "sound.wav",
                 music_db=20 * math.log10(max(.01, cfg.get("music_volume", .3)) / .3), seed=sum(map(ord, script.title)) % 1000, song=pick_music(script.music_mood))
     for s, take in zip(data["scenes"], takes):  # a card ("5 minutes later") leaves before the camera cuts to a face
         s["cut"] = next(x.end for x in shots if x.scene == take.index)
-    captions(script, scenes, job / "captions.ass")
+    captions(script, scenes, job / "captions.ass", tags)
     (job / "job.json").write_text(json.dumps(data))
     if pages:
         _pages(script, scenes, theme, job, fps)
@@ -223,6 +230,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold
 Style: word,Fredoka Bold,128,&H00FFFFFF,&H00180F14,&H78000000,0,1,11,4,5,60,60,0,1
 Style: title,Fredoka Bold,92,&H00FFFFFF,&H00180F14,&H78000000,0,1,10,4,8,60,60,0,1
 Style: label,Fredoka Bold,44,&H00FFFFFF,&H00180F14,&H78000000,0,1,7,2,8,60,60,0,1
+Style: tag,Fredoka Bold,50,&H00FFFFFF,&H00331F14,&H00000000,0,1,0,0,5,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -265,11 +273,33 @@ def _wrap(text: str, size: int, width: int = 900) -> str:
     return r"\N".join((" ".join(words[:best]), " ".join(words[best:]))) if best else text
 
 
-def captions(script, scenes: list[dict], out: Path) -> Path:
+def _tag(b: dict) -> list[str]:
+    """A machine part's label: a dark pill with its name, and a thin line to the part that follows it."""
+    x, y, w, h = b["x"], b["y"], b["w"], b["h"]
+    q, k = h / 2, h / 2 * .448
+    pill = (f"m {q:.0f} 0 l {w - q:.0f} 0 b {w - k:.0f} 0 {w:.0f} {k:.0f} {w:.0f} {q:.0f} b {w:.0f} {h - k:.0f} {w - k:.0f} {h:.0f} {w - q:.0f} {h:.0f} "
+            f"l {q:.0f} {h:.0f} b {k:.0f} {h:.0f} 0 {h - k:.0f} 0 {q:.0f} b 0 {k:.0f} {k:.0f} 0 {q:.0f} 0")
+    pop = r"\fscx40\fscy40\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)\fad(0,80)"
+    ev = []
+    for (at, px, py), nxt in zip(b["line"], [*b["line"][1:], (b["end"],)]):
+        ex = max(x - w / 2 + q, min(x + w / 2 - q, px))  # leaves the pill where the part is
+        ey = y + (h / 2 - 4) * (1 if py > y else -1)
+        long = math.hypot(px - ex, py - ey) or 1
+        nx, ny, r = (py - ey) / long * 2.6, (ex - px) / long * 2.6, 9
+        dot = f"m {px - r:.1f} {py:.1f} b {px - r:.1f} {py - 1.33 * r:.1f} {px + r:.1f} {py - 1.33 * r:.1f} {px + r:.1f} {py:.1f} b {px + r:.1f} {py + 1.33 * r:.1f} {px - r:.1f} {py + 1.33 * r:.1f} {px - r:.1f} {py:.1f}"
+        ev.append(f"Dialogue: 0,{_ts(at)},{_ts(nxt[0])},tag,,0,0,0,,{{\\an7\\pos(0,0)\\bord2\\p1}}m {ex + nx:.1f} {ey + ny:.1f} l {px + nx:.1f} {py + ny:.1f} {px - nx:.1f} {py - ny:.1f} {ex - nx:.1f} {ey - ny:.1f} {dot}")
+    ev.append(f"Dialogue: 1,{_ts(b['start'])},{_ts(b['end'])},tag,,0,0,0,,{{\\pos({x:.0f},{y:.0f})\\bord0\\c&H33211A&\\1a&H18&{pop}\\p1}}{pill}")
+    ev.append(f"Dialogue: 1,{_ts(b['start'])},{_ts(b['end'])},tag,,0,0,0,,{{\\pos({x:.0f},{y:.0f})\\bord0{pop}}}{b['text']}")
+    return ev
+
+
+def captions(script, scenes: list[dict], out: Path, tags: dict | None = None) -> Path:
     ev = []
     for s in scenes:
         if not s["solid"]:
             continue
+        for b in (tags or {}).get(s.get("index"), []):
+            ev += _tag(b)
         groups = chunks(s["words"])
         for g, nxt in zip(groups, [*groups[1:], None]):
             a, b = s["start"] + g[0]["s"] - .04, s["start"] + g[-1]["e"] + .16
@@ -323,7 +353,7 @@ def storyboard(script, theme: dict, cfg: Config, job: Path, out: Path, together:
                                  stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL) for q in range(together)]
         if any([r.wait() for r in runs]):
             raise RuntimeError("The test pictures stopped with an error")
-        for i, s in enumerate(act.plan_shots(act.make_takes(data["scenes"]), [s["visual"] for s in data["scenes"]])):
+        for i, s in enumerate(act.plan_shots(act.make_takes(data["scenes"]), data["scenes"])):
             pics.append(((s.start + s.end) / 2, f"scene {data['scenes'][s.scene]['index'] + 1}   {s.kind} {s.on}", job / f"shot-{i + 1:02d}.jpg"))
     for s in data["timeline"]:
         if s["index"] in data["flat"]:
