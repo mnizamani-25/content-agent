@@ -133,7 +133,8 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   `move` [dx, dy, dz] slides back and forth `speed` times a second (piston: [0, 0.5, 0]), `spin` = turns per second (0.3-1.5).
   Things that work together move together: a piston and its rod get the same `move` and `speed`.
   `label`: the part's name, at most 3 words. It only shows in the scenes whose narration says that name, so use the same words,
-  and name one or two parts per scene.
+  and name one or two parts per scene. The camera goes by it too: the first and the last scene show the whole machine, the others
+  go in on the part they name (and cut to a second one on its word). A scene that names no part shows the whole thing again.
   In each scene's `visual`: `flows`, 1-3 of them with 3-6 points each: through the open housings and pipes, never through a
   solid part. `speed` 0.3-0.6. A flow's `label` shows in the scene it's in. A flow with only ONE point is a flash of light: a
   spark (`size` 0.3) or an explosion (`size` 0.8). It goes off when parts with the same `speed` reach the far end of their

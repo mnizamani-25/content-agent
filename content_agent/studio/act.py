@@ -419,12 +419,16 @@ def is_machine(scene: dict) -> bool:
 def plan_shots(takes: list[Take], scenes: list[dict]) -> list[Shot]:
     """Cuts: about every two seconds, never the same framing twice in a row, and a reaction close-up on the big moments."""
     shots: list[Shot] = []
+    both = [t.index for t, s in zip(takes, scenes) if is_machine(s)]
     for take, sc in zip(takes, scenes):
         v = sc["visual"]
         if is_machine(sc):
-            for view in machines.views(machines.Machine(v), {**sc, "index": take.index}, lambda n: _cut_times(take, n)):  # noqa: B023
+            ends = take.index in (min(both), max(both))
+            m = machines.Machine(v)
+            booms = [(at, min(.45, 1.3 * f.size)) for f in m.flashes if f.size >= .16 for at in f.times(take.start, take.end)]
+            for view in machines.views(m, {**sc, "index": take.index}, lambda n, on=None: _cut_times(take, n, on), ends):  # noqa: B023
                 shots.append(Shot(view.start, view.end, "machine", "", take.index, (1.0, 1.0), 1.0 if v.get("camera") == "shake" and view.start == take.start else 0.0,
-                                  v.get("camera") == "whip" and view.start == take.start, view=view))
+                                  v.get("camera") == "whip" and view.start == take.start, view=view, bumps=tuple(b for b in booms if view.start <= b[0] < view.end)))
             continue
         d, who = take.end - take.start, [m.who for m in take.members]
         lead = take.speaker if take.speaker in who else (who[0] if who else "")

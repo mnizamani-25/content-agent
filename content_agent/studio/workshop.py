@@ -192,9 +192,12 @@ class Built:
         soft.operation, soft.inputs[1].default_value = "POWER", 2.2
         turned = n.new("ShaderNodeMath")
         turned.operation, turned.inputs[0].default_value = "SUBTRACT", 1.0
+        there = n.new("ShaderNodeMath")  # it fades by getting clear, not dark
+        there.operation = "MULTIPLY"
         w.new(edge.outputs["Facing"], turned.inputs[1])
         w.new(turned.outputs[0], soft.inputs[0])
-        w.new(soft.outputs[0], mix.inputs[0])
+        w.new(soft.outputs[0], there.inputs[0])
+        w.new(there.outputs[0], mix.inputs[0])
         w.new(clear.outputs[0], mix.inputs[1])
         w.new(light.outputs[0], mix.inputs[2])
         w.new(mix.outputs[0], out.inputs[0])
@@ -202,7 +205,7 @@ class Built:
         color = shapes.rgb(f.color)
         heat = n.new("ShaderNodeValToRGB")  # its own colour at the edge, nearly white in the middle
         heat.color_ramp.elements[0].position, heat.color_ramp.elements[0].color = .25, (*color, 1)
-        heat.color_ramp.elements[1].position, heat.color_ramp.elements[1].color = .95, (*(.35 * q + .65 * p for q, p in zip(color, (1, .92, .70))), 1)
+        heat.color_ramp.elements[1].position, heat.color_ramp.elements[1].color = .95, (*(.4 * q + .6 * p for q, p in zip(color, (1, .93, .68))), 1)
         w.new(turned.outputs[0], heat.inputs[0])
         w.new(heat.outputs[0], light.inputs[0])
         g = empty("flash", self.root)
@@ -210,18 +213,24 @@ class Built:
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=36, v_segments=20, radius=.62)
         _object("ball", bm, [mat], g)
-        rays = material(f.color, "matte", glow=3.0)
+        rays = mat.copy()  # the same light, without the soft edge
+        rn, rw = rays.node_tree.nodes, rays.node_tree.links
+        rmix, rthere = (next(q for q in rn if q.name == p.name) for p in (mix, there))
+        rw.remove(rthere.inputs[0].links[0])
+        rthere.inputs[0].default_value = 1.0
+        next(q for q in rn if q.name == light.name).inputs[1].default_value = 3.4
         rays.cycles.emission_sampling = "NONE"
         for k in range(11):
-            a, far = 2 * math.pi * k / 11 + .2, (1.0, .72, .86)[k % 3]
-            d = Vector((math.cos(a), -.25, math.sin(a))).normalized()
-            shapes.rod("ray", d * .42, d * far, .035, rays, g, r2=.004, segs=6)
+            a, far = 2 * math.pi * k / 11 + .2, (1.06, .78, .92)[k % 3]
+            d = Vector((math.cos(a), -.35, math.sin(a))).normalized()
+            shapes.rod("ray", d * .45, d * far, .055, rays, g, r2=.006, segs=6)
         lamp = bpy.data.lights.new("flash", "POINT")
         lamp.color, lamp.shadow_soft_size = tuple(.6 * q + .4 for q in color), .06
         o = bpy.data.objects.new("flash", lamp)
         bpy.context.scene.collection.objects.link(o)
         o.parent, o.location = g, (0, -.1, 0)
-        return g, light, lamp
+        light.inputs[1].default_value = 2.6
+        return g, (there, rthere), lamp
 
     def _fan(self, p, stuff):
         g, r, deep = empty("fan"), p.half[0], 2 * p.half[1]
@@ -273,12 +282,14 @@ class Built:
                 o.rotation_quaternion = Vector(way).to_track_quat("Z", "Y")
                 o.scale = (max(.02, size),) * 3
                 k += 1
-        for f, g, light, lamp in self.flashes:
+        for f, g, there, lamp in self.flashes:
             on = f.glow(t)
             for o in sets._all(g):
                 o.hide_render = on < .03
             g.scale = (f.size * (.55 + .45 * min(1, f.since(t) / .12)) * (.35 + .65 * on ** .5),) * 3
-            light.inputs[1].default_value, lamp.energy = 3.2 * on, 260 * f.size ** 1.5 * on
+            for q in there:
+                q.inputs[1].default_value = min(1.0, 1.25 * on)
+            lamp.energy = 260 * f.size ** 1.5 * on
 
 
 def room(p, accent, wall=WALLS[0]):

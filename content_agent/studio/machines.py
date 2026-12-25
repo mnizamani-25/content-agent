@@ -204,16 +204,21 @@ class View:
     aim: tuple = field(default_factory=lambda: (np.zeros(3), np.zeros(3)))
     whip: bool = False
     lens: float = 62
+    soft: bool = False  # it goes in quickly and comes to rest, instead of drifting evenly
+    line: float = MIDDLE  # how far down the picture its aim is
+    about: str = ""  # the name of the part it goes in on
 
     def camera(self, t: float):
         """(where it is, what it looks at, lens) at t seconds into the video."""
         u = min(1.0, max(0.0, (t - self.start) / max(.05, self.end - self.start)))
+        if self.soft:
+            u = 1 - (1 - u) ** 1.7
         mix = lambda p: p[0] + (p[1] - p[0]) * u  # noqa: E731
         a = mix(self.around)
         if self.whip:
             a += 70 * max(0.0, 1 - (t - self.start) / .32) ** 3
         high = mix(self.wide) * H / W
-        target = mix(self.aim) - np.array([0, 0, (.5 - MIDDLE) * high])
+        target = mix(self.aim) - np.array([0, 0, (.5 - self.line) * high])
         far, a, e = high / 2 * self.lens / 18, math.radians(a), math.radians(mix(self.up))
         return target + far * np.array([math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)]), target, self.lens
 
@@ -229,25 +234,40 @@ class View:
         return W / 2 + float(v @ r) * k, H / 2 - float(v @ np.cross(r, f)) * k
 
 
-def views(m: Machine, scene: dict, cuts) -> list[View]:
-    """The shots of a scene: the whole machine from one side, then closer to the part it's about. cuts(n) says when to cut."""
+def views(m: Machine, scene: dict, cuts, whole: bool = True) -> list[View]:
+    """The shots of a scene. whole: it starts with all of the machine, like the first and the last scene of a video. The others go in
+    on the part that's talked about, every time from the other side, and cut to a second part on its word, so no two shots in a row
+    look the same. cuts(n, on) says when to cut."""
     v, i, d = scene["visual"], scene["index"], scene["end"] - scene["start"]
     cam, side = v.get("camera", "push_in"), 1 if i % 2 else -1
-    n = 1 if d < 3.3 else 2 if d < 6.6 else 3
-    at = [scene["start"] + c for c in cuts(n)]
+    said = [t for t, _ in _times(m, scene, only_said=True)]
+    other = next((t for t in said[1:] if .9 <= t <= d - .65), None)  # a second part
+    n = 3 if d >= 6.6 else 2 if d >= 3.3 or other else 1
+    first = "close" if cam == "closeup" else "whole" if whole or not said or cam == "whip" else "near"
+    if first == "near" and n > 1 and not other and said[0] > .9:  # all of it, until the word that names the part
+        first, other = "whole", said[0]
+    second = "whole" if first == "close" or first == "near" and not other else "close" if first == "near" or whole else "near"
+    at = [scene["start"] + c for c in cuts(n, {1: other} if other else None)]
+    title = bool(v.get("headline"))
     zero, out = np.zeros(3), []
     for k in range(n):
-        a, b = at[k], at[k + 1]
-        if (k % 2 == 1) != (cam == "closeup"):
-            q = _about(m, scene, a, b)
-            mid = q.line[len(q.line) // 2] if isinstance(q, Stream) else q.at if isinstance(q, Flash) else q.where(0)
-            big = 1.4 if isinstance(q, (Stream, Flash)) else max(1.15, min(1.75, 3.2 * float((np.abs(q.turn) @ q.half)[[0, 2]].max())))
-            out.append(View(a, b, (-side * 30, -side * 14), (11, 8), (big * 1.06, big * .94), (mid * .85, mid * .95)))
-        else:
+        a, b, kind = at[k], at[k + 1], (first, second, first)[k]
+        if kind == "whole":
             turn = {"orbit": (-38, 30), "whip": (-20, 0), "low_angle": (-24, -4)}.get(cam, (-30, -8))
             up = {"low_angle": (-1, 3), "orbit": (15, 10)}.get(cam, (14, 10))
             wide = {"push_in": (2.42, 2.12), "low_angle": (2.35, 2.2)}.get(cam, (2.3, 2.2))
-            out.append(View(a, b, (side * turn[0], side * turn[1]), up, wide, (zero, zero), cam == "whip" and k == 0))
+            small = 1.06 if title and k == 0 else 1.0  # room for the title above it
+            out.append(View(a, b, (side * turn[0], side * turn[1]), up, (wide[0] * small, wide[1] * small), (zero, zero), cam == "whip" and k == 0, line=MIDDLE + .012 * (small > 1)))
+            continue
+        q = _about(m, scene, a, b)
+        mid = q.line[len(q.line) // 2] if isinstance(q, Stream) else q.at if isinstance(q, Flash) else q.where(0)
+        name = q.label
+        big = 1.4 if isinstance(q, (Stream, Flash)) else max(1.15, min(1.75, 3.2 * float((np.abs(q.turn) @ q.half)[[0, 2]].max())))
+        if kind == "close":
+            out.append(View(a, b, (-side * 30, -side * 14), (11, 8), (big * 1.06, big * .94), (mid * .85, mid * .95), about=name))
+        else:  # most of the machine at first, so it's clear where the part is, and then right up to it
+            turn = (-46, 12) if cam == "orbit" else (-36, -10)
+            out.append(View(a, b, (side * turn[0], side * turn[1]), (-2, 4) if cam == "low_angle" else (15, 8), (min(2.1, big * 1.55), big * 1.02), (mid * .5, mid * .94), soft=True, about=name))
     return out
 
 
@@ -332,16 +352,24 @@ def labels(m: Machine, scene: dict, shots: list[View], font: Path, size: int = 5
             end = min(end, max(a + 1.6, scene["start"] + times[k + 2][0]))
         for v in shots:
             s, e = max(a, v.start), min(end, v.end)
-            if e - s < .3:
+            if e - s < .3 or v.about and v.about != q.label and a < v.start - .05:  # the camera has moved on to another part
                 continue
-            w, h, mid = text_width(q.label, size, font) + 52, size + 30, (s + e) / 2
-            side = 1 if v.seen(m.spot(q, mid), mid)[0] >= W / 2 else -1
+            w, h, mid, far = text_width(q.label, size, font) + 52, size + 30, (s + e) / 2, 90.0
+            spot = m.spot
+            if getattr(q, "line", None) is not None:  # a pipe or what flows in it: as far out as we can see it all the time
+                inside = [p for p in q.line[::3] if all(70 < x < W - 70 and 300 < y < 1150 for x, y in (v.seen(p, t) for t in (s, mid, e)))]
+                if inside:
+                    end_of_it = max(inside, key=lambda p: abs(p[0]) + .5 * abs(p[2]))
+                    spot = lambda *_: end_of_it  # noqa: E731, B023
+            elif isinstance(q, Piece) and (q.solid or q.spin):  # beside the part, not on it
+                far = max(far, (np.abs(q.turn) @ q.half)[0] * W / (v.wide[0] + v.wide[1]) * 2 + 40)
+            side = 1 if v.seen(spot(q, mid), mid)[0] >= W / 2 else -1
             if isinstance(q, Piece) and not q.solid and not q.spin:  # a housing has two walls: the one with the most room
                 side = -1 if sum(b["x"] > W / 2 for b in out if b["end"] > s) else 1
-            x, y = v.seen(m.spot(q, mid, side), mid)
+            x, y = v.seen(spot(q, mid, side), mid)
             if not (30 < x < W - 30 and 200 < y < 1260):
                 continue
-            bx = min(W - 44 - w / 2, max(44 + w / 2, x + side * (w / 2 + 90)))
+            bx = min(W - 44 - w / 2, max(44 + w / 2, x + side * (w / 2 + far)))
             by = min(1190.0, max(top + h / 2, y - 120))
             for _ in range(12):
                 hit = next((b for b in out if b["end"] > s and b["start"] < e and abs(b["x"] - bx) < (b["w"] + w) / 2 + 12 and abs(b["y"] - by) < (b["h"] + h) / 2 + 14), None)
@@ -350,5 +378,5 @@ def labels(m: Machine, scene: dict, shots: list[View], font: Path, size: int = 5
                 by = hit["y"] - (hit["h"] + h) / 2 - 16 if by <= hit["y"] and hit["y"] - h - 30 > top else hit["y"] + (hit["h"] + h) / 2 + 16
             n = max(2, math.ceil((e - s) * 30))
             out.append({"text": q.label, "start": s, "end": e, "x": bx, "y": by, "w": w, "h": h,
-                        "line": [(s + (e - s) * i / n, *v.seen(m.spot(q, s + (e - s) * (i + .5) / n, side), s + (e - s) * (i + .5) / n)) for i in range(n)]})
+                        "line": [(s + (e - s) * i / n, *v.seen(spot(q, s + (e - s) * (i + .5) / n, side), s + (e - s) * (i + .5) / n)) for i in range(n)]})
     return out

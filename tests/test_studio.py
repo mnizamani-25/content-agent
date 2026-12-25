@@ -288,6 +288,28 @@ def test_a_machine_stays_in_the_picture_and_its_labels_on_their_parts(camera):
     assert not [1 for a, b in busy if abs(a["x"] - b["x"]) < (a["w"] + b["w"]) / 2 and abs(a["y"] - b["y"]) < (a["h"] + b["h"]) / 2], "labels on top of each other"
 
 
+def test_every_sentence_about_a_machine_gets_its_own_framing():
+    script, at, scenes = Script.model_validate_json(Path("examples/car_engine.json").read_text()), 0.0, []
+    for i, sc in enumerate(script.scenes):
+        said = [w for w in sc.narration.replace("*", "").split() if not w.startswith("[")]
+        words = [{"w": w, "s": round(.1 + .22 * k, 2), "e": round(.30 + .22 * k, 2)} for k, w in enumerate(said)]
+        scenes.append({"start": at, "end": at + words[-1]["e"] + .7, "index": i, "speaker": "narrator", "words": words, "visual": sc.visual.model_dump()})
+        at = scenes[-1]["end"]
+    shots = act.plan_shots(act.make_takes(scenes), scenes)
+    assert [x.view.about for x in shots] == ["", "Air and fuel", "Piston", "Spark plug", "", "Crankshaft", "Exhaust", ""]  # all of it only where we need to find our way
+    assert abs(shots[5].start - scenes[4]["start"] - next(w["s"] for w in scenes[4]["words"] if w["w"].startswith("crankshaft"))) < .06  # cut on its word
+    for a, b in zip(shots, shots[1:]):  # never the same picture twice in a row
+        (p, q, _), (r, s, _) = a.view.camera(a.end - .01), b.view.camera(b.start + .01)
+        assert np.linalg.norm(p - r) > .5, (a.view.about, b.view.about)
+    for x in shots:
+        s = scenes[x.scene]
+        m = machines.Machine(s["visual"])
+        tags = [b for b in machines.labels(m, {**s, "index": x.scene}, [x.view], director.FONTS / "Fredoka-Bold.ttf")]
+        assert x.view.about == "" or [b["text"] for b in tags] == [x.view.about], (x.view.about, tags)
+        for b in tags:
+            assert all(20 < px < 1060 and 200 < py < 1300 for _, px, py in b["line"]), (b["text"], b["line"][0], b["line"][-1])
+
+
 def test_every_machine_gets_the_same_size_and_keeps_moving_through_cuts():
     small = [{**p, "size": [q / 10 for q in p["size"][:2]] + (p["size"][2:] if p["shape"] in ("gear", "fan", "coil") else [q / 10 for q in p["size"][2:]]), "pos": [q / 10 for q in p.get("pos", [0, 0, 0])],
               "move": [q / 10 for q in p.get("move", [])], "points": [[q / 10 for q in w] for w in p.get("points", [])]} for p in PUMP]
