@@ -87,6 +87,13 @@ def _inspiration() -> str:
     return "\n\n".join(out)[:24000] or "(not made yet: run the 'Study popular Shorts' workflow)"
 
 
+def _skills() -> str:
+    """Skills learned from YouTube tutorials (data/skills/*.md, made by the 'Learn a skill' workflow)."""
+    folder = Path(__file__).resolve().parent.parent / "data" / "skills"
+    files = sorted(folder.glob("*.md")) if folder.exists() else []
+    return "\n\n".join(f.read_text() for f in files)[:16000] or "(none yet)"
+
+
 def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False) -> int:
     post_id = post_id_for(cfg, dry_run, extra)
     if not post_id:
@@ -147,6 +154,9 @@ Today's research, YouTube Shorts beating their channel's average (ratio = views 
 
 What the top Shorts actually do (an AI watched them; copy the FORMAT, never their content or characters):
 {j(watched) if watched else "(not available today)"}
+
+Skills learned from YouTube tutorials (follow their rules unless they clash with the rules in this brief):
+{_skills()}
 
 Playbook from studying the most popular Shorts in our styles (data/inspiration.md; ideas there are ours to use):
 {_inspiration()}

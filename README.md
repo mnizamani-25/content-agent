@@ -106,3 +106,9 @@ remembers what was clipped.
 
 Only clip content you have permission to use (clipping campaigns, streamers who allow it, your own footage), credit
 the creator, and post clips on a separate account from your original-content channel.
+
+## Teach the agents from YouTube
+
+Actions → **Learn a skill from YouTube** → paste one or more YouTube links (tutorials, breakdowns, Shorts)
+and optionally a name. Gemini (free) watches each video and saves its techniques as rules in
+`data/skills/<name>.md`. Every video made after that follows them. Delete a file to forget a skill.
