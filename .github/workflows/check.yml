@@ -4,6 +4,10 @@ name: Check setup
 # with one small call and never prints secret values.
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Test just one service (youtube, instagram, tiktok, telegram, gemini). Empty = all of them."
+        default: ""
 
 permissions:
   contents: read
@@ -45,4 +49,4 @@ jobs:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-        run: python -m content_agent check | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python -m content_agent check --only "${{ inputs.only }}" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -34,8 +34,8 @@ def _service(api: str = "youtube", version: str = "v3", scopes: list[str] | None
     return build(api, version, credentials=creds, cache_discovery=False)
 
 
-def find_upload(title: str, days: int = 3) -> dict | None:
-    """A video with this title that went up in the last few days, if there is one."""
+def recent_uploads(days: int = 3) -> list[dict]:
+    """What went up on the channel in the last few days, newest first (at most 25)."""
     import datetime as dt
 
     api = _service()
@@ -43,11 +43,13 @@ def find_upload(title: str, days: int = 3) -> dict | None:
     items = api.playlistItems().list(part="snippet", maxResults=25,
                                      playlistId=channel["contentDetails"]["relatedPlaylists"]["uploads"]).execute()["items"]
     since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
-    for s in (i["snippet"] for i in items):
-        if s["title"].strip() == title.strip() and dt.datetime.fromisoformat(s["publishedAt"].replace("Z", "+00:00")) > since:
-            vid = s["resourceId"]["videoId"]
-            return {"id": vid, "url": f"https://youtube.com/shorts/{vid}"}
-    return None
+    return [{"title": s["title"].strip(), "id": s["resourceId"]["videoId"], "url": f"https://youtube.com/shorts/{s['resourceId']['videoId']}"}
+            for s in (i["snippet"] for i in items) if dt.datetime.fromisoformat(s["publishedAt"].replace("Z", "+00:00")) > since]
+
+
+def find_upload(title: str, days: int = 3) -> dict | None:
+    """A video with this title that went up in the last few days, if there is one."""
+    return next(({"id": u["id"], "url": u["url"]} for u in recent_uploads(days) if u["title"] == title.strip()), None)
 
 
 def publish(video: Path, title: str, description: str) -> dict:

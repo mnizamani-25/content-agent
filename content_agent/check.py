@@ -60,7 +60,12 @@ def _youtube(cfg: Config) -> str:
 
     ch = youtube._service().channels().list(part="snippet", mine=True).execute()
     items = ch.get("items", [])
-    return f"channel: {items[0]['snippet']['title']}" if items else "signed in, but no channel on this Google account"
+    if not items:
+        return "signed in, but no channel on this Google account"
+    ups = youtube.recent_uploads(days=14)
+    twice = [u for u in ups if [x["title"] for x in ups].count(u["title"]) > 1]
+    note = "; ".join(f"{u['title']} {u['url']} ({youtube.stats(u['id']).get('views', '?')} views)" for u in twice)
+    return f"channel: {items[0]['snippet']['title']}, {len(ups)} uploads in 14 days" + (f". TWICE ON THE CHANNEL: {note}" if twice else "")
 
 
 def _tiktok(cfg: Config) -> str:
@@ -87,9 +92,9 @@ CHECKS = {"subscription": _subscription, "gemini": _gemini, "claude": _claude, "
           "instagram": _instagram, "youtube": _youtube, "tiktok": _tiktok}
 
 
-def run(cfg: Config) -> int:
+def run(cfg: Config, only: str = "") -> int:
     failures = 0
-    for feature in REQUIRED:
+    for feature in [only] if only else REQUIRED:
         if not feature_ready(feature):
             note = {"research": "  (optional, paid; YouTube research is free)",
                     "claude": "  (only for comment replies and analytics)",

@@ -351,6 +351,7 @@ def main(argv=None) -> int:
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--minutes", type=float, default=200, help="listen: how long to wait on Telegram")
     p.add_argument("--now", action="store_true")
+    p.add_argument("--only", default="", help="check: test just this one service (youtube, instagram, tiktok, telegram...)")
     p.add_argument("--extra", action="store_true", help="brief: make another real video even if today's exists")
     p.add_argument("--topic", help="make a video about this instead of letting the strategy agent pick")
     p.add_argument("--script", help="render: path to a script JSON file")
@@ -398,7 +399,7 @@ def main(argv=None) -> int:
         return {"learn-watch": learn.watch_next, "learn-save": learn.save, "learn-report": learn.report}[args.command](cfg)
     if args.command == "check":
         from . import check
-        return check.run(cfg)
+        return check.run(cfg, args.only)
     if args.command in ("brief", "finish"):
         from . import daily
         return daily.brief(cfg, args.dry_run, args.topic, args.extra) if args.command == "brief" else daily.finish(cfg)
