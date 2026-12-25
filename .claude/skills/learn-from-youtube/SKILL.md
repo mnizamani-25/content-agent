@@ -10,7 +10,7 @@ a YouTube video into better rulebooks.
 
 ## When the user sends links
 1. Start the workflow. It queues the links, watches each video, and keeps retrying until each one is learned:
-   `gh workflow run learn.yml -f urls="LINK LINK"` (add `-f again=true` to study a video a second time).
+   `gh workflow run learn.yml --ref main -f urls="LINK LINK"` (add `-f again=true` to study a video a second time).
 2. Tell the user Telegram will say when it's all learned, or if a video fails.
 
 To see what's been learned: `python -m content_agent rules` (or `rules script visuals`), and `data/skills/videos/` for the
