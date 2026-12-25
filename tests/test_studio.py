@@ -188,6 +188,18 @@ def test_every_machine_gets_the_same_size_and_keeps_moving_through_cuts():
     assert max(np.linalg.norm(p[0] - q[0]) for p, q in zip(dots(1.0), dots(1.0 + 1 / 30)) if p[2] == q[2] == 1) < .06  # slow enough to follow
 
 
+def test_one_point_is_a_flash_that_goes_off_with_the_piston():
+    piston = {"shape": "cylinder", "size": [.8, .7], "pos": [0, 1, 0], "move": [0, .7, 0], "speed": .9, "solid": True}
+    m = machines.Machine({"parts": [piston], "flows": [{"points": [[0, 2, 0]], "speed": .9, "size": .8, "label": "Boom"}]})
+    f, p = m.flashes[0], m.parts[0]
+    assert not m.flows and m.named() == [f] and m.spot(f, 0) is f.at
+    went = f.times(1, 6)
+    assert len(went) == 5 and all(1 <= t < 6 for t in went)  # 0.9 a second, for 5 seconds
+    for t in went:
+        assert p.where(t)[2] == pytest.approx(p.at[2] + p.move[2], abs=1e-6)  # the piston is right at the top
+        assert f.glow(t - .02) < .05 < .3 < f.glow(t + .001) < f.glow(t + .05) and f.glow(t + .6) < .05
+
+
 def test_the_machine_is_described_once_and_labelled_where_its_named():
     script = Script.model_validate_json(Path("examples/car_engine.json").read_text())
     shown = [[p.label for p in sc.visual.parts if p.label] for sc in script.scenes]

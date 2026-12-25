@@ -114,6 +114,7 @@ def plan(script, theme: dict, cfg: Config, job: Path, in_3d: bool = True, pages:
             tags[s["index"]] = machines.labels(machines.Machine(s["visual"]), {**s, "index": take.index}, [x.view for x in shots if x.scene == take.index], FONTS / "Fredoka-Bold.ttf",
                                                top=430 if s["index"] == 0 and s["visual"]["headline"].strip() else 300)
             more += [(b["start"], "pop") for b in tags[s["index"]]]
+            foley += [(at, "snap_*" if f.size < .16 else "thud_*", -18 if f.size < .16 else -14, 0.0) for f in machines.Machine(s["visual"]).flashes for at in f.times(s["start"], s["end"] - .1)]
     for i, (s, sc) in enumerate(zip(scenes, script.scenes)):
         if not s["solid"]:
             from .. import sfx

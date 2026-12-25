@@ -43,10 +43,11 @@ class Part(BaseModel):
 
 
 class Flow(BaseModel):
-    points: list[list[float]]  # 3+ [x, y, z] points the energy travels through, in order
+    points: list[list[float]]  # 3+ [x, y, z] points the energy travels through, in order; only ONE point = a flash there (a spark, an explosion)
     color: str = "#ffb020"  # e.g. fuel/heat orange, electricity cyan, air white-blue, water blue
     label: str = ""
-    speed: float = 0.5  # trips along the path per second
+    speed: float = 0.5  # trips along the path per second; flashes per second
+    size: float = 0.3  # only for a flash: how far it reaches
 
 
 def _poses() -> str:
@@ -107,7 +108,9 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   `label`: the part's name, at most 3 words. It only shows in the scenes whose narration says that name, so use the same words,
   and name one or two parts per scene.
   In each scene's `visual`: `flows`, 1-3 of them with 3-6 points each: through the open housings and pipes, never through a
-  solid part. `speed` 0.3-0.6. A flow's `label` shows in the scene it's in.
+  solid part. `speed` 0.3-0.6. A flow's `label` shows in the scene it's in. A flow with only ONE point is a flash of light: a
+  spark (`size` 0.3) or an explosion (`size` 0.8). It goes off when parts with the same `speed` reach the far end of their
+  `move`. Show what the words say: when something sparks, burns, heats or lights up, there's a flash.
   `headline` only on the first scene ("How a fridge *actually works*"). `camera`: push_in, orbit (the first scene), low_angle
   (big and powerful), closeup (starts on the detail), whip or shake at most once.
   Topics: car engine, jet engine, electric motor, fridge, AC unit, solar panel, battery, toilet flush, coffee machine. Never

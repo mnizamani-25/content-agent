@@ -96,6 +96,31 @@ class Stream:
         return out
 
 
+@dataclass
+class Flash:
+    """A flow with only one point: a spark or a burst of fire. It goes off when parts with the same speed reach the end of
+    their `move`, so a piston at the top gets its explosion."""
+    at: np.ndarray
+    color: str
+    label: str
+    speed: float
+    size: float
+
+    def since(self, t: float) -> float:
+        """Seconds since it last went off."""
+        return ((t * self.speed - .25) % 1) / self.speed
+
+    def glow(self, t: float) -> float:
+        """How bright it is, 0-1: there at once, gone in half a second."""
+        s = self.since(t)
+        return min(1.0, .35 + s / .05) * math.exp(-max(0.0, s - .06) / .13)
+
+    def times(self, start: float, end: float) -> list[float]:
+        """When it goes off between two moments."""
+        first = math.ceil(start * self.speed - .25)
+        return [(k + .25) / self.speed for k in range(first, first + 60) if (k + .25) / self.speed < end]
+
+
 def _piece(p: dict) -> Piece:
     s = [abs(float(q)) for q in p.get("size") or []]
     shape = p.get("shape", "box")
@@ -131,6 +156,8 @@ class Machine:
         self.parts = [_piece(p) for p in (visual.get("parts") or [])[:40]]
         self.flows = [Stream(curve([AXES @ np.array(q, float)[:3] for q in f["points"] if len(q) >= 3]), f.get("color") or "#ffb020", (f.get("label") or "").strip(), float(f.get("speed") or .5))
                       for f in (visual.get("flows") or [])[:5] if sum(len(q) >= 3 for q in f.get("points") or []) > 1]
+        self.flashes = [Flash(AXES @ np.array(f["points"][0], float)[:3], f.get("color") or "#ffb020", (f.get("label") or "").strip(), min(3.0, max(.2, float(f.get("speed") or .5))), min(1.5, max(.05, float(f.get("size") or .3))))
+                        for f in (visual.get("flows") or [])[:5] if len(f.get("points") or []) == 1 and len(f["points"][0]) >= 3]
         # sized by its parts alone: flows change from scene to scene, and may come from outside the picture
         body = np.vstack([p.corners() for p in self.parts] or [f.line for f in self.flows] or [np.zeros((1, 3))])
         lo, hi = body.min(0), body.max(0)
@@ -144,16 +171,20 @@ class Machine:
         for f in self.flows:
             f.line = (f.line - self.mid) * self.k
             f.long = float(np.linalg.norm(np.diff(f.line, axis=0), axis=1).sum())
+        for f in self.flashes:
+            f.at, f.size = (f.at - self.mid) * self.k, f.size * self.k
         self.floor = float((body.min(0)[2] - self.mid[2]) * self.k)
 
     def named(self) -> list:
-        return [q for q in [*self.parts, *self.flows] if q.label]
+        return [q for q in [*self.parts, *self.flows, *self.flashes] if q.label]
 
     def spot(self, q, t: float, side: int = 1) -> np.ndarray:
         """The point of a part (or flow) that its label points at."""
         if isinstance(q, Stream):  # the end that's farthest out, but still in the picture
             line = q.line[np.abs(q.line[:, 0]) < .86]
             return max(line if len(line) else q.line, key=lambda p: abs(p[0]) + .5 * abs(p[2]))
+        if isinstance(q, Flash):
+            return q.at
         if q.line is not None:
             return q.line[len(q.line) // 2]
         if q.solid or q.spin:
@@ -209,8 +240,8 @@ def views(m: Machine, scene: dict, cuts) -> list[View]:
         a, b = at[k], at[k + 1]
         if (k % 2 == 1) != (cam == "closeup"):
             q = _about(m, scene, a, b)
-            mid = q.line[len(q.line) // 2] if isinstance(q, Stream) else q.where(0)
-            big = 1.4 if isinstance(q, Stream) else max(1.15, min(1.75, 3.2 * float((np.abs(q.turn) @ q.half)[[0, 2]].max())))
+            mid = q.line[len(q.line) // 2] if isinstance(q, Stream) else q.at if isinstance(q, Flash) else q.where(0)
+            big = 1.4 if isinstance(q, (Stream, Flash)) else max(1.15, min(1.75, 3.2 * float((np.abs(q.turn) @ q.half)[[0, 2]].max())))
             out.append(View(a, b, (-side * 30, -side * 14), (11, 8), (big * 1.06, big * .94), (mid * .85, mid * .95)))
         else:
             turn = {"orbit": (-38, 30), "whip": (-20, 0), "low_angle": (-24, -4)}.get(cam, (-30, -8))
@@ -221,10 +252,12 @@ def views(m: Machine, scene: dict, cuts) -> list[View]:
 
 
 def _about(m: Machine, scene: dict, a: float, b: float):
-    """The part that's talked about between a and b; else whatever moves; else the flow."""
+    """The part that's talked about between a and b; else where it flashes; else whatever moves; else the flow."""
     said = [(t, q) for t, q in _times(m, scene, only_said=True) if a - .3 <= scene["start"] + t < b]
     if said:
         return said[0][1]
+    if m.flashes:
+        return m.flashes[0]
     moving = [p for p in m.parts if p.spin or p.move.any()]
     return moving[0] if moving else m.flows[0] if m.flows else max(m.parts, key=lambda p: p.solid) if m.parts else Stream(np.zeros((9, 3)), "", "", .5)
 
@@ -303,7 +336,7 @@ def labels(m: Machine, scene: dict, shots: list[View], font: Path, size: int = 5
                 continue
             w, h, mid = text_width(q.label, size, font) + 52, size + 30, (s + e) / 2
             side = 1 if v.seen(m.spot(q, mid), mid)[0] >= W / 2 else -1
-            if getattr(q, "solid", True) is False and not q.spin:  # a housing has two walls: the one with the most room
+            if isinstance(q, Piece) and not q.solid and not q.spin:  # a housing has two walls: the one with the most room
                 side = -1 if sum(b["x"] > W / 2 for b in out if b["end"] > s) else 1
             x, y = v.seen(m.spot(q, mid, side), mid)
             if not (30 < x < W - 30 and 200 < y < 1260):
