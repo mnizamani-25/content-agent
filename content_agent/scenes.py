@@ -50,7 +50,8 @@ class SceneVisual(BaseModel):
     camera: Camera = "push_in"  # both 3D layouts
     # skit3d staging, one entry per cast member (see scenes3d.GUIDE)
     actions: list[str] = Field(default_factory=list)  # what they do with their hands: "point", or "phone+shrug" (one after the other)
-    holds: list[str] = Field(default_factory=list)  # what's in their hands: "phone", "tablet:dead", "gift"...
+    holds: list[str] = Field(default_factory=list)  # what's in their hands: "phone", "tablet:dead", "duck"...
+    props: list[str] = Field(default_factory=list)  # what's in the room from this scene on: "box:FRAGILE", "duck*40" (a heap); ["none"] = all gone
     signs: list[str] = Field(default_factory=list)  # a floating sign above their head: "4%|red"
     state: list[str] = Field(default_factory=list)  # what's different about the place in this scene: "lights off"
     shots: list[str] = Field(default_factory=list)  # 1-3 camera shots, in order: "medium guy", "closeup boss", "two guy", "insert tablet"
@@ -62,7 +63,7 @@ class SceneVisual(BaseModel):
     objective: str = ""  # mission text at the bottom, e.g. "Get the *milk* before mom gets home"
     banner: Literal["", "passed", "failed", "wasted", "busted"] = ""  # big end banner in this scene (usually the last)
 
-    @field_validator("actions", "holds", "state", "shots")
+    @field_validator("actions", "state", "shots")
     @classmethod
     def _known(cls, got: list[str], info):
         """Say which words the 3D studio knows, instead of silently doing something else."""
@@ -72,8 +73,6 @@ class SceneVisual(BaseModel):
             if info.field_name == "actions":
                 bad = [a for a in x.split("+") if a and a not in act.POSES and a not in ("nod", "shake")]
                 known = sorted([*act.POSES, "nod", "shake"])
-            elif info.field_name == "holds":
-                bad, known = [x] if x and x.split(":")[0] not in act.THINGS else [], act.THINGS
             elif info.field_name == "state":
                 bad, known = [x] if x.split("@")[0] not in act.STATES else [], act.STATES
             else:

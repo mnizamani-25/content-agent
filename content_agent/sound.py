@@ -28,7 +28,7 @@ EFFECTS = {
     "tick": [("click_*", -10, 0)], "keyboard": [("typing", -9, 0)], "sparkle": [("chime", -13, 0)], "bonk": [("bonk", -7, 0), ("thud_2", -10, 0)],
     "drumroll": [("drumroll", -9, 0)], "tada": [("tada", -8, 0), ("kit_cymbal_soft", -12, 0)], "alarm": [("ring", -11, 0)], "buzzer": [("buzzer", -13, 0)], "fail": [("trombone", -9, 0)],
     "rimshot": [("kit_tom_mid_soft", -7, 0), ("kit_tom_lo_soft", -7, .16), ("kit_bass_hard", -6, .42), ("kit_splash_soft", -8, .42)],
-    "crickets": [("crickets", -14, 0)], "lights_out": [("lights_out", -8, 0), ("click_1", -8, 0)], "power_up": [("power_up", -13, 0)], "typing": [("typing", -9, 0)],
+    "crickets": [("crickets", -14, 0)], "lights_out": [("lights_out", -4, 0)], "squeak": [("squeak", -12, 0)], "power_up": [("power_up", -13, 0)], "typing": [("typing", -9, 0)],
     "boom": [("boom", -8, 0)], "crow": [("crow", -10, 0)], "door": [("door", -9, 0)], "phone": [("ring", -12, 0)], "rewind": [("rewind", -9, 0)],
 }
 STOPS_MUSIC = {"record_scratch": 1.3, "rewind": 2.4, "crow": 1.2, "crickets": 1.9, "lights_out": 1.0}  # the music drops out for a moment
@@ -139,11 +139,36 @@ def _crickets(sec=2.0):
     return out * np.clip(np.minimum(t * 20, (sec - t) * 6), 0, 1)
 
 
-def _lights_out(sec=1.0):
-    """The current goes off: a hum that sinks away."""
-    t = _t(sec)
-    ph = 2 * np.pi * np.cumsum(26 + 210 * np.exp(-t * 4.2)) / SR
-    return _filter((np.sin(ph) + .5 * np.sin(2 * ph) + .3 * np.sin(3 * ph)) * np.exp(-t * 3.2) * np.clip(t * 200, 0, 1), 40, 1500)
+def _lights_out(sec=1.1):
+    """The fuse goes: a sharp electric crack, the clunk of the switch, and the hum of everything sinking away."""
+    t, rng = _t(sec), np.random.default_rng(5)
+    hiss = rng.normal(0, 1, len(t))
+    crack = _filter(hiss * np.exp(-t * 95), 1400, 9000) * 1.5 + _filter(hiss * np.exp(-np.maximum(0, t - .045) * 130) * (t > .045), 900, 7000) * .8
+    clunk = np.sin(2 * np.pi * (62 * t + 1.6 * (1 - np.exp(-t * 28)))) * np.exp(-t * 17) * 1.3
+    ph = 2 * np.pi * np.cumsum(34 + 226 * np.exp(-t * 3.6)) / SR
+    hum = _filter((np.sin(ph) + .6 * np.sin(2 * ph) + .45 * np.sin(3 * ph) + .3 * np.sin(5 * ph)) * np.exp(-t * 3.0) * np.clip(t * 60, 0, 1), 60, 2600) * .55
+    return crack + clunk + hum
+
+
+def _squeak():
+    """A rubber duck that lands on something: squeezed, and let go again."""
+    t = _t(.27)
+    f = np.where(t < .12, 880 + 900 * np.sin(np.pi * np.clip(t / .12, 0, 1) * .75), 1420 - 2600 * (t - .12))
+    x = np.tanh(2.4 * np.sin(2 * np.pi * np.cumsum(f) / SR)) + .12 * np.random.default_rng(3).normal(0, 1, len(t))
+    env = np.clip(t * 110, 0, 1) * np.where(t < .12, 1, .75 * np.exp(-(t - .12) * 13)) * (1 - .8 * np.exp(-((t - .125) / .010) ** 2))
+    return _filter(x * env, 500, 6500)
+
+
+def _clatter():
+    """A pile of plates that's put down much too hard."""
+    out, rng = np.zeros(int(.95 * SR), np.float32), np.random.default_rng(8)
+    for at, loud in ((0, 1), (.035, .55), (.082, .75), (.128, .40), (.19, .55), (.245, .28), (.33, .34), (.42, .17), (.47, .12)):
+        t, f = _t(.40), float(rng.uniform(1700, 2700))
+        x = sum(np.sin(2 * np.pi * f * r * t + float(rng.uniform(0, 6))) * np.exp(-t * (17 + 13 * k)) / (1 + .55 * k) for k, r in enumerate((1, 1.47, 2.09, 2.56, 3.39)))
+        x = x + rng.normal(0, 1, len(t)) * np.exp(-t * 420) * 1.6
+        i = int(at * SR)
+        out[i:i + len(x)] += (loud * x * np.clip(t * 2500, 0, 1))[:len(out) - i]
+    return _filter(np.tanh(out * .55), 700, 8500)
 
 
 def _power_up(sec=.9):
@@ -152,7 +177,7 @@ def _power_up(sec=.9):
     return _filter((np.sin(ph) + .3 * np.sin(2 * ph)) * np.clip(t * 12, 0, 1) * np.clip((sec - t) * 9, 0, 1) * (.4 + .6 * t / sec), 120, 4200)
 
 
-MADE = {"crickets": _crickets, "lights_out": _lights_out, "power_up": _power_up, "typing": _typing, "ring": _ring, "buzzer": _buzzer, "trombone": _trombone, "tada": _tada}
+MADE = {"crickets": _crickets, "squeak": _squeak, "clatter": _clatter, "lights_out": _lights_out, "power_up": _power_up, "typing": _typing, "ring": _ring, "buzzer": _buzzer, "trombone": _trombone, "tada": _tada}
 
 
 @lru_cache(maxsize=4)
@@ -464,7 +489,7 @@ def master(src: Path, out: Path, loud: float = -14.0) -> None:
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af", f"{glue},loudnorm=I={loud}:TP=-1.2:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
     m = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
     gain = loud - float(m["input_i"])
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", f"{glue},volume={gain:.2f}dB,alimiter=limit=0.87:attack=3:release=60:level=false", "-ar", str(SR), str(out)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", f"{glue},volume={gain:.2f}dB,alimiter=limit=0.80:attack=3:release=60:level=false", "-ar", str(SR), str(out)], check=True)
 
 
 def loudness(path: Path) -> dict:

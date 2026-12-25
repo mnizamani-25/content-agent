@@ -85,7 +85,7 @@
     ],
     "shots": [
      "medium kid",
-     "closeup kid"
+     "insert trash"
     ],
     "actions": [
      "show",
@@ -94,6 +94,9 @@
     "holds": [
      "tablet:SLIDE 1",
      ""
+    ],
+    "props": [
+     "trash"
     ]
    }
   },
@@ -283,7 +286,7 @@
     ],
     "shots": [
      "medium mom",
-     "closeup kid"
+     "two kid"
     ],
     "actions": [
      "cheeks",
@@ -292,6 +295,12 @@
     "holds": [
      "",
      "phone"
+    ],
+    "props": [
+     "trash",
+     "dishes",
+     "laundry",
+     "dog"
     ]
    }
   },
@@ -347,12 +356,17 @@
     "holds": [
      "",
      "mug"
+    ],
+    "props": [
+     "trash",
+     "dishes",
+     "laundry",
+     "dog",
+     "washer"
     ]
    },
-   "seconds": 1.4,
-   "sfx": [
-    "rimshot"
-   ]
+   "seconds": 1.7,
+   "sfx": []
   }
  ]
 }

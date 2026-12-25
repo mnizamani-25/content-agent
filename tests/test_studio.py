@@ -1,6 +1,7 @@
 """The 3D studio without Blender: acting, camera, captions, sound, voices, and putting the pieces together."""
 import base64
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -9,11 +10,11 @@ import numpy as np
 import pytest
 from pydantic import ValidationError
 
-from content_agent import align, gemini, sound, tts, voices
+from content_agent import align, gemini, scenes3d, sound, tts, voices
 from content_agent.config import load_config
 from content_agent.scenes import SceneVisual
 from content_agent.script import Scene, Script
-from content_agent.studio import act, director, machines, moods
+from content_agent.studio import act, director, machines, moods, things
 
 SAMPLE = Path("examples/helpdesk_christmas.json")
 needs_ffmpeg = pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
@@ -111,8 +112,108 @@ def test_what_someone_shows_is_never_under_the_caption():
 
 def test_the_lights_go_out_while_we_watch():
     shots = shots_of(scene(0, 3, "bot", setting3d="callcenter", state=["lights off@home"], shots=["closeup bot", "insert tree@home"]))
-    assert [(s.kind, s.lit) for s in shots] == [("closeup", False), ("insert", True), ("insert", False)]
-    assert ("lights_out") in [name for _, name in director._noises(act.make_takes([scene(0, 3)]), shots)[0]]
+    tree = shots[1:]
+    assert shots[0].kind == "closeup" and {s.kind for s in tree} == {"insert"}
+    assert [s.lit for s in tree] == [True, False, True, False, True, False] and tree[-1].end - tree[-1].start > .4  # on, a flicker, and out for good
+    assert all(a.end == b.start and a.zoom[1] == b.zoom[0] for a, b in zip(tree, tree[1:]))  # one take: the camera doesn't jump
+    cues, foley = director._noises(act.make_takes([scene(0, 3)]), shots)
+    assert [at for at, name in cues if name == "lights_out"] == [tree[-1].start] and [name for _, name, *_ in foley].count("snap_*") == 2
+
+
+# ----- the things a joke is about -----
+def test_everything_in_the_prop_box_can_be_built():
+    built = Path("content_agent/studio/props.py").read_text()
+    names = re.sub(r"\s", "", re.search(r"for f in \((.*?)\)}", built, re.S).group(1)).split(",")
+    assert sorted(names) == sorted(things.PROPS) and all(f"\ndef {n}(g, say, c):" in built for n in names)
+    assert set(things.IN_HAND) | set(things.THICK) | set(things.LIES) | set(things.SOUND) <= set(things.PROPS)
+    assert "suitcase" in scenes3d.GUIDE and "{props}" not in scenes3d.GUIDE
+
+
+def test_forty_ducks_are_a_heap_and_nothing_is_inside_something_else():
+    assert things.thing("duck:#ff5aa0*40") == ("duck", "#ff5aa0", 40) and things.thing("box:FRAGILE") == ("box", "FRAGILE", 1)
+    for place in act.MARKS:
+        take = act.make_takes([scene(0, 3, setting3d=place, props=["duck*40"])])[0]
+        ducks = take.props[0].spots
+        assert len(ducks) == 40 and take.fresh == "duck" and take.props[0].landed == 0  # it's the first scene: they were there all along
+        xyz = np.array([q[:3] for q in ducks])
+        far = np.linalg.norm(xyz[:, None] - xyz[None], axis=2) + np.eye(40) * 9
+        assert far.min() > .3 * things.PROPS["duck"] and np.abs(xyz[:, 0]).max() < 1.3, (place, far.min())
+        assert .5 < xyz[:, 2].max() - xyz[:, 2].min() + things.PROPS["duck"] < 1.3, place  # a real heap, but nobody disappears behind it
+    assert act.make_takes([scene(0, 3, props=["duck*40"])])[0].props[0].spots == act.make_takes([scene(0, 3, props=["duck*40"])])[0].props[0].spots  # the same on every computer
+
+
+def test_a_new_thing_falls_in_and_stays_until_its_gone():
+    takes = act.make_takes([scene(0, 2, setting3d="home"), scene(2, 4, setting3d="home", props=["duck*12"]), scene(4, 6, setting3d="office", props=["dog"]), scene(6, 8, setting3d="home"),
+                            scene(8, 10, setting3d="home", props=["duck*12", "cake"]), scene(10, 12, setting3d="home", props=["none"])])
+    there = [[p.name for p in t.props] for t in takes]
+    assert there == [[], ["duck"], ["dog"], ["duck"], ["duck", "cake"], []]
+    ducks = takes[1].props[0]
+    assert takes[3].props[0] is ducks is takes[4].props[0] and 2.4 < min(q[5] for q in ducks.spots) < ducks.landed < 3.8  # one after the other
+    assert takes[2].props[0].landed == 0 and 8.4 < takes[4].props[1].landed < 9  # another room: the dog just sits there. The cake drops in
+    (x, y, z), _, _ = ducks.at(ducks.spots[-1], ducks.landed - .4)
+    assert z > ducks.spots[-1][2] + .7 and ducks.at(ducks.spots[-1], 9)[0] == ducks.spots[-1][:3]
+    heard = [name for _, name, *_ in director._noises(takes, act.plan_shots(takes, [scene(0, 2)] * 6))[1]]
+    assert "squeak" in heard and heard.count("put_*") >= 12
+
+
+def test_a_list_of_things_comes_down_one_per_word():
+    s = {**scene(2, 5.4, "mom", setting3d="home", cast=["kid", "mom"], props=["dishes", "laundry", "dog"], shots=["medium mom", "two kid"]), "words": words("Ten dollars. Plus dishes, laundry, and the *dog.*")}
+    first = scene(0, 2, "mom", setting3d="home", cast=["kid", "mom"])
+    takes = act.make_takes([first, s, scene(5.4, 7, "mom", setting3d="home", cast=["kid", "mom"], props=["dishes", "laundry", "dog", "washer"])])
+    lands = {p.name: p.landed for p in takes[2].props}
+    said = {w["w"].lower().strip(".,"): 2 + w["s"] for w in s["words"]}
+    assert all(0 < lands[n] - said[n] < .2 for n in ("dishes", "laundry", "dog")) and 5.8 < lands["washer"] < 6.2
+    spots = [p.spots[0] for p in takes[2].props if p.name != "washer"]
+    assert all(abs(a[0] - b[0]) > .4 for a in spots for b in spots if a is not b) and all(q[1] < -.3 for q in spots)  # in a row at their feet
+    shots = act.plan_shots(takes, [first, s, first])
+    cut = next(x for x in shots if x.scene == 1 and x.kind == "two")
+    assert .2 < lands["dishes"] - cut.start < .9 and cut.end == 5.4  # we're there before the first one lands, and watch all three
+    assert [round(at, 2) for x in shots for at, _ in x.bumps] == [round(lands["washer"], 2)]  # only the washing machine shakes the picture
+    kid = act.Performance(takes[1].members[0], takes[1])
+    calm = act.Performance(takes[0].members[0], takes[0])
+    t = lands["dog"] - 2
+    assert kid.at(t + .13)[0]["bob"] > calm.at(.9)[0]["bob"] + .03 and kid.at(t + .3)[1]["gz"] < -.3  # a hop, and a look down at it
+
+
+def test_we_cut_to_a_thing_on_the_word_that_names_it():
+    s = {**scene(0, 3, props=["duck*40"], setting3d="home", cast=["mom", "kid"], moods=["panicking", "happy"]), "speaker": "mom"}
+    s["words"] = words("Why are there forty ducks on our porch today")
+    shots = shots_of(s)
+    assert [(x.kind, x.on) for x in shots] == [("two", "mom"), ("insert", "duck")]
+    assert abs(shots[1].start - s["words"][4]["s"]) < .08
+    s["visual"]["shots"] = ["medium mom", "insert duck", "closeup kid"]
+    assert abs(shots_of(s)[1].start - s["words"][4]["s"]) < .08
+
+
+def test_two_hands_stay_on_a_big_thing_and_the_words_go_under_it():
+    take = act.make_takes([scene(0, 3, holds=["duck", "phone"], actions=["wave+show", "wave"])])[0]
+    guy, bot = (act.Performance(m, take) for m in take.members)
+    assert guy._pose("happy", True, 0) == "hold" or guy._pose("happy", True, 0) == "show"
+    assert guy._pose("happy", True, 1) == "show" and bot._pose("happy", False, 0) == "wave"
+    scr = Script(title="x", music_mood="funny", sources_needed=[], scenes=[Scene(narration="Look at this", speaker="guy", visual=SceneVisual(layout="skit3d", headline="", cast=["guy"], holds=["duck"]))])
+    s = {"index": 0, "start": 0, "end": 3, "words": words("Look at this"), "visual": scr.scenes[0].visual.model_dump(), "solid": True, "low": [(0, .3)]}
+    out = director.captions(scr, [s], Path("media/test-low.ass"))
+    text = out.read_text()
+    out.unlink()
+    assert f"pos(540,{director.LOW_Y})" in text and f"pos(540,{director.WORD_Y})" in text
+
+
+def test_a_script_can_only_use_things_that_exist_and_look_at_things_that_are_there():
+    def script(*visuals, **more):
+        return Script(title="x", music_mood="funny", sources_needed=[], scenes=[Scene(narration="Hi", speaker="guy", visual=SceneVisual(layout="skit3d", headline="", cast=["guy"], **v)) for v in visuals], **more)
+
+    with pytest.raises(ValidationError, match="scene 1: we have no prop 'unicorn'. Pick from: .*duck"):
+        script({"props": ["unicorn*3"]})
+    with pytest.raises(ValidationError, match="scene 2: 'insert duck' can't be filmed"):
+        script({"props": ["duck*3"], "setting3d": "home"}, {"setting3d": "office", "shots": ["insert duck"]})
+    script({"props": ["duck*3"], "setting3d": "home"}, {"setting3d": "office", "shots": ["insert duck@home", "insert tree@home"]}, {"holds": ["tablet:4%"], "shots": ["insert tablet"]})
+    own = {"name": "unicorn", "parts": [{"shape": "sphere", "size": [1]}], "size": .8}
+    assert script({"props": ["unicorn*3"], "holds": ["unicorn"], "shots": ["insert unicorn"]}, things=[own]).things[0].size == .8
+
+
+def test_the_mouth_closes_when_the_line_is_over():
+    w = words("That is it")
+    assert act.mouth(w, w[-1]["e"] - .05, .8)[0] > 0 and act.mouth(w, w[-1]["e"] + .08, .8) == (0, 0)
 
 
 @pytest.mark.parametrize("place", act.MARKS)

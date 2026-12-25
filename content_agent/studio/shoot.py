@@ -27,7 +27,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from content_agent.studio import act, cast, machines, sets, shapes, workshop  # noqa: E402
+from content_agent.studio import act, cast, machines, props, sets, shapes, things, workshop  # noqa: E402
 
 FACE_LINE = {"closeup": .42, "medium": .38, "two": .40, "low": .38, "wide": .44, "over": .40, "insert": .47}  # how far down the picture the face is
 LENS = {"closeup": 78, "medium": 58, "two": 50, "low": 42, "wide": 34, "over": 58, "insert": 70}
@@ -49,6 +49,7 @@ class Studio:
         self.sc = bpy.context.scene
         self._engine(job.get("samples", 5))
         self.places, self.roots, self.lamps, self.people, self.things = {}, {}, {}, {}, {}
+        self.made, self.loose, self.falling = {}, {}, []  # props: one of each kind, the ones in the room, and those still coming down
         self.accent = job.get("accent", "#ff7a5c")
         self.world = set(job.get("world") or [])  # what's true in the whole video: night, christmas
         scenes = job["scenes"]
@@ -62,7 +63,7 @@ class Studio:
             for shot in sc["visual"].get("shots") or []:
                 if "@" in shot:
                     self._set(shot.split("@")[1])
-        self.takes = act.make_takes(scenes)
+        self.takes = act.make_takes(scenes, job.get("things"), self.world)
         self.shots = act.plan_shots(self.takes, scenes)
         self.perf = {(t.index, m.who): act.Performance(m, t) for t in self.takes for m in t.members}
         for t in self.takes:
@@ -148,10 +149,51 @@ class Studio:
             self.people[key] = f
         return self.people[key]
 
+    def _made(self, name, how):
+        """A prop, built once: every duck in a heap is this one again. Returns (its mesh, how wide, how high) for a longest side of 1."""
+        if (name, how) not in self.made:
+            own = (self.job.get("things") or {}).get(name)
+            g = props.make(name, how, own["parts"] if own else None)
+            show(g, False)
+            self.made[name, how] = (next(o for o in sets._all(g) if o.type == "MESH").data, g["wide"], g["high"])
+        return self.made[name, how]
+
+    def _loose(self, p, where):
+        """The objects of a prop that stands (or lies in a heap) in a room."""
+        if id(p) not in self.loose:
+            self.loose[id(p)] = []
+            for q in p.spots:
+                o = bpy.data.objects.new(p.name, self._made(p.name, p.how)[0])
+                self.sc.collection.objects.link(o)
+                o.parent, o.scale = self.roots[where], (p.size,) * 3
+                self._drop(p, q, o, p.landed + 1)
+                self.loose[id(p)].append(o)
+        return self.loose[id(p)]
+
+    @staticmethod
+    def _drop(p, q, o, t):
+        """Put one of them where it is at time t. High up it's out of the picture."""
+        o.location, yaw, lean = p.at(q, t)
+        o.rotation_euler, o.hide_render = (math.radians(lean), 0, math.radians(yaw)), q[5] - t > .7
+
+    def _around(self, shot, take):
+        """The props in the room that this shot looks at."""
+        if not shot.place or shot.place == take.setting:
+            return take.props
+        return next((t.props for t in reversed(self.takes[:take.index]) if t.setting == shot.place), [])
+
     def _thing(self, f, holds: str):
-        """What someone holds: phone, tablet[:dead|glow|text], gift, card, mug, papers."""
-        name, _, how = holds.partition(":")
+        """What someone holds: phone, tablet[:dead|glow|text], gift, card, mug, papers, or anything from props.py."""
+        name, how, _ = things.thing(holds)
         key = (id(f), holds)
+        if key not in self.things and name not in things.HANDS:
+            mesh, wide, high = self._made(name, how)
+            g, size = shapes.empty("held"), things.IN_HAND.get(name, .30)
+            o = bpy.data.objects.new(name, mesh)
+            self.sc.collection.objects.link(o)
+            o.parent, o.scale, o.location = g, (size,) * 3, (0, 0, 0 if name == "balloon" else -high * size / 2)
+            g["wide"], g["high"] = wide * size, high * size
+            self.things[key] = g
         if key not in self.things:
             g = shapes.empty("held")
             {"phone": lambda: sets.phone(g), "tablet": lambda: sets.tablet(g, screen=how or "glow"), "gift": lambda: sets.gift(g, (0, 0, -.12), (.26, .22, .22), how or "#e8443c"),
@@ -193,6 +235,10 @@ class Studio:
                 x, y, z = p[k]
                 p[k] = (x * sx, y * (f.torso.b / .15), z * sz)
             x, y, yaw = m.at
+            if m.holds and "wide" in self._thing(f, m.holds)[0] and max(p["hr"][1], p["hl"][1]) < -.2:  # hands as far apart as the thing is wide
+                near = max(.42, min(1.45, (self._thing(f, m.holds)[0]["wide"] / 2 + .012) / (.15 * sx)))
+                for k in ("hr", "hl"):
+                    p[k] = (p[k][0] * near, *p[k][1:])
             if m.desk:  # hands rest on the desk, whatever someone's height
                 low = (self.places[take.setting].desk + .035) / f.k - (f.legs_h + .04)
                 for k in ("hr", "hl"):
@@ -207,12 +253,16 @@ class Studio:
                 if name == "mug":  # a big one, between both hands
                     g.parent, g.scale = f.chest, (2.2, 2.2, 2.2)
                     g.location, g.rotation_euler = (Vector(p["hr"]) + Vector(p["hl"])) / 2 + Vector((0, -.03, .03)), (math.radians(6), 0, 0)
-                elif name in ("phone", "card"):
+                elif name == "balloon":  # by its string, beside the head
+                    g.parent, g.location, g.rotation_euler = f.chest, Vector(p["hr"]) + Vector((0, -.03, .01)), (0, math.radians(-19 + 2 * math.sin(t * 1.9)), 0)
+                elif name in things.ONE_HAND:
                     g.parent = f.arm["l" if name == "phone" else "r"][3]
                     g.location, g.rotation_euler = (0, .040, .075), (0, 0, math.pi if name == "phone" else 0)
                 else:
                     g.parent = f.chest
                     mid = (Vector(p["hr"]) + Vector(p["hl"])) / 2
+                    if name not in things.HANDS:  # tall things hang lower, so they never cover the face
+                        mid.z = min(mid.z - .025, .53 - .085 - g["high"] / 2)
                     g.location, g.rotation_euler = mid + Vector((0, -.045, .085)), (math.radians(-38 if name == "tablet" and "show" not in m.action and not m.speaks else -6), 0, 0)
                     if name == "tablet" and "dead" not in m.holds:
                         head = f.head.matrix_world.translation
@@ -226,6 +276,9 @@ class Studio:
                 g.location = (0, -.05, self._top(f) + .20 + .012 * math.sin(t * 2.4))
                 g.scale = (s, s, s)
                 g.rotation_euler = (0, math.radians(2.0 * math.sin(t * 1.7)), -f.root.rotation_euler.z * .8)
+        for p, objs in self.falling:
+            for q, o in zip(p.spots, objs):
+                self._drop(p, q, o, t)
         bpy.context.view_layer.update()
 
     def _last_sign(self, i, who):
@@ -242,15 +295,27 @@ class Studio:
         """Camera position, what it looks at, lens."""
         place, by = self.places[shot.place or take.setting], {m.who: m for m in take.members}
         kind = shot.kind
-        held = next((m for m in take.members if m.holds.split(":")[0] == shot.on), None)
-        if kind == "insert" and (held or shot.on in place.marks):
+        held = None if shot.place else next((m for m in take.members if things.thing(m.holds)[0] == shot.on), None)
+        lies = next((p for p in self._around(shot, take) if p.name == shot.on), None)
+        if kind == "insert" and (held or lies or shot.on in place.marks):
+            az, el = 8, 8
             if held:
                 g, _ = self._thing(self._person(held.who, take.setting), held.holds)
                 target, wide = g.matrix_world.translation.copy(), .74 if shot.titled else .58
+                if "wide" in g:
+                    wide = max(wide, 1.75 * g["wide"] * g.matrix_world.to_scale().x, 1.3 * g["high"] * g.matrix_world.to_scale().x)
+                    if held.holds.startswith("balloon"):
+                        target.z += .5 * g["high"]
+            elif lies and len(lies.spots) > 1:  # a heap: so many that they don't fit in the picture
+                top, xs = max(q[2] for q in lies.spots) + .8 * lies.size, sorted(q[0] for q in lies.spots)
+                target, el = Vector((sum(xs) / len(xs), sorted(q[1] for q in lies.spots)[len(xs) // 2], min(q[2] for q in lies.spots) * .45 + top * .55)), 13
+                wide = max(.62, min(1.15, .74 * (xs[-1] - xs[0] + lies.size)))
+            elif lies:
+                (x, y, z, *_), (_, w, h) = lies.spots[0], self._made(lies.name, lies.how)
+                target, wide = Vector((x, y, z + h * lies.size / 2)), max(.55, 1.75 * w * lies.size, 1.15 * h * lies.size)
             else:
                 p = place.marks[shot.on]
                 target, wide = Vector((p[0], p[1], p[2] if len(p) == 4 else .8)), p[3] if len(p) == 4 else 1.3
-            az, el = 8, 8
         else:
             m = by.get(shot.on) or (take.members[0] if take.members else None)
             if m is None:
@@ -279,7 +344,9 @@ class Studio:
                 wide *= 1.16
                 target.z += .10
         high = wide * self.h / self.w
-        line = .56 if shot.titled and held else FACE_LINE.get(kind, .4)
+        line = .56 if shot.titled and kind == "insert" else FACE_LINE.get(kind, .4)
+        if kind in ("two", "wide") and things.at_their_feet(take.props):  # a little more floor
+            line -= .055
         target = target - Vector((0, 0, (.5 - line) * high))
         lens = LENS.get(kind, 50)
         dist = high / 2 * lens / 18
@@ -311,7 +378,8 @@ class Studio:
         for b in getattr(self, "built", {}).values():
             show(b.root, False)
         take, where = self.takes[shot.scene], shot.place or self.takes[shot.scene].setting
-        people = [] if shot.place else list(take.members)
+        around = self._around(shot, take)
+        people = [] if shot.place or (shot.kind == "insert" and any(p.name == shot.on for p in around) and not any(things.thing(m.holds)[0] == shot.on for m in take.members)) else list(take.members)
         state = self.world | {q.split("@")[0] for q in take.state if q.endswith("@" + where) or ("@" not in q and where == take.setting)}
         if shot.lit:
             state -= {"lights off"}
@@ -326,6 +394,15 @@ class Studio:
         place = self.places[where]
         for part, rule in place.parts:
             show(part, rule(state))
+        lying = [(p, self._loose(p, where)) for p in around]
+        here = {id(o) for _, objs in lying for o in objs}
+        for objs in self.loose.values():
+            for o in objs:
+                o.hide_render = id(o) not in here
+        self.falling = [(p, objs) for p, objs in lying if p.landed + .3 > shot.start]
+        for p, objs in lying:
+            for q, o in zip(p.spots, objs):
+                self._drop(p, q, o, max(shot.start, 0) if p.landed else 1)
         self.air.inputs[0].default_value = (*shapes.rgb("#aebfff" if off else place.air[0]), 1)
         self.air.inputs[1].default_value = place.air[1] * ((.80 if people else .42) if off else 1)
         self.eye.data.energy = 9 * (.45 if off and not people else 1)
@@ -364,6 +441,10 @@ class Studio:
             if m.holds:
                 self.moving += [o for o in sets._all(self._thing(self._person(m.who, take.setting), m.holds)[0]) if o.type == "MESH"]
         self.moving = list({id(o): o for o in self.moving}.values())
+        for _, objs in self.falling:  # still in the air: not even their shadows belong in the empty set
+            self.moving += objs
+            for o in objs:
+                o.hide_render = True
         for o in self.moving:  # the empty set, with the characters' shadows but not the characters
             o.visible_camera = False
         self.plate = self._render(None)
@@ -386,9 +467,10 @@ class Studio:
     def _box(self):
         """The part of the picture the characters are in, in pixels, with some room for their shadows."""
         bpy.context.view_layer.update()
-        if not self.moving:
+        seen = [o for o in self.moving if not o.hide_render]
+        if not seen:
             return None
-        x, y = self._screen([o for o in self.moving if not o.hide_render])
+        x, y = self._screen(seen)
         pad = .045 * self.w
         x0, x1 = max(0, x.min() - pad), min(self.w, x.max() + pad)
         y0, y1 = max(0, y.min() - pad), min(self.h, y.max() + pad)
@@ -482,6 +564,10 @@ class Studio:
             k = shot.shake * math.exp(-q * 3.4)
             dx, dy, rot = 13 * k * math.sin(q * 57), 11 * k * math.sin(q * 71 + 1), .55 * k * math.sin(q * 43)
             z += .03 * k
+        for at, hard in shot.bumps:
+            if 0 <= t - at < .8:
+                k = hard * math.exp(-(t - at) * 7)
+                dx, dy, z = dx + 5 * k * math.sin((t - at) * 61), dy + 17 * k * math.cos((t - at) * 48), z + .02 * k
         whip = 0
         if shot.whip and q < .2:
             whip = (1 - q / .2) ** 3

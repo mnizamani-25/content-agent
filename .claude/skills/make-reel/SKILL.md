@@ -30,7 +30,8 @@ room tone and music are mixed in. All free: no AI or paid calls, so you (Claude)
 2. **Direct it like a comedy.** The words are half of it. For every line decide: who do we look at, what's the listener's
    face doing, what are the hands doing, how does the voice say it? Change at least two of those from one scene to the next.
    Give the punchline a tiny `pause` before it and a silent reaction after it. Let the thing they talk about be IN the
-   picture (`holds`, `signs`, `state`, an "insert").
+   picture: `props` (56 things, also in heaps: "duck*40"; they fall in right on the word that names them), `holds`, `signs`,
+   `state`, an "insert". Someone who watches without sound should get the joke. `ready/allowance.json` shows how.
 3. **Check facts**: search the web for every item in `sources_needed`. Remove or fix anything you can't source.
 4. **Make a storyboard**: `python -m content_agent storyboard --script media/<slug>.json --theme <Midnight|Paper|Neon|Mint|Sunset>`
    It takes about two minutes, says how long the video will be, and puts a picture of every shot (with its captions) on
@@ -46,7 +47,8 @@ room tone and music are mixed in. All free: no AI or paid calls, so you (Claude)
 
 ## Changing how everything looks
 - The studio is `content_agent/studio/`: `cast.py` (the characters), `moods.py` (their faces), `act.py` (poses, motion and
-  the camera plan), `sets.py` (the places and props), `machines.py` and `workshop.py` (the machines of "how it works"
+  the camera plan), `sets.py` (the places), `props.py` and `things.py` (what the jokes are about: how things look, where they stand and
+  how they fall), `machines.py` and `workshop.py` (the machines of "how it works"
   videos), `shoot.py` (light and filming), `director.py` (puts it all together).
 - Voices: `acting_voices` (Google's, with stage directions) and `voices` (local) in `config.yaml`. Sounds: `content_agent/sound.py`
   and `assets/sounds/` (every recording is public domain: see `LICENSES.md` there before you add one).

@@ -13,7 +13,7 @@ from pydantic import BaseModel, model_validator, Field
 from . import llm, skills
 from .config import Config
 from .scenes import LAYOUT_GUIDE, SceneVisual
-from .scenes3d import Part
+from .scenes3d import Part, Thing
 from .studio.machines import names
 from .strategy import Plan
 
@@ -43,6 +43,7 @@ class Script(BaseModel):
     series: str = ""  # small label at the top, e.g. "HOW NETFLIX WAS BUILT"
     world: list[Literal["night", "christmas"]] = Field(default_factory=list)  # skit3d: true in the whole video (dark windows; a tree and lights)
     machine: list[Part] = Field(default_factory=list)  # "how it works" videos: the machine, described once. Every cutaway scene shows it.
+    things: list[Thing] = Field(default_factory=list)  # skits: props we don't have yet, built from parts. Scenes use them by name.
     chapters: list[str] = Field(default_factory=list)  # 2-5 short chapter names shown as a timeline
     timer: bool = False  # show a running stopwatch, for "speedrun" how-tos ("do X in 30 seconds")
     voice: str = ""  # a voice preset name from config.yaml `voices` ("" = default_voice)
@@ -60,6 +61,32 @@ class Script(BaseModel):
                     raise ValueError("a cutaway scene needs the script's `machine` (a list of parts)")
                 said = sc.narration.replace("*", " ").split()  # only what's named in this scene gets its label
                 sc.visual.parts = [p if names(p.label, said) else p.model_copy(update={"label": ""}) for p in self.machine]
+        return self
+
+    @model_validator(mode="after")
+    def _things_exist(self):
+        """Every thing that's held, shown or looked at closely is one we can build, and it's there when the camera looks."""
+        from .studio import act, things
+
+        own = {t.name for t in self.things}
+        known = {*things.PROPS, *own}
+        around: dict[str, set] = {}
+        for k, sc in enumerate(self.scenes, 1):
+            v = sc.visual
+            if v.layout != "skit3d":
+                continue
+            held = {things.thing(x)[0] for x in v.holds if x}
+            new = {things.thing(x)[0] for x in v.props if x and x != "none"}
+            for bad in [*(held - known - {*things.HANDS}), *(new - known)]:
+                raise ValueError(f"scene {k}: we have no prop {bad!r}. Pick from: {', '.join((*things.HANDS, *known) if bad in held else known)}. Or build it in the script's `things`.")
+            if v.props:
+                around[v.setting3d] = new
+            for shot in v.shots:
+                size, _, on = shot.partition(" ")
+                on, _, place = on.partition("@")
+                here = around.get(place or v.setting3d, set()) | (set() if place else held) | {n for n, at in act.MARKS.get(place or v.setting3d, {}).items() if len(at) == 4}
+                if size == "insert" and on not in here:
+                    raise ValueError(f"scene {k}: {shot!r} can't be filmed: nobody holds {on!r} and it isn't in the room (`props`). There: {', '.join(sorted(here)) or 'nothing'}")
         return self
 
     @model_validator(mode="after")
@@ -104,7 +131,8 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
   label it on screen (e.g. subtext "example") or use obviously silly placeholder values.
 - Sound: the small noises (cloth, keys, the room), the effects on cuts and a music bed are added for you. Only name the
   two or three sounds that make a beat funny: in a skit right in the line ("Sir. [crickets] That's a mug."), or as `sfx`
-  (record_scratch on a twist, fail on a flop, rimshot after a pun, drumroll before a reveal, tada on a win).
+  (record_scratch on a twist, rimshot after a pun, drumroll before a reveal, tada on a win, bonk on a flop; the sad trombone
+  `fail` is a cliché). The funniest sound right after a punchline is often none at all.
 - Dialogue: a scene's `speaker` (guy, boss, bot, customer, mom, kid) says the line in their own voice; narrator is the
   main voice. Characters talk to each other, not to the viewer: they interrupt, misunderstand and answer the wrong thing.
 - `captions`: skits always show one word at a time. For the rest, "single" (one huge word) suits storytime, "punchy" (two

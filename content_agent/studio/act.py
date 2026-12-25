@@ -12,6 +12,7 @@ from dataclasses import dataclass, field, replace
 import numpy as np
 
 from . import machines
+from .things import ONE_HAND, Prop, arrange, said, thing
 
 # Hand positions are measured from the waist, for a grown-up: x to the right of the picture, y away from the camera, z up.
 # h: where the wrist is, f: where the back of the hand faces, d: where the fingers point (0 0 0 = along the arm).
@@ -64,7 +65,6 @@ BODY = {"happy": dict(lean=-1), "shocked": dict(lean=-6, nod=-3), "angry": dict(
 LOW = {"rest", "hips", "fists", "belly"}  # hands that would go through a desk
 
 SIZES = ("wide", "two", "medium", "closeup", "low", "over", "insert")
-THINGS = ("phone", "tablet", "gift", "card", "mug", "papers")  # what people can hold
 STATES = ("lights off", "plugged", "night", "christmas")  # what can be different about a place
 # Where people stand in each set: (x, y, yaw); things to look at closely: (x, y, z, how wide the picture is).
 MARKS = {
@@ -100,6 +100,7 @@ class Shot:
     lit: bool = False  # the moment before the lights go out: still show them on
     titled: bool = False  # the opening title is on screen: keep eyes out from under it
     view: object = None  # a machine on its table: how the camera goes around it (machines.View)
+    bumps: tuple = ()  # (when, how hard): something heavy lands and the camera feels it
 
 
 @dataclass
@@ -129,6 +130,8 @@ class Take:
     members: list[Member] = field(default_factory=list)
     speaker: str = ""
     state: list = field(default_factory=list)
+    props: list[Prop] = field(default_factory=list)  # what's standing around
+    fresh: str = ""  # the thing that's new in this scene
 
 
 def _vec(pose: dict, base: dict) -> dict:
@@ -200,6 +203,7 @@ class Performance:
             self.react = react
         self.events = sorted(ev, key=lambda e: e[0])
         self.hits = beats(words) if m.speaks else []
+        self.landings = [(p.spots[0][5] - take.start, p.spots[0][0] - m.at[0], p.size * min(3, len(p.spots)) ** .5) for p in take.props if p.landed > take.start]
         self.blinks, t = [], rng.uniform(.3, 1.4)
         while t < d:
             self.blinks.append(t)
@@ -210,13 +214,15 @@ class Performance:
 
     def _pose(self, mood: str, speaks: bool, i: int, first=False) -> str:
         m = self.m
+        what = thing(m.holds)[0]
+        both = what and what not in ONE_HAND  # it takes two hands, so they can't wave at the same time
         if m.action and not first:
             parts = m.action.split("+")  # "phone+point": one after the other
-            return parts[min(i, len(parts) - 1)]
-        if m.holds.split(":")[0] in ("tablet", "gift", "papers", "laptop"):
-            return "show" if speaks else "hold"
-        if m.holds == "mug":
-            return "hold"
+            name = parts[min(i, len(parts) - 1)]
+            if not both or name in ("show", "hold"):
+                return name
+        if both:
+            return "show" if speaks and what != "mug" else "hold"
         if m.holds.split(":")[0] == "phone" or m.action.startswith("phone"):
             return "phone"
         if speaks and not first:
@@ -313,9 +319,10 @@ class Performance:
             v["turn"] += 2.4 * math.sin(t * 21 + ph[5])
             v["hrx"] += .007 * math.sin(t * 29)
             v["hlx"] += .007 * math.sin(t * 27 + 1)
-        if act == "type":
-            v["hrz"] += .020 * max(0, math.sin(t * 25 + ph[0]))
-            v["hlz"] += .020 * max(0, math.sin(t * 25 + ph[0] + 2.6))
+        if act == "type":  # in bursts, never like a machine
+            busy, beat = min(1.0, max(0.0, 1.2 + 1.7 * math.sin(t * 3.7 + ph[1]))), t * 25 + 2.4 * math.sin(t * 3.1 + ph[2])
+            v["hrz"] += .020 * busy * max(0, math.sin(beat + ph[0]))
+            v["hlz"] += .020 * busy * max(0, math.sin(beat * .83 + ph[0] + 2.6))
             v["hrx"] += .025 * math.sin(t * 5.3)
             v["hlx"] += .025 * math.sin(t * 4.7 + 1)
         if act == "wave":
@@ -331,6 +338,17 @@ class Performance:
             v["turn"] += 15 * math.sin(t * 12)
         if m.who == "bot":
             v["bob"] += .014 * math.sin(t * 2.6 + ph[1])
+        for at, side, big in self.landings:  # something came down next to them: a hop, and a look at it
+            h = t - at
+            if 0 <= h < .26:
+                v["bob"] += min(.085, .10 * big) * math.sin(math.pi * h / .26)
+            if .04 < h < .85 and m.mood != "sleeping":
+                w = min(1.0, (h - .04) / .12, (.85 - h) / .22)
+                way = max(-1.0, min(1.0, side * 2.2))
+                v["turn"] += 13 * way * w
+                v["nod"] += 7 * w
+                v["f_gx"] += (way - v["f_gx"]) * w
+                v["f_gz"] += (-.75 - v["f_gz"]) * w
         pose = {k: v[k] for k in CH}
         for k in VEC:
             pose[k] = tuple(v[k + a] for a in "xyz")
@@ -382,6 +400,8 @@ def _shape(words: list, t: float) -> tuple[float, float] | None:
 
 def mouth(words: list, t: float, loud: float) -> tuple[float, float]:
     """(how far open, round -1 .. 1 wide) from the sound being said and how loud the voice is right now."""
+    if words and t > words[-1]["e"] + .04:  # the line is over: a breath or an echo doesn't move the lips
+        return 0.0, 0.0
     got = [q for q in (_shape(words, t + d) for d in (-.02, .015, .05)) if q]  # lips move a touch before the sound
     if not got:
         return min(.4, loud * .5), 0.0
@@ -409,6 +429,7 @@ def plan_shots(takes: list[Take], scenes: list[dict]) -> list[Shot]:
         d, who = take.end - take.start, [m.who for m in take.members]
         lead = take.speaker if take.speaker in who else (who[0] if who else "")
         other = next((w for w in who if w != lead), "")
+        falling = sorted(min(q[5] for q in p.spots) - take.start for p in take.props if p.landed > take.start)
         plan = []
         for s in v.get("shots") or []:
             size, _, on = s.strip().partition(" ")
@@ -425,35 +446,56 @@ def plan_shots(takes: list[Take], scenes: list[dict]) -> list[Shot]:
                 plan.append(("closeup", strong) if strong else ("closeup", lead) if first != "closeup" else ("medium", other or lead))
             if d > 4.6:
                 plan.append(("medium", lead))
-        cuts = _cut_times(take, len(plan))
+            if len(falling) > 1:  # one thing after another: stay back and watch them all come down
+                plan = [*([("medium", lead)] if falling[0] > 1.5 else []), ("two" if len(who) > 1 else "wide", lead)]
+            elif take.fresh and (d > 1.3 or not who):  # something new in the room: everybody wants to see it
+                plan = [*([("two" if len(who) > 1 else "medium", lead)] if who else []), ("insert", take.fresh)]
+        on_word = {i: w["s"] - .06 for i, (size, on) in enumerate(plan) if i and size == "insert" and (w := said(on.partition("@")[0], take.words))}
+        if falling:  # be there before it lands
+            on_word |= {i: falling[0] - .45 for i, (size, _) in enumerate(plan) if i and size in ("two", "wide")}
+        cuts = _cut_times(take, len(plan), on_word)
         for i, (size, on) in enumerate(plan):
             on, _, place = on.partition("@")
-            showing = next((m.holds.split(":")[0] for m in take.members if m.who == on and m.holds and "show" in m.action.split("+")), "")
+            showing = next((thing(m.holds)[0] for m in take.members if m.who == on and m.holds and "show" in m.action.split("+")), "")
             if size == "closeup" and showing:  # in a face close-up the caption would cover the thing they're showing
                 size, on = "insert", showing
             loud = v.get("camera") == "shake" and i == 0
             shot = Shot(take.start + cuts[i], take.start + cuts[i + 1], size, on, take.index,
                         zoom=(1.0, 1.05) if (take.index + i) % 3 else (1.045, 1.0), shake=1.0 if loud else 0.0, whip=v.get("camera") == "whip" and i == 0, place=place if place != take.setting else "",
                         titled=take.start < .01 and bool((v.get("headline") or "").strip()))
-            held = any(m.holds.split(":")[0] == on for m in take.members)
-            if size == "insert" and not held and any(q.startswith("lights off") for q in take.state) and shot.end - shot.start > .7:  # they go out while we watch
-                at = shot.start + min(.55, .4 * (shot.end - shot.start))
-                mid = shot.zoom[0] + (shot.zoom[1] - shot.zoom[0]) * (at - shot.start) / (shot.end - shot.start)
-                shots.append(replace(shot, end=at, zoom=(shot.zoom[0], mid), lit=True))
-                shot = replace(shot, start=at, zoom=(mid, shot.zoom[1]), whip=False, shake=0.0)
+            shot.bumps = tuple((p.spots[0][5], min(1.0, p.size)) for p in take.props if p.size > .75 and shot.start <= p.spots[0][5] < shot.end) if not shot.place else ()
+            held = any(thing(m.holds)[0] == on for m in take.members)
+            if size == "insert" and not held:  # nobody moves in there, so the camera does
+                shot.zoom = (1.0, 1.0 + min(.10, .055 * (shot.end - shot.start)))
+                if any(q.startswith("lights off") for q in take.state) and shot.end - shot.start > .7:  # they go out while we watch
+                    shots += _going_out(shot)
+                    continue
             shots.append(shot)
     return shots
 
 
-def _cut_times(take: Take, n: int) -> list[float]:
-    """Cut right before a word, as evenly as the line allows."""
+def _going_out(shot: Shot) -> list[Shot]:
+    """The lights are on, flicker, and are gone."""
+    long = shot.end - shot.start
+    at = min(.55, .4 * long) if long < 1.05 else min(.50, .36 * long)
+    steps = [at] if long < 1.05 else [at, at + .05, at + .12, at + .16, at + .25]  # on until, off until, on until...
+    out, a = [], 0.0
+    for k, b in enumerate([*steps, long]):
+        z = [shot.zoom[0] + (shot.zoom[1] - shot.zoom[0]) * q / long for q in (a, b)]
+        out.append(replace(shot, start=shot.start + a, end=shot.start + b if b < long else shot.end, zoom=tuple(z), lit=k % 2 == 0, **({} if k == 0 else {"whip": False, "shake": 0.0})))
+        a = b
+    return out
+
+
+def _cut_times(take: Take, n: int, on: dict | None = None) -> list[float]:
+    """Cut right before a word, as evenly as the line allows. on: {shot: when it should start}, for a cut on one exact word."""
     d = take.end - take.start
     if n == 1:
         return [0.0, d]
     starts = [w["s"] - .05 for w in take.words[1:]] + ([take.words[-1]["e"] + .06] if take.words else [])
     out = [0.0]
     for i in range(1, n):
-        want = d * i / n if n > 2 else d * .56
+        want = (on or {}).get(i) or (d * i / n if n > 2 else d * .56)
         ok = [s for s in starts if s > out[-1] + .55 and s < d - .5 * (n - i)]
         out.append(min(ok, key=lambda s: abs(s - want)) if ok else max(out[-1] + .4, want))
     return out + [d]
@@ -480,8 +522,8 @@ def place_cast(cast: list[str], marks: dict) -> list[tuple]:
     return [(*marks[n], n == "desk") for n in names]
 
 
-def make_takes(scenes: list[dict]) -> list[Take]:
-    """scenes: [{start, end, speaker, words, visual}]"""
+def make_takes(scenes: list[dict], things: dict | None = None, world=()) -> list[Take]:
+    """scenes: [{start, end, speaker, words, visual}]; things: {name: {size}} that the script built itself."""
     takes, last = [], {}
     for i, sc in enumerate(scenes):
         v = sc["visual"]
@@ -505,6 +547,10 @@ def make_takes(scenes: list[dict]) -> list[Take]:
                                        (x, y, yaw), desk, look, seed=sum(map(ord, c)) % 7 + k))
             last[c] = mood
         takes.append(take)
+    around = arrange([t.setting for t in takes], [len(t.members) for t in takes], [t.start for t in takes], [[] if is_machine(sc) else sc["visual"].get("props") or [] for sc in scenes],
+                     {k: v["size"] for k, v in (things or {}).items()}, "christmas" in world, [t.words for t in takes])
+    for take, (props, fresh) in zip(takes, around):
+        take.props, take.fresh = props, fresh
     return takes
 
 

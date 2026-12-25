@@ -21,7 +21,7 @@ import numpy as np
 
 from .. import align, sound, tts, voices
 from ..config import ROOT, Config
-from . import act, machines
+from . import act, machines, things
 
 log = logging.getLogger(__name__)
 
@@ -101,9 +101,10 @@ def plan(script, theme: dict, cfg: Config, job: Path, in_3d: bool = True, pages:
     total = round(t, 4)
     loud = _loudness(tracks, total)
     data = {"fps": fps, "size": SIZE, "samples": 5, "accent": theme.get("accent2", "#ff7a5c"), "world": list(script.world), "seconds": total, "loud": loud, "loud_rate": 100, "seed": sum(map(ord, script.title)) % 1000,
+            "things": {x.name: {"parts": [p.model_dump() for p in x.parts], "size": x.size} for x in script.things},
             "scenes": [s for s in scenes if s["solid"]], "flat": [s["index"] for s in scenes if not s["solid"]],
             "timeline": [{k: s[k] for k in ("index", "start", "end", "words")} for s in scenes]}
-    takes = act.make_takes(data["scenes"])
+    takes = act.make_takes(data["scenes"], data["things"], data["world"])
     shots = act.plan_shots(takes, data["scenes"])
     where = {s["index"]: take for s, take in zip(data["scenes"], takes)}
     pan = {i: next((max(-1, min(1, m.at[0] / .7)) for m in where[i].members if m.speaks), 0.0) if i in where else 0.0 for i in range(len(scenes))}
@@ -124,6 +125,8 @@ def plan(script, theme: dict, cfg: Config, job: Path, in_3d: bool = True, pages:
                 music_db=20 * math.log10(max(.01, cfg.get("music_volume", .3)) / .3), seed=sum(map(ord, script.title)) % 1000, song=pick_music(script.music_mood))
     for s, take in zip(data["scenes"], takes):  # a card ("5 minutes later") leaves before the camera cuts to a face
         s["cut"] = next(x.end for x in shots if x.scene == take.index)
+        both = {m.who for m in take.members if m.holds and things.thing(m.holds)[0] not in things.ONE_HAND}  # words go under what they hold in front of them
+        s["low"] = [(x.start, x.end) for x in shots if x.scene == take.index and (x.kind == "medium" and x.on in both or x.kind in ("two", "wide") and things.at_their_feet(take.props))]
     captions(script, scenes, job / "captions.ass", tags)
     (job / "job.json").write_text(json.dumps(data))
     if pages:
@@ -169,10 +172,22 @@ def _noises(takes, shots) -> tuple[list, list]:
             cues.append((s.start, "whoosh"))
         if s.shake:
             foley.append((s.start, "thud_*", -13, 0))
-    for a, b in zip(shots, shots[1:]):
-        if a.lit and not b.lit:
-            cues.append((b.start, "lights_out"))
+    for k, (a, b) in enumerate(zip(shots, shots[1:])):
+        if a.lit and not b.lit:  # it flickers a few times before it's really gone
+            again = k + 2 < len(shots) and shots[k + 2].lit
+            (foley if again else cues).append((b.start, "snap_*", -13, 0) if again else (b.start, "lights_out"))
+    fell = set()
     for take in takes:
+        for p in take.props:  # what falls in is heard when it lands
+            if p.landed and id(p) not in fell:
+                fell.add(id(p))
+                some = p.spots if len(p.spots) < 16 else p.spots[::len(p.spots) // 14]
+                if p.size > .75:
+                    foley += [(p.landed, "thud_*", -5, 0), (p.landed, "boom", -17, 0)]
+                for q in some:
+                    pan = max(-1, min(1, q[0] / .7))
+                    foley.append((q[5], ("thud_*" if p.size > .3 else "put_*") if len(some) == 1 else "put_*", (-12 if p.size > .3 else -15) if len(some) == 1 else -21, pan))
+                foley += [(q[5] + .02, things.SOUND[p.name], -15 if len(some) == 1 else -23, max(-1, min(1, q[0] / .7))) for q in some[::1 if len(some) < 4 else 3] if p.name in things.SOUND]
         for m in take.members:
             perf, pan = act.Performance(m, take), max(-1, min(1, m.at[0] / .7))
             hands = [act.IDX[h + a] for h in ("hr", "hl") for a in "xyz"]
@@ -183,7 +198,7 @@ def _noises(takes, shots) -> tuple[list, list]:
                 if far > .22 and m.who != "bot":
                     foley.append((take.start + at + .02, "cloth_*", -31 + min(7, far * 6), pan))
                 elif far > .22:
-                    foley.append((take.start + at, "servo_*", -31, pan))
+                    foley.append((take.start + at, "servo_*", -24, pan))
                 doing = parts[min(k, len(parts) - 1)]
                 if doing == "facepalm" and far > .1:
                     foley.append((take.start + at + .17, "land", -19, pan))
@@ -192,7 +207,7 @@ def _noises(takes, shots) -> tuple[list, list]:
                 before = goal
             if parts[0] == "type":
                 foley.append((take.start + .03, "typing", -22, pan))
-            thing = m.holds.split(":")[0]
+            thing = things.thing(m.holds)[0]
             if thing and had.get(m.who) != thing:
                 foley.append((take.start + .05, "pick_1" if thing != "phone" else "handset", -21, pan))
             had[m.who] = thing
@@ -237,7 +252,7 @@ Style: tag,Fredoka Bold,50,&H00FFFFFF,&H00331F14,&H00000000,0,1,0,0,5,0,0,0,1
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 YELLOW = r"{\c&H2FD9FF&}"
-WORD_Y = 1310
+WORD_Y, LOW_Y = 1310, 1405  # where the spoken words are; lower when someone holds something in front of them
 
 
 def _ts(t: float) -> str:
@@ -310,7 +325,8 @@ def captions(script, scenes: list[dict], out: Path, tags: dict | None = None) ->
             text = " ".join(f"{YELLOW}{w['w']}{{\\c}}" if _shouted(w) else w["w"] for w in g)
             text = re.sub(r"[.,;:](?=(\{\\c\})?$)", "", text)
             size = min(128, int(900 / max(1, len(" ".join(w["w"] for w in g))) / .56))
-            ev.append(f"Dialogue: 1,{_ts(max(s['start'], a))},{_ts(b)},word,,0,0,0,,{{\\pos(540,{WORD_Y})\\fs{size}\\fscx80\\fscy80\\t(0,60,\\fscx107\\fscy107)\\t(60,110,\\fscx100\\fscy100)}}{text}")
+            y = LOW_Y if any(p <= max(a, s["start"]) + .05 < q for p, q in s.get("low", [])) else WORD_Y
+            ev.append(f"Dialogue: 1,{_ts(max(s['start'], a))},{_ts(b)},word,,0,0,0,,{{\\pos(540,{y})\\fs{size}\\fscx80\\fscy80\\t(0,60,\\fscx107\\fscy107)\\t(60,110,\\fscx100\\fscy100)}}{text}")
         if s["visual"].get("card"):
             ev.append(f"Dialogue: 2,{_ts(s['start'])},{_ts(min(s['end'], s['start'] + 1.5, max(s['start'] + 1, s.get('cut', s['end']))))},title,,0,0,0,,{{\\pos(540,230)\\fs100\\fad(60,160)}}{YELLOW}{_wrap(s['visual']['card'], 100)}")
     first = scenes[0]
@@ -354,7 +370,7 @@ def storyboard(script, theme: dict, cfg: Config, job: Path, out: Path, together:
                                  stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL) for q in range(together)]
         if any([r.wait() for r in runs]):
             raise RuntimeError("The test pictures stopped with an error")
-        for i, s in enumerate(act.plan_shots(act.make_takes(data["scenes"]), data["scenes"])):
+        for i, s in enumerate(act.plan_shots(act.make_takes(data["scenes"], data["things"], data["world"]), data["scenes"])):
             pics.append(((s.start + s.end) / 2, f"scene {data['scenes'][s.scene]['index'] + 1}   {s.kind} {s.on}", job / f"shot-{i + 1:02d}.jpg"))
     for s in data["timeline"]:
         if s["index"] in data["flat"]:

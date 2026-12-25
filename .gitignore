@@ -7,3 +7,6 @@ client_secret*.json
 .pytest_cache/
 previews/
 models/
+# storyboards
+ready/board-*/
+ready/*-board-*.jpg

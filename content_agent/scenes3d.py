@@ -50,6 +50,20 @@ class Flow(BaseModel):
     size: float = 0.3  # only for a flash: how far it reaches
 
 
+class Thing(BaseModel):
+    """Something for a skit that our prop box doesn't have, built from simple parts like a machine."""
+    name: str  # one or two words, how the scenes call it: "robot_butler"
+    parts: list[Part]  # 3-15 parts; it faces the front (+z)
+    size: float = 0.5  # how long its longest side is in the room, in metres (people are 1.4 tall)
+
+
+def _props() -> str:
+    from .studio.things import PROPS
+
+    names = list(PROPS)
+    return ",\n  ".join(", ".join(names[i:i + 14]) for i in range(0, len(names), 14))
+
+
 def _poses() -> str:
     from .studio.act import POSES
 
@@ -78,9 +92,21 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   thinking, smug, laughing, sweating, deadpan, confused, sad, neutral. People laugh at the face of the one who LISTENS.
   `actions`: one per cast member, what the hands do; "" = we pick something that fits the mood; "a+b" = first a, then b:
   {poses}.
-  `holds`: one per cast member: phone, tablet, gift, card, mug, papers. "tablet:dead" has an empty battery on its screen,
-  "tablet:glow" is charging, "tablet:4%" shows that text. With the action "show" we get a close look at it. A big mug held
-  in both hands is a great way to end smug.
+  `holds`: one per cast member: phone, tablet, gift, card, mug, papers, or any prop (below). "tablet:dead" has an empty battery
+  on its screen, "tablet:glow" is charging, "tablet:4%" shows that text. With the action "show" we get a close look at it. A big
+  mug held in both hands is a great way to end smug. Everything but a phone or a card takes both hands: no waving with it.
+  `props`: things in the room. SHOW WHAT THE JOKE IS ABOUT: nobody should have to imagine the forty ducks. "duck" = one,
+  "duck*40" = a heap of forty. They stay there until a later scene in the same room lists others (["none"] = all gone). List them
+  on the first scene and they're simply there; list them on a later scene and each one falls in from above, with a bump, exactly
+  on the word that names it, and everybody looks. So a list is a gag: "Plus dishes, laundry, and the dog" with props ["dishes",
+  "laundry", "dog"] and the shot "two kid" drops three things at the kid's feet, one per word. One more thing that lands in the
+  silent last scene (a "washer": big ones shake the picture) is a great ending. For a single new thing we cut to it on its word,
+  or say so yourself: "insert duck". At most four or five things in a room. We have:
+  {props}.
+  After a colon: a colour ("balloon:#59b4ff"), or what's written on it (box, board, laptop, letter, receipt, trophy, book, cake,
+  chip, battery, coffee, money, coin, balloon, fridge, washer: "board:WILL PROMPT FOR FOOD", "laptop:ERROR"). "chart:down" goes down.
+  Something else? Describe it in the script's `things` (name, parts as for a machine below, all `solid`, and its size in metres)
+  and use its name in `holds` or `props`.
   `signs`: one per cast member, a tag floating above the head, as "text|colour": "4%|red", "$12|green". For an
   "In this world..." skit: keep it there in every scene and let the number change.
   `state`: what just changed in the room: "lights off", "plugged" (home at Christmas: a tablet hangs on the tree lights).
@@ -89,7 +115,7 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   `card`: a jump in time, on the first scene after it: "5 minutes later".
   `shots`: leave it empty and we pick the camera. Or 1-3 per scene, in order: "two" (everyone), "medium guy",
   "closeup customer", "wide", "low boss" (from below, powerful), "over guy", "insert tablet" (a close look at a thing they
-  hold), "insert tree@home" (something in another room). The best use: cut to the listener's face halfway a line.
+  hold or that's in the room), "insert tree@home" (something in another room). The best use: cut to the listener's face halfway a line.
   `camera`: shake (a big moment) or whip (a fast swing into the scene), at most twice per video. Otherwise leave it.
 - cutaway: a real-looking model of a machine, cut open, on a table in a photo studio. The camera drifts around it, moves in on
   the part you're talking about, and shows a part's label on the word that names it. ONE SCENE = ONE SENTENCE about ONE thing
@@ -115,7 +141,7 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   `headline` only on the first scene ("How a fridge *actually works*"). `camera`: push_in, orbit (the first scene), low_angle
   (big and powerful), closeup (starts on the detail), whip or shake at most once.
   Topics: car engine, jet engine, electric motor, fridge, AC unit, solar panel, battery, toilet flush, coffee machine. Never
-  weapons or weapon parts.""".replace("{poses}", _poses())
+  weapons or weapon parts.""".replace("{poses}", _poses()).replace("{props}", _props())
 
 
 _LIB = None
