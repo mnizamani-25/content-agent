@@ -6,6 +6,8 @@ name: Make today's reel
 on:
   schedule:
     - cron: "0 11 * * *" # 11:00 UTC = 5am Central (6am during daylight saving time)
+    - cron: "40 16 * * *" # 10:40am Central: the day's second video
+    - cron: "40 21 * * *" # 3:40pm Central: the day's third video
   workflow_dispatch:
     inputs:
       dry_run:
@@ -87,7 +89,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TOPIC: ${{ inputs.topic }}
-        run: python -m content_agent brief ${{ inputs.dry_run && '--dry-run' || '' }} ${{ inputs.extra && '--extra' || '' }} ${{ inputs.topic != '' && '--topic "$TOPIC"' || '' }}
+        run: python -m content_agent brief ${{ inputs.dry_run && '--dry-run' || '' }} ${{ (inputs.extra || (github.event_name == 'schedule' && github.event.schedule != '0 11 * * *')) && '--extra' || '' }} ${{ inputs.topic != '' && '--topic "$TOPIC"' || '' }}
 
       # Claude Code on your subscription does the research, plan, script, fact check and frame check.
       # It only gets the files and tools below: no other secrets are in this step.
