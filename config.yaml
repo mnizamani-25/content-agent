@@ -92,6 +92,7 @@ themes:
     bg2: "#fffaf0"
     text: "#161616"
     accent: "#e63946"
+    accent3d: "#ff5f6b" # highlighted title words in 3D scenes, where titles are white with a dark outline
     accent2: "#ff8c42"
     card: "#ffffff"
     muted: "rgba(22,22,22,0.60)"
@@ -110,6 +111,7 @@ themes:
     bg2: "#ffffff"
     text: "#0d2b22"
     accent: "#0a8f62"
+    accent3d: "#4be3a8"
     accent2: "#ff7a59"
     card: "#ffffff"
     muted: "rgba(13,43,34,0.60)"

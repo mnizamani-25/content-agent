@@ -58,6 +58,8 @@ def test_build_real_video(tmp_path, monkeypatch):
     out = tmp_path / "v.mp4"
     timeline = video.build(script, cfg["themes"][1], cfg, tmp_path / "work", out)
     assert len(timeline) == 2
+    sheets = video.stills(out, timeline * 5)  # every scene is on one, 8 to a picture
+    assert [s.name for s in sheets] == ["v-scenes-1.jpg", "v-scenes-2.jpg"] and all(s.stat().st_size > 10_000 for s in sheets)
     dur = video.duration_of(out)
     expected = 2 * (1.2 + video.SCENE_PAD) + video.END_PAD
     assert abs(dur - expected) < 0.2, dur

@@ -75,7 +75,8 @@ def _three() -> str:
 
 CSS3D = """
 #gl{position:absolute;inset:0;width:1080px;height:1920px}
-.l3d .headline{-webkit-text-stroke:10px rgba(15,12,25,.85);paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+.l3d .headline{color:#fff;-webkit-text-stroke:10px rgba(15,12,25,.85);paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+.l3d .headline .hl{color:var(--accent3d,var(--accent))}
 .l3d .top{top:170px}
 .lab3d{position:absolute;transform:translate(-50%,-50%) scale(0);transform-origin:center;padding:10px 22px;border-radius:18px;
   background:rgba(8,18,38,.82);border:3px solid #6fd3ff;color:#e9f6ff;font-weight:800;font-size:40px;white-space:nowrap;

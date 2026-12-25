@@ -171,6 +171,24 @@ def package(script: Script, cfg: Config) -> dict:
     return {"caption": f"{p.caption}\n\n{tags}", "youtube_title": p.youtube_title}
 
 
+def stills(path: Path, timeline: list[dict]) -> list[Path]:
+    """Pictures with a still of every scene (number and time in the corner), 8 to a picture, so a frame check sees them all."""
+    sheets = []
+    for k in range(0, len(timeline), 8):
+        inputs, graph = [], ""
+        for i, scene in enumerate(timeline[k:k + 8]):
+            at = scene["start"] + 0.6 * (scene["end"] - scene["start"])
+            inputs += ["-ss", f"{at:.2f}", "-i", str(path)]
+            graph += (f"[{i}:v]trim=end_frame=1,scale=390:-2,setsar=1,drawtext=fontfile={ROOT / 'assets/fonts/Anton-Regular.ttf'}:"
+                      f"text='{k + i + 1}   {int(at // 60)}\\:{int(at % 60):02d}':x=8:y=6:fontsize=30:fontcolor=white:box=1:"
+                      f"boxcolor=black@0.7:boxborderw=5[s{i}];")
+        n = i + 1
+        graph += "".join(f"[s{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0,tile=4x{(n + 3) // 4}:padding=6"
+        sheets.append(path.with_name(f"{path.stem}-scenes-{k // 8 + 1}.jpg"))
+        _ff(*inputs, "-filter_complex", graph, "-frames:v", "1", "-q:v", "3", str(sheets[-1]))
+    return sheets
+
+
 def cover_ms(timeline: list[dict]) -> int:
     """The cover frame: the hook scene, once its words are in."""
     first = timeline[0]

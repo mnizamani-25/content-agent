@@ -304,8 +304,9 @@ def cmd_render(cfg, script_path: str, out: str, theme: str | None) -> int:
 
     script = Script.model_validate_json(Path(script_path).read_text())
     out_path = Path(out or Path(script_path).with_suffix(".mp4"))
-    video.build(script, video.theme_for(cfg, theme or ""), cfg, out_path.parent / f"work-{out_path.stem}", out_path)
+    timeline = video.build(script, video.theme_for(cfg, theme or ""), cfg, out_path.parent / f"work-{out_path.stem}", out_path)
     log.info("Video written to %s (%.1fs)", out_path, video.duration_of(out_path))
+    log.info("A still of every scene is in: %s. Look at all of them.", ", ".join(map(str, video.stills(out_path, timeline))))
     return 0
 
 

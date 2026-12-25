@@ -31,8 +31,9 @@ Rendering makes no AI or paid calls, so you (Claude) can write and fix scripts d
 2. **Check facts**: search the web for every item in `sources_needed`. Remove or fix anything you can't source.
 3. **Render**: `python -m content_agent render --script media/<slug>.json --theme <Midnight|Paper|Neon|Mint|Sunset>`
    (first run downloads the voice model, ~120 MB).
-4. **Look at it**: grab stills with `ffmpeg -ss <sec> -i media/<slug>.mp4 -frames:v 1 media/<slug>-<sec>.jpg`
-   at the middle of a few scenes, and check that text fits, nothing overlaps, and captions are readable.
+4. **Look at it**: every render also saves a still of every scene in `media/<slug>-scenes-1.jpg` (and `-scenes-2.jpg` when
+   there are more than 8). Look at all of them: text fits and is readable, nothing overlaps or is cut off at the edges, and
+   nobody changes sides. For a closer look: `ffmpeg -ss <sec> -i media/<slug>.mp4 -frames:v 1 media/<slug>-<sec>.jpg`.
 5. **Fix what the user asks** by editing the JSON and rendering again. Keep their wording where they gave it.
 
 ## Changing how everything looks

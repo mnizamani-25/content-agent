@@ -237,7 +237,7 @@ def scene_html(v: SceneVisual, theme: dict, words: list[dict], dur: float, index
         mascot=mascot, progress=progress + top_extra, words=json.dumps(words), js=JS,
         capn={"classic": 3, "punchy": 2, "single": 1}.get(captions, 3), font=font,
         stagecls=f"stage cap-{captions}" + (" has-ch" if chapters else "") + (" l3d" if is3d else ""),
-        extra=script_tag(v, dur, speaker) if is3d else "", css3d=(CSS3D if is3d else "") + (HUD_CSS if hud else ""),
+        extra=script_tag(v, dur, speaker) if is3d else "", css3d=(CSS3D + (f":root{{--accent3d:{theme['accent3d']}}}" if theme.get("accent3d") else "") if is3d else "") + (HUD_CSS if hud else ""),
     )
 
 

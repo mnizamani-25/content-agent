@@ -120,8 +120,10 @@ jobs:
                Then go through the brief's "What we learned from YouTube videos" rules one by one and fix what breaks them.
             4. Fact check: search the web for every item in sources_needed. Rewrite or cut anything you can't source.
             5. Render (takes 5-12 minutes, run it in the foreground and wait): python -m content_agent render --script media/${{ env.POST_ID }}.json --theme <the theme you picked>
-            6. Frame check: grab stills from the middle of each scene with ffmpeg into media/ and look at them.
-               Fix text that overflows, overlaps or is hard to read, then render again (at most 3 renders in total).
+            6. Frame check: every render also saves a still of every scene, in media/${{ env.POST_ID }}-scenes-1.jpg (and -scenes-2.jpg
+               when there are more than 8). Look at all of them, scene by scene. Fix text that overflows, overlaps or is hard to
+               read, things cut off at the edges and characters who change sides, then render again (at most 3 renders in total).
+               For a closer look, grab a single still with ffmpeg into media/.
             7. Write media/${{ env.POST_ID }}.post.json with exactly these fields:
                topic, niche, angle, funny (true/false), hook_pattern, hook_line, style (the theme name), why,
                caption, hashtags (list, no '#'), youtube_title, sources (list of URLs you used for the facts).
