@@ -5,11 +5,13 @@ in config.yaml when one doesn't answer, and round again after a pause until the 
 """
 from __future__ import annotations
 
+import base64
 import json
 import logging
 import re
 import time
 from collections.abc import Callable
+from pathlib import Path
 
 import requests
 
@@ -30,20 +32,36 @@ def models(cfg: Config) -> list[str]:
     return list(dict.fromkeys([cfg.get("gemini_model", "gemini-flash-latest"), *cfg.get("gemini_backup_models", [])]))
 
 
-def ask(url: str, prompt: str, names: list[str], deadline: float, *, start: int | None = None, end: int | None = None,
-        sharp: bool = False, as_json: bool = False, good: Callable[[str], bool] = bool) -> tuple[str, str]:
-    """Ask about a YouTube video, or the part from `start` to `end` seconds. Returns (answer, the model that gave it).
+def _is_json(text: str) -> bool:
+    try:
+        return isinstance(json.loads(text), dict)
+    except ValueError:
+        return False
 
-    sharp: look at the frames in full resolution, to read small text. good: says whether an answer is usable."""
-    video: dict = {"file_data": {"file_uri": url}}
-    if end is not None:
-        video["video_metadata"] = {"start_offset": f"{start or 0}s", "end_offset": f"{end}s"}
-    settings: dict = {"temperature": 0, "maxOutputTokens": 32000}
+
+def ask(video: str | Path | None, prompt: str, names: list[str], deadline: float, *, start: int | None = None, end: int | None = None,
+        exact: bool = False, sharp: bool = False, as_json: bool = False, good: Callable[[str], bool] | None = None) -> tuple[str, str]:
+    """Ask about a YouTube link, a video file of ours, or (None) no video at all. Returns (answer, the model that gave it).
+
+    start, end: only watch these seconds of it. exact: write down what's there, without getting creative.
+    sharp: look at the frames in full resolution, to read small text. good: says whether an answer is usable; without it,
+    any answer is, or any JSON object if that's what we asked for."""
+    good = good or (_is_json if as_json else bool)
+    parts: list[dict] = [{"text": prompt}]
+    if isinstance(video, Path):
+        parts.insert(0, {"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(video.read_bytes()).decode()}})
+    elif video:
+        parts.insert(0, {"file_data": {"file_uri": video}})
+        if end is not None:
+            parts[0]["video_metadata"] = {"start_offset": f"{start or 0}s", "end_offset": f"{end}s"}
+    settings: dict = {"maxOutputTokens": 32000}
+    if exact:
+        settings["temperature"] = 0
     if sharp:
         settings["mediaResolution"] = "MEDIA_RESOLUTION_HIGH"
     if as_json:
         settings["responseMimeType"] = "application/json"
-    body = {"contents": [{"role": "user", "parts": [video, {"text": prompt}]}], "generationConfig": settings}
+    body = {"contents": [{"role": "user", "parts": parts}], "generationConfig": settings}
 
     wait, last = 15, "no answer"
     while True:

@@ -26,6 +26,7 @@ from .strategy import Plan
 
 log = logging.getLogger(__name__)
 
+INSPIRATION_CHARS = 36000
 BRIEF = MEDIA_DIR / "brief.md"
 TODAY = MEDIA_DIR / "today.json"  # {"post_id", "dry_run", "topic"}, shared by brief and finish
 
@@ -75,16 +76,18 @@ def _research(cfg: Config) -> list[dict]:
 
 
 def _inspiration() -> str:
-    data = Path(__file__).resolve().parent.parent / "data"
-    out = [(data / "playbook.md").read_text()] if (data / "playbook.md").exists() else []
-    if (data / "trending.md").exists():  # what's popular right now + critique of our last video
-        out.append((data / "trending.md").read_text().split("| # |")[0] + "\n".join(
-            line for line in (data / "trending.md").read_text().splitlines() if not line.startswith("|")))
-    path = data / "inspiration.md"
-    if path.exists():
-        text = path.read_text()
-        out.append("\n".join(line for line in text.splitlines() if not line.startswith("| ") and not line.startswith("|---")))
-    return "\n\n".join(out)[:24000] or "(not made yet: run the 'Study popular Shorts' workflow)"
+    """What our studies of popular Shorts found. The summaries always fit; lessons from single Shorts fill what's left."""
+    def read(name: str) -> str:
+        path = state.DATA_DIR / name
+        return "\n".join(x for x in path.read_text().splitlines() if not x.startswith("|")).strip() if path.exists() else ""
+
+    popular, _, lessons = read("trending.md").partition("\n## Lessons from each\n")
+    lessons, ours, critique = lessons.partition("\n## Our video vs the top Shorts")
+    out = "\n\n".join(x for x in (read("playbook.md"), popular + ours + critique, read("inspiration.md")) if x)
+    for line in lessons.splitlines():
+        if line and len(out) + len(line) < INSPIRATION_CHARS:
+            out += "\n" + line
+    return out or "(not made yet: run the 'Study popular Shorts' workflow)"
 
 
 def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False) -> int:

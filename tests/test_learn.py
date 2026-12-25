@@ -3,6 +3,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import time
 from datetime import timedelta
 from pathlib import Path
@@ -13,6 +14,10 @@ from content_agent import approval, clipper, daily, engage, gemini, learn, llm, 
 from content_agent.config import load_config
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import inspire  # noqa: E402
+import trending  # noqa: E402
+
 VID = "abcdefghij1"
 PLAN = strategy.Plan(topic="t", niche="n", angle="a", funny=False, hook_pattern="h", hook_line="l", style="Paper", why="w")
 
@@ -120,6 +125,75 @@ def test_research_agents(taught, asked, monkeypatch):
     monkeypatch.setattr(gemini, "ask", lambda url, prompt, *a, **k: (prompts.append(prompt), ('{"hook": "x"}', "m"))[1])
     assert research.watch("https://youtube.com/shorts/x", cfg) == {"hook": "x"}
     assert [jobs_in(p) for p in asked + prompts] == [{"research"}, {"research"}]
+
+
+@pytest.fixture
+def studies(home, monkeypatch):
+    """The two scripts that study popular Shorts, with 20 made-up Shorts to find."""
+    def shorts(*a, **k):
+        return [{"id": f"s{n}", "url": f"https://youtube.com/shorts/s{n}", "title": f"Short {n}", "channel": "c", "views": 100 - n,
+                 "likes": 1, "seconds": 30} for n in range(20)]
+
+    monkeypatch.setattr(inspire, "search", shorts)
+    monkeypatch.setattr(trending, "find", shorts)
+    monkeypatch.setattr(inspire.youtube, "_service", lambda: None)
+    (home / "data").mkdir()
+    (home / "ours.mp4").write_bytes(b"video")
+
+    def run(study, *args):
+        monkeypatch.setattr(study, "ROOT", home)
+        monkeypatch.setattr(study, "feature_ready", lambda f: True)
+        monkeypatch.setattr(sys, "argv", ["x", *args])
+        return study.main()
+
+    return run
+
+
+def test_the_agents_that_study_popular_shorts(taught, studies, monkeypatch):
+    prompts = []
+
+    def ask(video, prompt, names, deadline, as_json=False):
+        prompts.append((video, prompt))
+        return ('{"hook": "x"}' if as_json else "a summary"), "m"
+
+    monkeypatch.setattr(gemini, "ask", ask)
+    studies(inspire, "--watch", "1")
+    assert [jobs_in(p) for _, p in prompts] == [{"research"}] + [{"strategy", "script"}] * 3  # watch one Short, write three playbooks
+    prompts.clear()
+    studies(trending, "--top", "20", "--ours", "ours.mp4")
+    assert [jobs_in(p) for _, p in prompts] == [{"research"}] * 20 + [{"strategy", "research"}, {"script", "visuals", "sound"}]
+    assert prompts[-1][0] == taught / "ours.mp4"  # the critique watches our own video
+
+
+def test_a_study_that_breaks_keeps_what_it_has(studies, home, monkeypatch):
+    watched, cut_off = [], True
+
+    def ask(video, prompt, names, deadline, as_json=False):
+        if not video:
+            return "a playbook", "m"
+        if cut_off and len(watched) == 2:
+            raise KeyboardInterrupt
+        watched.append(video)
+        return '{"why_it_went_viral": "surprise"}', "m"
+
+    monkeypatch.setattr(gemini, "ask", ask)
+    with pytest.raises(KeyboardInterrupt):
+        studies(inspire, "--watch", "5")
+    assert (home / "data" / "inspiration.md").read_text().count("surprise") == 2
+    cut_off = False
+    studies(inspire, "--watch", "5")
+    assert len(watched) == 5 and (home / "data" / "inspiration.md").read_text().count("a playbook") == 3  # none watched twice
+
+
+def test_the_planner_sees_every_summary(home):
+    (home / "playbook.md").write_text("PLAYBOOK")
+    (home / "trending.md").write_text("# Popular\n\n| # | Views |\n|---|---|\n\n## Patterns across the top 100\n\nPATTERNS\n\n## Lessons from each\n\n"
+                                      + "\n\n".join(f"**{n}. lesson {'x' * 500}**" for n in range(100))
+                                      + "\n\n## Our video vs the top Shorts: a.mp4\n\nCRITIQUE\n")
+    (home / "inspiration.md").write_text("# Call Center\n\nCALLS\n\n| Views | Title |\n| 5 | x |\n")
+    text = daily._inspiration()
+    assert all(x in text for x in ("PLAYBOOK", "PATTERNS", "CRITIQUE", "CALLS", "**0. lesson")) and "| 5 |" not in text
+    assert daily.INSPIRATION_CHARS - 600 < len(text) < daily.INSPIRATION_CHARS and text.endswith("x**")  # full, and no half lines
 
 
 def test_clip_agent(taught, monkeypatch, tmp_path):
@@ -251,6 +325,18 @@ def test_gemini_gives_up_when_it_should(home, monkeypatch):
         gemini.ask("u", "q", ["m"], time.time() + 10)
 
 
+def test_gemini_can_watch_our_files_or_just_answer(home, monkeypatch, tmp_path):
+    bodies, answers = [], [Answer(200, "not json"), Answer(200, '["not an object"]'), Answer(200, '{"a": 1}'), Answer(200, "words"), Answer(200, "words")]
+    monkeypatch.setattr(gemini.requests, "post", lambda url, json, **k: (bodies.append(json), answers.pop(0))[1])
+    (tmp_path / "v.mp4").write_bytes(b"abc")
+    assert gemini.ask("https://youtu.be/x", "q", ["a", "b", "c"], time.time() + 60, as_json=True)[0] == '{"a": 1}'
+    gemini.ask(tmp_path / "v.mp4", "q", ["a"], time.time() + 60)
+    gemini.ask(None, "q", ["a"], time.time() + 60)
+    parts = [b["contents"][0]["parts"] for b in bodies[2:]]
+    assert parts[0] == [{"file_data": {"file_uri": "https://youtu.be/x"}}, {"text": "q"}]
+    assert parts[1] == [{"inline_data": {"mime_type": "video/mp4", "data": "YWJj"}}, {"text": "q"}] and parts[2] == [{"text": "q"}]
+
+
 # ---------- watching ----------
 
 def test_times_are_positions_in_the_full_video():
@@ -261,7 +347,7 @@ def test_times_are_positions_in_the_full_video():
 def test_watching_covers_every_part_and_goes_back_for_gaps(home, monkeypatch):
     calls = []
 
-    def ask(url, prompt, names, deadline, start, end, sharp, good):
+    def ask(url, prompt, names, deadline, start, end, exact, sharp, good):
         calls.append((start, end, sharp))
         lines = range(start, end, 20) if not (start == 0 and end > 200) else range(100, end, 20)  # skips the first 100 s once
         return "\n".join(f"[{learn.clock(t)}] line" for t in lines), "m"

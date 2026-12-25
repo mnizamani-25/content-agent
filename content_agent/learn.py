@@ -158,7 +158,8 @@ def watch(vid: str, length: int, names: list[str], deadline: float) -> dict:
     def one(job):
         kind, a, b = job
         text, model = gemini.ask(f"https://www.youtube.com/watch?v={vid}", PASSES[kind][0].format(a=clock(a), b=clock(b)), names,
-                                 deadline, start=a, end=min(b + 2, length), sharp=kind == "shown", good=lambda t: bool(STAMP.search(t)))
+                                 deadline, start=a, end=min(b + 2, length), exact=True, sharp=kind == "shown",
+                                 good=lambda t: bool(STAMP.search(t)))
         used.add(model)
         return kind, full_times(text, a, b)
 
