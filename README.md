@@ -46,8 +46,7 @@ Add secrets in GitHub: **Settings → Secrets and variables → Actions → New 
 
 | # | What | Secrets | Unlocks |
 |---|---|---|---|
-| 1 | Claude subscription token: on your computer run `claude setup-token` (Claude Code, signed in with your Pro/Max plan) | `CLAUDE_CODE_OAUTH_TOKEN` | the daily video (research, plan, script, fact check, frame check) on your plan |
-| 1b | Claude API key ([console.anthropic.com](https://console.anthropic.com)), uses credits | `ANTHROPIC_API_KEY` | comment replies and analytics only |
+| 1 | Claude subscription token: on your computer run `claude setup-token` (Claude Code, signed in with your Pro/Max plan) | `CLAUDE_CODE_OAUTH_TOKEN` | everything Claude does: the daily videos (research, plan, script, fact check, storyboard), learning, comment replies and analytics, all on your plan |
 | 2 | Telegram bot (see below) | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | approval on your phone |
 | 3 | Google Cloud project with YouTube Data API (free) | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | free research, plus posting, replies, analytics on YouTube |
 | 4 | Instagram and TikTok through [Buffer](https://buffer.com) (free plan, up to 3 accounts; see below) | `BUFFER_API_KEY` | posting on Instagram and TikTok, and their view counts |
@@ -71,7 +70,7 @@ bot any message, open `https://api.telegram.org/bot<TOKEN>/getUpdates` in a brow
 4. Save the key here as the secret `BUFFER_API_KEY`, then run **Check setup**: it says "ready" for each account.
 
 From then on every video you approve goes to YouTube, TikTok and Instagram. One that refuses a video doesn't hold up the
-others: it's tried again within the hour, and nothing is ever posted twice.
+others: it's tried again within two hours, and nothing is ever posted twice.
 
 **Then edit `config.yaml`:** your time zone, the 10 accounts to study, your niches, and the guide link
 for keyword DMs.
@@ -102,9 +101,9 @@ Nothing here can send a bill, and a test (`tests/test_free.py`) fails if a chang
 
 - GitHub Actions: standard machines are free without limit for public repos. We only use those (`ubuntu-latest`), never the
   paid "larger runners". If you ever make the repo private, minutes start to count.
-- Claude: the daily videos and the learning run on your Claude subscription (they count toward its limits, no API credits).
-  Only comment replies and analytics use the API key, if you add one. `python -m content_agent create` is the older all-API
-  version of the daily run.
+- Claude: everything runs on your Claude subscription (it counts toward your plan's limits, no API credits). No workflow gets
+  an `ANTHROPIC_API_KEY`: if you saved one as a secret, you can delete it. Only `python -m content_agent create`, the older
+  version of the daily run for your own computer, uses paid API credits.
 - Google (voices, watching Shorts): the free tier. When it's used up for the day, Google just says no and our own voices take
   over. It stays free as long as you never set up billing for that key in Google AI Studio.
 - YouTube: free, within YouTube's daily quota. Buffer: free plan.

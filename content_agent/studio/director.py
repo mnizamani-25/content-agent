@@ -89,7 +89,7 @@ def plan(script, theme: dict, cfg: Config, job: Path, in_3d: bool = True, pages:
         words = [{**w, "s": round(w["s"] + LEAD, 3), "e": round(w["e"] + LEAD, 3), "p": [[p, round(a + LEAD, 3), round(b + LEAD, 3)] for p, a, b in w.get("p", [])],
                   **({"key": 1} if k < len(keys) and keys[k] else {})} for k, w in enumerate(words)]
         solid = in_3d and is_3d(sc)
-        place = "" if not solid else "workshop" if sc.visual.layout == "cutaway" else sc.visual.setting3d
+        place = "" if not solid else sc.visual.setting3d if sc.visual.layout != "cutaway" else "machine" if any(p.spin or p.move for p in sc.visual.parts) else "workshop"
         scenes.append({"index": i, "start": round(t, 4), "end": round(t + d, 4), "speaker": sc.speaker, "narration": text, "words": words,
                        "visual": sc.visual.model_dump(), "solid": solid, "place": place})
         if text:
@@ -119,7 +119,7 @@ def plan(script, theme: dict, cfg: Config, job: Path, in_3d: bool = True, pages:
             from .. import sfx
             marks += [c for c in sfx.cues_for_scene(sc, s["start"], s["end"] - s["start"], script.scenes[i - 1] if i else None) if c[1] not in sc.sfx]
     from ..video import pick_music
-    sound.build([(at, a, pan[i], scenes[i]["place"].replace("workshop", "")) for at, a, i in tracks], scenes, marks + more, foley, script.music_mood, total, job / "sound.wav",
+    sound.build([(at, a, pan[i], "" if scenes[i]["place"] in ("workshop", "machine") else scenes[i]["place"]) for at, a, i in tracks], scenes, marks + more, foley, script.music_mood, total, job / "sound.wav",
                 music_db=20 * math.log10(max(.01, cfg.get("music_volume", .3)) / .3), seed=sum(map(ord, script.title)) % 1000, song=pick_music(script.music_mood))
     for s, take in zip(data["scenes"], takes):  # a card ("5 minutes later") leaves before the camera cuts to a face
         s["cut"] = next(x.end for x in shots if x.scene == take.index)

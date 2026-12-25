@@ -205,6 +205,11 @@ def air(kind: str, seconds: float, seed: int = 1) -> np.ndarray:
     m.add(hum / np.std(hum) * 10 ** ((-49 if kind == "home" else -46) / 20), 0)
     hiss = _filter(rng.standard_normal((2, n)).astype(np.float32), 900, 3500)
     m.add(hiss / np.std(hiss) * 10 ** (-60 / 20), 0)
+    if kind == "machine":  # it runs: a soft purr, far below the voice
+        x, beat = _t(seconds)[:n], 1 + .35 * np.sin(2 * np.pi * 8.7 * _t(seconds)[:n])
+        purr = sum(np.sin(2 * np.pi * 84 * k * x + k * k) / k for k in range(1, 8)) * beat
+        puff = _filter(rng.standard_normal(n).astype(np.float32), 350, 1700) * np.clip(beat - .75, 0, 1)
+        m.add((purr / np.std(purr) + .45 * puff / np.std(puff)).astype(np.float32) * 10 ** (-41 / 20), 0, 0, 0, .3)
     t = rng.uniform(.4, 1.2)
     while kind in ("callcenter", "office") and t < seconds:  # someone else is working somewhere behind
         what = rng.choice(["typing", "typing", "put", "ring", "step"], p=[.42, .2, .16, .10 if kind == "callcenter" else 0, .12 if kind == "callcenter" else .22])
