@@ -25,6 +25,10 @@ PROPS = {
 }
 IN_HAND = {"board": .48, "receipt": .52, "laptop": .36, "letter": .33, "box": .38, "pizza": .36, "balloon": .92, "fridge": .60, "server": .60, "washer": .46, "chart": .56, "suitcase": .46, "dishes": .36, "laundry": .42, "trash": .40}  # the others: .30
 SOUND = {"duck": "squeak", "teddy": "squeak", "coin": "ding", "clock": "ding", "brain": "pop_*", "dishes": "clatter"}  # besides the thud when it lands
+# Other words for the same thing: it lands on these too.
+ALSO = {"trash": "garbage rubbish", "washer": "washing machine", "fridge": "refrigerator", "money": "cash dollars bucks", "cash": "money dollars bucks", "moneybag": "money", "piggy": "savings", "letter": "mail email envelope",
+        "laptop": "computer", "board": "sign", "chart": "graph stocks", "roll": "toilet paper", "vacuum": "robot", "box": "package parcel", "coffee": "latte", "football": "ball soccer", "controller": "game games", "receipt": "bill",
+        "dog": "puppy", "cat": "kitten", "teddy": "bear", "shoe": "sneakers", "router": "wifi internet", "bulb": "light idea", "clock": "alarm", "server": "cloud", "speaker": "assistant", "dishes": "plates", "laundry": "clothes socks"}
 DESK = .62  # how high the desk in the call center is
 # Where single things stand: (x, y, turned), for the most people who are ever in that room at once. Big ones go behind them.
 SPOTS = {0: [(0, -.05, 0), (.52, .10, -12), (-.52, .10, 12), (.25, .55, 0), (-.28, .55, 0), (0, -.52, 0)], 1: [(-.50, -.12, 14), (.47, -.14, -14), (-.02, -.50, 0), (-.72, .42, 14), (.72, .42, -14), (0, .55, 0)],
@@ -58,11 +62,11 @@ def at_their_feet(props: list) -> bool:
 
 def said(name: str, words: list[dict]) -> dict | None:
     """The spoken word that names a thing ("ducks" for a duck), so the camera can cut to it right then."""
-    want = [q for q in re.split(r"[^a-z]+", name.lower()) if len(q) > 2]
-    for w in words:
-        s = re.sub(r"[^a-z]", "", w["w"].lower())
-        if any(s in (q, q + "s", q + "es") for q in want):
-            return w
+    for call in (name, ALSO.get(name, "")):  # its own name first
+        want = {x for q in re.split(r"[^a-z]+", call.lower()) if len(q) > 2 for x in (q, q + "s", q + "es", re.sub("y$", "ies", q))}
+        for w in words:
+            if re.sub(r"[^a-z]", "", w["w"].lower()) in want:
+                return w
     return None
 
 

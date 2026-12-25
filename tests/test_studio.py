@@ -185,6 +185,15 @@ def test_we_cut_to_a_thing_on_the_word_that_names_it():
     assert abs(shots_of(s)[1].start - s["words"][4]["s"]) < .08
 
 
+def test_a_thing_knows_its_other_names():
+    def at(name, text):
+        return (things.said(name, words(text)) or {}).get("w")
+
+    assert at("battery", "It needs two batteries!") == "batteries!" and at("box", "Forty boxes?") == "boxes?" and at("robot_butler", "Meet my butler.") == "butler."
+    assert at("trash", "I take out the garbage") == "garbage" and at("trash", "Garbage day. I take out the trash.") == "trash." and at("duck", "I love my dog") is None
+    assert set(things.ALSO) <= set(things.PROPS)
+
+
 def test_two_hands_stay_on_a_big_thing_and_the_words_go_under_it():
     take = act.make_takes([scene(0, 3, holds=["duck", "phone"], actions=["wave+show", "wave"])])[0]
     guy, bot = (act.Performance(m, take) for m in take.members)
