@@ -708,11 +708,20 @@ def laundry(g, say, c):
             r = .168 + .0095 * row
             block("hole", (.036, .010, .024), dark, g, (math.sin(a) * r, -math.cos(a) * r, .052 + .045 * row), .005).rotation_euler = (0, 0, a)
     rng = np.random.default_rng(12)
-    for k, col in enumerate(("#ff6b5e", "#ffd24a", "#fbfbf8", "#8a63d8", "#46b978", "#ff8fa3", "#3f83e0", "#fbfbf8", "#ff9a2e")):
-        a, r = k * 2.4, .105 * math.sqrt((k + .3) / 9)
-        o = ball("cloth", (.085, .070, .050), material(col, "cloth"), g, (math.cos(a) * r, math.sin(a) * r, .225 + .055 * (1 - r / .105) + float(rng.uniform(0, .02))), 20)
+    for k, col in enumerate(("#ff6b5e", "#ffd24a", "#fbfbf8", "#8a63d8", "#46b978", "#ff8fa3", "#3f83e0", "#ff9a2e")):
+        a, r = k * 2.4, .100 * math.sqrt((k + .3) / 8)
+        o = ball("cloth", (.092, .078, .046), material(col, "cloth"), g, (math.cos(a) * r, math.sin(a) * r, .222 + .050 * (1 - r / .100) + float(rng.uniform(0, .02))), 44)
         o.rotation_euler = (float(rng.uniform(-.5, .5)), float(rng.uniform(-.5, .5)), a)
-    sock = material("#fbfbf8", "cloth")  # one sock hangs over the edge
+        way, more = (rng.uniform(0, 6.28, 3) for _ in range(2))
+        for v in o.data.vertices:  # crumpled: long folds this way and that
+            x, y, z = v.co.x / .092, v.co.y / .078, v.co.z / .046
+            fold = .10 * abs(math.sin(5.2 * x + 2.2 * y + way[0])) + .09 * abs(math.sin(4.6 * y - 2.8 * z + way[1])) + .05 * math.sin(9 * x - 6 * y + more[0]) - .11
+            v.co *= 1 + fold
+    shirt = material("#ff8fa3", "cloth")  # a sleeve and a sock hang over the edge
+    rod("sleeve", (-.080, -.120, .235), (-.115, -.186, .205), .036, shirt, g, .034)
+    rod("sleeve", (-.115, -.186, .205), (-.124, -.204, .118), .034, shirt, g, .040)
+    rod("cuff", (-.124, -.204, .120), (-.125, -.206, .104), .043, material("#fbfbf8", "cloth"), g, .043)
+    sock = material("#fbfbf8", "cloth")
     rod("leg", (.085, -.155, .215), (.095, -.212, .195), .027, sock, g)
     rod("leg", (.095, -.212, .195), (.097, -.216, .100), .026, sock, g)
     rod("foot", (.097, -.216, .098), (.150, -.224, .070), .027, sock, g)
