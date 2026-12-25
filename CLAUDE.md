@@ -9,7 +9,8 @@ approval → posting → replies → analytics). See README.md.
   the rulebooks for your task before you start; if you start one, tell it which to read.
 - To make or change a video in chat, use the `make-reel` skill (`.claude/skills/make-reel/SKILL.md`). To teach the agents
   from a YouTube link, use the `learn-from-youtube` skill.
-- Videos are animated HTML scenes (`content_agent/scenes.py`) recorded by headless Chromium
-  (`content_agent/render.py`) with a free local voice (`content_agent/tts.py`). No video credits.
+- 3D skits are filmed by our own studio in Blender (`content_agent/studio/`); other scenes are animated HTML
+  (`content_agent/scenes.py`) recorded by headless Chromium. Voices act with Google's free voices (`content_agent/voices.py`),
+  or local ones as a fallback. `film.yml` films a script on several computers at once. No video credits.
 - Agent memory lives in `data/` and is committed by the workflows; don't hand-edit `posts.json` while a run is going.
 - Tests: `pytest`. Locally, Chromium may need `CHROMIUM_PATH` set.

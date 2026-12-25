@@ -2,11 +2,13 @@
 
     python -m content_agent brief  [--dry-run] [--topic "..."]
         Writes media/brief.md: everything Claude Code needs to plan and write today's video.
-    (Claude Code then writes media/<id>.json and media/<id>.post.json, renders and checks the video.)
-    python -m content_agent finish [--dry-run]
-        Checks Claude's files, saves today's post and sends it to Telegram for approval.
+    (Claude Code then writes media/<id>.json and media/<id>.post.json, and looks at a storyboard of it.)
+    python -m content_agent hand-over
+        Checks Claude's files. The studio (.github/workflows/film.yml) then turns the script into the video.
+    python -m content_agent finish
+        Saves today's post and sends the video to Telegram for approval.
 
-Neither command calls the Claude API, so the daily video uses no API credits.
+None of these call the Claude API, so the daily video uses no API credits.
 """
 from __future__ import annotations
 
@@ -181,6 +183,19 @@ def _read(path: Path, model: type[BaseModel]):
         raise SystemExit(f"{path} isn't valid: {e}")
 
 
+def hand_over(cfg: Config) -> int:
+    """Checks what Claude wrote, and tells the studio's computers which video to film."""
+    today = json.loads(TODAY.read_text())
+    post_id = today["post_id"]
+    _read(MEDIA_DIR / f"{post_id}.json", Script)
+    details: PostDetails = _read(MEDIA_DIR / f"{post_id}.post.json", PostDetails)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"id={post_id}\ntheme={video.theme_for(cfg, details.style)['name']}\n")
+    log.info("Both files are fine: %s is ready for the studio.", post_id)
+    return 0
+
+
 def finish(cfg: Config) -> int:
     if not TODAY.exists():
         log.info("No brief for today; nothing to finish.")
@@ -198,7 +213,7 @@ def finish(cfg: Config) -> int:
     fresh = out.exists() and timeline_file.exists() and made_from.exists() and made_from.read_text() == director.fingerprint(script_file)
     if fresh:
         timeline = json.loads(timeline_file.read_text())
-    else:  # Claude didn't render the final script, so render it now
+    else:  # the studio didn't film this exact script, so make it here
         log.info("Rendering %s", out)
         timeline = video.build(script, video.theme_for(cfg, details.style), cfg, work, out)
 

@@ -48,6 +48,27 @@ def material(color, kind: str = "matte", glow: float = 0.0, **over):
     return m
 
 
+def fade(low, high, top: float, glow: float = 1.0):
+    """A glowing backdrop that goes from one colour at the ground to another at height `top`: skies."""
+    key = ("fade", low, high, top, glow)
+    if key in _mats:
+        return _mats[key]
+    m = bpy.data.materials.new(f"fade-{low}-{high}")
+    m.use_nodes = True
+    t, b = m.node_tree, m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value, b.inputs["Roughness"].default_value = (0, 0, 0, 1), 1
+    b.inputs["Emission Strength"].default_value = glow
+    where, split, ramp, mix = (t.nodes.new(f"ShaderNode{n}") for n in ("TexCoord", "SeparateXYZ", "MapRange", "MixRGB"))
+    ramp.inputs["From Max"].default_value = top
+    mix.inputs["Color1"].default_value, mix.inputs["Color2"].default_value = (*rgb(low), 1), (*rgb(high), 1)
+    t.links.new(where.outputs["Object"], split.inputs[0])
+    t.links.new(split.outputs["Z"], ramp.inputs["Value"])
+    t.links.new(ramp.outputs["Result"], mix.inputs["Fac"])
+    t.links.new(mix.outputs["Color"], b.inputs["Emission Color"])
+    _mats[key] = m
+    return m
+
+
 def forget() -> None:
     _mats.clear()
 

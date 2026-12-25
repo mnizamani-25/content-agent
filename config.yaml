@@ -139,7 +139,7 @@ cast: {guy: casual, boss: calm, bot: upbeat_hype, customer: friendly, mom: mom, 
 # breath"). The free quota is small (a few recordings a day), so when it's used up the voices above speak instead.
 # Listen to them: https://ai.google.dev/gemini-api/docs/speech-generation
 acting_voices:
-  on: true
+  enabled: true
   models: [gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts]
   cast:
     guy: {voice: Zubenelgenubi, style: "laid-back young tech support guy with dry humor"}
@@ -170,8 +170,8 @@ voices:
   - {name: extra_hype, engine: chatterbox, exaggeration: 1.0, cfg_weight: 0.3, use_for: "#7 over-the-top: funny skits, big reactions"}
   - {name: upbeat_hype, engine: chatterbox, like: am_fenrir, exaggeration: 0.75, cfg_weight: 0.3, use_for: "#8 upbeat voice with more emotion: hooks that need punch"}
 
-# Target video length in seconds.
-target_seconds: 35
+# Target video length in seconds. Most popular skits last 15-30.
+target_seconds: 25
 # Frames per second. 60 looks smoother on phones; 30 renders twice as fast.
 fps: 60
 

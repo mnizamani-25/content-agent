@@ -84,6 +84,7 @@ jobs:
             job
             !job/tts
           retention-days: 3
+          overwrite: true
 
   film:
     name: Film part ${{ matrix.part }}
@@ -115,6 +116,7 @@ jobs:
           name: film-${{ needs.plan.outputs.id }}-${{ strategy.job-index }}
           path: film/*.mp4
           retention-days: 3
+          overwrite: true
 
   cut:
     name: Final cut
@@ -156,10 +158,20 @@ jobs:
           name: video-${{ needs.plan.outputs.id }}
           path: video
           retention-days: 3
+          overwrite: true
+      - name: Gemini watches it and says what's wrong (free, only when run by hand)
+        if: github.event_name == 'workflow_dispatch' && inputs.script != ''
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ID: ${{ needs.plan.outputs.id }}
+        run: python scripts/watch_ours.py "video/$ID.mp4" > job/review.md && cat job/review.md >> "$GITHUB_STEP_SUMMARY"
       - name: Save it to the previews branch (only when run by hand)
         if: github.event_name == 'workflow_dispatch' && inputs.script != ''
         env:
           ID: ${{ needs.plan.outputs.id }}
         run: |
           mkdir -p "$RUNNER_TEMP/new" && cp "video/$ID.mp4" job/sound.wav job/job.json job/captions.ass "$RUNNER_TEMP/new/"
+          if [ -s job/review.md ]; then cp job/review.md "$RUNNER_TEMP/new/"; fi
+          if [ -d job/recordings ]; then cp -r job/recordings "$RUNNER_TEMP/new/"; fi  # what the voices really said, to tune the timing
           scripts/preview_branch.sh "$ID" "$RUNNER_TEMP/new"

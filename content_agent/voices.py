@@ -1,14 +1,17 @@
 """Voices that act. Google's free Gemini voices take stage directions ("panicking, almost in tears") for every line.
 
 The free quota is small (about 10 requests a day per model, 2 people per request), so a whole video is recorded in one or
-two requests and then cut into lines. Without a key, or when today's requests are used up, tts.py's local voices speak.
+two requests and then cut into lines. They talk slower than people do in Shorts, so every line gets a quicker pace.
+Without a key, or when today's requests are used up, tts.py's local voices speak.
 """
 from __future__ import annotations
 
 import base64
 import logging
 import re
+import subprocess
 import time
+from pathlib import Path
 
 import numpy as np
 import requests
@@ -24,6 +27,10 @@ HOW = {"happy": "cheerful and quick", "shocked": "shocked, voice jumping up", "a
        "crying": "whining, almost crying", "sleeping": "half asleep, mumbling", "thinking": "thinking out loud, slowly", "smug": "smug and self-satisfied, relaxed",
        "laughing": "trying not to laugh", "sweating": "nervous, trying to sound normal", "deadpan": "completely deadpan, flat, dry", "confused": "confused, voice rising",
        "sad": "disappointed and quiet", "neutral": "natural, conversational"}
+# Words per second, silences included, and how much a line may be sped up to get there.
+PACE, SLOW, FAST = (3.3, 1.18), (2.8, 1.08), (3.7, 1.22)
+IS_SLOW = re.compile(r"slow|taking (his|her|their|its) time|drawn|dragg|sleep|mumbl|whisper|pause|tired|exhausted", re.I)
+IS_FAST = re.compile(r"fast|quick|panic|rush|frantic|breath|shout|scream|snapp", re.I)
 
 
 def _request(model: str, lines: list[dict], cast: dict, key: str, timeout: float) -> tuple[np.ndarray, int]:
@@ -32,7 +39,10 @@ def _request(model: str, lines: list[dict], cast: dict, key: str, timeout: float
     def voice(who):
         return {"prebuiltVoiceConfig": {"voiceName": cast[who]["voice"]}}
 
-    parts = [{"text": x["text"], "speechMetadata": {"speaker": x["who"], "style": f"{cast[x['who']].get('style', '')}; {x['how']}".strip("; ")}} for x in lines]
+    def style(x):
+        return "; ".join(filter(None, [cast[x["who"]].get("style", ""), x["how"], "" if IS_SLOW.search(x["how"]) else "talks fast, no pauses"]))
+
+    parts = [{"text": x["text"], "speechMetadata": {"speaker": x["who"], "style": style(x)}} for x in lines]
     speech: dict = {"languageCode": "en-US"}
     if len(names) == 1:
         speech["voiceConfig"] = voice(names[0])
@@ -53,28 +63,29 @@ def _request(model: str, lines: list[dict], cast: dict, key: str, timeout: float
     return np.frombuffer(b"".join(base64.b64decode(s["data"]) for s in sound), dtype="<i2").astype(np.float32) / 32768, rate
 
 
-def _cut(audio: np.ndarray, rate: int, lines: list[dict]) -> list[np.ndarray] | None:
-    """One recording into its lines; None when something's missing or was said twice."""
-    if len(lines) == 1:
-        pieces = [audio]
-    else:
-        spans = align.split(audio, rate, [x["text"] for x in lines])
-        if not spans:
+def _cut(audio: np.ndarray, rate: int, lines: list[dict]) -> tuple[list[np.ndarray], bool] | None:
+    """One recording into its lines, and whether every line was read as written; None when it's no use (a line is missing)."""
+    pieces, marks = [(0, len(audio))], [1.0]
+    if len(lines) > 1:
+        got = align.split(audio, rate, [x["text"] for x in lines])
+        if not got:
             return None
-        pieces = [audio[a:b] for a, b in spans]
-    out = []
-    for x, p in zip(lines, pieces):
-        p = tts._trim(tts._resample(p, rate), 0.012, 0.04)
+        pieces, marks = got
+    out, wrong = [], 0
+    for x, (a, b), mark in zip(lines, pieces, marks):
+        p = tts._trim(tts._resample(audio[a:b], rate), 0.012, 0.04)
         n = sum(len(align.spoken(w)) for w in x["text"].split())
         if not 0.12 * n < len(p) / RATE < 1.1 * n + 1.2:
             log.warning("A line came out %.1fs long for %d words", len(p) / RATE, n)
             return None
+        wrong += mark < align.GOOD
         out.append(p)
-    return out
+    return None if wrong > len(lines) / 5 else (out, not wrong)
 
 
-def perform(lines: list[dict], cfg: Config, deadline: float) -> list[np.ndarray | None]:
-    """lines: [{who, text, how, narrator}]. Returns a recording per line, None where the local voices have to step in."""
+def perform(lines: list[dict], cfg: Config, deadline: float, keep: Path | None = None) -> list[np.ndarray | None]:
+    """lines: [{who, text, how, narrator}]. Returns a recording per line, None where the local voices have to step in.
+    keep: a folder for the uncut recordings, so a cut that went wrong can be looked into without using up requests."""
     setup, key = cfg.get("acting_voices") or {}, secret("GEMINI_API_KEY")
     out: list[np.ndarray | None] = [None] * len(lines)
     cast = dict(setup.get("cast") or {})
@@ -82,13 +93,13 @@ def perform(lines: list[dict], cfg: Config, deadline: float) -> list[np.ndarray 
         if x["who"] == "narrator" and x.get("narrator") in (setup.get("narrator") or {}):
             cast["narrator"] = setup["narrator"][x["narrator"]]
     people = [w for w in dict.fromkeys(x["who"] for x in lines) if w in cast]
-    if not key or not people or not setup.get("on", True):
+    if not key or not people or not setup.get("enabled", True):
         return out
     models = list(setup.get("models") or [])
     for i in range(0, len(people), 2):
         pair = people[i:i + 2]
         idx = [k for k, x in enumerate(lines) if x["who"] in pair]
-        part = [lines[k] for k in idx]
+        part, spare = [lines[k] for k in idx], None
         for model in list(models) + list(models):
             if model in gemini._out or time.time() > deadline:
                 continue
@@ -104,14 +115,62 @@ def perform(lines: list[dict], cfg: Config, deadline: float) -> list[np.ndarray 
                 else:
                     time.sleep(12)
                 continue
-            pieces = _cut(audio, rate, part)
-            if pieces:
+            got = _cut(audio, rate, part)
+            if keep:
+                _save(keep / f"{'-'.join(pair)}-{model}{'' if got and got[1] else '-odd'}.flac", audio, rate)
+            if got and got[1]:
+                spare = got[0]
                 log.info("%s: %d lines by %s", model, len(part), " and ".join(pair))
-                for k, p in zip(idx, pieces):
-                    out[k] = p
                 break
-            log.info("%s: couldn't cut the recording into its lines, trying again", model)
+            spare = spare or (got and got[0])
+            log.info("%s: a line wasn't read as written, trying again", model)
+        for k, p in zip(idx, spare or []):
+            out[k] = p
     return out
+
+
+def _save(path: Path, audio: np.ndarray, rate: int) -> None:
+    import soundfile as sf
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sf.write(path, audio, rate)
+
+
+def _pauses(x: np.ndarray) -> list[tuple[int, int]]:
+    """Silences inside a line, in samples."""
+    hop = RATE // 100
+    n = len(x) // hop
+    if n < 10:
+        return []
+    e = np.sqrt(np.mean(x[:n * hop].reshape(n, hop) ** 2, axis=1))
+    quiet = np.convolve(e, np.ones(3) / 3, mode="same") < .06 * np.percentile(e, 92)
+    edges = np.flatnonzero(np.diff(np.r_[0, quiet.astype(int), 0]))
+    return [(a * hop, b * hop) for a, b in zip(edges[::2], edges[1::2]) if a > 0 and b < n]
+
+
+def quicken(x: np.ndarray, text: str, how: str) -> np.ndarray:
+    """A line at the pace of a good Short: long silences get shorter, and a slow line speeds up a little at the same pitch."""
+    words = len([w for w in text.split() if align.spoken(w)])
+    slow = bool(IS_SLOW.search(how))
+    want, most = SLOW if slow else FAST if IS_FAST.search(how) else PACE
+    fine, fade = .30 if slow else .13, int(RATE * .004)
+    out, last = [], 0
+    for a, b in _pauses(x):
+        cut = int(.7 * max(0, b - a - fine * RATE))  # the longest silence stays the longest
+        if cut > 2 * fade:
+            mid = (a + b) // 2
+            piece = x[last:mid - cut // 2].copy()
+            piece[-fade:] *= np.linspace(1, 0, fade)
+            out.append(piece)
+            last = mid - cut // 2 + cut
+    out.append(x[last:])
+    x = np.concatenate(out)
+    speed = min(most, want / max(.1, words / (len(x) / RATE)))
+    if words < 3 or speed < 1.03:  # "What?" is fine the way it is
+        return x
+    got = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "pipe:0", "-af", f"atempo={speed:.3f}", "-f", "f32le", "pipe:1"],
+                         input=x.astype("<f4").tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(got, dtype="<f4").astype(np.float32)
 
 
 def _level(x: np.ndarray, target: float = 0.11) -> np.ndarray:
@@ -138,7 +197,8 @@ def record(lines: list[dict], cfg: Config, cache, minutes: float = 6) -> list[np
     """Every line spoken: acted if possible, otherwise with the local voices. lines: [{who, text, mood, how, preset}]."""
     asked = [{"who": x["who"], "text": tts._clean(x["text"]), "how": x.get("how") or HOW.get(x.get("mood", ""), HOW["neutral"]),
               "narrator": x["preset"].get("name", "")} for x in lines]
-    got = perform(asked, cfg, time.time() + minutes * 60)
+    got = perform(asked, cfg, time.time() + minutes * 60, Path(cache).parent / "recordings")
+    got = [None if a is None else quicken(a, x["text"], x["how"]) for x, a in zip(asked, got)]
     # one person never changes voice halfway
     lost = {x["who"] for x, a in zip(asked, got) if a is None}
     out = []

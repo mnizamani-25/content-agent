@@ -76,7 +76,7 @@ def _tiktok(cfg: Config) -> str:
 
 
 def _subscription(cfg: Config) -> str:
-    return "token saved; the daily video run uses your Claude plan (no API credits)"
+    return "token saved: videos, learning, replies and analytics all use your Claude plan, never API credits"
 
 
 def _gemini(cfg: Config) -> str:
@@ -85,20 +85,32 @@ def _gemini(cfg: Config) -> str:
     r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
                      headers={"x-goog-api-key": secret("GEMINI_API_KEY")}, timeout=30)
     r.raise_for_status()
-    return f"free key works ({len(r.json().get('models', []))} models); research will watch the top Shorts"
+    return "free key works: voices that act, and watching the top Shorts. It stays free as long as no billing is set up for it in Google AI Studio"
+
+
+def _buffer(cfg: Config) -> str:
+    from .publishers import buffer
+
+    got = buffer.accounts()
+    out = [f"{name}: @{a['name']}" + (f" can't post yet, {a['problem']}" if a["problem"] else " ready") for name, a in got.items()]
+    out += [f"{name}: not connected in Buffer yet (Channels -> Connect)" for name in buffer.SERVICES if name not in got]
+    if any(a["problem"] for a in got.values()) or not got:
+        raise RuntimeError("the key works, but " + "; ".join(out))
+    return "; ".join(out)
 
 
 CHECKS = {"subscription": _subscription, "gemini": _gemini, "claude": _claude, "video": _video, "research": _research, "telegram": _telegram,
-          "instagram": _instagram, "youtube": _youtube, "tiktok": _tiktok}
+          "youtube": _youtube, "buffer": _buffer, "instagram": _instagram, "tiktok": _tiktok}
 
 
 def run(cfg: Config, only: str = "") -> int:
     failures = 0
     for feature in [only] if only else REQUIRED:
         if not feature_ready(feature):
-            note = {"research": "  (optional, paid; YouTube research is free)",
-                    "claude": "  (only for comment replies and analytics)",
-                    "gemini": "  (optional, free at aistudio.google.com)"}.get(feature, "")
+            if feature in ("claude", "research") and not only:
+                continue  # paid extras that nothing here needs
+            note = {"gemini": "  (free at aistudio.google.com)", "buffer": "  (free, posts to Instagram and TikTok)",
+                    "instagram": "  (only without Buffer)", "tiktok": "  (only without Buffer)"}.get(feature, "")
             print(f"⬜ {feature:12s} not set up yet (needs {', '.join(missing(feature))}){note}")
             continue
         try:

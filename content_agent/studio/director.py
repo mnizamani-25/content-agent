@@ -114,6 +114,8 @@ def plan(script, theme: dict, cfg: Config, job: Path, in_3d: bool = True, pages:
     from ..video import pick_music
     sound.build([(at, a, pan[i], scenes[i]["place"]) for at, a, i in tracks], scenes, marks + more, foley, script.music_mood, total, job / "sound.wav",
                 music_db=20 * math.log10(max(.01, cfg.get("music_volume", .3)) / .3), seed=sum(map(ord, script.title)) % 1000, song=pick_music(script.music_mood))
+    for s, take in zip(data["scenes"], takes):  # a card ("5 minutes later") leaves before the camera cuts to a face
+        s["cut"] = next(x.end for x in shots if x.scene == take.index)
     captions(script, scenes, job / "captions.ass")
     (job / "job.json").write_text(json.dumps(data))
     if pages:
@@ -279,7 +281,7 @@ def captions(script, scenes: list[dict], out: Path) -> Path:
             size = min(128, int(900 / max(1, len(" ".join(w["w"] for w in g))) / .56))
             ev.append(f"Dialogue: 1,{_ts(max(s['start'], a))},{_ts(b)},word,,0,0,0,,{{\\pos(540,{WORD_Y})\\fs{size}\\fscx80\\fscy80\\t(0,60,\\fscx107\\fscy107)\\t(60,110,\\fscx100\\fscy100)}}{text}")
         if s["visual"].get("card"):
-            ev.append(f"Dialogue: 2,{_ts(s['start'])},{_ts(min(s['end'], s['start'] + 1.5))},title,,0,0,0,,{{\\pos(540,230)\\fs100\\fad(60,160)}}{YELLOW}{_wrap(s['visual']['card'], 100)}")
+            ev.append(f"Dialogue: 2,{_ts(s['start'])},{_ts(min(s['end'], s['start'] + 1.5, max(s['start'] + 1, s.get('cut', s['end']))))},title,,0,0,0,,{{\\pos(540,230)\\fs100\\fad(60,160)}}{YELLOW}{_wrap(s['visual']['card'], 100)}")
     first = scenes[0]
     if first["solid"] and script.scenes[0].visual.headline.strip():  # who and what, for people watching without sound
         head = script.scenes[0].visual.headline.strip()

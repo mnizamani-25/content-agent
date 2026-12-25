@@ -14,7 +14,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 from .act import MARKS
-from .shapes import ball, block, clay, empty, material, ring, rod
+from .shapes import ball, block, clay, empty, fade, material, rgb, ring, rod
 
 FONT = Path(__file__).resolve().parents[2] / "assets" / "fonts" / "Anton-Regular.ttf"
 WOOD, DARKWOOD, INK, PAPER = "#dca06a", "#8a5a3c", "#262a35", "#fbf8f1"
@@ -27,6 +27,7 @@ class Place:
     marks: dict = field(default_factory=dict)  # name: (x, y, yaw)
     desk: float = 0.0  # height of the desk in front of the "desk" mark (0 = none)
     parts: list = field(default_factory=list)  # (thing, rule): only there when rule(the scene's state) says so
+    outdoors: bool = False  # at night it's dark here (indoors someone switched the lights on)
 
 
 # ----- helpers -----
@@ -256,7 +257,6 @@ def garland(p, a, b, n=16, sag=.10):
 
 
 def _mix(c):
-    from .shapes import rgb
     return rgb(c)
 
 
@@ -611,4 +611,239 @@ def office(p, accent):
         marks=MARKS["office"], parts=parts)
 
 
-SETS = {"callcenter": callcenter, "home": home, "office": office}
+# ----- outside and out and about -----
+def car(p, at, yaw=0, color="#e23b3b"):
+    """A small cartoon car, seen from its side when yaw is 0."""
+    g = group("car", at, yaw, p)
+    m, glass, dark = material(color, "gloss", **{"Roughness": .16}), material("#23324d", "gloss"), material("#23262f", "matte")
+    block("body", (2.05, .88, .40), m, g, (0, 0, .40), .15, 6)
+    block("cabin", (1.16, .78, .42), m, g, (-.06, 0, .74), .16, 6, taper=(1.12, .84))
+    for s in (-1, 1):
+        block("glass", (.44, .80, .24), glass, g, (-.06 + s * .245, 0, .755), .05, 5)
+        block("bumper", (.10, .80, .11), material("#e9ebef", "metal"), g, (s * 1.0, 0, .28), .04)
+        ball("lamp", (.05, .09, .09), material("#fff3c4" if s < 0 else "#ff5a4a", "gloss", glow=1.2), g, (s * .985, -.28, .45))
+        for y in (-.40, .40):
+            rod("tyre", (s * .62, y - .07, .20), (s * .62, y + .07, .20), .20, dark, g, segs=28)
+            rod("cap", (s * .62, y - .10 * (1 if y < 0 else -1), .20), (s * .62, y - .085 * (1 if y < 0 else -1), .20), .095, material("#dfe3ea", "metal"), g)
+    block("handle", (.13, .02, .03), material("#e9ebef", "metal"), g, (.02, -.445, .52), .01)
+    return fuse(g)
+
+
+def street_lamp(p, at, h=2.35, side=1):
+    g = group("streetlamp", at, 0, p)
+    m = material("#2f3a4a", "metal", **{"Metallic": .3})
+    rod("foot", (0, 0, 0), (0, 0, .16), .075, m, g)
+    rod("pole", (0, 0, .1), (0, 0, h), .035, m, g)
+    rod("arm", (0, 0, h), (side * .42, 0, h + .05), .026, m, g)
+    ball("shade", (.15, .12, .075), m, g, (side * .44, 0, h + .02))
+    ball("bulb", (.115, .09, .05), material("#fff0c9", "matte", glow=2.5), g, (side * .44, 0, h - .03))
+    return fuse(g)
+
+
+def street_tree(p, at, size=1.0, seed=3):
+    g = group("tree", at, 0, p)
+    rng = np.random.default_rng(seed)
+    rod("trunk", (0, 0, 0), (.03 * size, 0, 1.25 * size), .075 * size, material("#8a5f3e", "matte"), g, r2=.05 * size)
+    blobs = [(rng.uniform(-.34, .34) * size, rng.uniform(-.25, .25) * size, (1.55 + rng.uniform(-.22, .42)) * size, rng.uniform(.24, .36) * size) for _ in range(12)]
+    clay("leaves", blobs, material("#58b368", "matte"), g, voxel=.045, smooth=8)
+    block("planter", (.66 * size, .66 * size, .16), material("#c9c2b4", "matte"), g, (0, 0, .08), .03)
+    return fuse(g)
+
+
+def shopfront(p, evening, x, w, h, wall, awning, words, y=4.4, seed=1):
+    """One building across the street: a shop below, windows above. evening: gets the lights that are on at night."""
+    g, on = group("building", (x, y, 0), 0, p), group("on", (x, y, 0), 0, evening)
+    rng = np.random.default_rng(seed)
+    block("wall", (w - .03, .6, h), material(wall, "matte"), g, (0, .3, h / 2), .03)
+    block("cornice", (w + .04, .70, .12), material("#fff7e8", "matte"), g, (0, .28, h), .03)
+    block("glass", (w * .56, .04, .95), material("#9fd6f2", "gloss", glow=.25), g, (-w * .16, -.02, .72), .02)
+    block("rim", (w * .60, .03, 1.03), material("#fff7e8", "plastic"), g, (-w * .16, 0, .72), .02)
+    block("door", (w * .22, .05, 1.18), material(awning, "plastic"), g, (w * .30, -.02, .60), .02)
+    block("pane", (w * .13, .02, .55), material("#bfe6f7", "gloss", glow=.2), g, (w * .30, -.055, .82), .02)
+    block("light", (w * .55, .02, .93), material("#ffdf9c", "matte", glow=1.3), on, (-w * .16, -.045, .72), .02)
+    block("light", (w * .125, .02, .54), material("#ffdf9c", "matte", glow=1.3), on, (w * .30, -.07, .82), .02)
+    n = 7
+    for k in range(n):  # a striped awning
+        o = block("stripe", (w * .92 / n + .002, .52, .035), material((awning, "#ffffff")[k % 2], "cloth"), g, (-w * .46 + (k + .5) * w * .92 / n, -.24, 1.42), .008, 2)
+        o.rotation_euler = (math.radians(24), 0, 0)
+    block("board", (w * .72, .05, .30), material(awning, "plastic"), g, (0, -.02, 1.78), .03)
+    text(words, .23, "#ffffff", g, (0, -.05, 1.78), .015, glow=.8)
+    for z in np.arange(2.25, h - .35, .85):
+        for k in (-1, 1):
+            block("window", (w * .24, .04, .50), material("#a9d3ee", "gloss", glow=.15), g, (k * w * .22, -.02, z), .02)
+            block("light", (w * .235, .02, .49), material("#ffd98a", "matte", glow=1.5) if rng.random() < .6 else material("#1f2a4d", "gloss"), on, (k * w * .22, -.045, z), .02)
+            block("sill", (w * .29, .09, .05), material("#fff7e8", "matte"), g, (k * w * .22, -.04, z - .29), .01)
+    return fuse(g)
+
+
+def sky(p, day, y=9.0):
+    """What's behind everything outside: blue with soft clouds, or stars and a moon."""
+    g = group("sky", (0, y, 0), 0, p)
+    low, high = ("#eaf7ff", "#6fbfff") if day else ("#4a5aa0", "#0f1738")
+    block("air", (26, .05, 11), fade(low, high, 7.5, 1.0 if day else .55), g, (0, 0, 5.5), 0)
+    rng = np.random.default_rng(4)
+    if day:
+        for x, z, k in ((-3.4, 5.4, 1.0), (.8, 6.3, 1.25), (4.2, 5.0, .9)):
+            for _ in range(7):
+                ball("cloud", (rng.uniform(.35, .62) * k, .10, rng.uniform(.22, .36) * k), material("#ffffff", "matte", glow=1.15), g, (x + rng.uniform(-.8, .8) * k, -.3, z + rng.uniform(-.12, .2) * k), 16)
+    else:
+        ball("moon", (.42, .05, .42), material("#fff6d8", "matte", glow=2.2), g, (-2.6, -.3, 6.1))
+        for _ in range(40):
+            ball("star", rng.uniform(.015, .035), material("#ffffff", "matte", glow=2), g, (rng.uniform(-6, 6), -.3, rng.uniform(3.6, 8.4)), 6)
+    return fuse(g)
+
+
+def street(p, accent):
+    """The pavement of a sunny shopping street; shops and a parked car on the other side."""
+    day, night, evening = sky(p, True), sky(p, False), group("evening", parent=p)
+    block("pavement", (14, 4.4, .12), material("#e3d9c8", "matte"), p, (0, -1.15, -.06), 0)
+    for k in range(-6, 7):
+        block("gap", (.012, 4.4, .002), material("#c9bda8", "matte"), p, (k * .8 + .3, -1.15, .001), 0)
+    for k in range(5):
+        block("gap", (14, .012, .002), material("#c9bda8", "matte"), p, (0, -3.0 + k * .9, .001), 0)
+    block("kerb", (14, .16, .14), material("#f4eee2", "matte"), p, (0, 1.02, -.03), .03)
+    block("road", (16, 2.7, .05), material("#5d6472", "matte"), p, (0, 2.42, -.13), 0)
+    for k in range(-4, 5):
+        block("line", (.72, .09, .004), material("#ffffff", "matte"), p, (k * 1.45, 2.35, -.102), 0)
+    block("far", (16, .9, .12), material("#e3d9c8", "matte"), p, (0, 4.1, -.06), .02)
+    for x, w, h, wall, col, words in ((-3.5, 1.9, 3.4, "#f2b8a0", "#3f83e0", "BOOKS"), (-1.62, 1.8, 2.9, "#f7d98b", "#e4574c", "COFFEE"), (.22, 1.8, 3.6, "#a9d8c8", "#8a63d8", "PIZZA"),
+                                      (2.08, 1.85, 3.0, "#f3a7b5", "#2f9e78", "PHONES"), (3.95, 1.8, 3.5, "#b9c6ee", "#ef8b45", "BANK")):
+        shopfront(p, evening, x, w, h, wall, col, words, seed=int(w * h * 10))
+    car(p, (1.15, 1.72, -.10), 0, "#e23b3b")
+    car(p, (-2.45, 3.05, -.10), 180, "#3f83e0")
+    street_lamp(p, (-1.42, .74, 0))
+    street_tree(p, (1.95, .72, 0), 1.05)
+    bench = group("bench", (-1.95, .62, 0), 0, p)
+    for k in range(3):
+        block("slat", (.95, .09, .035), material("#c98d58", "matte"), bench, (0, -.14 + k * .115, .36), .010)
+        block("slat", (.95, .03, .09), material("#c98d58", "matte"), bench, (0, .20, .48 + k * .12), .010)
+    for x in (-.38, .38):
+        rod("leg", (x, -.1, 0), (x, -.1, .34), .022, material("#2f3a4a", "metal"), bench)
+        rod("leg", (x, .2, 0), (x, .2, .75), .022, material("#2f3a4a", "metal"), bench)
+    dark = {"night", "christmas"}
+    return Place(
+        lights=[("SUN", (-3, -4, 5), (0, 0, 0), .12, 2.6, "#fff1d8"), ("AREA", (-1.8, -2.6, 2.5), (0, 0, 1.0), 1.5, 52, "#ffeed6"),
+                ("AREA", (2.0, -2.2, 1.9), (0, 0, .9), 1.8, 22, "#cfe4ff"), ("AREA", (.8, 1.0, 2.5), (0, -.1, 1.1), .9, 30, "#fff4e0"),
+                ("POINT", (-.98, .70, 2.20), None, .10, 30, "#ffd9a0")],
+        air=("#d9ecff", .95), marks=MARKS["street"], outdoors=True,
+        parts=[(day, lambda q: not q & dark), (night, lambda q: bool(q & dark)), (evening, lambda q: bool(q & dark))])
+
+
+def goods(p, at, w=1.5, rows=4, h=1.72, yaw=0, seed=1):
+    """A supermarket shelf, fully stocked."""
+    g = group("goods", at, yaw, p)
+    rng, frame = np.random.default_rng(seed), material("#eef1f5", "plastic")
+    block("rear", (w, .04, h), material("#dfe5ec", "matte"), g, (0, .20, h / 2), .01)
+    for s in (-1, 1):
+        block("side", (.035, .42, h), frame, g, (s * w / 2, 0, h / 2), .01)
+    colors = ("#ff5a4a", "#ffc83d", "#3f83e0", "#46b978", "#ff8ab0", "#8a63d8", "#ff9142", "#35b7c9")
+    for r in range(rows):
+        z = .10 + r * (h - .12) / rows
+        block("board", (w, .42, .035), frame, g, (0, 0, z), .008)
+        block("price", (w - .02, .012, .05), material("#ffd84d", "plastic"), g, (0, -.215, z), .004)
+        x = -w / 2 + .07
+        while x < w / 2 - .10:  # the same thing a few times in a row, like in a real shop
+            kind, c, n = rng.integers(3), material(str(rng.choice(colors)), "plastic"), int(rng.integers(2, 5))
+            t, hh = (.095, rng.uniform(.17, .25)) if kind == 0 else (.082, .15) if kind == 1 else (.080, .23)
+            for _ in range(n):
+                if x > w / 2 - .10:
+                    break
+                if kind == 0:
+                    block("box", (t - .006, .15, hh), c, g, (x + t / 2, -.06, z + .02 + hh / 2), .008, 2)
+                    block("label", (t - .03, .004, hh * .4), material("#ffffff", "matte"), g, (x + t / 2, -.137, z + .02 + hh * .55), 0)
+                elif kind == 1:
+                    rod("can", (x + t / 2, -.08, z + .035), (x + t / 2, -.08, z + hh), .036, c, g, segs=14)
+                else:
+                    rod("bottle", (x + t / 2, -.08, z + .04), (x + t / 2, -.08, z + .15), .034, c, g, segs=14)
+                    rod("neck", (x + t / 2, -.08, z + .15), (x + t / 2, -.08, z + hh), .014, material("#ffffff", "plastic"), g, segs=10)
+                x += t + .004
+            x += .012
+    block("top", (w, .42, .035), frame, g, (0, 0, h), .008)
+    return fuse(g)
+
+
+def cart(p, at, yaw=0):
+    g = group("cart", at, yaw, p)
+    m = material("#aab3c0", "metal")
+    for z, a, b in ((.42, .23, .36), (.56, .25, .39), (.70, .27, .42)):
+        pts = [(-a, -b * .6, z), (a, -b * .6, z), (a, b * .8, z), (-a, b * .8, z)]
+        for q, r in zip(pts, pts[1:] + pts[:1]):
+            rod("wire", q, r, .010, m, g, segs=8)
+    for k in np.linspace(-1, 1, 6):
+        for y in (-.24, .31):
+            rod("wire", (k * .22, y * .9, .42), (k * .26, y, .70), .006, m, g, segs=6)
+    rod("handle", (-.27, .42, .80), (.27, .42, .80), .020, material("#e4574c", "plastic"), g)
+    for x in (-1, 1):
+        rod("post", (x * .26, .33, .70), (x * .27, .42, .80), .010, m, g)
+        for y in (-.2, .26):
+            rod("leg", (x * .20, y, .42), (x * .20, y, .10), .011, m, g, segs=8)
+            ball("wheel", (.02, .05, .05), material("#23262f", "matte"), g, (x * .20, y, .05), 14)
+    block("bag", (.22, .18, .26), material("#d9a86c", "matte"), g, (-.08, .02, .58), .02)
+    rod("bread", (-.02, 0, .60), (.10, .06, .94), .038, material("#e2a35c", "matte"), g)
+    ball("melon", .11, material("#4bb27a", "plastic"), g, (.12, -.08, .55))
+    return fuse(g)
+
+
+def store(p, accent):
+    """A supermarket aisle."""
+    room(p, "#f4f0e6", "#dfe6ea", band="#46b978", tiles=True)
+    for x in (-3, -2, -1, 0, 1, 2, 3):
+        block("gap", (.010, 8, .002), material("#c5ced6", "matte"), p, (x * .8, -1.4, .001), 0)
+    for k in range(9):
+        block("gap", (7, .010, .002), material("#c5ced6", "matte"), p, (0, 2.0 - k * .8, .001), 0)
+    for k, x in enumerate((-2.35, -.78, .79, 2.36)):
+        goods(p, (x, 1.95, 0), 1.52, 4, 1.62, 0, seed=k + 3)
+    goods(p, (-2.05, .55, 0), 1.5, 4, 1.45, 62, seed=11)
+    goods(p, (2.15, .45, 0), 1.5, 4, 1.45, -62, seed=12)
+    for x, words, c in ((-.9, "SNACKS", "#3f83e0"), (1.0, "SALE -50%", "#ff4d5e")):
+        g = group("hanging", (x, 1.35, 2.12), 0, p)
+        block("sign", (1.22, .05, .36), material(c, "plastic"), g, (0, 0, 0), .05, 5)
+        text(words, .20, "#ffffff", g, (0, -.035, 0), .02, glow=.35)
+        for k in (-.5, .5):
+            rod("wire", (k, 0, .17), (k, 0, .62), .005, material("#8b93a1", "metal"), g, segs=6)
+    cart(p, (1.28, .42, 0), -24)
+    for x, y in ((-1.6, .8), (0, .8), (1.6, .8), (-1.6, -1.0), (0, -1.0), (1.6, -1.0)):
+        panel_light(p, (x, y, 2.72))
+    return Place(
+        lights=[("AREA", (-1.7, -2.6, 2.55), (0, 0, 1.0), 1.5, 95, "#fff3e2"), ("AREA", (1.9, -2.2, 2.0), (0, 0, .9), 1.8, 30, "#dbe9ff"),
+                ("AREA", (0, 1.0, 2.6), (0, 1.8, .8), 1.6, 40, "#ffffff"), ("AREA", (.8, 1.0, 2.6), (0, -.1, 1.1), .9, 38, "#ffffff")],
+        air=("#f2f7ff", .74), marks=MARKS["store"])
+
+
+def stage(p, accent):
+    """A small theatre stage: red curtain, wooden floor, a microphone, warm bulbs."""
+    block("floor", (9, 6, .10), material("#a8693f", "plastic", **{"Roughness": .38}), p, (0, -.6, -.05), 0)
+    for k in range(20):
+        block("gap", (.008, 6, .002), material("#7d4a2a", "matte"), p, (-3.8 + k * .4, -.6, .001), 0)
+    folds, deep = group("curtain", parent=p), group("deep", parent=p)
+    for k in range(46):
+        x = -3.4 + k * .15
+        rod("fold", (x, 1.75 + .05 * (k % 2), .02), (x, 1.75 + .05 * (k % 2), 4.6), .098, material("#8f1a2e" if k % 2 else "#a82138", "cloth"), folds, segs=14)
+    fuse(folds)
+    for s in (-1, 1):  # the side curtains, tied back
+        for k in range(6):
+            x = s * (1.55 + k * .13)
+            rod("fold", (x, 1.15 - .02 * k, .02), (x + s * .05, 1.15 - .02 * k, 4.6), .092, material("#7d1527" if k % 2 else "#94192f", "cloth"), deep, segs=14)
+    fuse(deep)
+    block("valance", (4.6, .16, .42), material("#6f1022", "cloth"), p, (0, 1.10, 2.62), .06)
+    for k in range(17):
+        ball("bulb", .045, material("#ffd9a0", "matte", glow=3.2), p, (-2.0 + k * .25, 1.0, 2.44 + .03 * (k % 2)), 14)
+    stand = group("mic", (.02, -.42, 0), 0, p)
+    metal = material("#c9ced8", "metal")
+    ball("base", (.12, .12, .022), material("#2b2f3a", "metal"), stand, (0, 0, .015))
+    rod("pole", (.0, 0, .02), (.0, 0, .66), .012, metal, stand)
+    rod("mic", (0, .01, .66), (0, .05, .73), .020, material("#2b2f3a", "plastic"), stand)
+    ball("head", .034, metal, stand, (0, .06, .755))
+    stool = group("stool", (1.05, .62, 0), 0, p)
+    ball("seat", (.18, .18, .035), material("#dca06a", "plastic"), stool, (0, 0, .52))
+    for a in range(4):
+        q = math.radians(45 + a * 90)
+        rod("leg", (math.cos(q) * .16, math.sin(q) * .16, .01), (math.cos(q) * .10, math.sin(q) * .10, .50), .016, material(DARKWOOD, "matte"), stool)
+    rod("glass", (.02, 0, .56), (.02, 0, .66), .034, material("#bfe6f7", "gloss"), stool)
+    return Place(
+        lights=[("AREA", (-1.5, -2.7, 2.7), (0, 0, 1.0), 1.0, 112, "#fff0dc"), ("AREA", (2.1, -1.9, 2.1), (0, 0, .9), 1.4, 26, "#cfe0ff"),
+                ("AREA", (.5, 1.0, 2.7), (0, -.1, 1.1), .8, 62, "#ffe2b8"), ("AREA", (0, .6, 2.7), (0, 1.8, 1.2), 1.4, 22, "#ffb8a8")],
+        air=("#eef0ff", .50), marks=MARKS["stage"])
+
+
+SETS = {"callcenter": callcenter, "home": home, "office": office, "street": street, "store": store, "stage": stage}

@@ -43,24 +43,52 @@ class Flow(BaseModel):
     speed: float = 0.5  # trips along the path per second
 
 
-GUIDE = """3D layouts (rendered for free, look like a 3D cartoon or a CAD animation):
-- skit3d: 3D cartoon characters acting out a moment. `cast`: 1-3 of guy (young, round glasses), boss
-  (white hair, suit, red tie), bot (the channel's robot), customer (curly orange hair).
-  FAMILY SERIES ONLY: mom (brown hair in a bun, pink top) and kid (about 8, spiky hair, yellow shirt), set at
-  home; never mix them with the other characters or put them in Help Desk/office videos. `moods`: one per
-  cast member, from: happy, shocked, angry, panicking, crying, sleeping, thinking, smug, laughing, sweating.
-  `setting3d`: office, callcenter (headsets, cubicles, HELP DESK sign), home (couch, TV), stage (spotlight),
-  street (sunny city street, palm trees, a red car), store (supermarket shelves, counter).
-  `camera`: push_in (slow zoom), orbit, whip (fast swing in, for a cut), shake (big moments), low_angle
-  (dramatic), closeup (on the speaker's face, for the punchline). The scene's `speaker` must be in the
-  cast to get lip sync. `icon` is an optional emoji that floats above them (☎️, 💸, 🔥). Headline is
-  a short setup line. Use several skit3d scenes in a row with different cameras to tell the joke.
+def _poses() -> str:
+    from .studio.act import POSES
+
+    names = [*POSES, "nod", "shake"]
+    return ",\n  ".join(", ".join(names[i:i + 11]) for i in range(0, len(names), 11))
+
+
+GUIDE = """3D layouts (filmed for free in our own little studio):
+- skit3d: characters acting out a moment, filmed like a sitcom: furnished rooms, soft light, a camera that cuts every 1-3
+  seconds by itself, lips that match the words, and the small sounds (cloth, keys, a handset, the room) added for you.
+  ONE SCENE = ONE LINE, or one silent look. A 20-second skit has 8-10 scenes, a 30-second one 11-13.
+  On the scene itself:
+  `speaker`: who says the line. `how`: how to say it, in a few words ("deadpan, bored", "shrieking, voice cracking",
+  "whispering, sure someone's listening"). The voices are actors, so ALWAYS write one, and make neighbours contrast: the
+  loud caller, the dry help desk guy. `pause`: silence after the line (0.2-0.8), only where the joke needs a beat.
+  `seconds`: how long a scene without narration lasts, for a silent reaction (0.8-1.6). One of those right after the
+  punchline is worth more than another line. A sound on an exact word goes into the narration in brackets:
+  "Sir. [crickets] That's a mug."
+  In the `visual`:
+  `setting3d`: callcenter (desk, headsets, coworkers), home (living room), office, street (shops, cars), store
+  (supermarket), stage (theatre). For a phone call, cut between the two sides: the guy in callcenter, the caller at home.
+  `cast`: 1-3 of guy (help desk, curly brown hair, round glasses, blue polo), customer (curly orange hair, purple hoodie),
+  boss (bald, white moustache, suit, red tie), bot (the channel's little robot), from left to right, in the same order
+  every time. FAMILY SERIES ONLY: mom (bun, pink sweater) and kid (about 8, spiky hair), at home, never with the others.
+  `moods`: one per cast member, and they may change every scene: happy, shocked, angry, panicking, crying, sleeping,
+  thinking, smug, laughing, sweating, deadpan, confused, sad, neutral. People laugh at the face of the one who LISTENS.
+  `actions`: one per cast member, what the hands do; "" = we pick something that fits the mood; "a+b" = first a, then b:
+  {poses}.
+  `holds`: one per cast member: phone, tablet, gift, card, mug, papers. "tablet:dead" has an empty battery on its screen,
+  "tablet:glow" is charging, "tablet:4%" shows that text. With the action "show" we get a close look at it.
+  `signs`: one per cast member, a tag floating above the head, as "text|colour": "4%|red", "$12|green". For an
+  "In this world..." skit: keep it there in every scene and let the number change.
+  `state`: what just changed in the room: "lights off", "plugged" (home at Christmas: a tablet hangs on the tree lights).
+  What's true in the whole video goes in the script's `world`: night, christmas.
+  `headline`: only on the FIRST scene: the title, which says who and what ("He called *tech support* on Christmas").
+  `card`: a jump in time, on the first scene after it: "5 minutes later".
+  `shots`: leave it empty and we pick the camera. Or 1-3 per scene, in order: "two" (everyone), "medium guy",
+  "closeup customer", "wide", "low boss" (from below, powerful), "over guy", "insert tablet" (a close look at a thing they
+  hold), "insert tree@home" (something in another room). The best use: cut to the listener's face halfway a line.
+  `camera`: shake (a big moment) or whip (a fast swing into the scene), at most twice per video. Otherwise leave it.
 - cutaway: a see-through CAD model of a machine with glowing energy flowing through it. Build it from up
   to 30 `parts` (box/cylinder/sphere/cone/torus with size, pos, rot in degrees, color, label, spin for
   spinning parts, move for sliding parts) and 1-4 `flows` (points along the path, color, label). Units:
   fit the machine inside -3..3. Example piston: cylinder size [0.6,1.2] pos [0,1,0] with move [0,0.5,0].
   Labels max 3 words. Use for "how it works" topics: car engine, jet engine, electric motor, fridge,
-  AC unit, solar panel, battery, toilet flush, coffee machine. Never weapons or weapon parts."""
+  AC unit, solar panel, battery, toilet flush, coffee machine. Never weapons or weapon parts.""".replace("{poses}", _poses())
 
 
 _LIB = None

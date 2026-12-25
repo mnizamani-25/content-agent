@@ -65,6 +65,22 @@ def test_brief_then_finish(sandbox):
     assert post["plan"]["style"] == "Paper" and post["sources"] == ["https://example.com"]
 
 
+def test_hand_over_tells_the_studio_what_to_film(sandbox, tmp_path, monkeypatch):
+    cfg = load_config()
+    daily.brief(cfg, True, None)
+    post_id = json.loads((sandbox / "today.json").read_text())["post_id"]
+    (sandbox / f"{post_id}.json").write_text(open("examples/helpdesk_christmas.json").read())
+    details = {"topic": "t", "niche": "AI & tech", "angle": "a", "funny": True, "hook_pattern": "h", "hook_line": "l", "style": "Neon", "why": "w",
+               "caption": "c", "hashtags": [], "youtube_title": "t", "sources": []}
+    out = tmp_path / "out.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    (sandbox / f"{post_id}.post.json").write_text(json.dumps({**details, "hashtags": "not a list"}))
+    with pytest.raises(SystemExit, match="isn't valid"):  # Claude sees this and can still fix it
+        daily.hand_over(cfg)
+    (sandbox / f"{post_id}.post.json").write_text(json.dumps(details))
+    assert daily.hand_over(cfg) == 0 and out.read_text() == f"id={post_id}\ntheme=Neon\n"
+
+
 def test_finish_explains_missing_files(sandbox):
     cfg = load_config()
     daily.brief(cfg, True, None)

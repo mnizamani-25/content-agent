@@ -44,8 +44,25 @@ def test_numbers_are_matched_the_way_theyre_said():
     assert align.spoken("100%") == ["one", "hundred", "percent"] and align.spoken("—") == []
 
 
+def hum(seconds: float, hz: float = 220) -> np.ndarray:
+    return (.2 * np.sin(2 * np.pi * hz * np.arange(int(24000 * seconds)) / 24000)).astype(np.float32)
+
+
 def test_silence_cant_be_cut_into_lines():
     assert align.split(np.zeros(24000, np.float32), 24000, ["Hello there", "Who is this"]) is None
+
+
+def test_a_recording_that_cant_be_matched_is_cut_at_the_right_silences():
+    texts = ["Hello?", "My brand new tablet is dead and I have no idea what to do about it", "Sir. That's a mug.", "Oh."]
+    quiet, sounds, ends = np.zeros(2400, np.float32), [], []
+    for text in texts:  # a short silence after every fourth word, a longer one after every line
+        said = [hum(.09 * len(w) + .05) for w in text.split()]
+        for k, w in enumerate(said):
+            sounds += [w, quiet] if k % 4 == 3 and k < len(said) - 1 else [w]
+        ends.append(sum(map(len, sounds)))
+        sounds.append(np.zeros(6000, np.float32))
+    cuts = [b for _, b in align._by_pauses(np.concatenate(sounds), 24000, texts)][:-1]
+    assert all(end < cut < end + 6000 for cut, end in zip(cuts, ends))
 
 
 # ----- captions -----
@@ -98,6 +115,29 @@ def test_the_lights_go_out_while_we_watch():
     assert ("lights_out") in [name for _, name in director._noises(act.make_takes([scene(0, 3)]), shots)[0]]
 
 
+@pytest.mark.parametrize("place", act.MARKS)
+def test_everyone_has_their_own_spot_in_every_place(place):
+    for cast in (["guy"], ["guy", "boss"], ["guy", "boss", "customer"]):
+        spots = [m.at[0] for m in act.make_takes([scene(0, 3, cast=cast, moods=["happy"] * len(cast), setting3d=place)])[0].members]
+        assert all(b - a > .35 for a, b in zip(sorted(spots), sorted(spots)[1:])), (place, spots)
+        assert spots == sorted(spots) or place == "callcenter" and spots[0] == 0, (place, spots)  # left to right; the guy keeps his desk
+
+
+def test_a_silent_look_goes_to_the_trouble_and_then_to_us():
+    s = {**scene(0, 2, cast=["customer"], moods=["shocked"], setting3d="home"), "words": []}
+    take = act.make_takes([s])[0]
+    turn = [act.Performance(take.members[0], take).at(t)[0]["turn"] for t in (1.1, 1.9)]
+    assert abs(turn[0]) > abs(turn[1]) + 8, turn
+
+
+def test_a_card_is_gone_before_the_camera_cuts_to_a_face(tmp_path):
+    script = Script.model_validate_json(SAMPLE.read_text())
+    s = {**scene(5, 9, card="5 minutes later"), "solid": True}
+    for cut, end in ((None, "0:00:06.50"), (6.2, "0:00:06.20"), (5.3, "0:00:06.00")):  # long enough to read, whatever happens
+        text = director.captions(script, [{**s, "cut": cut} if cut else s], tmp_path / "c.ass").read_text()
+        assert f"Dialogue: 2,0:00:05.00,{end}," in text
+
+
 def test_every_frame_is_filmed_exactly_once():
     scenes = [{"start": 0, "end": 2.45}, {"start": 2.45, "end": 5.0}, {"start": 7.5, "end": 9.05}]  # 5.0-7.5 is an animated page
     want = [*range(0, 300), *range(450, 543)]
@@ -134,6 +174,13 @@ def test_the_mix_is_as_loud_as_other_shorts(tmp_path):
     assert abs(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout) - 5) < .05
 
 
+def test_a_dry_punchline_is_as_loud_as_the_shouting():
+    t = np.arange(24000 * 2) / 24000
+    talk = (np.sin(2 * np.pi * 400 * t) * (np.sin(2 * np.pi * 2 * t) > -.3)).astype(np.float32)
+    out = [20 * np.log10(np.abs(x).max()) for x in sound._evened([.30 * talk, .25 * talk, .05 * talk], 24000)]
+    assert max(out) - min(out) < 1.8 and out[0] > out[1] > out[2], out
+
+
 # ----- voices -----
 class Answer:
     def __init__(self, data, ok=True, code=200):
@@ -154,10 +201,11 @@ def test_google_voices_get_stage_directions(tmp_path, monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "k")
     monkeypatch.setattr(voices.requests, "post", lambda url, **kw: sent.append((url, kw["json"])) or Answer(
         {"candidates": [{"content": {"parts": [{"inlineData": {"mimeType": "audio/L16;rate=24000", "data": base64.b64encode(pcm).decode()}}]}}]}))
-    monkeypatch.setattr(align, "split", lambda audio, rate, texts: [(0, 12000), (12000, 24000)])
+    monkeypatch.setattr(align, "split", lambda audio, rate, texts: ([(0, 12000), (12000, 24000)], [.9, .9]))
     monkeypatch.setattr(tts, "say", lambda *a: pytest.fail("a local voice spoke"))
-    got = voices.record(lines(cfg), cfg, tmp_path)
+    got = voices.record(lines(cfg), cfg, tmp_path / "tts")
     assert len(got) == 2 and all(.3 < len(x) / voices.RATE < .6 for x in got)
+    assert [p.suffix for p in (tmp_path / "recordings").iterdir()] == [".flac"]
     url, body = sent[0]
     said = body["contents"][0]["parts"]
     assert "tts" in url and [p["text"] for p in said] == ["Help Desk.", "It's dead!"]
@@ -173,6 +221,40 @@ def test_local_voices_step_in_when_the_free_quota_is_used_up(tmp_path, monkeypat
     monkeypatch.setattr(tts, "say", lambda text, preset, cache: spoken.append(preset["name"]) or np.ones(12000, np.float32) * .1)
     assert len(voices.record(lines(cfg), cfg, tmp_path)) == 2
     assert spoken == ["casual", "friendly"] and set(cfg["acting_voices"]["models"]) <= gemini._out
+
+
+def test_a_line_that_was_misread_is_recorded_again(monkeypatch):
+    cfg, takes = load_config(), []
+    part = [{"who": "guy", "text": f"Line number {i}.", "how": "", "narrator": ""} for i in range(6)]
+    monkeypatch.setattr(gemini, "_out", set())
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(voices, "_request", lambda model, *a: takes.append(model) or (hum(6, 100 * len(takes)), 24000))
+    pieces = [(i * 24000, (i + 1) * 24000) for i in range(6)]
+    marks = iter([[.9] * 5 + [.1], [.9] * 6])
+    monkeypatch.setattr(align, "split", lambda *a: (pieces, next(marks)))
+    got = voices.perform(part, cfg, voices.time.time() + 60)
+    assert len(takes) == 2 and np.argmax(np.abs(np.fft.rfft(got[5][:24000]))) == 200 and all(x is not None for x in got)
+    # misread every time: still better than a robotic voice
+    takes.clear()
+    monkeypatch.setattr(align, "split", lambda *a: (pieces, [.9] * 5 + [.1]))
+    assert all(x is not None for x in voices.perform(part, cfg, voices.time.time() + 60)) and len(takes) == 4
+    # half of it is wrong: no use
+    monkeypatch.setattr(align, "split", lambda *a: (pieces, [.9] * 3 + [.1] * 3))
+    assert voices.perform(part, cfg, voices.time.time() + 60) == [None] * 6
+
+
+@needs_ffmpeg
+def test_slow_lines_get_quicker_at_the_same_pitch():
+    gap, text = np.zeros(int(24000 * .6), np.float32), "well that is a mug sir not a phone"
+    slow = np.concatenate([hum(2), gap, hum(2)])
+    out = voices.quicken(slow, text, "")
+    assert len(slow) / 24000 == 4.6 and 3.5 < len(out) / 24000 < 3.8
+    pause = [(b - a) / 24000 for a, b in voices._pauses(out)]
+    assert len(pause) == 1 and .1 < pause[0] < .3
+    assert np.argmax(np.abs(np.fft.rfft(out[:24000]))) == pytest.approx(220, abs=2)
+    careful = voices.quicken(slow, text, "slow, a pause in the middle")
+    assert len(out) < len(careful) < len(slow)
+    assert len(voices.quicken(hum(1.5), "What?", "")) == 36000
 
 
 # ----- all together -----

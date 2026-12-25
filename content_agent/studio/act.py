@@ -67,11 +67,11 @@ STATES = ("lights off", "plugged", "night", "christmas")  # what can be differen
 # Where people stand in each set: (x, y, yaw); things to look at closely: (x, y, z, how wide the picture is).
 MARKS = {
     "callcenter": {"desk": (0, .02, 0), "left": (-.62, .30, 20), "right": (.61, .28, -20)},
-    "home": {"centre": (-.05, -.05, 0), "left": (-.44, 0, 16), "right": (.40, .02, -16), "tree": (1.02, .50, .92, 1.45), "plug": (1.10, -.10, .50, .84)},
-    "office": {"centre": (0, 0, 0), "left": (-.42, 0, 18), "right": (.42, .02, -18), "middle": (0, .34, 0)},
-    "street": {"centre": (0, 0, 0), "left": (-.42, 0, 18), "right": (.42, .02, -18), "middle": (0, .34, 0)},
-    "store": {"desk": (0, .02, 0), "left": (-.62, .30, 20), "right": (.61, .28, -20)},
-    "stage": {"centre": (0, 0, 0), "left": (-.42, 0, 18), "right": (.42, .02, -18), "middle": (0, .34, 0)},
+    "home": {"centre": (-.05, -.05, 0), "left": (-.44, 0, 16), "right": (.40, .02, -16), "far left": (-.66, .02, 18), "middle": (-.03, .36, 0), "far right": (.58, .04, -18), "tree": (1.02, .50, .92, 1.45), "plug": (1.10, -.10, .50, .84)},
+    "office": {"centre": (0, 0, 0), "left": (-.42, 0, 18), "right": (.42, .02, -18), "far left": (-.62, .02, 20), "middle": (0, .38, 0), "far right": (.62, .04, -20)},
+    "street": {"centre": (0, 0, 0), "left": (-.42, 0, 18), "right": (.42, .02, -18), "far left": (-.62, .02, 20), "middle": (0, .38, 0), "far right": (.62, .04, -20)},
+    "store": {"centre": (0, 0, 0), "left": (-.42, 0, 18), "right": (.42, .02, -18), "far left": (-.62, .02, 20), "middle": (0, .38, 0), "far right": (.62, .04, -20)},
+    "stage": {"centre": (0, 0, 0), "left": (-.42, 0, 18), "right": (.42, .02, -18), "far left": (-.62, .02, 20), "middle": (0, .38, 0), "far right": (.62, .04, -20)},
 }
 
 CH = ["lean", "sway", "twist", "bob", "squash", "nod", "turn", "tilt", "one_r", "one_l"]
@@ -190,7 +190,9 @@ class Performance:
         else:  # listeners react after they've heard enough
             react = min(max(.25, talk_end * .55), max(.25, d - .7)) if m.before != m.mood else .12
             ev.append((react, self._target(base, m.mood, self._pose(m.mood, False, 0), glance=0)))
-            if d - react > 1.8:
+            if not words and m.mood not in ("deadpan", "sleeping", "crying", "laughing"):  # a silent look: a glance at the trouble, then right at us
+                ev += [(react + at * (d - react), self._target(base, m.mood, self._pose(m.mood, False, 0), glance=g)) for at, g in ((.30, 2), (.62, 3))]
+            elif d - react > 1.8:
                 ev.append((react + 1.2, self._target(base, m.mood, self._pose(m.mood, False, 0), glance=1)))
             self.react = react
         self.events = sorted(ev, key=lambda e: e[0])
@@ -234,6 +236,11 @@ class Performance:
             aim = -yaw * .8 + (7 if m.seed % 2 else -7) * (0 if glance else 1)
         else:  # face the other person, but cheat towards the camera so we see the face
             aim = (m.look - yaw) * (.62 if not glance else .18) - yaw * (.1 if not glance else .75)
+        if glance == 2:
+            aim = (30 if m.seed % 2 else -30) if m.look is None else m.look - yaw
+            v["f_brow"] -= .25
+        if glance == 3:  # caught: the mouth closes a little, the head comes forward
+            aim, v["f_mo"], v["nod"], v["lean"] = -yaw, v["f_mo"] * .45, v["nod"] + 5, v["lean"] + 4
         aim = max(-42.0, min(42.0, aim))
         v["turn"] += aim * .8
         v["twist"] += aim * .16
@@ -454,7 +461,7 @@ def place_cast(cast: list[str], marks: dict) -> list[tuple]:
     elif len(cast) == 2:
         names = ["left", "right"]
     else:
-        names = ["left", "middle", "right"] if "middle" in marks else ["left", "centre", "right"]
+        names = ["far left", "middle", "far right"]
     return [(*marks[n], n == "desk") for n in names]
 
 

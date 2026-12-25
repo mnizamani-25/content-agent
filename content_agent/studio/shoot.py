@@ -113,6 +113,7 @@ class Studio:
             return
         root = shapes.empty(f"set-{name}")
         self.places[name] = place = sets.SETS.get(name, sets.office)(root, self.accent)
+        bpy.context.view_layer.update()  # or Blender doesn't know yet where the newest things stand
         keep = {id(o) for part, _ in place.parts for o in sets._all(part)}
         body = shapes.empty("fixed", root)
         for c in list(root.children):  # everything that never changes becomes one object
@@ -232,7 +233,7 @@ class Studio:
             f = self._person(m.who, take.setting)
             hz, sign = self._head(f), 1 if m.sign else 0
             target = Vector((m.at[0], m.at[1], hz))
-            wide = {"closeup": .74, "medium": 1.0, "low": 1.15, "wide": 2.4, "over": 1.20}.get(kind, 1.2)
+            wide = {"closeup": .74, "medium": 1.0, "low": 1.15, "wide": 2.0, "over": 1.20}.get(kind, 1.2)
             side = 0 if m.look is None else (1 if m.look > 0 else -1)
             az = {"closeup": 13, "medium": 9, "low": 10}.get(kind, 0) * (side or (1 if (take.index + (kind == "closeup")) % 2 else -1))
             el = {"low": -13, "wide": 7, "two": 4, "medium": 3, "closeup": 2}.get(kind, 4)
@@ -240,7 +241,7 @@ class Studio:
                 xs = [x.at[0] for x in take.members]
                 heads = [self._head(self._person(x.who, take.setting)) for x in take.members]
                 target = Vector(((min(xs) + max(xs)) / 2, min(x.at[1] for x in take.members), max(heads) * .7 + min(heads) * .3))
-                wide = max(wide if kind == "wide" else 1.3, max(xs) - min(xs) + .72)
+                wide = max(wide if kind == "wide" else 1.3, max(xs) - min(xs) + (.86 if kind == "wide" else .72))
                 az = 0
             if kind == "over" and len(take.members) > 1:
                 o = next(x for x in take.members if x.who != m.who)
@@ -270,17 +271,17 @@ class Studio:
             state -= {"lights off"}
         if shot.kind in ("two", "wide", "over"):
             state |= {"crowd"}
-        off = "lights off" in state
+        off = "lights off" in state or (self.places[where].outdoors and bool(state & {"night", "christmas"}))
         for n, root in self.roots.items():
             show(root, n == where)
             for lamp, power in self.lamps[n]:
-                lamp.hide_render = n != where or (off and lamp.data.type == "POINT")
-                lamp.data.energy = power * ((.62 if people else .34) if off else 1)
+                lamp.hide_render = n != where or (lamp.data.type == "POINT" and off != self.places[n].outdoors)  # lamps: out in the dark indoors, on at night in the street
+                lamp.data.energy = power * ((.82 if people else .34) if off else 1)  # faces stay bright, even in the dark
         place = self.places[where]
         for part, rule in place.parts:
             show(part, rule(state))
         self.air.inputs[0].default_value = (*shapes.rgb("#aebfff" if off else place.air[0]), 1)
-        self.air.inputs[1].default_value = place.air[1] * ((.60 if people else .42) if off else 1)
+        self.air.inputs[1].default_value = place.air[1] * ((.80 if people else .42) if off else 1)
         self.eye.data.energy = 9 * (.45 if off and not people else 1)
         self._pose(take, shot.start)
         pos, target, lens = self._aim(shot, take)
@@ -364,26 +365,30 @@ class Studio:
         return next((s for s in self.shots if s.start <= t + 1e-6 < s.end), self.shots[-1])
 
     def drawn(self, t: float) -> np.ndarray:
-        """The scene at t seconds, before the camera's own moves."""
+        """The scene at t seconds, before the finish and the camera's own moves."""
         shot = self.shot_at(t)
         if shot is not self.now:
             self.start_shot(shot)
         self._pose(self.takes[shot.scene], t)
-        img, box = self.plate.copy(), self._box()
+        return self._lay(self.plate.copy(), self._box())
+
+    def _lay(self, img, box):
+        """Draw this part of the picture and lay it in."""
         if box:
             x0, y0, x1, y1 = box
             part = self._render(box)[: y1 - y0, : x1 - x0]
             ph, pw = part.shape[:2]
             img[y0:y0 + ph, x0:x0 + pw] = _blend(img[y0:y0 + ph, x0:x0 + pw], part, (x0 > 0, y0 > 0, x0 + pw < self.w, y0 + ph < self.h))
-        return _grade(img)
+        return img
 
     def picture(self, t: float) -> np.ndarray:
         """The finished picture at t seconds, 1080x1920."""
         img = self.drawn(t)
-        return self._finish(img, self.now, t)
+        return self._finish(_grade(img), self.now, t)
 
     def film(self, lo: int, hi: int):
-        """Finished pictures number lo to hi. Every second one is worked out from its two neighbours."""
+        """Finished pictures number lo to hi. Every second one is worked out from its two neighbours; what moves too fast
+        for that is drawn for real."""
         kept = {}
 
         def drawn(i):
@@ -398,10 +403,14 @@ class Studio:
             shot = self.shot_at(t)
             odd = i % 2 and self.fps > 30
             if odd and self.shot_at((i - 1) / self.fps) is shot is self.shot_at((i + 1) / self.fps):
-                img = _between(drawn(i - 1), drawn(i + 1))
+                img, lost = _between(drawn(i - 1), drawn(i + 1))
+                if lost:
+                    self._pose(self.takes[shot.scene], t)
+                for box in lost:
+                    self._lay(img, box)
             else:
                 img = drawn(i)
-            yield self._finish(img, shot, t)
+            yield self._finish(_grade(img), shot, t)
 
     def record(self, lo: int, hi: int, path: Path):
         W, H = self.job.get("out", [1080, 1920])
@@ -444,19 +453,26 @@ _flow = None
 
 
 def _between(a, b):
-    """The picture halfway between two neighbours: every point moves half of its way."""
+    """The picture halfway between two neighbours: every point moves half of its way. Also says which parts got lost
+    [(x0, y0, x1, y1)]: where going forward from a and back from b don't end up with the same picture."""
     global _flow
     if _flow is None:
         _flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
     h, w = a.shape[:2]
     if np.array_equal(a, b):
-        return a
+        return a.copy(), []
     ga, gb = (cv2.cvtColor(x, cv2.COLOR_BGR2GRAY) for x in (a, b))
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     ab, ba = _flow.calc(ga, gb, None), _flow.calc(gb, ga, None)
     fa = cv2.remap(a, x - ab[..., 0] / 2, y - ab[..., 1] / 2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     fb = cv2.remap(b, x - ba[..., 0] / 2, y - ba[..., 1] / 2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    return cv2.addWeighted(fa, .5, fb, .5, 0)
+    off = cv2.morphologyEx((np.abs(fa.astype(np.int16) - fb).max(2) > 26).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    _, name, st, _ = cv2.connectedComponentsWithStats(off)
+    off = np.isin(name, 1 + np.flatnonzero(st[1:, 4] > 30)).astype(np.uint8)  # a few pixels: nobody sees that
+    pad, grid = 28, 8
+    _, _, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(off, np.ones((2 * pad + 1, 2 * pad + 1), np.uint8)))
+    lost = [(x // grid * grid, y // grid * grid, min(w, -(-(x + bw) // grid) * grid), min(h, -(-(y + bh) // grid) * grid)) for x, y, bw, bh, _ in st[1:].tolist()]
+    return cv2.addWeighted(fa, .5, fb, .5, 0), lost
 
 
 def _blend(old, new, soft, edge=22):

@@ -1,8 +1,9 @@
 """Command line entry point.
 
     python -m content_agent brief     # daily run on your Claude subscription: write today's brief
-    python -m content_agent finish    #   ...then, after Claude Code made the video: save it, send for approval
-    python -m content_agent create    # same daily run on the API key instead: research -> strategy -> script -> fact check -> video -> approval
+    python -m content_agent hand-over #   ...then, after Claude Code wrote the script: check it for the studio
+    python -m content_agent finish    #   ...and when it's filmed: save it, send it for approval
+    python -m content_agent create    # same daily run on a paid API key instead: research -> strategy -> script -> fact check -> video -> approval
     python -m content_agent post      # at post time: publish today's approved reel
     python -m content_agent engage    # read approvals, reply to comments, run analytics
     python -m content_agent status    # show which features are set up
@@ -31,11 +32,12 @@ import argparse
 import json
 import logging
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-from . import approval, engage, research, script as script_agent, state, strategy, video
+from . import approval, engage, llm, publishers, research, script as script_agent, state, strategy, video
 from .config import MEDIA_DIR, REQUIRED, feature_ready, load_config, missing, secret
 
 log = logging.getLogger("content_agent")
@@ -159,16 +161,23 @@ def _approved(cfg, all_posts: list[dict]) -> list[dict]:
             and dt.date.fromisoformat(p["date"]) >= today - dt.timedelta(days=7)]
 
 
+def _unfinished(cfg, all_posts: list[dict]) -> list[dict]:
+    """Out on one platform while another one said no: worth a few more tries on the same day."""
+    import datetime as dt
+    since = cfg.now() - dt.timedelta(days=1)
+    return [p for p in all_posts if p["status"] == "posted" and p.get("post_errors") and p.get("tries", 1) < 4
+            and dt.datetime.fromisoformat(p["posted_at"]) > since]
+
+
 def _post_approved(cfg, all_posts: list[dict], every: bool) -> int:
     """Post the approved reels (all of them, or just the oldest), saving posts.json after each."""
-    todo = _approved(cfg, all_posts)
+    todo = _approved(cfg, all_posts) + _unfinished(cfg, all_posts)
     if not todo:
         waiting = [p["id"] for p in all_posts if p["status"] == "awaiting_approval"]
         log.info("Nothing approved to post%s.", f" ({len(waiting)} waiting for approval)" if waiting else "")
         state.save_posts(all_posts)
         return 0
-    ready = [n for n in ("instagram", "tiktok", "youtube") if cfg["platforms"].get(n) and feature_ready(n)]
-    if not ready:
+    if not any(cfg["platforms"].get(n) and (feature_ready(n) or feature_ready("buffer")) for n in publishers.ORDER):
         log.info("No platforms connected yet; nothing to post.")
         state.save_posts(all_posts)
         approval.notify("A reel is approved, but no platform is connected yet, so nothing was posted.")
@@ -190,38 +199,38 @@ def _save_now(all_posts: list[dict], message: str) -> None:
 
 
 def _publish(cfg, post: dict) -> bool:
-    from .publishers import instagram, tiktok, youtube
-
-    path = _ensure_video(post)
-    v = post["video"]
-    enabled = cfg["platforms"]
-    results, errors = post.setdefault("platforms", {}), {}
-    jobs = {
-        "instagram": lambda: instagram.publish(path, v["caption"], v["cover_ms"]),
-        "tiktok": lambda: tiktok.publish(path, v["caption"], v["cover_ms"], cfg.get("tiktok_privacy", "SELF_ONLY")),
-        "youtube": lambda: youtube.publish(path, v["youtube_title"], v["caption"]),
-    }
-    for name, job in jobs.items():
-        if not enabled.get(name) or name in results:
+    """Post to every connected platform it isn't on yet. One that says no never holds up the others. False: it's nowhere."""
+    v, results = post["video"], post.setdefault("platforms", {})
+    before, new, errors, path = bool(results), {}, {}, None
+    for name in publishers.ORDER:
+        if not cfg["platforms"].get(name) or name in results:
             continue
-        if not feature_ready(name):
-            log.info("%s skipped: missing %s", name, ", ".join(missing(name)))
+        if post.get("campaign") and name != "youtube":  # campaigns don't allow the same clip on two accounts
             continue
         try:
-            results[name] = job()
+            how = publishers.way(name)
+            if not how:
+                log.info("%s skipped: not connected", name)
+                continue
+            path = path or _ensure_video(post)
+            results[name] = new[name] = publishers.publish(name, how, path, v, cfg)
             log.info("Posted to %s: %s", name, results[name].get("url"))
         except Exception as e:
             errors[name] = str(e)[:500]
             log.error("Posting to %s failed: %s", name, e)
 
-    if results:
+    post["tries"] = post.get("tries", 0) + 1
+    if results and not before:
         post["status"] = "posted"
         post["posted_at"] = cfg.now().isoformat()
     post["post_errors"] = errors
-    lines = [f"{k}: {r.get('url') or 'posted'}" for k, r in results.items()] + [f"{k} FAILED: {e[:150]}" for k, e in errors.items()]
+    again = "I'll try again within the hour." if post["tries"] < 4 or not results else "I've stopped trying."
+    lines = [f"{k}: {r.get('url') or 'on its way, the link comes later'}" for k, r in new.items()] + [f"{k} said no: {e[:200]} {again}" for k, e in errors.items()]
     title = v.get("youtube_title") or post["id"]
-    approval.notify(f"Posted: {title}\n" + "\n".join(lines) if results
-                    else f"Posting {title} failed. I'll retry every hour.\n" + "\n".join(lines))
+    if new:
+        approval.notify(f"{'Also out now' if before else 'Posted'}: {title}\n" + "\n".join(lines))
+    elif errors and (not before or post["tries"] == 4):
+        approval.notify(f"Posting {title} failed.\n" + "\n".join(lines))
     if not results and os.environ.get("GITHUB_ENV"):  # so the workflow doesn't send a second alert about it
         with open(os.environ["GITHUB_ENV"], "a") as f:
             f.write("TOLD=1\n")
@@ -233,19 +242,8 @@ def _git(*args: str) -> bool:
     return subprocess.run(["git", *args], capture_output=True, text=True).returncode == 0
 
 
-def _queued_state_runs() -> int:
-    """Runs waiting in the shared content-agent-state queue. GitHub keeps only one waiting run and cancels
-    the older one, so the listener never adds a second (that could cancel the morning video)."""
-    import subprocess
-    repo = os.environ.get("GITHUB_REPOSITORY", "")
-    out = subprocess.run(["gh", "api", f"repos/{repo}/actions/runs?per_page=30", "--jq",
-                          '[.workflow_runs[] | select(.status=="queued" or .status=="pending" or .status=="waiting"'
-                          ' or .status=="requested") | select(.path | test("(create|engage|post|clip).yml"))] | length'],
-                         capture_output=True, text=True)
-    return int(out.stdout.strip() or 0) if out.returncode == 0 else 1
-
-
 def _start_post_run() -> bool:
+    """It waits its turn if something else is running; starting one too many does no harm (there's nothing left to post)."""
     import subprocess
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     r = subprocess.run(["gh", "workflow", "run", "post.yml", "-R", repo, "-f", "now=true"], capture_output=True, text=True)
@@ -266,7 +264,7 @@ def cmd_listen(cfg, minutes: float) -> int:
     deadline = time.time() + minutes * 60
     offset, need_post = None, False
     while time.time() < deadline:
-        if need_post and _queued_state_runs() == 0:
+        if need_post:
             need_post = not _start_post_run()
         left = int(deadline - time.time())
         try:
@@ -312,7 +310,7 @@ def cmd_listen(cfg, minutes: float) -> int:
                             else f"⏭ Skipped {pid}. It won't be posted.")
         if any(d == "approve" for d in saved.values()):
             need_post = True
-    if need_post and _queued_state_runs() == 0:
+    if need_post:
         _start_post_run()
     return 0
 
@@ -338,7 +336,8 @@ def cmd_film(cfg, step: str, script_path: str, job: str, part: str, out: str, th
     from .studio import director
 
     if step == "film-join":
-        director.join(Path(job), Path(out))
+        whole = Path(job) / "whole.mp4"
+        shutil.copy(whole, out) if whole.exists() else director.join(Path(job), Path(out))
         log.info("Video written to %s (%.1fs)", out, video.duration_of(Path(out)))
         return 0
     if step == "film-part":
@@ -347,16 +346,22 @@ def cmd_film(cfg, step: str, script_path: str, job: str, part: str, out: str, th
     script = Script.model_validate_json(Path(script_path).read_text())
     look = video.theme_for(cfg, theme or "")
     if step == "storyboard":
+        if script.soundtrack:
+            log.error("A video cut to a song has no storyboard: use `render` and look at the stills it saves.")
+            return 1
         os.environ.pop("CHATTERBOX_PYTHON", None)  # the quick voices are fine for checking pictures
         path = Path(script_path)
         sheets = director.storyboard(script, look, cfg, Path(job) if job else path.parent / f"board-{path.stem}", path)
         log.info("A picture of every shot is in: %s. Look at all of them.", ", ".join(map(str, sheets)))
         return 0
-    data = director.plan(script, look, cfg, Path(job), in_3d=True)
-    (Path(job) / "timeline.json").write_text(json.dumps(data["timeline"]))
+    if script.soundtrack:  # a music edit: cut to its song in one go
+        timeline, seconds = video.build(script, look, cfg, Path(job), Path(job) / "whole.mp4"), 0
+    else:
+        data = director.plan(script, look, cfg, Path(job), in_3d=True)
+        timeline, seconds = data["timeline"], sum(s["end"] - s["start"] for s in data["scenes"])
+    (Path(job) / "timeline.json").write_text(json.dumps(timeline))
     (Path(job) / "made_from.txt").write_text(director.fingerprint(Path(script_path)))
     if os.environ.get("GITHUB_OUTPUT"):  # how many computers should film: about 6 seconds of 3D each, 5 at most
-        seconds = sum(s["end"] - s["start"] for s in data["scenes"])
         n = min(5, max(1, round(seconds / 6))) if seconds else 0
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write(f"parts={json.dumps([f'{k + 1}/{n}' for k in range(n)])}\n")
@@ -374,9 +379,9 @@ def cmd_engage(cfg) -> int:
     changed = approval.read_decisions(all_posts)
     state.save_posts(all_posts)
     _confirm(changed)
-    if cfg.get("post_on_approval", True) and _approved(cfg, all_posts):
+    if cfg.get("post_on_approval", True) and (_approved(cfg, all_posts) or _unfinished(cfg, all_posts)):
         _post_approved(cfg, all_posts, every=True)
-    if feature_ready("claude"):
+    if llm.ready():
         engage.run_replies(cfg)
         engage.run_analytics(cfg)
     engage.campaign_milestones(cfg)
@@ -386,7 +391,7 @@ def cmd_engage(cfg) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="content_agent")
-    p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render", "storyboard", "film-plan", "film-part", "film-join", "clip-prep", "clip-render", "clip-auto", "clip-done", "listen",
+    p.add_argument("command", choices=["brief", "hand-over", "finish", "create", "post", "engage", "status", "check", "render", "storyboard", "film-plan", "film-part", "film-join", "clip-prep", "clip-render", "clip-auto", "clip-done", "listen",
                                        "learn-add", "learn-watch", "learn-check", "learn-save", "learn-report", "rules"])
     p.add_argument("jobs", nargs="*", help="rules: which rulebooks to print (all of them if you name none)")
     p.add_argument("--dry-run", action="store_true")
@@ -445,9 +450,11 @@ def main(argv=None) -> int:
     if args.command == "check":
         from . import check
         return check.run(cfg, args.only)
-    if args.command in ("brief", "finish"):
+    if args.command in ("brief", "hand-over", "finish"):
         from . import daily
-        return daily.brief(cfg, args.dry_run, args.topic, args.extra) if args.command == "brief" else daily.finish(cfg)
+        if args.command == "brief":
+            return daily.brief(cfg, args.dry_run, args.topic, args.extra)
+        return daily.hand_over(cfg) if args.command == "hand-over" else daily.finish(cfg)
     if args.command == "create":
         return cmd_create(cfg, args.dry_run, args.topic)
     if args.command == "post":

@@ -179,6 +179,7 @@ def test_approve_tap_posts_right_away(monkeypatch, tmp_path):
     monkeypatch.setattr(state, "save_posts", lambda p: None)
     monkeypatch.setattr(approval, "secret", lambda k: "")
     monkeypatch.setattr(cli, "feature_ready", lambda f: f == "youtube")
+    monkeypatch.setattr(cli.publishers, "way", lambda name: "direct" if name == "youtube" else "")
     monkeypatch.setattr(cli, "_ensure_video", lambda p: tmp_path / "v.mp4")
     sent = []
     monkeypatch.setattr(cli.approval, "notify", sent.append)

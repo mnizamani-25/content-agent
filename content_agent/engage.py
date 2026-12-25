@@ -10,7 +10,7 @@ from pydantic import BaseModel
 
 from . import llm, skills, state
 from .config import Config, feature_ready
-from .publishers import instagram, youtube
+from .publishers import buffer, instagram, tiktok, youtube
 
 log = logging.getLogger(__name__)
 
@@ -57,8 +57,8 @@ def run_replies(cfg: Config) -> int:
         handled = set(post.setdefault("handled_comment_ids", []))
         for platform in ("instagram", "youtube"):
             pinfo = post.get("platforms", {}).get(platform)
-            if not pinfo or not pinfo.get("id") or not feature_ready(platform) or budget <= 0:
-                continue
+            if not pinfo or not pinfo.get("id") or pinfo.get("via") or not feature_ready(platform) or budget <= 0:
+                continue  # (Buffer posts for us but can't read comments)
             api = _platform_api(platform)
             try:
                 new = [c for c in api.comments(pinfo["id"]) if c["id"] not in handled]
@@ -128,20 +128,14 @@ def classify(views: int, normal: float | None, cfg: Config) -> str:
 
 def collect_stats(post: dict) -> dict:
     out = {}
-    for platform, api_mod in (("instagram", instagram), ("youtube", youtube)):
-        pinfo = post.get("platforms", {}).get(platform)
-        if pinfo and pinfo.get("id") and feature_ready(platform):
-            try:
-                out[platform] = api_mod.stats(pinfo["id"])
-            except Exception as e:
-                log.warning("%s stats failed: %s", platform, e)
-    pinfo = post.get("platforms", {}).get("tiktok")
-    if pinfo and pinfo.get("id") and feature_ready("tiktok"):
-        from .publishers import tiktok
+    for platform, pinfo in (post.get("platforms") or {}).items():
+        api = buffer if pinfo.get("via") == "buffer" else {"instagram": instagram, "youtube": youtube, "tiktok": tiktok}[platform]
+        if not pinfo.get("id") or not feature_ready("buffer" if api is buffer else platform):
+            continue
         try:
-            out["tiktok"] = tiktok.stats(pinfo["id"])
+            out[platform] = api.stats(pinfo["id"])
         except Exception as e:
-            log.warning("tiktok stats failed: %s", e)
+            log.warning("%s stats failed: %s", platform, e)
     return out
 
 

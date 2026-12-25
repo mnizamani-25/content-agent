@@ -38,6 +38,7 @@ permissions:
 concurrency:
   group: content-agent-state
   cancel-in-progress: false
+  queue: max # everyone waits their turn; without this a waiting run is dropped when another one lines up
 
 jobs:
   clip:

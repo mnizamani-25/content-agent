@@ -11,6 +11,7 @@ permissions:
 concurrency:
   group: content-agent-state
   cancel-in-progress: false
+  queue: max # everyone waits their turn; without this a waiting run is dropped when another one lines up
 
 jobs:
   engage:
@@ -27,9 +28,10 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Engage
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }} # your Claude plan, never API credits
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

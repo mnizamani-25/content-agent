@@ -27,14 +27,20 @@ permissions:
   contents: write
   id-token: write # lets the Claude Code action sign in to GitHub as the Claude app
 
+# One video at a time. Only the last job touches the agent's memory, so an approval never waits behind a video in the making.
 concurrency:
-  group: content-agent-state
+  group: make-a-reel
   cancel-in-progress: false
+  queue: max
 
 jobs:
-  create:
+  write:
+    name: Idea, script and storyboard
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 75
+    outputs:
+      id: ${{ steps.hand.outputs.id }}
+      theme: ${{ steps.hand.outputs.theme }}
     steps:
       - name: Is the subscription token saved?
         id: token
@@ -68,20 +74,9 @@ jobs:
         with:
           path: models
           key: kokoro-v1.0
-      - name: Install the expressive voice (Chatterbox, free, runs on the CPU)
+      - name: Get the 3D studio ready (Blender)
         if: steps.token.outputs.ready == 'true'
-        continue-on-error: true # without it, videos use the Kokoro voices
-        run: |
-          python -m venv ~/chatterbox
-          ~/chatterbox/bin/pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          ~/chatterbox/bin/pip install -q chatterbox-tts
-          echo "CHATTERBOX_PYTHON=$HOME/chatterbox/bin/python" >> "$GITHUB_ENV"
-      - name: Cache the expressive voice model
-        if: steps.token.outputs.ready == 'true'
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/huggingface
-          key: chatterbox-0.1.7
+        uses: ./.github/actions/blender
       - name: Write today's brief (no AI)
         id: brief
         if: steps.token.outputs.ready == 'true'
@@ -106,7 +101,7 @@ jobs:
           claude_args: >-
             --permission-mode acceptEdits
             --max-turns 120
-            --allowedTools "Read,Glob,Grep,LS,Write,Edit,MultiEdit,WebSearch,WebFetch,Bash(python -m content_agent render:*),Bash(ffmpeg:*),Bash(ffprobe:*),Bash(ls:*),Bash(mkdir:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(sleep:*)"
+            --allowedTools "Read,Glob,Grep,LS,Write,Edit,MultiEdit,WebSearch,WebFetch,Bash(python -m content_agent storyboard:*),Bash(python -m content_agent hand-over:*),Bash(python -m content_agent render:*),Bash(ffmpeg:*),Bash(ffprobe:*),Bash(ls:*),Bash(mkdir:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(sleep:*)"
             --disallowedTools "Edit(content_agent/**),Edit(data/**),Edit(.github/**),Edit(scripts/**),Edit(config.yaml),Edit(requirements.txt),Write(content_agent/**),Write(data/**),Write(.github/**),Write(scripts/**)"
           settings: '{"env": {"BASH_DEFAULT_TIMEOUT_MS": "900000", "BASH_MAX_TIMEOUT_MS": "1200000"}}'
           prompt: |
@@ -115,23 +110,27 @@ jobs:
 
             1. Read ALL of media/brief.md (today's rules, what we learned from YouTube, niches, hook bank, lessons,
                past videos and research). It's long: keep reading in parts until the last section, "3. Packaging".
-               Then read .claude/skills/make-reel/SKILL.md (how scripts and rendering work) and look at examples/script.json.
+               Then read .claude/skills/make-reel/SKILL.md (how scripts, the studio and storyboards work) and the example it
+               names for the kind of video you're making.
             2. Research: search the web for what's working this week in these niches, then plan ONE video
                following the brief's strategy rules.
-            3. Write the script to media/${{ env.POST_ID }}.json (same format as examples/script.json).
-               Then go through the brief's "What we learned from YouTube videos" rules one by one and fix what breaks them.
+            3. Write the script to media/${{ env.POST_ID }}.json. Then go through the brief's "What we learned from YouTube
+               videos" rules one by one and fix what breaks them.
             4. Fact check: search the web for every item in sources_needed. Rewrite or cut anything you can't source.
-            5. Render (takes 5-12 minutes, run it in the foreground and wait): python -m content_agent render --script media/${{ env.POST_ID }}.json --theme <the theme you picked>
-            6. Frame check: every render also saves a still of every scene, in media/${{ env.POST_ID }}-scenes-1.jpg (and -scenes-2.jpg
-               when there are more than 8). Look at all of them, scene by scene. Fix text that overflows, overlaps or is hard to
-               read, things cut off at the edges and characters who change sides, then render again (at most 3 renders in total).
-               For a closer look, grab a single still with ffmpeg into media/.
-            7. Write media/${{ env.POST_ID }}.post.json with exactly these fields:
+            5. Storyboard (about 2 minutes, run it in the foreground and wait):
+               python -m content_agent storyboard --script media/${{ env.POST_ID }}.json --theme <the theme you picked>
+               It says how long the video will be and makes a picture of every shot, 10 to a sheet:
+               media/${{ env.POST_ID }}-board-1.jpg, -board-2.jpg... Look at every sheet, picture by picture, like a strict editor:
+               is the joke clear with the sound off, do the faces and poses fit the line, does the reaction land, is the
+               camera on the right person, does any text cover a face or run off the edge? Fix the script and make a new
+               storyboard (at most 4 in total). Don't render the video yourself: the studio films it after you.
+            6. Write media/${{ env.POST_ID }}.post.json with exactly these fields:
                topic, niche, angle, funny (true/false), hook_pattern, hook_line, style (the theme name), why,
                caption, hashtags (list, no '#'), youtube_title, sources (list of URLs you used for the facts).
+            7. Run: python -m content_agent hand-over
+               It checks both files. Fix what it complains about and run it again until it says they're ready.
             Only write files inside media/. Don't change anything else in the repo.
-            Create files with the Write tool (not shell heredocs). Run each ffmpeg command on its own
-            (no cd, loops or &&). Leave the stills in media/; they're never saved.
+            Create files with the Write tool (not shell heredocs). Run each command on its own (no cd, loops or &&).
 
       - name: What Claude was blocked from doing (if anything)
         if: always() && steps.claude.outputs.execution_file != ''
@@ -149,15 +148,80 @@ jobs:
               print("-", d.get("tool_name"), json.dumps(d.get("tool_input"))[:300])
           print("Claude's last message:", str(result.get("result", ""))[:1500])
           PY
-      - name: Save the video and send it for approval (no AI)
-        id: finish
+      - name: Is everything there for the studio?
+        id: hand
         if: steps.token.outputs.ready == 'true' && steps.brief.outputs.skip != 'true'
+        run: python -m content_agent hand-over
+      - name: Pass it on to the studio
+        if: steps.hand.outputs.id != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: script-${{ steps.hand.outputs.id }}
+          path: |
+            media/today.json
+            media/${{ steps.hand.outputs.id }}.json
+            media/${{ steps.hand.outputs.id }}.post.json
+          retention-days: 30
+          overwrite: true
+      - name: Keep the storyboard (to look back at)
+        if: always() && env.POST_ID != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: storyboard-${{ env.POST_ID }}
+          path: media/*-board-*.jpg
+          if-no-files-found: ignore
+          retention-days: 14
+          overwrite: true
+
+  film:
+    name: Film
+    needs: write
+    if: needs.write.outputs.id != ''
+    uses: ./.github/workflows/film.yml
+    with:
+      id: ${{ needs.write.outputs.id }}
+      theme: ${{ needs.write.outputs.theme }}
+    secrets: inherit
+
+  finish:
+    name: Send it to Telegram
+    needs: [write, film]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: # the agent's memory: one job at a time, everyone waits their turn
+      group: content-agent-state
+      cancel-in-progress: false
+      queue: max
+    env:
+      POST_ID: ${{ needs.write.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # the newest commit, not the one from when this run was queued
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg
+          pip install -q -r requirements.txt
+      - name: Get the script
+        uses: actions/download-artifact@v4
+        with:
+          name: script-${{ env.POST_ID }}
+          path: media
+      - name: Get the video
+        uses: actions/download-artifact@v4
+        with:
+          name: video-${{ env.POST_ID }}
+          path: media
+      - name: Save the video and send it for approval (no AI)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m content_agent finish
       - name: Keep the video for the posting run
-        if: steps.finish.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: reel-${{ env.POST_ID }}
@@ -166,31 +230,26 @@ jobs:
             media/${{ env.POST_ID }}.json
             media/${{ env.POST_ID }}.post.json
           retention-days: 30
+          overwrite: true
       - name: Save the agent's memory
-        if: always() && steps.token.outputs.ready == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          # The Claude step signs git out when it ends; sign back in with this run's own token.
-          git config --local --unset-all http.https://github.com/.extraheader || true
-          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          scripts/commit_state.sh "Daily reel ${{ env.POST_ID }}"
+        run: scripts/commit_state.sh "Daily reel $POST_ID"
       - name: Save the test video to the previews branch (test runs only)
-        if: inputs.dry_run && steps.finish.outcome == 'success'
+        if: inputs.dry_run
         run: |
-          d=$(mktemp -d)
-          cp media/${{ env.POST_ID }}.mp4 media/${{ env.POST_ID }}.json media/${{ env.POST_ID }}.post.json "$d"/
-          cp media/${{ env.POST_ID }}*.jpg "$d"/ 2>/dev/null || true
-          git fetch origin previews 2>/dev/null && git checkout -B previews FETCH_HEAD || git checkout --orphan previews
-          git rm -rq --cached . 2>/dev/null || true
-          mkdir -p "previews/${{ env.POST_ID }}" && cp "$d"/* "previews/${{ env.POST_ID }}/"
-          git add -f "previews/${{ env.POST_ID }}"
-          git -c user.name="content-agent[bot]" -c user.email="content-agent@users.noreply.github.com" commit -qm "Preview ${{ env.POST_ID }}"
-          git push origin previews
-      - name: Tell the owner if something broke
-        if: (failure() || cancelled()) && steps.token.outputs.ready == 'true'
-        env:
+          mkdir -p "$RUNNER_TEMP/new" && cp "media/$POST_ID.mp4" "media/$POST_ID.json" "media/$POST_ID.post.json" "$RUNNER_TEMP/new/"
+          scripts/preview_branch.sh "$POST_ID" "$RUNNER_TEMP/new"
+
+  trouble:
+    name: Tell the owner if something broke
+    needs: [write, film, finish]
+    if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          git show ${{ github.ref_name }}:scripts/alert.sh | bash -s -- "Making a video broke partway, so this one won't reach you."
+        run: bash scripts/alert.sh "Making a video broke partway, so this one won't reach you. To try again, open this and press 'Re-run failed jobs':"

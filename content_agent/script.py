@@ -19,7 +19,7 @@ log = logging.getLogger(__name__)
 
 
 class Scene(BaseModel):
-    narration: str = ""  # what the voiceover says (max ~20 words, about 9 in a skit)
+    narration: str = ""  # what the voiceover says (max ~20 words, about 8 in a skit)
     visual: SceneVisual  # what's on screen while it's said
     speaker: Literal["narrator", "guy", "boss", "bot", "customer", "mom", "kid"] = "narrator"  # who says it (each character has a voice)
     how: str = ""  # acting direction for the voice, a few words: "whispering, scared", "deadpan, slow" ("" = from the mood)
@@ -72,32 +72,35 @@ class FactCheck(BaseModel):
 
 SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/Shorts).
 - Open with the given hook line (you may tighten it). The first scene must hook in under 2 seconds.
-- {n_scenes} scenes, each with narration of at most 20 words. Skits and dialogue: about {n_shots} scenes instead, each
-  with one line of about 9 words, because the shot stays the same until its line ends.
+- Skits and dialogue: about {n_shots} scenes. One scene is one line of about 8 words, said by one person, or a silent look.
+  Everything else: {n_scenes} scenes, each with narration of at most 20 words.
 - Write for the ear, like a funny friend talking fast: contractions, short punchy sentences mixed with a
   longer one, questions, reactions ("Wait.", "Nope.", "Here's the crazy part."), and an exclamation mark
   where you'd raise your voice. No jargon. Never sound like a textbook or a news anchor.
-- Total spoken length around {seconds} seconds.
-- End with a payoff, then a one-line call to action (follow for more, or comment {keyword} for the guide).
-- The video is animated motion graphics (no footage, no AI clips). For each scene, design the on-screen
-  visual with the layouts below. The headline should punch up the narration, not repeat it word for word.
+- The whole video lasts around {seconds} seconds, never more than 35.
+- A skit ends on its punchline and one silent look right after it. No goodbye, no "follow for more": the question for the
+  comments goes in the caption. Other videos end with a payoff, then a one-line call to action (follow for more, or
+  comment {keyword} for the guide).
+- Our own studio makes the pictures, for free: skits are filmed in 3D, everything else is animated motion graphics (no
+  footage, no AI clips). Design every scene with the layouts below. Outside of skits, the headline should punch up the
+  narration, not repeat it word for word.
 - Never use real brands' logos or imitate a real app's look; say "an AI chatbot", "a budgeting app", etc. on screen.
 
 {layouts}
 - Never show invented numbers or results as if they were real. If a scene shows an example,
   label it on screen (e.g. subtext "example") or use obviously silly placeholder values.
-- Sound: effects are added automatically (a whoosh when the place changes, a sting when a mood changes, pops, cash
-  for money) and a music bed plays under the voice. Add 0-2 `sfx` on the beats that are funny (record_scratch on a
-  twist, fail on a flop, rimshot after a pun, drumroll before a reveal, tada on a win).
-- Dialogue: set a scene's `speaker` to guy, boss, bot or customer to have that character say the line in their own
-  voice (narrator = the main voice). Use it for banter skits; keep each line short and in character.
-- `captions`: "single" (one huge word at a time) suits storytime and skits, "punchy" (two big words) suits
-  fast hype, "classic" suits tips and lists.
+- Sound: the small noises (cloth, keys, the room), the effects on cuts and a music bed are added for you. Only name the
+  two or three sounds that make a beat funny: in a skit right in the line ("Sir. [crickets] That's a mug."), or as `sfx`
+  (record_scratch on a twist, fail on a flop, rimshot after a pun, drumroll before a reveal, tada on a win).
+- Dialogue: a scene's `speaker` (guy, boss, bot, customer, mom, kid) says the line in their own voice; narrator is the
+  main voice. Characters talk to each other, not to the viewer: they interrupt, misunderstand and answer the wrong thing.
+- `captions`: skits always show one word at a time. For the rest, "single" (one huge word) suits storytime, "punchy" (two
+  big words) suits fast hype, "classic" suits tips and lists.
 - Storytime: you may stretch a word for comedy ("sooo", "nooo") at most twice per video.
 - Company or "how it was built" stories: set `series` (e.g. "HOW NETFLIX WAS BUILT") and 3-4 `chapters`,
   and give each scene its `chapter` number.
 - For a speedrun how-to, set `timer` to true and use `step` scenes for the steps.
-- You may end with a `comment` scene asking for a one-word comment (e.g. Comment *BRUH* if this got you).
+- Outside of skits you may end with a `comment` scene asking for a one-word comment (e.g. Comment *BRUH* if this got you).
   Only promise to DM something if the brief says there's a guide to send.
 - List every factual claim (numbers, events, product features, quotes) in sources_needed.
 - If it's a funny video: a short skit with a clear twist; the humor comes from the situation, not from mocking anyone.
@@ -106,9 +109,9 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
 
 def instructions(cfg: Config) -> str:
     """How to write a script for this channel, with everything we learned about it."""
-    seconds = cfg.get("target_seconds", 35)
+    seconds = cfg.get("target_seconds", 25)
     return SCRIPT_SYSTEM.format(
-        n_scenes=max(5, round(seconds / 5)), n_shots=round(seconds / 3), seconds=seconds, keyword=cfg["replies"]["keyword"],
+        n_scenes=max(5, round(seconds / 5)), n_shots=round(seconds / 2.5), seconds=seconds, keyword=cfg["replies"]["keyword"],
         layouts=LAYOUT_GUIDE,
     ) + skills.section("script", "visuals", "sound")
 

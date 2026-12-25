@@ -1,0 +1,192 @@
+"""Posting to several platforms, and Buffer's side of it, without the internet."""
+import base64
+import json
+
+import pytest
+
+from content_agent import __main__ as cli, publishers, state
+from content_agent.config import load_config
+from content_agent.publishers import buffer, youtube
+
+
+class FakeBuffer:
+    """Just enough of Buffer: accounts, uploads, posts that take a moment to go out."""
+
+    def __init__(self, *channels):
+        self.channels = [{"id": f"c-{s}", "name": f"funbruh_{s}", "displayName": None, "service": s, "type": t, "isDisconnected": False, "isLocked": False, **more}
+                         for s, t, more in channels]
+        self.uploads, self.posts, self.fail = [], [], {}
+
+    def post(self, url, json=None, data=None, headers=None, timeout=None):
+        assert headers["Authorization"] == "Bearer key"
+        if url == buffer.UPLOADS:
+            meta = dict(x.split(" ") for x in headers["Upload-Metadata"].split(","))
+            assert base64.b64decode(meta["organizationId"]).decode() == "org" and int(headers["Upload-Length"]) == len(data.read())
+            self.uploads.append(base64.b64decode(meta["filename"]).decode())
+            return Answer({"id": f"asset{len(self.uploads)}", "status": "processing"})
+        q, v = json["query"], json["variables"]
+        if "createPost" in q:
+            p = v["in"]
+            why = self.fail.get(p["channelId"])
+            if why:
+                return Answer({"data": {"createPost": {"__typename": "InvalidInputError", "message": why}}})
+            self.posts.append({"id": f"p{len(self.posts)}", "status": "sending", "externalLink": None, "error": None, "in": p, "text": p["text"], "looks": 0})
+            return Answer({"data": {"createPost": {"__typename": "PostActionSuccess", "post": {"id": self.posts[-1]["id"], "status": "sending"}}}})
+        if "posts(" in q:
+            only = v["in"]["filter"]["channelIds"]
+            return Answer({"data": {"posts": {"edges": [{"node": p} for p in self.posts if p["in"]["channelId"] in only]}}})
+        if "metrics" in q:
+            return Answer({"data": {"post": {"metrics": [{"name": "Views", "type": "views", "value": 1200}, {"name": "Engagement rate", "type": "engagementRate", "value": 3.4},
+                                                         {"name": "Likes", "type": "reactions", "value": 40}]}}})
+        if "post(" in q:
+            p = next(p for p in self.posts if p["id"] == v["id"])
+            p["looks"] += 1
+            if p["looks"] > 1:
+                p.update(status="sent", externalLink=f"https://example.com/{p['in']['channelId']}")
+            return Answer({"data": {"post": p}})
+        if "assets(" in q:
+            return Answer({"data": {"assets": {"edges": [{"node": {"id": v["ids"][0], "status": "ready"}}]}}})
+        if "channels(" in q:
+            return Answer({"data": {"channels": self.channels}})
+        return Answer({"data": {"account": {"organizations": [{"id": "org"}]}}})
+
+
+class Answer:
+    def __init__(self, body, status=200):
+        self.body, self.status_code, self.ok, self.text = body, status, status < 400, json.dumps(body, default=str)
+
+    def json(self):
+        return self.body
+
+
+@pytest.fixture
+def buf(monkeypatch, tmp_path):
+    def connect(*channels):
+        fake = FakeBuffer(*channels)
+        monkeypatch.setenv("BUFFER_API_KEY", "key")
+        monkeypatch.setattr(buffer.requests, "post", fake.post)
+        monkeypatch.setattr(buffer.time, "sleep", lambda s: None)
+        buffer.accounts.cache_clear()
+        buffer._upload.cache_clear()
+        return fake
+
+    for name in ("IG_USER_ID", "IG_ACCESS_TOKEN", "TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"):
+        monkeypatch.delenv(name, raising=False)
+    yield connect
+    buffer.accounts.cache_clear()
+    buffer._upload.cache_clear()
+
+
+IG, TT = ("instagram", "business", {}), ("tiktok", "account", {})
+
+
+@pytest.fixture
+def clip(tmp_path):
+    (tmp_path / "v.mp4").write_bytes(b"video")
+    return tmp_path / "v.mp4"
+
+
+def test_one_upload_goes_to_both_platforms(buf, clip):
+    b = buf(IG, TT)
+    text = "He called tech support 😂\n\n#a #b #c #d #e #f #g"
+    out = {n: buffer.publish(n, clip, text, 1200) for n in ("tiktok", "instagram")}
+    assert out["tiktok"] == {"id": "p0", "url": "https://example.com/c-tiktok", "via": "buffer"} and out["instagram"]["url"] == "https://example.com/c-instagram"
+    assert b.uploads == ["v.mp4"]  # not twice
+    for p in b.posts:
+        q = p["in"]
+        assert (q["mode"], q["schedulingType"]) == ("shareNow", "automatic") and q["text"].endswith("#a #b #c #d #e")
+        assert q["assets"] == [{"video": {"id": "asset1", "metadata": {"thumbnailOffset": 1200}}}]
+    assert b.posts[0]["in"]["metadata"] == {"tiktok": {"isAiGenerated": True}}
+    assert b.posts[1]["in"]["metadata"] == {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}
+
+
+def test_a_second_try_never_posts_twice(buf, clip):
+    b = buf(TT)
+    first = buffer.publish("tiktok", clip, "Same words #x", 0)
+    assert buffer.publish("tiktok", clip, "Same  words #x", 0) == first and len(b.posts) == 1
+    buffer.publish("tiktok", clip, "Other words #x", 0)
+    assert len(b.posts) == 2
+
+
+@pytest.mark.parametrize("channel, words", [
+    (("instagram", "profile", {}), "professional"), (("tiktok", "account", {"isDisconnected": True}), "reconnect"), (("tiktok", "account", {"isLocked": True}), "three accounts")])
+def test_an_account_that_cant_post_says_what_to_do(buf, clip, channel, words):
+    buf(channel)
+    with pytest.raises(RuntimeError, match=words):
+        buffer.publish(channel[0], clip, "x", 0)
+
+
+def test_buffers_own_words_reach_the_owner(buf, clip, monkeypatch):
+    b = buf(TT)
+    b.fail["c-tiktok"] = "Daily limit reached"
+    with pytest.raises(RuntimeError, match="Daily limit reached"):
+        buffer.publish("tiktok", clip, "x", 0)
+    monkeypatch.setattr(buffer.requests, "post", lambda *a, **k: Answer({"errors": [{"message": "Not authorized"}]}, 401))
+    buffer.accounts.cache_clear()
+    with pytest.raises(RuntimeError, match="BUFFER_API_KEY is wrong"):
+        buffer.accounts()
+
+
+def test_views_come_back(buf):
+    buf(TT)
+    assert buffer.stats("p0") == {"views": 1200, "likes": 40}
+
+
+def test_nothing_is_asked_without_a_key(monkeypatch):
+    monkeypatch.delenv("BUFFER_API_KEY", raising=False)
+    monkeypatch.setattr(buffer.requests, "post", lambda *a, **k: pytest.fail("no key, no calls"))
+    assert not buffer.connected("tiktok") and publishers.way("instagram") in ("", "direct")
+
+
+# ----- posting to several places -----
+@pytest.fixture
+def post(monkeypatch, clip):
+    cfg = load_config()
+    day = cfg.now().date().isoformat()
+    for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
+        monkeypatch.setenv(k, "x")
+    monkeypatch.setattr(cli, "_ensure_video", lambda p: clip)
+    monkeypatch.setattr(state, "save_posts", lambda p: None)
+    monkeypatch.setattr(youtube, "publish", lambda *a: {"id": "yt", "url": "https://youtu.be/yt"})
+    said = []
+    monkeypatch.setattr(cli.approval, "notify", said.append)
+    return cfg, {"id": day, "date": day, "status": "approved", "video": {"youtube_title": "Title", "caption": "Words #x", "cover_ms": 0}, "platforms": {}}, said
+
+
+def test_one_platform_saying_no_doesnt_hold_up_the_others(buf, post):
+    cfg, p, said = post
+    b = buf(IG, TT)
+    b.fail["c-tiktok"] = "TikTok is having a day"
+    assert cli._post_approved(cfg, [p], every=True) == 0
+    assert p["status"] == "posted" and set(p["platforms"]) == {"youtube", "instagram"} and "having a day" in p["post_errors"]["tiktok"]
+    assert "youtu.be/yt" in said[0] and "tiktok said no" in said[0]
+    b.fail.clear()
+    assert cli._post_approved(cfg, [p], every=True) == 0  # the next run only does what's missing
+    assert set(p["platforms"]) == {"youtube", "instagram", "tiktok"} and not p["post_errors"] and len(b.posts) == 2
+    assert said[1].startswith("Also out now: Title") and "youtu.be" not in said[1]
+    assert not cli._unfinished(cfg, [p])
+
+
+def test_we_stop_trying_after_a_while(buf, post):
+    cfg, p, said = post
+    buf(TT).fail["c-tiktok"] = "No"
+    for _ in range(8):
+        cli._post_approved(cfg, [p], every=True)
+    assert p["tries"] == 4 and "stopped trying" in said[-1] and len(said) == 2
+
+
+def test_campaign_clips_only_go_to_one_account(buf, post):
+    cfg, p, _ = post
+    b = buf(IG, TT)
+    p["campaign"] = "A campaign"
+    cli._post_approved(cfg, [p], every=True)
+    assert set(p["platforms"]) == {"youtube"} and not b.posts
+
+
+def test_when_nothing_works_the_run_fails_and_says_so_once(post, monkeypatch, tmp_path):
+    cfg, p, said = post
+    monkeypatch.delenv("BUFFER_API_KEY", raising=False)
+    monkeypatch.setenv("GITHUB_ENV", str(tmp_path / "env"))
+    monkeypatch.setattr(youtube, "publish", lambda *a: (_ for _ in ()).throw(RuntimeError("quota")))
+    assert cli._post_approved(cfg, [p], every=True) == 1
+    assert p["status"] == "approved" and "quota" in said[0] and (tmp_path / "env").read_text() == "TOLD=1\n"

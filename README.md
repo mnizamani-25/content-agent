@@ -20,14 +20,16 @@ needs to be running on your computer.
 3. **Hook agent** looks at how each outlier opens and saves it to `data/hook_bank.json`, which starts with
    15 proven hook formulas so it works from day one.
 4. **Strategy agent** picks a topic that won for others and that you haven't made, using the content map, hook bank and lessons.
-5. **Script agent** writes 5–8 scenes around a proven hook, or about 12 quick ones for a skit.
+5. **Script agent** writes about 10 quick scenes for a skit (one line each), or 5–8 for the other videos, around a proven hook.
 6. **Fact checker** searches the web for every claim. Anything without a source goes back to be rewritten.
-7. **Video agent** builds the video with code, so **it costs nothing**: no AI video credits and no extra accounts.
-   Each scene is an animated motion-graphics page (big kinetic headlines, counting stats, text-message chats,
-   checklists, before/after comparisons, an AI-assistant window, bar charts), with the channel's robot mascot reacting.
-   A free open-source voice (Kokoro) reads the script on GitHub's machine, captions highlight each word as it's
-   spoken, and pages are recorded frame by frame by a headless browser. Text auto-shrinks to fit, so frames don't break.
-   Music: drop royalty-free tracks into `assets/music/<mood>/` (see the README there).
+7. **Our own studio** makes the video with code, so **it costs nothing**: no AI video credits and no extra accounts.
+   Skits are filmed in 3D with Blender (`content_agent/studio/`): characters who act, furnished rooms, soft light, a camera
+   that cuts every 1–3 seconds, lips that match the words, and public-domain sounds. Several of GitHub's free computers film
+   one video together (`film.yml`). Tips, lists and stories are animated pages (big headlines, chats, checklists, charts),
+   recorded frame by frame by a headless browser.
+   Voices: Google's free voices act out every line with a stage direction ("deadpan, bored"); when their free requests for the
+   day are used up, open-source voices on GitHub's machine take over.
+   Music: made in code, or drop royalty-free tracks into `assets/music/<mood>/` (see the README there).
 8. **Looks**: 5 color themes in `config.yaml` (Midnight, Paper, Neon, Mint, Sunset), rotated daily.
 9. **Cover + caption**: the hook scene is the cover; Claude writes the caption and hashtags.
 10. **Approval**: you get the video on Telegram. After **12 approvals in a row** with no skips, it posts without asking. One skip turns approval back on until there's a new streak. Change this in `config.yaml` → `approval`.
@@ -48,9 +50,10 @@ Add secrets in GitHub: **Settings → Secrets and variables → Actions → New 
 | 1b | Claude API key ([console.anthropic.com](https://console.anthropic.com)), uses credits | `ANTHROPIC_API_KEY` | comment replies and analytics only |
 | 2 | Telegram bot (see below) | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | approval on your phone |
 | 3 | Google Cloud project with YouTube Data API (free) | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | free research, plus posting, replies, analytics on YouTube |
-| 4 | Instagram Business/Creator account + Meta app | `IG_USER_ID`, `IG_ACCESS_TOKEN` | posting, replies, DMs, analytics on Instagram |
-| 5 | TikTok developer app | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` | posting and analytics on TikTok |
-| – | Optional, free: Gemini key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | `GEMINI_API_KEY` | Gemini watches the 3 biggest Shorts each morning (hook, pacing, captions, voice) so Claude copies the format |
+| 4 | Instagram and TikTok through [Buffer](https://buffer.com) (free plan, up to 3 accounts; see below) | `BUFFER_API_KEY` | posting on Instagram and TikTok, and their view counts |
+| – | Instead of Buffer: your own Meta app + Instagram Business/Creator account | `IG_USER_ID`, `IG_ACCESS_TOKEN` | posting, replies, DMs, analytics on Instagram |
+| – | Instead of Buffer: your own TikTok developer app (TikTok hides posts from apps it hasn't checked) | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` | posting and analytics on TikTok |
+| 5 | Gemini key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey), free as long as you don't set up billing for it | `GEMINI_API_KEY` | voices that act, and Gemini watches the 3 biggest Shorts each morning (hook, pacing, captions, voice) so Claude learns the format |
 | – | Optional, free: re-run `scripts/youtube_auth.py` (adds read-only YouTube Analytics) and replace `YT_REFRESH_TOKEN` | – | analytics sees the second viewers swipe away and turns it into a lesson |
 | – | Optional: Apify ([apify.com](https://apify.com)), paid | `APIFY_TOKEN` | studying specific Instagram accounts |
 
@@ -60,6 +63,16 @@ Video making needs no secrets at all.
 bot any message, open `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser, and copy
 `"chat":{"id": ...}`. That number is `TELEGRAM_CHAT_ID`.
 
+**Instagram and TikTok:**
+1. Make the accounts in the apps. Instagram: Settings → Account type and tools → switch to a professional account (Creator).
+   Buffer can't post to a personal one.
+2. Sign up at [buffer.com](https://buffer.com) (free plan) and connect both under Channels, with automatic publishing.
+3. In Buffer: Settings → API → Personal Access → New Key, allowed to use account, posts and assets.
+4. Save the key here as the secret `BUFFER_API_KEY`, then run **Check setup**: it says "ready" for each account.
+
+From then on every video you approve goes to YouTube, TikTok and Instagram. One that refuses a video doesn't hold up the
+others: it's tried again within the hour, and nothing is ever posted twice.
+
 **Then edit `config.yaml`:** your time zone, the 10 accounts to study, your niches, and the guide link
 for keyword DMs.
 
@@ -68,6 +81,7 @@ for keyword DMs.
 In GitHub → **Actions**, pick a workflow → **Run workflow**:
 - **Make today's reel** (tick *dry run* for a test video: it's sent to Telegram marked as a test and never posted; type a *topic* to pick it yourself).
   The finished video is attached to the run under **Artifacts**.
+- **Film a video**: films a script file from this repo and puts the result on the `previews` branch.
 - **Post approved reels** (tick *now* to post immediately instead of waiting for the next slot)
 
 Locally: `pip install -r requirements.txt`, set the secrets as environment variables, then
@@ -84,12 +98,18 @@ Preview every layout: `python scripts/preview.py`.
 
 ## Costs
 
-- Video: free (open-source voice and animation on GitHub's machines).
-- Research: free through YouTube's API quota; Apify (optional) charges per reel scraped.
-- Claude: the daily video runs on your Claude subscription (counts toward your plan's usage limits, no API credits).
-  Only comment replies and analytics use the API key. `python -m content_agent create` is the older
-  all-API version of the daily run, if you ever want it.
-- GitHub Actions: free on a public repo, and within the free allowance on a private one.
+Nothing here can send a bill, and a test (`tests/test_free.py`) fails if a change could.
+
+- GitHub Actions: standard machines are free without limit for public repos. We only use those (`ubuntu-latest`), never the
+  paid "larger runners". If you ever make the repo private, minutes start to count.
+- Claude: the daily videos and the learning run on your Claude subscription (they count toward its limits, no API credits).
+  Only comment replies and analytics use the API key, if you add one. `python -m content_agent create` is the older all-API
+  version of the daily run.
+- Google (voices, watching Shorts): the free tier. When it's used up for the day, Google just says no and our own voices take
+  over. It stays free as long as you never set up billing for that key in Google AI Studio.
+- YouTube: free, within YouTube's daily quota. Buffer: free plan.
+- Video, music and sounds: made with free, open-source tools and public-domain recordings.
+- Apify (optional) is the only paid service in here. It's off unless you add its key.
 
 ## Clipping (separate from the daily videos)
 

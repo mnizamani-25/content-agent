@@ -55,13 +55,15 @@ def has_secrets(*names: str) -> bool:
 # Secrets each feature needs. A feature is skipped (with a log line) until its secrets exist.
 REQUIRED = {
     "subscription": ["CLAUDE_CODE_OAUTH_TOKEN"],  # your Claude plan: writes the daily video
-    "claude": ["ANTHROPIC_API_KEY"],  # API credits: comment replies and analytics
+    "claude": ["ANTHROPIC_API_KEY"],  # paid API credits: only for `create`, the all-API version. No workflow passes this key on.
     "video": [],  # animated locally with free tools: nothing to sign up for
-    "research": ["APIFY_TOKEN"],
-    "gemini": ["GEMINI_API_KEY"],  # optional, free: watches the top Shorts so Claude can copy their format  # optional: Instagram reels. YouTube research uses the YouTube secrets.
+    "research": ["APIFY_TOKEN"],  # optional, paid: Instagram reels. YouTube research uses the YouTube secrets.
+    "gemini": ["GEMINI_API_KEY"],  # free: voices that act, and watching the top Shorts so Claude can learn from them
     "telegram": ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"],
-    "instagram": ["IG_USER_ID", "IG_ACCESS_TOKEN"],
     "youtube": ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"],
+    "buffer": ["BUFFER_API_KEY"],  # free: posts to Instagram and TikTok
+    # Only for those who have their own developer app at Instagram or TikTok; Buffer does the same with one key.
+    "instagram": ["IG_USER_ID", "IG_ACCESS_TOKEN"],
     "tiktok": ["TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"],
 }
 

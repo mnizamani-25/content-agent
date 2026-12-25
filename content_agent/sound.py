@@ -377,13 +377,27 @@ def _duck(track: np.ndarray, voice: np.ndarray, amount: float = .62) -> np.ndarr
     return track * gain.astype(np.float32)
 
 
+def _evened(lines: list[np.ndarray], rate: int) -> list[np.ndarray]:
+    """Every line about equally loud. Shouting stays a touch louder and a dry line a touch quieter, but the punchline is never
+    lost on a phone speaker."""
+    def level(x):
+        q = _filter(x, 250 * SR / rate, 8000 * SR / rate)
+        n = max(1, len(q) // (rate // 20))
+        p = np.sort([float(np.mean(b ** 2)) for b in np.array_split(q, n)])[::-1] if len(q) else np.zeros(1)
+        return 10 * math.log10(max(1e-9, float(np.mean(p[:max(1, len(p) // 2)]))))  # the half where someone speaks
+
+    levels = [level(x) for x in lines]
+    middle = float(np.median(levels)) if levels else 0
+    return [x * 10 ** ((middle + max(-1.2, min(1.2, .3 * (q - middle))) - q) / 20) for x, q in zip(lines, levels)]
+
+
 def build(voices: list[tuple[float, np.ndarray, float, str]], scenes: list[dict], cues: list[tuple[float, str]], foley: list[tuple[float, str, float, float]],
           mood: str, seconds: float, out: Path, voice_rate: int = 24000, music_db: float = 0.0, seed: int = 0, song: Path | None = None) -> Path:
     """voices: (start, sound, pan, place); scenes: {start, end, place}; cues: (time, effect name); foley: (time, recording, dB, pan).
     A place of "" is a voiceover: no room around it. song: play this instead of music made here. Writes a finished stereo wav."""
     rng = np.random.default_rng(seed)
     talk: dict[str, Mix] = {}
-    for start, x, pan, place in voices:
+    for (start, _, pan, place), x in zip(voices, _evened([v[1] for v in voices], voice_rate)):
         x = np.interp(np.arange(0, len(x) - 1, voice_rate / SR), np.arange(len(x)), x).astype(np.float32)
         x = _filter(x, 85, 11000)
         x += .30 * _filter(x, 2600, 6500)  # a little more presence, so words cut through phone speakers
