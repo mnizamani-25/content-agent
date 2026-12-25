@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 
 from pydantic import BaseModel
 
-from . import llm, state
+from . import llm, skills, state
 from .config import Config, feature_ready
 from .publishers import instagram, youtube
 
@@ -87,7 +87,7 @@ def run_replies(cfg: Config) -> int:
                 script = "\n".join(s["narration"] for s in post.get("script", {}).get("scenes", []))
                 prompt = f"Video script:\n{script}\n\nSources:\n{post.get('sources', [])}\n\nComments:\n" + "\n".join(
                     f"[{c['id']}] @{c['author']}: {c['text']}" for c in rest)
-                batch = llm.ask(ReplyBatch, REPLY_SYSTEM, prompt, model=cfg.model, effort="low", max_tokens=6000)
+                batch = llm.ask(ReplyBatch, REPLY_SYSTEM + skills.section("replies"), prompt, model=cfg.model, effort="low", max_tokens=6000)
                 for d in batch.decisions:
                     if d.action == "reply" and d.reply.strip():
                         try:
@@ -184,7 +184,7 @@ def run_analytics(cfg: Config) -> list[dict]:
                           "niche": plan["niche"], "why_it_works": f"Our hit: {views:,} views vs normal {normal:,.0f}",
                           "source": "own_hit", "source_url": post["platforms"].get("instagram", {}).get("url"),
                           "status": "proven"})
-            new = llm.ask(NewHooks, "You write short-video hooks.",
+            new = llm.ask(NewHooks, "You write short-video hooks." + skills.section("script"),
                           f"This hook pattern won for us: {plan['hook_pattern']}\nExample: {plan['hook_line']}\n"
                           f"Write 3 new hook lines with the same pattern for different topics in: "
                           f"{', '.join(n['name'] for n in cfg['niches'])}.", model=cfg.model, effort="low", max_tokens=3000)
@@ -197,7 +197,7 @@ def run_analytics(cfg: Config) -> list[dict]:
             lesson = llm.ask(Lesson, "You find the single most likely reason a short video underperformed. "
                                      "Compare it with the channel's hits. If youtube_retention is in the stats, find the point "
                                      "where most viewers left and say which scene was on screen then. "
-                                     "Write one rule to follow next time.",
+                                     "Write one rule to follow next time." + skills.section("analytics"),
                              f"Flop ({ratio:.1f}x normal): {plan}\nScript: {post.get('script')}\nStats: {stats}\n\n"
                              f"Recent hits: {[p['plan'] for p in all_posts if p.get('result') == 'hit'][-5:]}",
                              model=cfg.model, effort="medium", max_tokens=3000)

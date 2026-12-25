@@ -8,29 +8,23 @@ permissions:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {id: V_t51u1tBJc, n: 0}
-          - {id: Ucnu6MlhHo0, n: 1}
-          - {id: v_poyKo4prk, n: 2}
-          - {id: S7KhjpNhsq4, n: 3}
-          - {id: oQdkFPhqaGk, n: 4}
-          - {id: o_i3MscQJ70, n: 1}
-          - {id: IpREF5mdP3c, n: 0}
-    name: watch ${{ matrix.id }}
+          - {id: Ucnu6MlhHo0, s: 348, m: gemini-3.5-flash-lite}
+          - {id: Ucnu6MlhHo0, s: 348, m: gemini-3.1-flash-lite}
+          - {id: IpREF5mdP3c, s: 871, m: gemini-3.5-flash-lite}
+          - {id: IpREF5mdP3c, s: 871, m: gemini-3.1-flash-lite}
+    name: watch ${{ matrix.id }} ${{ matrix.m }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q requests pyyaml google-api-python-client google-auth
+      - run: pip install -q requests pyyaml python-dotenv google-api-python-client google-auth pydantic
       - name: Watch
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python -u tools/gather.py "${{ matrix.id }}" "${{ matrix.n }}"
+        run: python -u tools/gather.py "${{ matrix.id }}" "${{ matrix.s }}" "${{ matrix.m }}"

@@ -111,11 +111,13 @@ jobs:
             You are the content agent for a faceless short-video channel. Make today's video.
             Post id: ${{ env.POST_ID }}
 
-            1. Read media/brief.md (today's rules, niches, hook bank, lessons, past videos and research)
-               and .claude/skills/make-reel/SKILL.md (how scripts and rendering work). Look at examples/script.json.
+            1. Read ALL of media/brief.md (today's rules, what we learned from YouTube, niches, hook bank, lessons,
+               past videos and research). It's long: keep reading in parts until the last section, "3. Packaging".
+               Then read .claude/skills/make-reel/SKILL.md (how scripts and rendering work) and look at examples/script.json.
             2. Research: search the web for what's working this week in these niches, then plan ONE video
                following the brief's strategy rules.
             3. Write the script to media/${{ env.POST_ID }}.json (same format as examples/script.json).
+               Then go through the brief's "What we learned from YouTube videos" rules one by one and fix what breaks them.
             4. Fact check: search the web for every item in sources_needed. Rewrite or cut anything you can't source.
             5. Render (takes 5-12 minutes, run it in the foreground and wait): python -m content_agent render --script media/${{ env.POST_ID }}.json --theme <the theme you picked>
             6. Frame check: grab stills from the middle of each scene with ffmpeg into media/ and look at them.

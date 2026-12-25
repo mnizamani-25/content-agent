@@ -12,6 +12,9 @@
     python -m content_agent clip-prep --url URL [--count 3] [--rules "..."] [--start 1:00:00 --end 1:30:00]
     python -m content_agent clip-auto     # nightly: clip the newest video from data/clip_sources.yaml
     python -m content_agent clip-render   # after Claude wrote media/clips/plan.json: cut, reframe, caption, send
+    python -m content_agent learn-add --urls "LINK LINK" [--again]   # queue YouTube videos for the agents to learn from
+    python -m content_agent learn-watch | learn-check | learn-save | learn-report   # the steps after that: see learn.py
+    python -m content_agent rules script visuals   # print what we learned from YouTube for these jobs
 
 Add --dry-run to create or brief for a test video that is never posted.
 Add --topic "..." to create or brief to pick the topic yourself.
@@ -329,7 +332,9 @@ def cmd_engage(cfg) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="content_agent")
-    p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render", "clip-prep", "clip-render", "clip-auto", "clip-done", "listen"])
+    p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render", "clip-prep", "clip-render", "clip-auto", "clip-done", "listen",
+                                       "learn-add", "learn-watch", "learn-check", "learn-save", "learn-report", "rules"])
+    p.add_argument("jobs", nargs="*", help="rules: which rulebooks to print (all of them if you name none)")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--minutes", type=float, default=200, help="listen: how long to wait on Telegram")
     p.add_argument("--now", action="store_true")
@@ -343,6 +348,8 @@ def main(argv=None) -> int:
     p.add_argument("--rules", default="", help="clip-prep: the campaign's rules / credit line")
     p.add_argument("--start", default="", help="clip-prep: only download from here (e.g. 1:02:00)")
     p.add_argument("--end", default="", help="clip-prep: only download up to here")
+    p.add_argument("--urls", default="", help="learn-add: YouTube links, separated by spaces")
+    p.add_argument("--again", action="store_true", help="learn-add: learn a video again even if it's already learned")
     args = p.parse_args(argv)
     cfg = load_config()
     if args.command == "status":
@@ -365,6 +372,17 @@ def main(argv=None) -> int:
         else:
             clipper.send(clipper.render(cfg))
         return 0
+    if args.command == "rules":
+        from . import skills
+        print(skills.section(*(args.jobs or skills.JOBS)).strip() or "Nothing learned yet.")
+        return 0
+    if args.command.startswith("learn-"):
+        from . import learn
+        if args.command == "learn-add":
+            return learn.add(cfg, args.urls, args.again)
+        if args.command == "learn-check":
+            return learn.check()
+        return {"learn-watch": learn.watch_next, "learn-save": learn.save, "learn-report": learn.report}[args.command](cfg)
     if args.command == "check":
         from . import check
         return check.run(cfg)

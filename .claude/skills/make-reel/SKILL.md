@@ -11,6 +11,9 @@ Rendering makes no AI or paid calls, so you (Claude) can write and fix scripts d
 
 ## Steps
 
+0. **Read the rulebooks**: `data/skills/script.md`, `visuals.md` and `sound.md` (and `strategy.md` if you're picking the
+   topic, `packaging.md` for the title and caption). They're what we learned from YouTube videos. Check the script against
+   them before you render.
 1. **Write the script** as JSON in `media/<slug>.json`, following `examples/script.json`:
    - `title`, `music_mood` (hype | chill | funny | dramatic | inspiring), `sources_needed` (factual claims).
    - `voice`: a preset name from `voices` in `config.yaml`; pick by the video's mood (see each `use_for`).

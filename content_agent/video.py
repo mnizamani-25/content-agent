@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 from pydantic import BaseModel
 
-from . import llm, render, scenes, sfx, tts
+from . import llm, render, scenes, sfx, skills, tts
 from .config import ROOT, Config
 from .script import Script
 from .strategy import Plan
@@ -161,7 +161,7 @@ def package(script: Script, cfg: Config) -> dict:
     guide = bool(cfg["replies"].get("guide_url"))
     narration = "\n".join(s.narration for s in script.scenes)
     p = llm.ask(
-        Packaging, "You package short videos for Instagram, TikTok and YouTube Shorts.",
+        Packaging, "You package short videos for Instagram, TikTok and YouTube Shorts." + skills.section("packaging"),
         f"Title: {script.title}\nNarration:\n{narration}\n\nWrite the caption"
         + (f", ending with: Comment \"{keyword}\" and I'll DM you the guide." if guide else ".")
         + " No hashtag spam, at most 2 emojis.",

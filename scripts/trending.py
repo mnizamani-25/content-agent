@@ -11,13 +11,11 @@ Run by .github/workflows/trending.yml.
 from __future__ import annotations
 
 import argparse
-import base64
 import json
 import logging
 import re
 import sys
 import time
-import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -25,9 +23,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from content_agent.config import feature_ready, load_config, secret  # noqa: E402
+from content_agent import gemini, skills  # noqa: E402
+from content_agent.config import feature_ready, load_config  # noqa: E402
 from content_agent.publishers import youtube  # noqa: E402
-from inspire import BLOCK  # noqa: E402
+from inspire import BLOCK, english, for_kids  # noqa: E402
 
 log = logging.getLogger("trending")
 
@@ -37,7 +36,6 @@ QUERIES = [
     "money tips", "how it works animation", "satisfying animation", "POV skit", "funny animation shorts",
     "funny shorts", "comedy shorts", "life hacks", "did you know", "funny relatable",
 ]
-MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"]
 
 WATCH = """You are a short-form video strategist. Watch this viral YouTube Short all the way through and answer in JSON:
 {"summary": "what happens, beat by beat, 2-4 sentences",
@@ -84,48 +82,9 @@ Notes:
 {notes}"""
 
 
-def gemini(parts: list[dict], as_json: bool) -> str:
-    import requests
-
-    cfg = {"responseMimeType": "application/json"} if as_json else {}
-    last = None
-    for model in MODELS:  # free limits are per model: move on when one is used up
-        for attempt in range(3):
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                              headers={"x-goog-api-key": secret("GEMINI_API_KEY")},
-                              json={"contents": [{"parts": parts}], "generationConfig": cfg}, timeout=400)
-            last = r
-            if r.status_code == 429:
-                if attempt == 0 and "PerMinute" in r.text:
-                    time.sleep(40)
-                    continue
-                break  # daily limit for this model: try the next one
-            if r.status_code in (500, 503):
-                time.sleep(15 * (attempt + 1))
-                continue
-            if r.status_code == 404:
-                break
-            r.raise_for_status()
-            return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
-    if last is not None:
-        last.raise_for_status()
-    raise RuntimeError("Gemini didn't answer")
-
-
 def seconds(iso: str) -> int:
     m = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
     return (int(m[1] or 0) * 3600 + int(m[2] or 0) * 60 + int(m[3] or 0)) if m else 0
-
-
-def english(sn: dict) -> bool:
-    lang = (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "")[:2]
-    if lang and lang != "en":
-        return False
-    letters = [c for c in sn.get("title", "") if c.isalpha()]
-    if letters and sum("LATIN" in unicodedata.name(c, "") for c in letters) / len(letters) < 0.9:
-        return False
-    # common romanized Hindi/Urdu/Indonesian words in titles of non-English skits
-    return not re.search(r"\b(ka|ki|ke|hai|nahi|mein|bhai|ji|wala|yang|dan|ini|punya|kya|aur)\b", sn.get("title", "").lower())
 
 
 def find(days: int, queries: list[str] = QUERIES, chart: bool = True) -> list[dict]:
@@ -148,9 +107,7 @@ def find(days: int, queries: list[str] = QUERIES, chart: bool = True) -> list[di
             text = (sn.get("title", "") + " " + sn.get("description", "")[:300]).lower()
             if seconds(v["contentDetails"].get("duration")) > 180 or (chart and any(b in text for b in BLOCK)):
                 continue
-            if sn.get("publishedAt", "") < after or v.get("status", {}).get("madeForKids") or not english(sn):
-                continue
-            if re.search(r"#(kids|toddler|nursery|forkids|kidsvideo|cartoonsforkids|learnenglish)\b", text):
+            if sn.get("publishedAt", "") < after or for_kids(v) or not english(sn):
                 continue
             views = int(st.get("viewCount", 0) or 0)
             vids.append({"id": v["id"], "url": f"https://youtube.com/shorts/{v['id']}", "title": sn.get("title", ""),
@@ -176,7 +133,7 @@ def main() -> int:
     ap.add_argument("--queries", default="", help="comma-separated searches instead of the default ones")
     ap.add_argument("--name", default="trending", help="output name: data/<name>.md and .json")
     args = ap.parse_args()
-    load_config()
+    names, stop = gemini.models(load_config()), time.time() + 240 * 60  # the workflow gives us 5 hours
     if not feature_ready("youtube"):
         log.error("YouTube secrets are missing")
         return 1
@@ -192,27 +149,23 @@ def main() -> int:
             if r.get("notes"):
                 old[r["id"]] = r["notes"]
     if feature_ready("gemini"):
-        fails = 0
         for r in top:
             if r["id"] in old:
                 r["notes"] = old[r["id"]]
                 continue
-            if fails >= 3:
-                continue  # free daily limits used up on every model: re-run tomorrow to finish
             try:
-                r["notes"] = json.loads(gemini([{"file_data": {"file_uri": r["url"]}}, {"text": WATCH}], True))
+                text, _ = gemini.ask(r["url"], WATCH + skills.section("research"), names, min(time.time() + 240, stop), as_json=True)
+                r["notes"] = json.loads(text)
                 log.info("watched %s", r["title"][:70])
-                fails = 0
                 save()
-            except Exception as e:
-                fails += "429" in str(e)
+            except Exception as e:  # if today's free requests are used up, run it again tomorrow to finish
                 log.warning("couldn't watch %s: %s", r["url"], str(e)[:200])
-            time.sleep(5)
         watched = [r for r in top if r.get("notes")]
         notes = json.dumps([{"title": r["title"], "views": r["views"], **r.get("notes", {})} for r in watched], indent=1)
         if len(watched) >= 20:
             try:
-                out["patterns"] = gemini([{"text": PATTERNS.format(n=len(watched), notes=notes)}], False)
+                out["patterns"], _ = gemini.ask(None, PATTERNS.format(n=len(watched), notes=notes) + skills.section("strategy", "research"),
+                                                names, time.time() + 600)
                 save()
             except Exception as e:
                 log.warning("pattern summary failed: %s", str(e)[:200])
@@ -222,8 +175,8 @@ def main() -> int:
                 log.warning("skipping %s (missing or too big)", path)
                 continue
             try:
-                out["critiques"][p.name] = gemini([{"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(p.read_bytes()).decode()}},
-                                                   {"text": CRITIQUE.format(n=len(watched), notes=notes)}], False)
+                out["critiques"][p.name], _ = gemini.ask(p, CRITIQUE.format(n=len(watched), notes=notes) + skills.section("script", "visuals", "sound"),
+                                                         names, time.time() + 600)
                 log.info("critiqued %s", p.name)
                 save()
             except Exception as e:

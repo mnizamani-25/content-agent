@@ -10,7 +10,7 @@ from typing import Literal
 
 from pydantic import BaseModel, model_validator, Field
 
-from . import llm
+from . import llm, skills
 from .config import Config
 from .scenes import LAYOUT_GUIDE, SceneVisual
 from .strategy import Plan
@@ -105,7 +105,7 @@ def write(plan: Plan, cfg: Config, feedback: str = "") -> Script:
     system = SCRIPT_SYSTEM.format(
         n_scenes=max(5, round(seconds / 5)), seconds=seconds, keyword=cfg["replies"]["keyword"],
         layouts=LAYOUT_GUIDE,
-    )
+    ) + skills.section("script", "visuals", "sound")
     prompt = (
         f"Topic: {plan.topic}\nNiche: {plan.niche}\nAngle: {plan.angle}\nFunny: {plan.funny}\n"
         f"Hook pattern: {plan.hook_pattern}\nHook line: {plan.hook_line}\n"

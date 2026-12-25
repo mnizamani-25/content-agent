@@ -11,15 +11,18 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import re
 import sys
 import time
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from content_agent.config import feature_ready, load_config, secret  # noqa: E402
+from content_agent import gemini, skills  # noqa: E402
+from content_agent.config import feature_ready, load_config  # noqa: E402
 from content_agent.publishers import youtube  # noqa: E402
 
 log = logging.getLogger("inspire")
@@ -56,31 +59,33 @@ PLAYBOOK = """You are a short-form video strategist. Below are notes on the most
 "{theme}" style. Our channel (funbruhhs) makes 3D cartoon comedy skits with 4 characters (a young guy with
 round glasses, his white-haired boss, a friendly robot, a customer with curly orange hair; sets: office,
 call center, living room, stage) and CAD see-through "how it works" machine animations with glowing energy
-flow. Never weapons. Write a playbook in Markdown:
-## What the winners have in common (6-10 bullets: hooks, length, pacing, joke structure, visuals, audio, captions, endings)
-## Hook formulas that work (5 fill-in-the-blank templates with an example each)
-## 10 original video ideas for our channel (each: title, the hook line, 3-5 beats, the punchline or reveal, which characters/set or which machine)
-## Mistakes to avoid (3-5 bullets)
+flow. Never weapons. Skip notes that have nothing to do with that style. Write a playbook in Markdown, 450 words
+at most, in plain words, with nothing in it that would be true of any video:
+### What the winners have in common (5-7 bullets: hooks, length, pacing, joke structure, audio, endings; name the Shorts that do it)
+### Hook formulas that work (5 fill-in-the-blank templates, one line each)
+### 5 original video ideas for our channel (one line each: the hook line, then the twist or reveal)
+### Mistakes to avoid (3 bullets)
 
 Notes:
 {notes}"""
 
 
-def gemini(parts: list[dict], model: str, as_json: bool) -> str:
-    import requests
+def english(sn: dict) -> bool:
+    lang = (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "")[:2]
+    if lang and lang != "en":
+        return False
+    letters = [c for c in sn.get("title", "") if c.isalpha()]
+    if letters and sum("LATIN" in unicodedata.name(c, "") for c in letters) / len(letters) < 0.9:
+        return False
+    # common romanized Hindi/Urdu/Indonesian words in titles of non-English skits
+    return not re.search(r"\b(ka|ki|ke|hai|nahi|mein|bhai|ji|wala|yang|dan|ini|punya|kya|aur)\b", sn.get("title", "").lower())
 
-    cfg = {"responseMimeType": "application/json"} if as_json else {}
-    for attempt in range(4):
-        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                          headers={"x-goog-api-key": secret("GEMINI_API_KEY")},
-                          json={"contents": [{"parts": parts}], "generationConfig": cfg}, timeout=300)
-        if r.status_code in (429, 500, 503):  # free tier rate limit: wait and retry
-            time.sleep(20 * (attempt + 1))
-            continue
-        r.raise_for_status()
-        return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
-    r.raise_for_status()
-    return ""
+
+def for_kids(v: dict) -> bool:
+    """We don't make videos for kids, so theirs have nothing to teach us."""
+    text = v["snippet"].get("title", "") + " " + v["snippet"].get("description", "")[:300]
+    return v.get("status", {}).get("madeForKids") or bool(
+        re.search(r"#(kids|toddler|nursery|forkids|kidsvideo|cartoonsforkids|learnenglish)\b|\b(nursery|rhymes?|baby songs?)\b", text, re.I))
 
 
 def search(yt, queries: list[str], after: str) -> list[dict]:
@@ -92,11 +97,11 @@ def search(yt, queries: list[str], after: str) -> list[dict]:
     ids = list(dict.fromkeys(ids))
     out = []
     for k in range(0, len(ids), 50):
-        res = yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids[k:k + 50])).execute()
+        res = yt.videos().list(part="snippet,statistics,contentDetails,status", id=",".join(ids[k:k + 50])).execute()
         for v in res.get("items", []):
             title = v["snippet"].get("title", "")
             text = (title + " " + v["snippet"].get("description", "")[:300]).lower()
-            if any(b in text for b in BLOCK):
+            if any(b in text for b in BLOCK) or for_kids(v) or not english(v["snippet"]):
                 continue
             st = v["statistics"]
             views = int(st.get("viewCount", 0) or 0)
@@ -125,70 +130,59 @@ def main() -> int:
     if not feature_ready("youtube"):
         log.error("YouTube secrets are missing")
         return 1
-    model = cfg.get("gemini_model", "gemini-flash-latest")
+    names, stop = gemini.models(cfg), time.time() + 90 * 60  # the workflow gives us 2 hours
     use_gemini = feature_ready("gemini")
     if not use_gemini:
         log.warning("GEMINI_API_KEY isn't set: listing the top Shorts without watching them")
-    old = {}
     prev = ROOT / "data" / "inspiration.json"
-    if prev.exists():  # keep notes from earlier runs: only watch what's new
-        for th in json.loads(prev.read_text()).get("themes", {}).values():
-            for r in th.get("top", []):
-                if r.get("notes"):
-                    old[r["id"]] = r["notes"]
-    quota_hits = 0
+    themes = json.loads(prev.read_text()).get("themes", {}) if prev.exists() else {}
+    old = {r["id"]: r["notes"] for th in themes.values() for r in th.get("top", []) if r.get("notes")}  # only watch what's new
     after = (datetime.now(timezone.utc) - timedelta(days=30 * args.months)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    result = {"made": datetime.now(timezone.utc).isoformat(timespec="minutes"), "themes": {}}
-    md = [f"# Inspiration: what the most popular Shorts do\n\n_Made {result['made']} by scripts/inspire.py "
-          f"from the most-viewed Shorts of the last {args.months} months._\n"]
     for theme, queries in THEMES.items():
         top = search(youtube._service(), queries, after)  # fresh connection: the last theme may have taken a while
         log.info("%s: %d Shorts, top has %s views", theme, len(top), f"{top[0]['views']:,}" if top else 0)
-        watched = []
-        if use_gemini:
-            for r in top[: args.watch]:
-                if r["id"] in old:
-                    r["notes"] = old[r["id"]]
-                    watched.append(r)
-                    continue
-                if quota_hits >= 3:
-                    break  # the free daily limit is used up: keep what we have, re-run tomorrow to finish
-                try:
-                    notes = json.loads(gemini([{"file_data": {"file_uri": r["url"]}}, {"text": WATCH}], model, True))
-                    r["notes"] = notes
-                    watched.append(r)
-                    log.info("  watched %s (%s views)", r["title"][:60], f"{r['views']:,}")
-                    quota_hits = 0
-                    result["themes"][theme] = {"top": top, "playbook": ""}
-                    _save(result, md)
-                except Exception as e:
-                    quota_hits += "429" in str(e)
-                    log.warning("  couldn't watch %s: %s", r["url"], str(e)[:200])
-                time.sleep(7)
-        playbook = ""
-        if watched:
+        for r in top:
+            if r["id"] in old:
+                r["notes"] = old[r["id"]]
+        themes[theme] = {"top": top, "playbook": themes.get(theme, {}).get("playbook", "")}
+        for r in top[: args.watch] if use_gemini else []:
+            if r.get("notes"):
+                continue
             try:
-                playbook = gemini([{"text": PLAYBOOK.format(theme=theme.replace("_", " "), notes=json.dumps(
-                    [{"title": w["title"], "views": w["views"], **w["notes"]} for w in watched], indent=1))}], model, False)
+                text, _ = gemini.ask(r["url"], WATCH + skills.section("research"), names, min(time.time() + 240, stop), as_json=True)
+                old[r["id"]] = r["notes"] = json.loads(text)
+                log.info("  watched %s (%s views)", r["title"][:60], f"{r['views']:,}")
+                _save(themes, args.months)
+            except Exception as e:  # if today's free requests are used up, run it again tomorrow to finish
+                log.warning("  couldn't watch %s: %s", r["url"], str(e)[:200])
+        if use_gemini and (watched := [r for r in top if r.get("notes")]):
+            notes = json.dumps([{"title": w["title"], "views": w["views"], **w["notes"]} for w in watched], indent=1)
+            prompt = PLAYBOOK.format(theme=theme.replace("_", " "), notes=notes) + skills.section("strategy", "script")
+            try:
+                themes[theme]["playbook"], _ = gemini.ask(None, prompt, names, time.time() + 300)
             except Exception as e:
                 log.warning("playbook failed for %s: %s", theme, str(e)[:200])
-        result["themes"][theme] = {"top": top, "playbook": playbook}
-        md.append(f"\n# {theme.replace('_', ' ').title()}\n")
-        md.append(playbook.strip() + "\n" if playbook else "")
-        md.append("\n### Most-viewed Shorts\n\n| Views | Title | Channel | Notes |\n|---|---|---|---|\n")
-        for r in top:
-            n = r.get("notes", {})
-            note = (n.get("why_it_went_viral", "") + " " + ("Copy: " + n["copy_for_us"] if n.get("copy_for_us") else "")).strip()
-            md.append(f"| {r['views']:,} | [{r['title'].replace('|', '/')[:70]}]({r['url']}) | {r['channel'].replace('|', '/')} | "
-                      f"{note.replace('|', '/').replace(chr(10), ' ')[:300]} |\n")
-    _save(result, md)
+        _save(themes, args.months)
     log.info("Wrote data/inspiration.md")
     return 0
 
 
-def _save(result: dict, md: list[str]) -> None:
+def _save(themes: dict, months: int) -> None:
+    """Write everything we have so far, so a run that breaks loses nothing."""
+    made = datetime.now(timezone.utc).isoformat(timespec="minutes")
+    md = [f"# Inspiration: what the most popular Shorts do\n\n_Made {made} by scripts/inspire.py "
+          f"from the most-viewed Shorts of the last {months} months._\n"]
+    for theme, found in themes.items():
+        md.append(f"\n# {theme.replace('_', ' ').title()}\n")
+        md.append(found["playbook"].strip() + "\n" if found["playbook"] else "")
+        md.append("\n### Most-viewed Shorts\n\n| Views | Title | Channel | Notes |\n|---|---|---|---|\n")
+        for r in found["top"]:
+            n = r.get("notes", {})
+            note = (n.get("why_it_went_viral", "") + " " + ("Copy: " + n["copy_for_us"] if n.get("copy_for_us") else "")).strip()
+            md.append(f"| {r['views']:,} | [{r['title'].replace('|', '/')[:70]}]({r['url']}) | {r['channel'].replace('|', '/')} | "
+                      f"{note.replace('|', '/').replace(chr(10), ' ')[:300]} |\n")
     (ROOT / "data").mkdir(exist_ok=True)
-    (ROOT / "data" / "inspiration.json").write_text(json.dumps(result, indent=1))
+    (ROOT / "data" / "inspiration.json").write_text(json.dumps({"made": made, "themes": themes}, indent=1))
     (ROOT / "data" / "inspiration.md").write_text("".join(md))
 
 

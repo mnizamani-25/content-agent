@@ -87,7 +87,7 @@ jobs:
             --disallowedTools "Edit(content_agent/**),Edit(data/**),Edit(.github/**),Edit(scripts/**),Write(content_agent/**),Write(data/**),Write(.github/**),Write(scripts/**)"
           settings: '{"env": {"BASH_DEFAULT_TIMEOUT_MS": "900000", "BASH_MAX_TIMEOUT_MS": "1200000"}}'
           prompt: |
-            You are a short-form video clipper. Read media/clips/brief.md and look at media/clips/frame-1.jpg ... frame-4.jpg.
+            You are a short-form video clipper. Read ALL of media/clips/brief.md (in parts if it's long) and look at media/clips/frame-1.jpg ... frame-4.jpg.
             Pick the best moments and write media/clips/plan.json in this shape (see the Clip class in content_agent/clipper.py):
             {"source_title": "...", "credit": "...", "clips": [{"start": 812.4, "end": 841.0, "title": "hook, 3-8 words",
               "caption": "1-2 lines + the credit the rules ask for", "hashtags": ["..."], "layout": "fit|center|stack",
