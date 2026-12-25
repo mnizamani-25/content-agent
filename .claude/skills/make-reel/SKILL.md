@@ -37,8 +37,8 @@ room tone and music are mixed in. All free: no AI or paid calls, so you (Claude)
    `media/<slug>-board-1.jpg`, `-board-2.jpg`... Look at all of them, like an editor: would someone get the joke with the
    sound off? Do faces and poses fit the line? Does any text cover a face or run off the edge? Does anyone change sides?
    Fix the script and run it again. Skits: 15-30 seconds.
-5. **Film it.** On GitHub: commit the script and run the **Film a video** workflow on it (`gh workflow run film.yml -f
-   script=<path>`); five computers film it in about 10 minutes and the video lands on the `previews` branch. On this
+5. **Film it.** On GitHub: commit the script (as `ready/<slug>.json`: `media/` isn't kept) and run the **Film a video** workflow
+   on it (`gh workflow run film.yml -f script=ready/<slug>.json`); five computers film it in about 10 minutes and the video lands on the `previews` branch. On this
    computer: `python -m content_agent render --script media/<slug>.json --theme ...` (3D skits only get the new look when
    `BLENDER_PYTHON` points at a Python with `bpy`; one computer needs about a minute per second of 3D).
    The daily workflow films by itself after the script is handed over, so don't render there.
@@ -57,8 +57,11 @@ room tone and music are mixed in. All free: no AI or paid calls, so you (Claude)
 The **Make today's reel** workflow runs Claude Code on the owner's Claude subscription: it writes `media/brief.md`, Claude
 follows this skill to make `media/<id>.json`, checks a storyboard, and writes `media/<id>.post.json` (plan, caption,
 hashtags, youtube_title, sources). `python -m content_agent hand-over` checks both files, the studio films the script on
-several computers, and `python -m content_agent finish` saves the post and sends it to Telegram. To post a video made here,
-run that workflow with a topic.
+several computers, and `python -m content_agent finish` saves the post and sends it to Telegram.
+
+To post a video made here: put its script in `ready/<slug>.json` with `ready/<slug>.post.json` beside it (topic, niche, angle,
+funny, hook_pattern, hook_line, style, why, caption, hashtags, youtube_title, sources), commit both, and run
+`gh workflow run create.yml -f script=ready/<slug>.json`. It's filmed as it is and sent to the owner's Telegram for approval.
 
 ## Game-screen music edits (campaigns)
 Set `"hud": true` for an open-world-game screen (mini-map, health, wanted stars, `objective` per scene and a

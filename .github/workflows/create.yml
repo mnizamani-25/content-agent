@@ -18,6 +18,10 @@ on:
         description: "Optional: the topic for this video (leave empty to let the agent pick)"
         type: string
         default: ""
+      script:
+        description: "Optional: a finished script in this repo (ready/x.json, with ready/x.post.json) to film as it is"
+        type: string
+        default: ""
       extra:
         description: "Extra video: make another real video even if today's already exists"
         type: boolean
@@ -86,13 +90,14 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TOPIC: ${{ inputs.topic }}
-        run: python -m content_agent brief ${{ inputs.dry_run && '--dry-run' || '' }} ${{ (inputs.extra || (github.event_name == 'schedule' && github.event.schedule != '0 11 * * *')) && '--extra' || '' }} ${{ inputs.topic != '' && '--topic "$TOPIC"' || '' }}
+          SCRIPT: ${{ inputs.script }}
+        run: python -m content_agent brief ${{ inputs.script != '' && '--script "$SCRIPT"' || '' }} ${{ inputs.dry_run && '--dry-run' || '' }} ${{ (inputs.extra || (github.event_name == 'schedule' && github.event.schedule != '0 11 * * *')) && '--extra' || '' }} ${{ inputs.topic != '' && '--topic "$TOPIC"' || '' }}
 
       # Claude Code on your subscription does the research, plan, script, fact check and frame check.
       # It only gets the files and tools below: no other secrets are in this step.
       - name: Claude makes the video (your subscription)
         id: claude
-        if: steps.token.outputs.ready == 'true' && steps.brief.outputs.skip != 'true'
+        if: steps.token.outputs.ready == 'true' && steps.brief.outputs.skip != 'true' && inputs.script == ''
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

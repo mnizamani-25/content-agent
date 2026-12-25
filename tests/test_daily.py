@@ -37,6 +37,25 @@ def test_brief_skips_when_todays_reel_exists(sandbox, tmp_path, monkeypatch):
     assert daily.post_id_for(cfg, True).startswith(cfg.now().date().isoformat() + "-test-")  # test runs still go
 
 
+def test_a_finished_script_goes_straight_to_the_studio(sandbox, tmp_path, monkeypatch):
+    cfg, mine, out = load_config(), tmp_path / "ready" / "tree.json", tmp_path / "out.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    monkeypatch.setattr(daily, "_research", lambda cfg: pytest.fail("there's nothing left to research"))
+    state.save_posts([{"id": cfg.now().date().isoformat(), "date": cfg.now().date().isoformat(), "status": "posted"}])
+    mine.parent.mkdir()
+    shutil.copy("examples/helpdesk_christmas.json", mine)
+    with pytest.raises(SystemExit, match="tree.post.json isn't in the repo"):
+        daily.brief(cfg, False, None, ready=str(mine))
+    mine.with_suffix(".post.json").write_text(json.dumps({
+        "topic": "tablet", "niche": "Help Desk", "angle": "a", "funny": True, "hook_pattern": "h", "hook_line": "l", "style": "Paper",
+        "why": "w", "caption": "c", "hashtags": ["funny"], "youtube_title": "t", "sources": []}))
+    assert daily.brief(cfg, False, None, ready=str(mine)) == 0
+    assert daily.hand_over(cfg) == 0
+    post_id = cfg.now().date().isoformat() + "-2"  # today's first video is already up
+    assert f"id={post_id}" in out.read_text() and "skip" not in out.read_text() and not (sandbox / "brief.md").exists()
+    assert (sandbox / f"{post_id}.json").read_text() == mine.read_text()
+
+
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
 def test_brief_then_finish(sandbox):
     cfg = load_config()

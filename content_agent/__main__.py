@@ -400,7 +400,7 @@ def main(argv=None) -> int:
     p.add_argument("--only", default="", help="check: test just this one service (youtube, instagram, tiktok, telegram...)")
     p.add_argument("--extra", action="store_true", help="brief: make another real video even if today's exists")
     p.add_argument("--topic", help="make a video about this instead of letting the strategy agent pick")
-    p.add_argument("--script", help="render: path to a script JSON file")
+    p.add_argument("--script", help="render, storyboard, film-plan: path to a script JSON file. brief: a finished script to film instead of writing one")
     p.add_argument("--out", help="render: output .mp4 path")
     p.add_argument("--theme", help="render: theme name from config.yaml")
     p.add_argument("--job", default="", help="film-*: the folder all the pieces of this video are in")
@@ -453,7 +453,7 @@ def main(argv=None) -> int:
     if args.command in ("brief", "hand-over", "finish"):
         from . import daily
         if args.command == "brief":
-            return daily.brief(cfg, args.dry_run, args.topic, args.extra)
+            return daily.brief(cfg, args.dry_run, args.topic, args.extra, args.script)
         return daily.hand_over(cfg) if args.command == "hand-over" else daily.finish(cfg)
     if args.command == "create":
         return cmd_create(cfg, args.dry_run, args.topic)

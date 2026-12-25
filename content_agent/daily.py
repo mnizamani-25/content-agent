@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import shutil
 from pathlib import Path
 
 from pydantic import BaseModel, ValidationError
@@ -92,8 +93,9 @@ def _inspiration() -> str:
     return out or "(not made yet: run the 'Study popular Shorts' workflow)"
 
 
-def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False) -> int:
-    post_id = post_id_for(cfg, dry_run, extra)
+def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False, ready: str | None = None) -> int:
+    """Writes today's brief for Claude. With `ready` (a finished script, its .post.json beside it) there's nothing left to write."""
+    post_id = post_id_for(cfg, dry_run, extra or bool(ready))
     if not post_id:
         log.info("Today's reel already exists; nothing to do.")
         _env("SKIP", "true")
@@ -101,6 +103,14 @@ def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False) ->
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
     TODAY.write_text(json.dumps({"post_id": post_id, "dry_run": dry_run, "topic": topic or ""}))
     _env("POST_ID", post_id)
+    if ready:
+        for ending in (".json", ".post.json"):
+            src = Path(ready).with_suffix(ending)
+            if not src.is_file():
+                raise SystemExit(f"{src} isn't in the repo. A finished script needs both files: x.json and x.post.json.")
+            shutil.copy(src, MEDIA_DIR / f"{post_id}{ending}")
+        log.info("%s is filmed as post %s", ready, post_id)
+        return 0
 
     now = cfg.now()
     funny = now.strftime("%a").lower() in [d.lower()[:3] for d in cfg.get("funny_days", [])]
