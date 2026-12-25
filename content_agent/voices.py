@@ -33,6 +33,25 @@ IS_SLOW = re.compile(r"slow|taking (his|her|their|its) time|drawn|dragg|sleep|mu
 IS_FAST = re.compile(r"fast|quick|panic|rush|frantic|breath|shout|scream|snapp", re.I)
 
 
+def _sound(data: bytes, mime: str) -> tuple[np.ndarray, int]:
+    """What came back as samples. It's either bare samples or a wav file, and a wav file ends with a signed note that says who
+    made it (C2PA). Only its "data" is sound: read as samples, that note is a loud hiss after the last word."""
+    rate = int((re.search(r"rate=(\d+)", mime) or [0, 24000])[1])
+    if data[:4] == b"RIFF":
+        at, found = 12, b""
+        while at + 8 <= len(data):
+            name, size = data[at:at + 4], int.from_bytes(data[at + 4:at + 8], "little")
+            if name == b"fmt ":
+                kind, channels, rate = (int.from_bytes(data[at + 8 + a:at + 8 + b], "little") for a, b in ((0, 2), (2, 4), (4, 8)))
+                if kind not in (1, 0xFFFE) or channels != 1 or data[at + 22:at + 24] != b"\x10\x00":
+                    raise RuntimeError(f"a kind of sound file we don't know ({kind}, {channels} channels)")
+            elif name == b"data":
+                found += data[at + 8:at + 8 + size]
+            at += 8 + size + size % 2
+        data = found
+    return np.frombuffer(data[:len(data) // 2 * 2], dtype="<i2").astype(np.float32) / 32768, rate
+
+
 def _request(model: str, lines: list[dict], cast: dict, key: str, timeout: float) -> tuple[np.ndarray, int]:
     names = list(dict.fromkeys(x["who"] for x in lines))
 
@@ -59,8 +78,11 @@ def _request(model: str, lines: list[dict], cast: dict, key: str, timeout: float
     sound = [p["inlineData"] for p in got.get("content", {}).get("parts", []) if p.get("inlineData")]
     if not sound:
         raise RuntimeError(f"{model}: no sound came back ({got.get('finishReason') or data.get('promptFeedback')})")
-    rate = int((re.search(r"rate=(\d+)", sound[0].get("mimeType", "")) or [0, 24000])[1])
-    return np.frombuffer(b"".join(base64.b64decode(s["data"]) for s in sound), dtype="<i2").astype(np.float32) / 32768, rate
+    pieces = [base64.b64decode(s["data"]) for s in sound]
+    if not all(p[:4] == b"RIFF" for p in pieces):  # one recording in several parts
+        pieces = [b"".join(pieces)]
+    got = [_sound(p, sound[0].get("mimeType", "")) for p in pieces]
+    return np.concatenate([a for a, _ in got]), got[0][1]
 
 
 def _cut(audio: np.ndarray, rate: int, lines: list[dict]) -> tuple[list[np.ndarray], bool] | None:

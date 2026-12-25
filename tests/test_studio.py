@@ -524,3 +524,22 @@ def test_a_machine_is_heard():
     for name in ("zap", "bang", "knock", *director.FLOWS):
         x = sound.load(name)
         assert x.shape[0] == 2 and .1 < x.shape[1] / sound.SR < 1.6 and abs(x[:, -1]).max() < .03, name
+
+
+def test_only_the_sound_in_a_sound_file_is_played():
+    """Google's recordings are wav files with a signed note at the end. Played as sound, that note is a loud hiss."""
+    from content_agent import voices
+
+    said = (np.sin(np.arange(4800) / 9) * 9000).astype("<i2")
+    note = np.random.default_rng(1).integers(0, 256, 7708, dtype=np.uint8).tobytes()
+    chunk = lambda name, body: name + len(body).to_bytes(4, "little") + body + b"\0" * (len(body) % 2)  # noqa: E731
+    form = b"\1\0\1\0" + (24000).to_bytes(4, "little") + (48000).to_bytes(4, "little") + b"\2\0\x10\0"
+    body = b"WAVE" + chunk(b"fmt ", form) + chunk(b"LIST", b"odd") + chunk(b"data", said.tobytes()) + chunk(b"C2PA", note)
+    got, rate = voices._sound(b"RIFF" + len(body).to_bytes(4, "little") + body, "audio/wav")
+    assert rate == 24000 and np.allclose(got * 32768, said)
+    got, rate = voices._sound(said.tobytes(), "audio/L16;codec=pcm;rate=16000")
+    assert rate == 16000 and np.allclose(got * 32768, said)
+    still_going = b"RIFF\xff\xff\xff\xffWAVE" + chunk(b"fmt ", form) + b"data\xff\xff\xff\xff" + said.tobytes()
+    assert np.allclose(voices._sound(still_going, "")[0] * 32768, said), "a file whose length wasn't known when it was started"
+    with pytest.raises(RuntimeError, match="don't know"):
+        voices._sound(b"RIFF" + b"\0" * 4 + b"WAVE" + chunk(b"fmt ", b"\3\0\2\0" + form[4:]) + chunk(b"data", b"\0" * 8), "")
