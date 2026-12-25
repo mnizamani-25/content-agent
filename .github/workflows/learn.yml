@@ -11,6 +11,10 @@ on:
       name:
         description: "Optional name for the skill (e.g. hooks, pacing, captions)"
         default: ""
+      last:
+        description: "Last video in a batch: message Telegram when it's done"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -41,3 +45,24 @@ jobs:
       - name: Save to memory
         if: always()
         run: bash scripts/commit_state.sh "Learned a skill from YouTube"
+      - name: Tell Telegram
+        if: always() && (failure() || inputs.last)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          URLS: ${{ inputs.urls }}
+          FAILED: ${{ failure() }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import os, pathlib
+          from content_agent import approval
+          skills = sorted(pathlib.Path("data/skills").glob("*.md"))
+          if os.environ["FAILED"] == "true":
+              text = f"❌ Learning failed for {os.environ['URLS']}\n{os.environ['RUN']}"
+          else:
+              text = ("✅ All the learning is done. The agents now know " + str(len(skills)) + " skills:\n"
+                      + "\n".join("• " + f.stem.replace("-", " ") for f in skills)
+                      + "\nEvery new video follows them.")
+          approval.notify(text)
+          PY
