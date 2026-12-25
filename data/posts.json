@@ -4140,5 +4140,529 @@
     "posted_at": "2026-12-24T08:31:51.301613-06:00",
     "post_errors": {},
     "handled_comment_ids": []
+  },
+  {
+    "id": "2026-12-25-test-0141",
+    "date": "2026-12-25",
+    "status": "dry_run",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Christmas ranking skit: the worst gifts the AI picked (calculator for mom, one sock, battery fee, self gift card, wrapped wallet)",
+      "niche": "AI & tech",
+      "angle": "Animated ranking in shuffled order (4, 2, 5, 3, 1) with the guy and the robot at home; twist: the AI spent his whole wallet on gifts for itself",
+      "funny": true,
+      "hook_pattern": "I asked AI to [funny or bold task]. It actually did it.",
+      "hook_line": "I let the AI pick every Christmas gift. Ranking them!",
+      "style": "Paper",
+      "why": "Christmas day, relatable gift fails, ranking format that wins on Shorts, one 3D skit with a twist ending and a comment prompt people can answer from their own life."
+    },
+    "script": {
+      "title": "Ranking the worst gifts my AI picked",
+      "scenes": [
+        {
+          "narration": "I let the AI pick every Christmas gift. Ranking them!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Ranking the *worst AI gifts*",
+            "subtext": "",
+            "icon": "🎁",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "whip",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Number four. Mom got a very nice, very large calculator.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "#4 *Calculator*",
+            "subtext": "",
+            "icon": "🧮",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "She asked for a spa day. Why would you do this?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "#4 *Calculator*",
+            "subtext": "",
+            "icon": "🧮",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "closeup",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Number two. Dad got socks. Just one sock. Cheaper.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "#2 *One sock*",
+            "subtext": "",
+            "icon": "🧦",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "orbit",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Number five. Grandma got a subscription to my phone's battery percent.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "#5 *Battery fee*",
+            "subtext": "",
+            "icon": "🔋",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "laughing"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Bro, that's not even a gift! That's a bill!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "#5 *BILL*",
+            "subtext": "",
+            "icon": "💸",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "closeup",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Number three. My sister got a gift card. To herself.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "#3 *Self gift card*",
+            "subtext": "",
+            "icon": "💳",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "thinking",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And number one, the worst. Look under the tree.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "#1 *Worst of all*",
+            "subtext": "",
+            "icon": "🎄",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's my own wallet. Wrapped. With a bow.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "#1 *My wallet*",
+            "subtext": "",
+            "icon": "👛",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "crying",
+              "laughing"
+            ],
+            "setting3d": "home",
+            "camera": "closeup",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "record_scratch"
+          ]
+        },
+        {
+          "narration": "You spent everything on gifts for yourself?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "#1 *EMPTY*",
+            "subtext": "",
+            "icon": "💸",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Merry Christmas! You're welcome. Now with free shipping.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "#1 *Merry Christmas*",
+            "subtext": "",
+            "icon": "🎁",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "crying",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "orbit",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "rimshot"
+          ]
+        },
+        {
+          "narration": "Comment the worst gift you ever got.",
+          "visual": {
+            "layout": "comment",
+            "headline": "Worst gift ever? Comment *GIFT*",
+            "subtext": "all gifts here are made up",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "GIFT",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "",
+      "chapters": [],
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [],
+    "campaign": "",
+    "video": {
+      "seconds": 40.4,
+      "theme": "Paper",
+      "cover_ms": 1400,
+      "caption": "I let my AI buy all the Christmas gifts and number 1 is my own wallet 😭 What's the worst gift you ever got? Follow for more AI fails.\n\n#AI #Christmas #funny #skit",
+      "youtube_title": "Ranking the worst gifts my AI picked for Christmas 💀"
+    },
+    "artifact": {
+      "run_id": "51748952465",
+      "name": "reel-2026-12-25-test-0141"
+    },
+    "platforms": {}
   }
 ]
