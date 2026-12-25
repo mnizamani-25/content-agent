@@ -356,12 +356,12 @@ function setCam(t){const dur=S.dur,u=Math.min(1,t/Math.max(.1,dur));
     if(S.camera==='low_angle')y=c.y-r*.3;
     if(S.camera==='whip')a+=1.4*(1-E(Math.min(1,t/.45)));
     cam.position.set(c.x+Math.sin(a)*d,y,c.z+Math.cos(a)*d);cam.lookAt(c.x,c.y+r*.08,c.z);return}
-  const n=chars.length||1;let d=n===1?6.0:n===2?7.0:8.0,a=0,y=1.6,tx=0,ty=1.42;
+  const n=chars.length||1;let d=n===1?6.0:n===2?7.0:8.4,a=0,y=1.6,tx=0,ty=1.42;
   const sp=chars.find(c=>c.talk);
-  if(S.camera==='push_in')d*=lerp(1.0,.8,E(u));
+  if(S.camera==='push_in')d*=n===1?lerp(1,.8,E(u)):lerp(1.12,n===2?.94:1,E(u)); // closer, and the outer ones are cut off
   if(S.camera==='orbit')a=lerp(-.38,.38,u);
   if(S.camera==='whip')a=1.25*(1-E(Math.min(1,t/.4)));
-  if(S.camera==='low_angle'){y=.35;ty=1.45;d*=.9}
+  if(S.camera==='low_angle'){y=.35;ty=1.45;d*=n===3?1.02:.92}
   if(S.camera==='closeup'){const c=sp?sp.C:chars[0].C;tx=c.baseX;ty=1.5;y=1.6;d=lerp(4.3,3.8,E(u))}
   cam.position.set(tx+Math.sin(a)*d,y,Math.cos(a)*d);cam.lookAt(tx,ty,0);
   if(S.camera==='shake'){const k=Math.max(.3,1-u);cam.position.x+=.05*k*Math.sin(t*53);cam.position.y+=.04*k*Math.sin(t*41)}}
