@@ -286,25 +286,26 @@ def _about(m: Machine, scene: dict, a: float, b: float):
 
 
 # ----- labels -----
-def _norm(w: str) -> str:
+def root(w: str) -> str:
+    """A word as we compare it: small letters, no plural s."""
     w = re.sub(r"[^a-z0-9]", "", w.lower())
     return w[:-1] if len(w) > 3 and w.endswith("s") else w
 
 
 def names(label: str, words) -> list[int]:
     """Which of these words name the part (their positions)."""
-    keys = {_norm(w) for w in label.split()} - {"", "the", "and", "in", "out", "of", "to", "a", "main", "big", "small"}
-    return [i for i, w in enumerate(words) if _norm(w) in keys]
+    keys = {root(w) for w in label.split()} - {"", "the", "and", "in", "out", "of", "to", "a", "main", "big", "small"}
+    return [i for i, w in enumerate(words) if root(w) in keys]
 
 
 def mentioned(labels, words) -> dict[str, list[int]]:
     """{label: positions of the words that name it}. A word that two parts share belongs to the one that's said most fully right
     there: "cold air" is no "Cold coil"."""
     hits = {q: names(q, words) for q in labels if q}
-    keys = {q: {_norm(w) for w in q.split()} for q in hits}
+    keys = {q: {root(w) for w in q.split()} for q in hits}
     out: dict[str, list[int]] = {q: [] for q in hits}
     for i in sorted({i for h in hits.values() for i in h}):
-        near = {_norm(w) for w in words[max(0, i - 2):i + 3]}
+        near = {root(w) for w in words[max(0, i - 2):i + 3]}
         score = {q: len(keys[q] & near) for q, h in hits.items() if i in h}
         best = max(score.values())
         out[next(q for q, n in score.items() if n == best)].append(i)

@@ -115,7 +115,7 @@ def plan(script, theme: dict, cfg: Config, job: Path, in_3d: bool = True, pages:
             tags[s["index"]] = machines.labels(machines.Machine(s["visual"]), {**s, "index": take.index}, [x.view for x in shots if x.scene == take.index], FONTS / "Fredoka-Bold.ttf",
                                                top=430 if s["index"] == 0 and s["visual"]["headline"].strip() else 300)
             more += [(b["start"], "pop") for b in tags[s["index"]]]
-            foley += [(at, "snap_*" if f.size < .16 else "thud_*", -18 if f.size < .16 else -14, 0.0) for f in machines.Machine(s["visual"]).flashes for at in f.times(s["start"], s["end"] - .1)]
+            foley += _running(machines.Machine(s["visual"]), s, tags[s["index"]])
     for i, (s, sc) in enumerate(zip(scenes, script.scenes)):
         if not s["solid"]:
             from .. import sfx
@@ -162,6 +162,34 @@ def _loudness(tracks, total: float) -> list[float]:
             i = int(at * 100)
             out[i:i + n] = np.maximum(out[i:i + n], e[:len(out) - i])
     return [round(float(x), 2) for x in out]
+
+
+FLOWS = {"rush": "air gas steam smoke exhaust wind vapor breath breeze", "gurgle": "water coffee milk juice oil soap soda refrigerant coolant liquid drink rain fuel gasoline",
+         "current": "electricity electric current power signal charge electrons light laser data sound radio microwave wave"}
+
+
+def _running(m: "machines.Machine", scene: dict, tags: list[dict]) -> list:
+    """What you hear of a machine: a zap or a bang when something goes off in it, what flows (as its name comes up, or softly
+    if it has no name), and the knock of its biggest moving part each time that turns around."""
+    a, b, out = scene["start"], scene["end"] - .1, []
+    side = lambda p: max(-.8, min(.8, float(p[0])))  # noqa: E731
+    bangs = [(at, f) for f in m.flashes for at in f.times(a, b)]
+    out += [(at, "zap" if f.size < .16 else "bang", (-5 if f.size < .16 else -12) - (4 if n else 0), side(f.at)) for n, (at, f) in enumerate(bangs)]
+    for f in m.flows:
+        words = {machines.root(w) for w in f.label.split()}
+        kind = next((k for k, v in FLOWS.items() if words & {machines.root(w) for w in v.split()}), "rush")
+        when = next((x["start"] for x in tags if x["text"] == f.label), None) if f.label else None
+        if when is not None:
+            out.append((max(a, when - .12), kind, -12, side(f.line.mean(0))))
+        elif not bangs and not any(q.label for q in m.flows) and all(k != kind for _, k, *_ in out):
+            out.append((a + .10, kind, -18, side(f.line.mean(0))))
+    big = max((p for p in m.parts if np.linalg.norm(p.move) > .05), key=lambda p: float(np.linalg.norm(p.move) * p.half.prod()), default=None)
+    if big and big.speed <= 3:
+        for k in range(math.ceil((a * big.speed - .25) * 2), math.ceil((b * big.speed - .25) * 2)):
+            at = (k / 2 + .25) / big.speed
+            if all(abs(at - t) > .08 for t, _ in bangs):
+                out.append((at, "knock", -17 if k % 2 else -20, side(big.at)))
+    return out
 
 
 def _noises(takes, shots) -> tuple[list, list]:

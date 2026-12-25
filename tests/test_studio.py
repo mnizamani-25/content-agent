@@ -500,3 +500,27 @@ def test_plan_and_final_cut(tmp_path, monkeypatch):
     (job / "parts" / f"{half:05d}.mp4").unlink()
     with pytest.raises(RuntimeError, match="missing"):
         director.join(job, tmp_path / "v2.mp4")
+
+
+def test_a_machine_is_heard():
+    from content_agent import sound
+    from content_agent.studio import director, machines
+
+    block = {"shape": "box", "size": [2, 3, 2], "label": "Block"}
+    piston = {"shape": "cylinder", "size": [.8, .7], "solid": True, "move": [0, .7, 0], "speed": .9, "label": "Piston"}
+    air, water, bare = ({"label": n, "points": [[-2, 1, 0], [-1, 1, 0], [0, .5, 0]]} for n in ("Air and fuel", "Cold water", ""))
+    spark, blast = ({"points": [[0, 1, 0]], "size": s, "speed": .9} for s in (.2, 1.2))
+
+    def heard(flows, tags=(), parts=(block, piston)):
+        return director._running(machines.Machine({"parts": list(parts), "flows": flows}), {"start": 2.0, "end": 5.0}, list(tags))
+
+    a = heard([air, water], [{"text": "Air and fuel", "start": 3.0}, {"text": "Cold water", "start": 3.6}])
+    assert [(round(t, 2), k) for t, k, *_ in a if k != "knock"] == [(2.88, "rush"), (3.48, "gurgle")], "each starts as its name comes up"
+    assert sum(k == "knock" for _, k, *_ in a) in (5, 6) and all(2 <= t < 5 for t, *_ in a), "the piston knocks twice a turn"
+    assert [(k, db) for _, k, db, _ in heard([bare], parts=[block])] == [("rush", -18)], "what has no name is heard softly"
+    (first, k1, loud, _), (_, k2, softer, _), *_ = [x for x in heard([blast]) if x[1] != "knock"]
+    assert k1 == k2 == "bang" and softer < loud and any(abs(first - t) < 1e-6 for t in machines.Machine({"parts": [block], "flows": [blast]}).flashes[0].times(2, 5))
+    assert {k for _, k, *_ in heard([spark])} == {"zap", "knock"}
+    for name in ("zap", "bang", "knock", *director.FLOWS):
+        x = sound.load(name)
+        assert x.shape[0] == 2 and .1 < x.shape[1] / sound.SR < 1.6 and abs(x[:, -1]).max() < .03, name

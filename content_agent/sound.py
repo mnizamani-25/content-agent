@@ -177,7 +177,66 @@ def _power_up(sec=.9):
     return _filter((np.sin(ph) + .3 * np.sin(2 * ph)) * np.clip(t * 12, 0, 1) * np.clip((sec - t) * 9, 0, 1) * (.4 + .6 * t / sec), 120, 4200)
 
 
-MADE = {"crickets": _crickets, "squeak": _squeak, "clatter": _clatter, "lights_out": _lights_out, "power_up": _power_up, "typing": _typing, "ring": _ring, "buzzer": _buzzer, "trombone": _trombone, "tada": _tada}
+# what a see-through machine sounds like (studio/director.py `_running` picks them)
+def _zap():
+    """A spark jumps: a hard tick and some angry buzzing."""
+    t, rng = _t(.26), np.random.default_rng(9)
+    n = rng.normal(0, 1, len(t))
+    on = np.repeat(rng.random(len(t) // 240 + 1) > .35, 240)[:len(t)]
+    arc = (np.sign(np.sin(2 * np.pi * 118 * t)) * .45 + n * .8) * on * np.exp(-t * 15)
+    return _filter(n * np.exp(-t * 650), 1500, 9000) * 1.4 + _filter(arc, 600, 6000) * 1.3
+
+
+def _bang():
+    """Something goes off inside a metal box: a short hard knock with a low push behind it."""
+    t, rng = _t(.6), np.random.default_rng(12)
+    n = rng.normal(0, 1, len(t))
+    low = np.sin(2 * np.pi * (52 * t + 2.0 * (1 - np.exp(-t * 24)))) * np.exp(-t * 11) * .75
+    wall = sum(np.sin(2 * np.pi * f * t + f) * np.exp(-t * d) * g for f, d, g in ((214, 17, .75), (377, 24, .5), (816, 38, .28)))  # what a phone speaker can play
+    return np.tanh((low + wall + _filter(n * np.exp(-t * 20), 250, 2600) * 2.2 + _filter(n * np.exp(-t * 240), 900, 7500) * .8) * 1.3)
+
+
+def _knock():
+    """A metal part that turns around at the end of its way: soft and oily, no clang."""
+    t = _t(.17)
+    x = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) * g for f, d, g in ((168, 36, 1), (421, 58, .5), (905, 85, .3), (1620, 120, .16)))
+    return x * np.clip(t * 900, 0, 1) + _filter(np.random.default_rng(15).normal(0, 1, len(t)) * np.exp(-t * 190), 1200, 6000) * .5
+
+
+def _rush():
+    """Air, steam or smoke on its way through a pipe."""
+    t, rng = _t(1.5), np.random.default_rng(13)
+    n = rng.normal(0, 1, (2, len(t))).astype(np.float32)
+    swell = np.clip(t / .16, 0, 1) * np.exp(-np.maximum(0, t - .40) * 2.4) * np.clip((1.5 - t) * 8, 0, 1)
+    return (_filter(n, 380, 2300) * (.7 + .3 * np.sin(2 * np.pi * 1.1 * t)) + _filter(n, 2600, 7800) * .55 * swell) * swell
+
+
+def _gurgle():
+    """Water on its way: lots of little bubbles in a stream."""
+    long, rng = 1.5, np.random.default_rng(14)
+    out, at = np.zeros((2, int(long * SR)), np.float32), .02
+    while at < long - .25:
+        t, f, side = _t(.10), float(rng.uniform(330, 1050)), float(rng.uniform(.25, .75))
+        b = np.sin(2 * np.pi * (f * t + f * 2.6 * t ** 2)) * np.exp(-t * float(rng.uniform(32, 60))) * np.clip(t * 500, 0, 1) * float(rng.uniform(.3, 1))
+        i = int(at * SR)
+        out[0, i:i + len(b)] += b * (1 - side)
+        out[1, i:i + len(b)] += b * side
+        at += float(rng.exponential(.042))
+    t = _t(long)[:out.shape[1]]
+    out += _filter(rng.normal(0, 1, out.shape).astype(np.float32), 450, 2600) * .07
+    return out * np.clip(t * 12, 0, 1) * np.clip((long - t) * 3.5, 0, 1)
+
+
+def _current():
+    """Electricity in a wire: a hum with a little crackle."""
+    t, rng = _t(1.3), np.random.default_rng(16)
+    hum = sum(np.sin(2 * np.pi * 120 * k * t + k * k) / k for k in (1, 2, 3, 4, 6, 9)) * (1 + .22 * np.sin(2 * np.pi * 6.7 * t))
+    spit = _filter(rng.normal(0, 1, len(t)) * (np.repeat(rng.random(len(t) // 160 + 1) > .93, 160)[:len(t)]), 2200, 9000) * .9
+    return (_filter(hum.astype(np.float32), 100, 2600) * .6 + spit) * np.clip(t * 14, 0, 1) * np.clip((1.3 - t) * 4, 0, 1)
+
+
+MADE = {"zap": _zap, "bang": _bang, "knock": _knock, "rush": _rush, "gurgle": _gurgle, "current": _current,
+        "crickets": _crickets, "squeak": _squeak, "clatter": _clatter, "lights_out": _lights_out, "power_up": _power_up, "typing": _typing, "ring": _ring, "buzzer": _buzzer, "trombone": _trombone, "tada": _tada}
 
 
 @lru_cache(maxsize=4)
@@ -234,7 +293,7 @@ def air(kind: str, seconds: float, seed: int = 1) -> np.ndarray:
         x, beat = _t(seconds)[:n], 1 + .35 * np.sin(2 * np.pi * 8.7 * _t(seconds)[:n])
         purr = sum(np.sin(2 * np.pi * 84 * k * x + k * k) / k for k in range(1, 8)) * beat
         puff = _filter(rng.standard_normal(n).astype(np.float32), 350, 1700) * np.clip(beat - .75, 0, 1)
-        m.add((purr / np.std(purr) + .45 * puff / np.std(puff)).astype(np.float32) * 10 ** (-41 / 20), 0, 0, 0, .3)
+        m.add((purr / np.std(purr) + .45 * puff / np.std(puff)).astype(np.float32) * 10 ** (-37 / 20), 0, 0, 0, .3)
     t = rng.uniform(.4, 1.2)
     while kind in ("callcenter", "office") and t < seconds:  # someone else is working somewhere behind
         what = rng.choice(["typing", "typing", "put", "ring", "step"], p=[.42, .2, .16, .10 if kind == "callcenter" else 0, .12 if kind == "callcenter" else .22])
