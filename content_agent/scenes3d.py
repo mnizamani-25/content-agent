@@ -222,11 +222,13 @@ function animate(C,mood,talking,t,i){
   if(C.bulb)C.bulb.material.color.set((t*2%1)<.5?'#ff4d6d':'#ffd166');
   // effects
   if(mood==='sleeping'){const z=fxSprite(C,'💤',.45);z.position.set(.45,.45+.12*((t*.8)%1),0);z.material.opacity=1-((t*.8)%1)*.6}
-  if(mood==='angry'){const z=fxSprite(C,'💢',.35);z.position.set(.42,.42,.1);z.scale.setScalar(.33+.05*Math.sin(t*12))}
-  if(mood==='thinking'){const z=fxSprite(C,'❓',.4);z.position.set(.5,.55+.04*Math.sin(t*3),0)}
-  if(mood==='shocked'){const z=fxSprite(C,'❗',.45);z.position.set(.45,.6,0);z.visible=t>.15}
+  // with the scene's icon next to them, their mood goes on the other side (and lower in a close-up, under the headline)
+  const fx=window.ICON&&window.ICON.who===C?-1:1,fy=fx<0&&S.camera==='closeup'?.2:0;
+  if(mood==='angry'){const z=fxSprite(C,'💢',.35);z.position.set(.42*fx,.42-fy,.1);z.scale.setScalar(.33+.05*Math.sin(t*12))}
+  if(mood==='thinking'){const z=fxSprite(C,'❓',.4);z.position.set(.5*fx,.55-fy+.04*Math.sin(t*3),0)}
+  if(mood==='shocked'){const z=fxSprite(C,'❗',.45);z.position.set(.45*fx,.6-fy*1.3,0);z.visible=t>.15}
   if(mood==='sweating'||mood==='panicking'){const z=fxSprite(C,'💦',.3);z.position.set(-.42,.25-.25*((t*1.2)%1),.1)}
-  if(mood==='laughing'){const z=fxSprite(C,'😂',.35);z.position.set(.5,.5+.05*Math.sin(t*9),0)}
+  if(mood==='laughing'){const z=fxSprite(C,'😂',.35);z.position.set(.5*fx,.5-fy*1.2+.05*Math.sin(t*9),0)}
   if(mood==='crying'){if(!C.tears){C.tears=[];for(let k=0;k<8;k++){const d=mesh(new THREE.SphereGeometry(.035,10,8),basic('#58c4ff'));C.head.add(d);C.tears.push(d)}}
     C.tears.forEach((d,k)=>{const s=k%2?1:-1,u=((t*1.6+k*.27)%1);d.position.set(s*(.17+u*.25),-.02-u*.7,.33-u*.1)})}
 }
@@ -343,7 +345,8 @@ if(S.mode==='skit'){buildSet(S.setting);
   const n=S.cast.length||1,xs=n===1?[0]:n===2?[-.72,.72]:[-1.15,0,1.15];
   S.cast.forEach((c,i)=>{const C=makeChar(c.kind,S.setting==='callcenter');C.baseX=xs[i];C.baseY=0;C.g.position.set(xs[i],0,0);
     C.g.rotation.y=n>1?-xs[i]*.28:0;scene.add(C.g);chars.push({C,mood:c.mood,talk:i===S.speaker})});
-  if(S.icon){const s=sprite(S.icon,.7);scene.add(s);window.ICON=s}}
+  if(S.icon){const close=S.camera==='closeup',c=close&&chars.find(c=>c.talk)||chars[0],s=sprite(S.icon,close?.42:n===3?.5:.7);
+    s.at=[(c?c.C.baseX:0)+(close?.56:n===3?.57:.75),close?1.84:n===3?2.08:2];s.who=c&&c.C;scene.add(s);window.ICON=s}} // by the main character, or by whoever is in the close-up
 else{buildCutaway();
   let k=0;for(const x of CAD.parts)if(x.p.label)addLabel(x.p.label,x.holder,.5+.45*k++);
   for(const x of CAD.flows)if(x.f.label)addLabel(x.f.label,{flowLabel:x},.5+.45*k++)}
@@ -370,7 +373,7 @@ const v=new THREE.Vector3();
 const prev=window.tick;
 window.tick=function(t){prev(t);
   chars.forEach((c,i)=>animate(c.C,c.mood,c.talk,t,i));
-  if(window.ICON){window.ICON.position.set((chars[0]?chars[0].C.baseX:0)+.75,2.0+.08*Math.sin(t*3),.3);window.ICON.material.rotation=.15*Math.sin(t*4)}
+  if(window.ICON){const I=window.ICON;I.position.set(I.at[0],I.at[1]+.05*Math.sin(t*3),.3);I.material.rotation=.12*Math.sin(t*4)}
   if(window.CLOCKHAND)window.CLOCKHAND.rotation.z=-t*1.5;
   if(window.CAD){for(const x of CAD.parts){const p=x.p;if(p.spin)x.m.rotation.y=t*p.spin*Math.PI*2;
       if(p.move&&p.move.length===3){const k=Math.sin(t*p.speed*Math.PI*2);x.m.position.set(p.move[0]*k,p.move[1]*k,p.move[2]*k)}}
