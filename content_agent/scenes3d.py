@@ -100,8 +100,8 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   on the first scene and they're simply there; list them on a later scene and each one falls in from above, with a bump, exactly
   on the word that names it, and everybody looks. So a list is a gag: "Plus dishes, laundry, and the dog" with props ["dishes",
   "laundry", "dog"] and the shot "two kid" drops three things at the kid's feet, one per word. One more thing that lands in the
-  silent last scene (a "washer": big ones shake the picture) is a great ending. For a single new thing we cut to it on its word,
-  or say so yourself: "insert duck". At most four or five things in a room. We have:
+  silent last scene (a "washer": big ones shake the picture) is a strong ending, but two videos in a row shouldn't end the same
+  way. For a single new thing we cut to it on its word, or say so yourself: "insert duck". At most five things in a room. We have:
   {props}.
   After a colon: a colour ("balloon:#59b4ff"), or what's written on it (box, board, laptop, letter, receipt, trophy, book, cake,
   chip, battery, coffee, money, coin, balloon, fridge, washer: "board:WILL PROMPT FOR FOOD", "laptop:ERROR"). "chart:down" goes down.
