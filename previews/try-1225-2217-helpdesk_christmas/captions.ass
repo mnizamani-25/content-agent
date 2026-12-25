@@ -1,0 +1,70 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: word,Fredoka Bold,128,&H00FFFFFF,&H00180F14,&H78000000,0,1,11,4,5,60,60,0,1
+Style: title,Fredoka Bold,92,&H00FFFFFF,&H00180F14,&H78000000,0,1,10,4,8,60,60,0,1
+Style: label,Fredoka Bold,44,&H00FFFFFF,&H00180F14,&H78000000,0,1,7,2,8,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.06,0:00:00.67,word,,0,0,0,,{\pos(540,1310)\fs114\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}It's Christmas
+Dialogue: 1,0:00:00.67,0:00:01.26,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}and my brand
+Dialogue: 1,0:00:01.26,0:00:01.75,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}new tablet
+Dialogue: 1,0:00:01.75,0:00:02.65,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}is {\c&H2FD9FF&}DEAD!{\c}
+Dialogue: 1,0:00:02.70,0:00:03.34,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Help Desk
+Dialogue: 1,0:00:03.34,0:00:03.60,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Merry
+Dialogue: 1,0:00:03.60,0:00:04.29,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Christmas!
+Dialogue: 1,0:00:04.29,0:00:04.60,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Is it
+Dialogue: 1,0:00:04.60,0:00:05.21,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}plugged in?
+Dialogue: 1,0:00:05.26,0:00:05.87,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Yes!
+Dialogue: 1,0:00:05.87,0:00:06.67,word,,0,0,0,,{\pos(540,1310)\fs123\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}It's glowing!
+Dialogue: 1,0:00:06.67,0:00:07.02,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}It's plugged
+Dialogue: 1,0:00:07.02,0:00:07.25,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}into the
+Dialogue: 1,0:00:07.25,0:00:07.45,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}little
+Dialogue: 1,0:00:07.45,0:00:08.16,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}bulbs!{\c}
+Dialogue: 1,0:00:08.55,0:00:08.99,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Sir
+Dialogue: 1,0:00:08.99,0:00:09.64,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}That's
+Dialogue: 1,0:00:09.64,0:00:10.05,word,,0,0,0,,{\pos(540,1310)\fs123\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}the {\c&H2FD9FF&}Christmas{\c}
+Dialogue: 1,0:00:10.05,0:00:10.19,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}tree{\c}
+Dialogue: 1,0:00:10.19,0:00:10.86,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}lights
+Dialogue: 1,0:00:11.13,0:00:11.79,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Tip one
+Dialogue: 1,0:00:11.79,0:00:12.10,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}use the
+Dialogue: 1,0:00:12.10,0:00:12.57,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}charger
+Dialogue: 1,0:00:12.57,0:00:13.04,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}and cable
+Dialogue: 1,0:00:13.04,0:00:13.95,word,,0,0,0,,{\pos(540,1310)\fs123\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}from the box
+Dialogue: 1,0:00:13.98,0:00:14.62,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}The box?
+Dialogue: 1,0:00:14.62,0:00:15.32,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}I recycled
+Dialogue: 1,0:00:15.32,0:00:15.61,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}it with the
+Dialogue: 1,0:00:15.61,0:00:15.94,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}wrapping{\c}
+Dialogue: 1,0:00:15.94,0:00:16.62,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}paper!{\c}
+Dialogue: 1,0:00:16.65,0:00:16.99,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Go dig
+Dialogue: 1,0:00:16.99,0:00:17.50,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}it out
+Dialogue: 1,0:00:17.60,0:00:18.06,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Then tip
+Dialogue: 1,0:00:18.06,0:00:18.62,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}two
+Dialogue: 1,0:00:18.62,0:00:18.91,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}run
+Dialogue: 1,0:00:18.91,0:00:19.85,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}the updates
+Dialogue: 1,0:00:19.90,0:00:20.69,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}It's alive!
+Dialogue: 1,0:00:20.69,0:00:21.06,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}It says one
+Dialogue: 1,0:00:21.06,0:00:21.35,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}hundred
+Dialogue: 1,0:00:21.35,0:00:22.08,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}percent!{\c}
+Dialogue: 2,0:00:19.85,0:00:21.05,title,,0,0,0,,{\pos(540,230)\fs100\fad(60,160)}{\c&H2FD9FF&}5 minutes later
+Dialogue: 1,0:00:22.18,0:00:22.73,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Great!
+Dialogue: 1,0:00:22.73,0:00:22.91,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Now
+Dialogue: 1,0:00:22.91,0:00:23.26,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}why is
+Dialogue: 1,0:00:23.26,0:00:23.56,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}the whole
+Dialogue: 1,0:00:23.56,0:00:23.86,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}tree
+Dialogue: 1,0:00:23.86,0:00:24.73,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}dark?{\c}
+Dialogue: 1,0:00:24.78,0:00:25.33,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Sir
+Dialogue: 1,0:00:25.33,0:00:25.69,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}the
+Dialogue: 1,0:00:25.69,0:00:26.07,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}tablet
+Dialogue: 1,0:00:26.07,0:00:26.59,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}works
+Dialogue: 1,0:00:26.59,0:00:26.86,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}The
+Dialogue: 1,0:00:26.86,0:00:27.34,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}tree{\c}
+Dialogue: 1,0:00:27.34,0:00:27.74,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}is the dead
+Dialogue: 1,0:00:27.74,0:00:28.18,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}one
+Dialogue: 2,0:00:00.00,0:00:02.63,label,,0,0,0,,{\pos(540,148)\fad(0,120)}HELP DESK #4
+Dialogue: 2,0:00:00.00,0:00:02.63,title,,0,0,0,,{\pos(540,210)\fs78\fscx70\fscy70\t(0,90,\fscx105\fscy105)\t(90,150,\fscx100\fscy100)\fad(0,120)}Calling tech\Nsupport on {\c&H2FD9FF&}Christmas{\c}
