@@ -1,0 +1,60 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: word,Fredoka Bold,128,&H00FFFFFF,&H00180F14,&H78000000,0,1,11,4,5,60,60,0,1
+Style: title,Fredoka Bold,92,&H00FFFFFF,&H00180F14,&H78000000,0,1,10,4,8,60,60,0,1
+Style: label,Fredoka Bold,44,&H00FFFFFF,&H00180F14,&H78000000,0,1,7,2,8,60,60,0,1
+Style: tag,Fredoka Bold,50,&H00FFFFFF,&H00331F14,&H00000000,0,1,0,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.04,0:00:00.51,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Mom
+Dialogue: 1,0:00:00.51,0:00:00.66,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}My
+Dialogue: 1,0:00:00.66,0:00:01.00,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}AI{\c}
+Dialogue: 1,0:00:01.00,0:00:01.29,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}says
+Dialogue: 1,0:00:01.29,0:00:01.44,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}you
+Dialogue: 1,0:00:01.44,0:00:01.93,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}underpay{\c}
+Dialogue: 1,0:00:01.93,0:00:02.33,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}me
+Dialogue: 1,0:00:02.41,0:00:03.00,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Is that..
+Dialogue: 1,0:00:03.63,0:00:04.82,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}a slideshow?
+Dialogue: 1,0:00:04.87,0:00:05.28,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Slide
+Dialogue: 1,0:00:05.28,0:00:05.68,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}one
+Dialogue: 1,0:00:05.68,0:00:05.96,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}I take
+Dialogue: 1,0:00:05.96,0:00:06.69,word,,0,0,0,,{\pos(540,1405)\fs114\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}out the trash
+Dialogue: 1,0:00:06.69,0:00:07.55,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}Mostly{\c}
+Dialogue: 1,0:00:07.60,0:00:08.42,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}Mostly?{\c}
+Dialogue: 1,0:00:08.79,0:00:09.23,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Slide
+Dialogue: 1,0:00:09.23,0:00:09.59,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}two!
+Dialogue: 1,0:00:09.59,0:00:09.95,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Everything
+Dialogue: 1,0:00:09.95,0:00:10.24,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}costs
+Dialogue: 1,0:00:10.24,0:00:10.60,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}more now
+Dialogue: 1,0:00:10.60,0:00:10.86,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Even
+Dialogue: 1,0:00:10.86,0:00:11.48,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}gum!{\c}
+Dialogue: 1,0:00:11.56,0:00:12.02,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Fine
+Dialogue: 1,0:00:12.02,0:00:12.32,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Ten
+Dialogue: 1,0:00:12.32,0:00:12.64,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}dollars
+Dialogue: 1,0:00:12.64,0:00:13.22,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}a week
+Dialogue: 1,0:00:13.39,0:00:13.75,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}YES!{\c}
+Dialogue: 1,0:00:13.75,0:00:14.04,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Best
+Dialogue: 1,0:00:14.04,0:00:14.80,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}robot ever!
+Dialogue: 1,0:00:14.84,0:00:15.39,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Great
+Dialogue: 1,0:00:15.39,0:00:15.70,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}So
+Dialogue: 1,0:00:15.70,0:00:16.19,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}I asked
+Dialogue: 1,0:00:16.19,0:00:16.50,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}my{\c}
+Dialogue: 1,0:00:16.50,0:00:16.95,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}AI{\c}
+Dialogue: 1,0:00:16.95,0:00:17.47,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}too
+Dialogue: 1,0:00:17.50,0:00:18.32,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}What?
+Dialogue: 1,0:00:18.63,0:00:19.34,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Ten dollars
+Dialogue: 1,0:00:19.34,0:00:19.74,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Plus
+Dialogue: 1,0:00:19.74,0:00:20.36,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}dishes
+Dialogue: 1,0:00:20.36,0:00:20.95,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}laundry
+Dialogue: 1,0:00:20.95,0:00:21.22,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}and
+Dialogue: 1,0:00:21.22,0:00:21.85,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}the {\c&H2FD9FF&}dog{\c}
+Dialogue: 1,0:00:21.90,0:00:22.32,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}It sold
+Dialogue: 1,0:00:22.32,0:00:22.50,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}me
+Dialogue: 1,0:00:22.50,0:00:23.00,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}OUT!{\c}
+Dialogue: 2,0:00:00.00,0:00:02.33,title,,0,0,0,,{\pos(540,210)\fs78\fscx70\fscy70\t(0,90,\fscx105\fscy105)\t(90,150,\fscx100\fscy100)\fad(0,120)}He asked AI for a\N{\c&H2FD9FF&}bigger allowance{\c}
