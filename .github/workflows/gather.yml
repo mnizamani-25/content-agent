@@ -13,10 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {id: Ucnu6MlhHo0, s: 348, m: "gemini-3.1-flash-lite,gemini-3.5-flash-lite"}
+          - {id: IpREF5mdP3c, s: 871, m: "gemini-3.1-flash-lite,gemini-3.5-flash-lite"}
+          - {id: V_t51u1tBJc, s: 764, m: "gemini-3.1-flash-lite,gemini-3.5-flash-lite"}
           - {id: Ucnu6MlhHo0, s: 348, m: gemini-3.5-flash-lite}
-          - {id: Ucnu6MlhHo0, s: 348, m: gemini-3.1-flash-lite}
-          - {id: IpREF5mdP3c, s: 871, m: gemini-3.5-flash-lite}
-          - {id: IpREF5mdP3c, s: 871, m: gemini-3.1-flash-lite}
     name: watch ${{ matrix.id }} ${{ matrix.m }}
     steps:
       - uses: actions/checkout@v4
