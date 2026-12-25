@@ -6796,8 +6796,8 @@
   {
     "id": "2026-12-25-4",
     "date": "2026-12-25",
-    "status": "awaiting_approval",
-    "approval": null,
+    "status": "posted",
+    "approval": "approve",
     "made_with": "claude-subscription",
     "plan": {
       "topic": "Family skit: a kid's AI wins a bigger allowance, then mom's AI adds the chores",
@@ -7535,6 +7535,14 @@
       "run_id": "51861639673",
       "name": "reel-2026-12-25-4"
     },
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "id": "We2HMXWz-6I",
+        "url": "https://youtube.com/shorts/We2HMXWz-6I"
+      }
+    },
+    "tries": 1,
+    "posted_at": "2026-12-25T17:43:43.435886-06:00",
+    "post_errors": {}
   }
 ]
