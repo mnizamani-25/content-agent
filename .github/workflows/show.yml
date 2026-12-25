@@ -1,0 +1,52 @@
+name: Show a finished video
+
+# Puts a video that's already made on the `previews` branch, with Gemini's opinion of it, so Claude can check it in a chat.
+# Never posts anything.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "The run that made the video (the number at the end of its link)"
+        type: string
+        required: true
+      id:
+        description: "The post's id, like 2026-12-25-3"
+        type: string
+        required: true
+
+permissions:
+  actions: read
+  contents: write # only for the previews branch
+
+jobs:
+  show:
+    name: Copy it to the previews branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ID: ${{ inputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/download-artifact@v4
+        with:
+          name: video-${{ inputs.id }}
+          path: video
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+      - name: Gemini watches it and says what's wrong (free)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg
+          pip install -q -r requirements.txt
+          python scripts/watch_ours.py "video/$ID.mp4" > video/review.md && cat video/review.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save it
+        run: |
+          rm -rf "video/work-$ID"
+          scripts/preview_branch.sh "$ID" video
