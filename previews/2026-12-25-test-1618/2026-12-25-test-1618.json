@@ -1,0 +1,148 @@
+{
+ "title": "FAMILY: Mom vs the smart speaker",
+ "music_mood": "funny",
+ "voice": "casual",
+ "sources_needed": [
+  "Smart speakers (e.g. Alexa) let you turn voice purchasing off in the app settings",
+  "Smart speakers can instead require a spoken confirmation code before a voice purchase",
+  "A code only helps if kids don't learn it"
+ ],
+ "captions": "single",
+ "series": "FAMILY",
+ "world": [
+  "christmas"
+ ],
+ "scenes": [
+  {
+   "narration": "Why are *FORTY* rubber ducks on our porch?!",
+   "speaker": "mom",
+   "how": "shrieking in disbelief, voice cracking",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "Mom vs the *smart speaker*",
+    "setting3d": "home",
+    "cast": ["mom", "kid"],
+    "moods": ["panicking", "smug"],
+    "actions": ["head", "rest"],
+    "shots": ["medium mom", "two"],
+    "camera": "shake"
+   }
+  },
+  {
+   "narration": "I asked the speaker for one duck. Once.",
+   "speaker": "kid",
+   "how": "innocent, tiny voice, totally calm",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["mom", "kid"],
+    "moods": ["shocked", "neutral"],
+    "actions": ["", "shrug"],
+    "shots": ["closeup kid", "two"]
+   }
+  },
+  {
+   "narration": "And it ordered forty?",
+   "speaker": "mom",
+   "how": "confused, slow, rising at the end",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["mom", "kid"],
+    "moods": ["confused", "smug"],
+    "actions": ["point", "rest"],
+    "shots": ["closeup mom"]
+   }
+  },
+  {
+   "narration": "I said please. Many times.",
+   "speaker": "kid",
+   "how": "proud, polite, very sure of himself",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["mom", "kid"],
+    "moods": ["deadpan", "happy"],
+    "actions": ["facepalm", "thumbs_up"],
+    "shots": ["closeup kid", "medium mom"]
+   },
+   "pause": 0.4
+  },
+  {
+   "narration": "New rule. Voice buying off, or a secret *code*.",
+   "speaker": "mom",
+   "how": "firm, calm, like a boss making a decision",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["mom", "kid"],
+    "moods": ["smug", "thinking"],
+    "actions": ["explain", "chin"],
+    "shots": ["medium mom", "two"]
+   }
+  },
+  {
+   "narration": "What's the code?",
+   "speaker": "kid",
+   "how": "super casual, sneaky curious",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["mom", "kid"],
+    "moods": ["happy", "smug"],
+    "actions": ["", "lean_in"],
+    "shots": ["closeup kid"]
+   }
+  },
+  {
+   "narration": "One, two, three, four. Nobody will guess it!",
+   "speaker": "mom",
+   "how": "proud, whispering like it's a big secret",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["mom", "kid"],
+    "moods": ["happy", "deadpan"],
+    "actions": ["hips", "crossed"],
+    "shots": ["medium mom", "closeup kid"]
+   },
+   "pause": 0.5
+  },
+  {
+   "narration": "Bold choice, Mom. [crickets]",
+   "speaker": "kid",
+   "how": "deadpan, dry, slow",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["mom", "kid"],
+    "moods": ["confused", "deadpan"],
+    "actions": ["", "shrug"],
+    "shots": ["closeup kid", "closeup mom"]
+   }
+  },
+  {
+   "narration": "",
+   "speaker": "mom",
+   "how": "",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["mom", "kid"],
+    "moods": ["shocked", "smug"],
+    "actions": ["cheeks", "thumbs_up"],
+    "shots": ["closeup mom"]
+   },
+   "seconds": 1.5,
+   "sfx": ["record_scratch"]
+  }
+ ]
+}
