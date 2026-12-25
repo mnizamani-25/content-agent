@@ -44,13 +44,33 @@ Mark anything you inferred rather than saw or heard as (inferred)."""
 
 
 def watch(url: str, model: str) -> str:
-    r = requests.post(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-        headers={"x-goog-api-key": secret("GEMINI_API_KEY")},
-        json={"contents": [{"parts": [{"file_data": {"file_uri": url}}, {"text": PROMPT}]}]},
-        timeout=600,
-    )
-    r.raise_for_status()
+    """Gemini is often busy (429/500/503): retry with backoff, then try backup models."""
+    import time
+    last = None
+    for m in dict.fromkeys([model, "gemini-2.5-flash", "gemini-flash-lite-latest"]):
+        for wait in (0, 20, 60, 120):
+            time.sleep(wait)
+            try:
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                    headers={"x-goog-api-key": secret("GEMINI_API_KEY")},
+                    json={"contents": [{"parts": [{"file_data": {"file_uri": url}}, {"text": PROMPT}]}]},
+                    timeout=600,
+                )
+            except requests.RequestException as e:
+                last = e
+                continue
+            if r.status_code in (429, 500, 502, 503, 504):
+                last = f"{r.status_code} from {m}"
+                print(f"  Gemini busy ({last}), retrying", file=sys.stderr)
+                continue
+            r.raise_for_status()
+            break
+        else:
+            continue
+        break
+    else:
+        raise RuntimeError(f"Gemini stayed busy: {last}")
     return "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"]).strip()
 
 
