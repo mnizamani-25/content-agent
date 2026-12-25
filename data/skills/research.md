@@ -6,7 +6,7 @@ The end of each rule says where it was learned: video id and time. Notes on each
 ## Finding it
 - Look for videos with far more views than their channel has subscribers, like 1M views on a channel with 3,000: people want that topic right now, whoever makes it. [v_poyKo4prk 6:18; v_poyKo4prk 6:26]
 - Sort a channel by its most popular videos and compare the top ones. What they share (topic, title wording, first frame, what stays on screen) is what its viewers come for. [v_poyKo4prk 6:33; V_t51u1tBJc 6:56; V_t51u1tBJc 8:26]
-- Learn from newer channels that are growing fast before famous old ones: their format works today, for someone who started from nothing. [V_t51u1tBJc 3:46; V_t51u1tBJc 6:03; Ucnu6MlhHo0 2:24]
+- Learn from newer channels that are growing fast before famous old ones: their format works today, for someone who started from nothing. Search for ones a few weeks old with only a handful of videos: with no fans yet, the views come from the idea and the format. [V_t51u1tBJc 3:46; V_t51u1tBJc 6:03; Ucnu6MlhHo0 2:24; Ucnu6MlhHo0 2:30]
 - Only pass on topics, hooks and jokes that already got big numbers somewhere. If it got 300 likes there, it has no reason to take off here. [V_t51u1tBJc 9:45; V_t51u1tBJc 9:49]
 - Look for topics that win as normal footage but that nobody has animated yet, and say so: we could be the first. [v_poyKo4prk 6:33; v_poyKo4prk 6:40]
 - Sort ideas into three groups and label them: proven (that channel's own winners), next door (same viewers, new topic) and untested. [V_t51u1tBJc 7:36; V_t51u1tBJc 7:44; V_t51u1tBJc 7:48]
