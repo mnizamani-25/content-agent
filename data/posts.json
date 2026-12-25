@@ -5150,7 +5150,8 @@
       }
     },
     "posted_at": "2026-12-25T11:47:04.065157-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "handled_comment_ids": []
   },
   {
     "id": "2026-12-25-2",
@@ -5614,6 +5615,7 @@
       }
     },
     "posted_at": "2026-12-25T12:39:32.210306-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "handled_comment_ids": []
   }
 ]
