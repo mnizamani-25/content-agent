@@ -4666,5 +4666,483 @@
       "name": "reel-2026-12-25-test-0141"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-25",
+    "date": "2026-12-25",
+    "status": "awaiting_approval",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Help Desk #4 skit: Christmas morning, the customer's new tablet is 'dead' because it's plugged into the tree lights; charge with the box charger and cable, then run updates",
+      "niche": "AI & tech",
+      "angle": "Christmas-morning help desk call: the impossible customer charges a new gift on the Christmas tree lights, with two real first-day tips (use the included charger and cable, then install updates)",
+      "funny": true,
+      "hook_pattern": "POV: you finally [relatable money/tech moment].",
+      "hook_line": "It's Christmas and my brand new tablet is DEAD!",
+      "style": "Sunset",
+      "why": "Help Desk is our running series (impossible customer format) and everyone has a Christmas tech-support moment. One physical gag, a role-reversed twist ('the tree is the dead one'), and two useful tips for new gadgets."
+    },
+    "script": {
+      "title": "Help Desk #4: Christmas morning, the tablet is dead",
+      "scenes": [
+        {
+          "narration": "It's Christmas and my brand new tablet is DEAD!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Christmas morning: *DEAD*",
+            "subtext": "",
+            "icon": "🎄",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "sweating",
+              "thinking",
+              "panicking"
+            ],
+            "setting3d": "callcenter",
+            "camera": "shake",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Help Desk #4. Merry Christmas! Is it plugged in?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Help Desk *#4*",
+            "subtext": "",
+            "icon": "☎️",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "happy",
+              "happy",
+              "angry"
+            ],
+            "setting3d": "callcenter",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Yes! It's glowing! It's plugged into the little bulbs!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Plugged into *what*?",
+            "subtext": "",
+            "icon": "💡",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "thinking",
+              "thinking",
+              "happy"
+            ],
+            "setting3d": "callcenter",
+            "camera": "orbit",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Sir. That's the Christmas tree lights.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Tree *lights*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "shocked",
+              "laughing",
+              "happy"
+            ],
+            "setting3d": "callcenter",
+            "camera": "closeup",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "record_scratch"
+          ]
+        },
+        {
+          "narration": "Tip one: use the charger and cable from the box.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Tip 1: the *box* charger",
+            "subtext": "",
+            "icon": "🔌",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "smug",
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "callcenter",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "The box? I recycled it with the wrapping paper!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Oh *no*",
+            "subtext": "",
+            "icon": "🎁",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "sweating",
+              "laughing",
+              "panicking"
+            ],
+            "setting3d": "callcenter",
+            "camera": "whip",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Go dig it out. Then tip two: run the updates.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Tip 2: *update* it",
+            "subtext": "",
+            "icon": "⬇️",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "smug",
+              "thinking",
+              "sweating"
+            ],
+            "setting3d": "callcenter",
+            "camera": "orbit",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Five minutes later. It's alive! It says one hundred percent!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Tablet: *100%*",
+            "subtext": "",
+            "icon": "🔋",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "happy",
+              "happy",
+              "laughing"
+            ],
+            "setting3d": "callcenter",
+            "camera": "shake",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "tada"
+          ]
+        },
+        {
+          "narration": "Great! Now, why is the whole tree dark?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Tree: *OFF*",
+            "subtext": "",
+            "icon": "🎄",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "smug",
+              "thinking",
+              "shocked"
+            ],
+            "setting3d": "callcenter",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Sir, the tablet works. The tree is the dead one.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "The tree is *dead*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "customer"
+            ],
+            "moods": [
+              "laughing",
+              "laughing",
+              "crying"
+            ],
+            "setting3d": "callcenter",
+            "camera": "closeup",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "rimshot"
+          ]
+        }
+      ],
+      "sources_needed": [
+        "A new tablet's setup guide says to charge it with the included cable and charger",
+        "A new phone's setup guide says to check for software updates after the first setup"
+      ],
+      "captions": "single",
+      "series": "",
+      "chapters": [],
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.samsung.com/us/support/answer/ANS10002015",
+      "https://www.androidcentral.com/phones/new-android-phone-first-things"
+    ],
+    "campaign": "",
+    "video": {
+      "seconds": 32.1,
+      "theme": "Sunset",
+      "cover_ms": 1400,
+      "caption": "He plugged his brand new tablet into the Christmas tree lights 🎄 What's the worst tech support call you've made for family? Follow for more Help Desk!\n\n#helpdesk #christmas #techsupport #funny #relatable",
+      "youtube_title": "Help Desk #4: Christmas morning, my new tablet is DEAD 💀"
+    },
+    "artifact": {
+      "run_id": "51778218869",
+      "name": "reel-2026-12-25"
+    },
+    "platforms": {}
   }
 ]
