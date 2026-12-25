@@ -14,7 +14,7 @@ on:
       last:
         description: "Last video in a batch: message Telegram when it's done"
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: write
