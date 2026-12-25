@@ -6248,5 +6248,549 @@
       "name": "reel-2026-12-25-3"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-25-test-1618",
+    "date": "2026-12-25",
+    "status": "dry_run",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "FAMILY skit: the kid asks the smart speaker for one rubber duck and 40 arrive; turn voice buying off or add a voice code (but don't pick 1234)",
+      "niche": "Family",
+      "angle": "Mom vs the smart speaker: one relatable home-tech struggle, one gag, twist that mom's secret code is 1234",
+      "funny": true,
+      "hook_pattern": "[Person type] vs [other person type] using AI.",
+      "hook_line": "Mom vs the smart speaker",
+      "style": "Midnight",
+      "why": "Family niche hasn't run since 12-21; parents and teens both get it in 3 seconds; teaches a real fix (voice purchasing off or a code) inside a physical gag; ends on a twist and a silent look."
+    },
+    "script": {
+      "title": "FAMILY: Mom vs the smart speaker",
+      "scenes": [
+        {
+          "narration": "Why are *FORTY* rubber ducks on our porch?!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Mom vs the *smart speaker*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "panicking",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "head",
+              "rest"
+            ],
+            "holds": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "shrieking in disbelief, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I asked the speaker for one duck. Once.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "shocked",
+              "neutral"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "shrug"
+            ],
+            "holds": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup kid",
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "innocent, tiny voice, totally calm",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And it ordered forty?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "confused",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "point",
+              "rest"
+            ],
+            "holds": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "confused, slow, rising at the end",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I said please. Many times.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "deadpan",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "facepalm",
+              "thumbs_up"
+            ],
+            "holds": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup kid",
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "proud, polite, very sure of himself",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "New rule. Voice buying off, or a secret *code*.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "explain",
+              "chin"
+            ],
+            "holds": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "firm, calm, like a boss making a decision",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "What's the code?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "happy",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "lean_in"
+            ],
+            "holds": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "super casual, sneaky curious",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "One, two, three, four. Nobody will guess it!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hips",
+              "crossed"
+            ],
+            "holds": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "proud, whispering like it's a big secret",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Bold choice, Mom. [crickets]",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "confused",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "shrug"
+            ],
+            "holds": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup kid",
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "deadpan, dry, slow",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "thumbs_up"
+            ],
+            "holds": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.5,
+          "sfx": [
+            "record_scratch"
+          ]
+        }
+      ],
+      "sources_needed": [
+        "Smart speakers (e.g. Alexa) let you turn voice purchasing off in the app settings",
+        "Smart speakers can instead require a spoken confirmation code before a voice purchase",
+        "A code only helps if kids don't learn it"
+      ],
+      "captions": "single",
+      "series": "FAMILY",
+      "world": [
+        "christmas"
+      ],
+      "machine": [],
+      "chapters": [],
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.tomsguide.com/ai/my-kids-bought-extreme-fart-extension-for-alexa-heres-how-to-quickly-set-up-parental-controls-and-stop-voice-purchases",
+      "https://www.androidcentral.com/how-kid-proof-your-amazon-echo",
+      "https://www.imore.com/how-stop-alexa-ordering-stuff-without-your-permission",
+      "https://amplify.upworthy.com/mom-laughed-off-her-little-daughters-morning-confession-about-alexa-until-an-amazon-notification-proved-her-wrong"
+    ],
+    "campaign": "",
+    "video": {
+      "seconds": 21.1,
+      "theme": "Midnight",
+      "cover_ms": 1400,
+      "caption": "Kid asked for one duck. Forty showed up 🦆 What's the funniest thing your smart speaker ever did? Follow for more family chaos!\n\n#family #smartspeaker #momvskid #funny #parenting",
+      "youtube_title": "Mom vs the smart speaker: forty ducks 😭"
+    },
+    "artifact": {
+      "run_id": "51856197757",
+      "name": "reel-2026-12-25-test-1618"
+    },
+    "platforms": {}
   }
 ]
