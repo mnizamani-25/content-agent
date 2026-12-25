@@ -34,12 +34,15 @@ def notify(text: str) -> None:
     _api("sendMessage", data={"chat_id": secret("TELEGRAM_CHAT_ID"), "text": text})
 
 
-def send_for_approval(post: dict, video: Path, post_hour: int) -> None:
-    hour12 = f"{post_hour % 12 or 12}{'pm' if post_hour >= 12 else 'am'}"
+def send_for_approval(post: dict, video: Path, all_posts: list[dict] = ()) -> None:
+    """The video with its two buttons. A tap on ✅ posts it right away (see `listen`)."""
+    older = [p for p in all_posts if p["status"] == "awaiting_approval" and p["id"] != post["id"]]
+    also = "".join(f"\n• {p['video'].get('youtube_title') or p['plan']['topic']} ({p['id']})" for p in older[-3:])
     caption = (
-        f"New reel ({post['id']}) is ready. Post it in the next slot (from {hour12})?\n\n"
+        f"New video ({post['id']}): tap ✅ and it's posted right away.\n\n"
         f"{post['plan']['topic']} · {post['plan']['style']} · {post['video']['seconds']}s\n\n"
-        f"Caption:\n{post['video']['caption']}"
+        + (f"Also still waiting for your ✅ or ⏭:{also}\n\n" if also else "")
+        + f"Caption:\n{post['video']['caption']}"
     )[:1024]
     markup = {"inline_keyboard": [[
         {"text": "✅ Approve", "callback_data": f"approve:{post['id']}"},

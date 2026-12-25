@@ -102,7 +102,7 @@ def cmd_create(cfg, dry_run: bool, topic: str | None = None) -> int:
         log.info("Dry run: video at %s", out)
     elif needs_ok:
         if feature_ready("telegram"):
-            approval.send_for_approval(post, out, min(cfg.get("post_hours") or [cfg["post_hour"]]))
+            approval.send_for_approval(post, out, all_posts)
         else:
             log.warning("Approval is required but Telegram isn't set up; the reel won't post until you approve it.")
     else:

@@ -262,7 +262,7 @@ def finish(cfg: Config) -> int:
                                      f"Caption:\n{post['video']['caption']}")
     elif needs_ok:
         if feature_ready("telegram"):
-            approval.send_for_approval(post, out, min(cfg.get("post_hours") or [cfg["post_hour"]]))
+            approval.send_for_approval(post, out, all_posts)
         else:
             log.warning("Approval is required but Telegram isn't set up; the reel won't post until you approve it.")
     else:

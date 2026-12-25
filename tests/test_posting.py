@@ -190,3 +190,21 @@ def test_when_nothing_works_the_run_fails_and_says_so_once(post, monkeypatch, tm
     monkeypatch.setattr(youtube, "publish", lambda *a: (_ for _ in ()).throw(RuntimeError("quota")))
     assert cli._post_approved(cfg, [p], every=True) == 1
     assert p["status"] == "approved" and "quota" in said[0] and (tmp_path / "env").read_text() == "TOLD=1\n"
+
+
+def test_the_approval_message_says_what_a_tap_does_and_what_else_is_waiting(monkeypatch, tmp_path):
+    from content_agent import approval
+
+    def post(i, status="awaiting_approval"):
+        return {"id": i, "status": status, "plan": {"topic": f"Topic {i}", "style": "Midnight"}, "video": {"seconds": 20, "caption": "Hi #fun", "youtube_title": f"Title {i}"}}
+
+    sent = {}
+    monkeypatch.setattr(approval, "_api", lambda method, data=None, files=None: sent.update(data))
+    monkeypatch.setattr(approval, "secret", lambda name: "1")
+    video = tmp_path / "v.mp4"
+    video.write_bytes(b"x")
+    approval.send_for_approval(post("d"), video, [post("a"), post("b", "posted"), post("d")])
+    assert "tap ✅ and it's posted right away" in sent["caption"] and "• Title a (a)" in sent["caption"] and "Title b" not in sent["caption"] and "Title d" not in sent["caption"]
+    assert "approve:d" in sent["reply_markup"] and "skip:d" in sent["reply_markup"]
+    approval.send_for_approval(post("d"), video)
+    assert "still waiting" not in sent["caption"]
