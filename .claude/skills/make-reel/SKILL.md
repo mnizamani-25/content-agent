@@ -25,7 +25,7 @@ room tone and music are mixed in. All free: no AI or paid calls, so you (Claude)
    - The first scene is the hook: pick a pattern from `data/hook_bank.json` (prefer `"status": "proven"`).
    - Read `data/lessons.md` and follow every lesson.
    - Every layout and field is explained in `LAYOUT_GUIDE` (`content_agent/scenes.py`) and `GUIDE`
-     (`content_agent/scenes3d.py`: the 3D skits, read that one twice). Mark 1-2 key words with `*asterisks*`.
+     (`content_agent/scenes3d.py`: skits and machines in 3D, read that one twice). Mark 1-2 key words with `*asterisks*`.
    - No real brand logos or lookalike app screens; say "an AI chatbot", not a product's branded UI.
 2. **Direct it like a comedy.** The words are half of it. For every line decide: who do we look at, what's the listener's
    face doing, what are the hands doing, how does the voice say it? Change at least two of those from one scene to the next.
@@ -46,7 +46,8 @@ room tone and music are mixed in. All free: no AI or paid calls, so you (Claude)
 
 ## Changing how everything looks
 - The studio is `content_agent/studio/`: `cast.py` (the characters), `moods.py` (their faces), `act.py` (poses, motion and
-  the camera plan), `sets.py` (the places and props), `shoot.py` (light and filming), `director.py` (puts it all together).
+  the camera plan), `sets.py` (the places and props), `machines.py` and `workshop.py` (the machines of "how it works"
+  videos), `shoot.py` (light and filming), `director.py` (puts it all together).
 - Voices: `acting_voices` (Google's, with stage directions) and `voices` (local) in `config.yaml`. Sounds: `content_agent/sound.py`
   and `assets/sounds/` (every recording is public domain: see `LICENSES.md` there before you add one).
 - Flat scenes and the colour themes: `CSS` in `content_agent/scenes.py`, `themes` in `config.yaml`. Preview all layouts with

@@ -5,7 +5,9 @@ Never prints secret values.
 from __future__ import annotations
 
 import requests
+from pydantic import BaseModel
 
+from . import llm
 from .config import REQUIRED, Config, feature_ready, missing, secret
 
 
@@ -76,7 +78,11 @@ def _tiktok(cfg: Config) -> str:
 
 
 def _subscription(cfg: Config) -> str:
-    return "token saved: videos, learning, replies and analytics all use your Claude plan, never API credits"
+    class Hello(BaseModel):
+        ok: bool
+
+    llm._ask_on_plan(Hello, "You're a doorbell. Whatever anyone says, answer ok: true.", "Ding dong!", "haiku", "low")  # the smallest question there is
+    return "answers: videos, learning, replies and analytics all use your Claude plan, never API credits"
 
 
 def _gemini(cfg: Config) -> str:
