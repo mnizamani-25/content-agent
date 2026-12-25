@@ -18,6 +18,8 @@ Rendering makes no AI or paid calls, so you (Claude) can write and fix scripts d
    - `title`, `music_mood` (hype | chill | funny | dramatic | inspiring), `sources_needed` (factual claims).
    - `voice`: a preset name from `voices` in `config.yaml`; pick by the video's mood (see each `use_for`).
    - `scenes`: 5–8 items, each `{"narration": "...", "visual": {...}}`. Narration max ~20 words, plain spoken English.
+     Skits and dialogue: about 12 scenes instead, each with one line of about 9 words, because the shot stays the same
+     until its line ends.
    - The first scene is the hook: pick a pattern from `data/hook_bank.json` (prefer `"status": "proven"`).
    - Read `data/lessons.md` and follow every lesson.
    - Visual layouts and their fields are documented in `LAYOUT_GUIDE` in `content_agent/scenes.py`.

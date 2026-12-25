@@ -19,8 +19,7 @@ from pydantic import BaseModel, ValidationError
 
 from . import approval, research, skills, state, video
 from .config import MEDIA_DIR, Config, feature_ready
-from .scenes import LAYOUT_GUIDE
-from .script import SCRIPT_SYSTEM, Script
+from .script import Script, instructions
 from .strategy import SYSTEM as STRATEGY_RULES
 from .strategy import Plan
 
@@ -102,7 +101,6 @@ def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False) ->
 
     now = cfg.now()
     funny = now.strftime("%a").lower() in [d.lower()[:3] for d in cfg.get("funny_days", [])]
-    seconds = cfg.get("target_seconds", 35)
     keyword, guide = cfg["replies"]["keyword"], bool(cfg["replies"].get("guide_url"))
     recent = [
         {"date": p.get("date"), "topic": p.get("plan", {}).get("topic"), "niche": p.get("plan", {}).get("niche"),
@@ -113,7 +111,6 @@ def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False) ->
     ]
     outliers = _research(cfg)
     watched = research.watch_outliers(cfg, outliers)
-    rules = SCRIPT_SYSTEM.format(n_scenes=max(5, round(seconds / 5)), seconds=seconds, keyword=keyword, layouts=LAYOUT_GUIDE)
     cta = (f'End the caption with: Comment "{keyword}" and I\'ll DM you the guide.' if guide
            else "End the caption with a short call to follow.")
     j = lambda x: json.dumps(x, indent=1, ensure_ascii=False)  # noqa: E731
@@ -161,7 +158,7 @@ follow its format and rules exactly, put its caption_must_include text in the ca
 {j(cfg.get("campaigns") or []) if cfg.get("campaigns") else "(none)"}
 
 ## 2. Script
-{rules}{skills.section("script", "visuals", "sound")}
+{instructions(cfg)}
 ## 2b. Voice
 Set the script's `voice` field to one of these names, matching the video's mood (vary it between days):
 {chr(10).join(f"- `{v['name']}`: {v.get('use_for', '')}" for v in cfg.get("voices", []))}

@@ -19,7 +19,7 @@ log = logging.getLogger(__name__)
 
 
 class Scene(BaseModel):
-    narration: str = ""  # what the voiceover says (max ~20 words)
+    narration: str = ""  # what the voiceover says (max ~20 words, about 9 in a skit)
     visual: SceneVisual  # what's on screen while it's said
     speaker: Literal["narrator", "guy", "boss", "bot", "customer", "mom", "kid"] = "narrator"  # who says it (each character has a voice)
     chapter: int = 0  # with the script's `chapters`: which chapter this scene is in (1 = first)
@@ -69,7 +69,8 @@ class FactCheck(BaseModel):
 
 SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/Shorts).
 - Open with the given hook line (you may tighten it). The first scene must hook in under 2 seconds.
-- {n_scenes} scenes, each with narration of at most 20 words.
+- {n_scenes} scenes, each with narration of at most 20 words. Skits and dialogue: about {n_shots} scenes instead, each
+  with one line of about 9 words, because the shot stays the same until its line ends.
 - Write for the ear, like a funny friend talking fast: contractions, short punchy sentences mixed with a
   longer one, questions, reactions ("Wait.", "Nope.", "Here's the crazy part."), and an exclamation mark
   where you'd raise your voice. No jargon. Never sound like a textbook or a news anchor.
@@ -82,9 +83,9 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
 {layouts}
 - Never show invented numbers or results as if they were real. If a scene shows an example,
   label it on screen (e.g. subtext "example") or use obviously silly placeholder values.
-- Sound: effects are added automatically (whoosh on cuts, pops, cash for money, a sting for reactions) and a
-  music bed plays under the voice. Add 0-2 `sfx` on the beats that are funny (record_scratch on a twist,
-  fail on a flop, rimshot after a pun, drumroll before a reveal, tada on a win).
+- Sound: effects are added automatically (a whoosh when the place changes, a sting when a mood changes, pops, cash
+  for money) and a music bed plays under the voice. Add 0-2 `sfx` on the beats that are funny (record_scratch on a
+  twist, fail on a flop, rimshot after a pun, drumroll before a reveal, tada on a win).
 - Dialogue: set a scene's `speaker` to guy, boss, bot or customer to have that character say the line in their own
   voice (narrator = the main voice). Use it for banter skits; keep each line short and in character.
 - `captions`: "single" (one huge word at a time) suits storytime and skits, "punchy" (two big words) suits
@@ -100,12 +101,17 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
 """
 
 
-def write(plan: Plan, cfg: Config, feedback: str = "") -> Script:
+def instructions(cfg: Config) -> str:
+    """How to write a script for this channel, with everything we learned about it."""
     seconds = cfg.get("target_seconds", 35)
-    system = SCRIPT_SYSTEM.format(
-        n_scenes=max(5, round(seconds / 5)), seconds=seconds, keyword=cfg["replies"]["keyword"],
+    return SCRIPT_SYSTEM.format(
+        n_scenes=max(5, round(seconds / 5)), n_shots=round(seconds / 3), seconds=seconds, keyword=cfg["replies"]["keyword"],
         layouts=LAYOUT_GUIDE,
     ) + skills.section("script", "visuals", "sound")
+
+
+def write(plan: Plan, cfg: Config, feedback: str = "") -> Script:
+    system = instructions(cfg)
     prompt = (
         f"Topic: {plan.topic}\nNiche: {plan.niche}\nAngle: {plan.angle}\nFunny: {plan.funny}\n"
         f"Hook pattern: {plan.hook_pattern}\nHook line: {plan.hook_line}\n"

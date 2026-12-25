@@ -223,8 +223,23 @@ def test_chat_sessions_and_sub_agents_are_told_to_read_them():
     assert all(job in line for job in skills.JOBS) and "never reuse them" in line
 
 
-def test_agents_know_examples_are_not_ideas_to_reuse(taught):
-    assert "never reuse them" in skills.section("strategy")
+def test_agents_know_which_rules_win_and_that_examples_are_not_ideas_to_reuse(taught):
+    text = skills.section("strategy")
+    assert "never reuse them" in text
+    assert re.search(r"On style and pacing they win over the instructions above; on everything else \(what we never do, .*"
+                     r"campaign rules.*\) the instructions above win", text)
+
+
+def test_skits_get_short_shots_everywhere(home, monkeypatch, tmp_path):
+    """The shot stays the same until its line ends: seven 20-word lines (what we asked for before) can't be a fast skit."""
+    shots = "Skits and dialogue: about 12 scenes instead, each with one line of about 9 words"
+    monkeypatch.setattr(daily, "MEDIA_DIR", tmp_path / "media")
+    monkeypatch.setattr(daily, "BRIEF", tmp_path / "media" / "brief.md")
+    monkeypatch.setattr(daily, "TODAY", tmp_path / "media" / "today.json")
+    daily.brief(load_config(), True, None)
+    for text in ((tmp_path / "media" / "brief.md").read_text(), script.instructions(load_config()),
+                 (ROOT / ".claude" / "skills" / "make-reel" / "SKILL.md").read_text()):
+        assert shots in " ".join(text.split())
 
 
 def test_nothing_is_added_before_anything_is_learned(home):
@@ -352,24 +367,70 @@ def test_watching_covers_every_part_and_goes_back_for_gaps(home, monkeypatch):
     calls = []
 
     def ask(url, prompt, names, deadline, start, end, exact, sharp, good):
-        calls.append((start, end, sharp))
-        lines = range(start, end, 20) if not (start == 0 and end > 200) else range(100, end, 20)  # skips the first 100 s once
-        return "\n".join(f"[{learn.clock(t)}] line" for t in lines), "m"
+        calls.append((names[0], start, end, sharp))
+        lines = range(start, end, 20) if not (start == 0 and end > 150) else range(100, end, 20)  # skips the first 100 s once
+        return "\n".join(f"[{learn.clock(t)}] line" for t in lines), names[0]
 
     monkeypatch.setattr(gemini, "ask", ask)
-    seen = learn.watch(VID, 600, ["m"], time.time() + 60)
-    assert {c[:2] for c in calls} >= {(0, 202), (200, 402), (400, 600)}  # both passes over all three parts
-    assert calls.count((0, 100, False)) + calls.count((0, 102, False)) == 1 and seen["missing"] == {"said": [], "shown": []}
+    seen = learn.watch(VID, 600, ["m1", "m2"], time.time() + 60)
+    asked = lambda model, sharp: sorted(c[1:3] for c in calls if c[0] == model and c[3] == sharp)  # noqa: E731
+    parts, gap = [(0, 202), (200, 402), (400, 600)], (0, 102)
+    assert asked("m1", True) == asked("m1", False) == sorted([*parts, gap])  # what's on screen, and what's said
+    assert asked("m2", False) == [(0, 102), (100, 302), (300, 502), (500, 600)]  # said again: other parts, other model
+    assert seen["missing"] == {"said": [], "shown": []} and seen["models"] == ["m1", "m2"]
+
+
+def talk(monkeypatch, deaf: tuple[str, ...] = (), quiet: bool = False):
+    """A 10-minute video where every 5 seconds has its own 10 words. Models in `deaf` stop halfway through each part and
+    stretch the times, so it looks like they got to the end."""
+    def ask(url, prompt, names, deadline, start, end, exact, sharp, good):
+        if sharp or quiet:
+            return "\n".join(f"[{learn.clock(t)}] ({'music' if names[0] == 'm1' else 'a beat'})" for t in range(start, end, 30)), names[0]
+        at = list(range(-(-start // 5) * 5, end, 5))
+        heard = at[:len(at) // 2] if names[0] in deaf else at
+        return "\n".join(f"[{learn.clock(start + (t - start) * len(at) // len(heard))}] " + " ".join(f"w{t}x{k}" for k in range(10)) for t in heard), names[0]
+
+    monkeypatch.setattr(gemini, "ask", ask)
+
+
+def test_a_transcript_that_stops_early_is_completed_by_the_second(home, monkeypatch):
+    everything = {f"w{t}x{k}" for t in range(0, 600, 5) for k in range(10)}
+    heard = lambda *kinds: set(" ".join(line for k in kinds for _, line in seen[k]).split())  # noqa: E731
+    talk(monkeypatch, deaf=("m1",))
+    seen = learn.watch(VID, 600, ["m1", "m2"], time.time() + 60)
+    assert seen["missing"]["said"] == [] and len(heard("said")) < len(everything) * 0.6  # the times hid it
+    assert heard("said", "again") == everything and seen["lost"] < 0.01
+    page = learn.notes(VID, {"title": "t", "channel": "c", "seconds": 600, "published": "d", "views": 1, "likes": 1}, seen)
+    assert "w595x0" in page.split("## Only heard the second time")[1]
+    talk(monkeypatch)
+    seen = learn.watch(VID, 600, ["m1", "m2"], time.time() + 60)
+    assert heard("said") == everything and seen["again"] == []  # nothing is repeated when both are complete
+
+
+def test_a_video_nobody_heard_properly_is_tried_again_later(home, sent, monkeypatch):
+    cfg = load_config()
+    monkeypatch.setattr(gemini, "models", lambda cfg: ["m1", "m2"])
+    monkeypatch.setattr(learn, "look_up", lambda v: {"title": "t", "channel": "c", "published": "d", "seconds": 600, "views": 1,
+                                                     "likes": 1, "description": "d"})
+    talk(monkeypatch, deaf=("m1", "m2"))
+    learn.add(cfg, f"https://youtu.be/{VID}")
+    for tries in (1, 2):
+        learn.watch_next(cfg)
+        assert skills.videos()[VID]["tries"] == tries and "missed about" in skills.videos()[VID]["error"]
+    learn.watch_next(cfg)  # it won't get better: use what we have, and say how much is missing
+    assert re.search(r"about [1-9]\d% of the words", (learn.WORK / "notes.md").read_text())
+    talk(monkeypatch, quiet=True)
+    assert learn.watch(VID, 600, ["m1", "m2"], time.time() + 60)["lost"] == 0  # only music, heard differently: nothing's missing
 
 
 def watched(monkeypatch, home, *bad: str):
     monkeypatch.setattr(learn, "look_up", lambda v: {"title": f"Video {v}", "channel": "c", "published": "2026-01-01", "seconds": 60,
                                                      "views": 1, "likes": 1, "description": "d"})
 
-    def watch(vid, *a):
+    def watch(vid, *a, **k):
         if vid in bad:
             raise RuntimeError("Gemini stayed busy")
-        return {"said": [(1, "hello")], "shown": [(1, "a chart")], "missing": {"said": [], "shown": []}, "models": ["m"]}
+        return {"said": [(1, "hello")], "again": [], "shown": [(1, "a chart")], "missing": {"said": [], "shown": []}, "lost": 0, "models": ["m"]}
 
     monkeypatch.setattr(learn, "watch", watch)
 
@@ -464,3 +525,4 @@ def test_github_accepts_every_workflow():
 def test_the_workflow_learns_with_the_model_and_effort_the_owner_asked_for():
     text = (ROOT / ".github" / "workflows" / "learn.yml").read_text()
     assert re.search(r"--model claude-opus-5-6\s+--effort max", text)
+    assert int(re.search(r"--max-turns (\d+)", text).group(1)) >= 250  # the shortest video so far took 97

@@ -81,7 +81,7 @@ def build(script: Script, theme: dict, cfg: Config, work: Path, out: Path) -> li
         pages.append((scenes.scene_html(scene.visual, theme, words, seconds, i, n, t, script.timer, script.captions,
                                        scene.speaker, script.series, script.chapters, scene.chapter, script.hud), seconds))
         timeline.append({"index": i, "start": t, "end": t + seconds, "words": words})
-        cues += sfx.cues_for_scene(scene, t, seconds, i)
+        cues += sfx.cues_for_scene(scene, t, seconds, script.scenes[i - 1] if i else None)
         t += seconds
     (work / "timeline.json").write_text(json.dumps(timeline))
     voice_wav = work / "voice.wav"

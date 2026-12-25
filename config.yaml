@@ -55,9 +55,10 @@ research_queries:
   - funny business
 
 # Free Gemini model that watches YouTube for the agents: the top 3 Shorts each morning, and every video you ask
-# them to learn from (needs GEMINI_API_KEY). When it's busy or out of free requests, the backups take over.
+# them to learn from (needs GEMINI_API_KEY). When it's busy or out of free requests, the backups take over, in this
+# order. (Measured on two videos: 3.1-flash-lite writes down 95-97% of what's said, 3.5-flash-lite 74-87%.)
 gemini_model: gemini-flash-latest
-gemini_backup_models: [gemini-3.6-flash, gemini-3-flash-preview, gemini-3.5-flash-lite, gemini-3.1-flash-lite]
+gemini_backup_models: [gemini-3.6-flash, gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-3.5-flash-lite]
 
 # Only count Shorts with at least this many views (filters out tiny channels with odd topics).
 research_min_views: 200000

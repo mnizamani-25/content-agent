@@ -109,6 +109,22 @@ def test_sound_effects_and_music(tmp_path):
         assert 0.3 < np.max(np.abs(y)) <= 0.81
 
 
+def test_sounds_mark_what_changes_not_every_cut():
+    """A skit is about 12 quick shots now: a whoosh, a sting and a cash register on each of them is just noise."""
+    from content_agent import sfx
+    from content_agent.script import Scene
+
+    def shot(room, moods, icon="", layout="skit3d"):
+        return Scene(visual={"layout": layout, "headline": "h", "setting3d": room, "cast": ["guy", "boss"], "moods": moods, "icon": icon})
+
+    shots = [shot("office", ["happy", "angry"], "💸"), shot("office", ["happy", "angry"], "💸"),  # only another camera
+             shot("office", ["panicking", "angry"], "💸"),  # one mood changes
+             shot("callcenter", ["panicking", "angry"], "💸"),  # somewhere else
+             shot("office", [], layout="title")]
+    heard = [[name for _, name in sfx.cues_for_scene(s, 0, 3, b)] for b, s in zip([None, *shots], shots)]
+    assert heard == [["thud", "cash"], [], ["alarm"], ["whoosh", "alarm", "cash"], ["whoosh", "pop"]]
+
+
 def test_clip_captions(tmp_path):
     from content_agent import clipper
 

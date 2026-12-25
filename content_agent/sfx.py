@@ -1,8 +1,8 @@
 """Sound effects and background music, synthesized from scratch (no samples, no licenses needed).
 
 The top Shorts almost all use sound effects and a music bed, so every video gets:
-- automatic effects tied to what's on screen (a whoosh on each cut, pops as things appear, a cash
-  register for money, a boing when someone's shocked...), plus any the script asks for by name;
+- automatic effects tied to what's on screen (a whoosh when the place changes, pops as things appear, a cash
+  register for money, a boing when someone starts laughing...), plus any the script asks for by name;
 - a music loop that matches the script's music_mood, mixed under the voice and ducked while people talk.
 """
 from __future__ import annotations
@@ -156,13 +156,19 @@ MOOD_SFX = {"shocked": "record_scratch", "angry": "thud", "crying": "fail", "lau
 MONEY = ("💸", "💰", "💵", "🤑", "💳", "🏦")
 
 
-def cues_for_scene(scene, start: float, seconds: float, index: int) -> list[tuple[float, str]]:
-    """[(time, effect name)] for one scene."""
-    v = scene.visual
+def _money(v) -> set[str]:
+    """The money symbols on screen."""
+    return {e for e in MONEY if e in (v.icon or "") + (v.number or "") + v.headline} | ({"$"} & set(v.number or ""))
+
+
+def cues_for_scene(scene, start: float, seconds: float, before=None) -> list[tuple[float, str]]:
+    """[(time, effect name)] for one scene. `before` is the scene that came before it."""
+    v, old = scene.visual, before and before.visual
     cues: list[tuple[float, str]] = []
-    if index > 0:
-        cues.append((max(0.0, start - 0.12), "whoosh"))
     L = v.layout
+    same_room = old and L == old.layout == "skit3d" and v.setting3d == old.setting3d
+    if old and not same_room:  # another camera in the same room is a silent cut, or a fast skit is all whooshes
+        cues.append((max(0.0, start - 0.12), "whoosh"))
     if L == "title":
         cues.append((start + 0.35, "pop"))
     elif L == "big_number":
@@ -183,11 +189,14 @@ def cues_for_scene(scene, start: float, seconds: float, index: int) -> list[tupl
         cues += [(start + 0.3, "pop"), (start + 0.6, "thud")]
     elif L in ("skit3d", "story"):
         moods = list(v.moods) if L == "skit3d" and v.moods else [v.human]
+        if same_room:  # only when somebody's mood changes
+            were = dict(zip(old.cast, old.moods))
+            moods = [m for who, m in zip(v.cast, moods) if were.get(who) != m]
         for m in moods[:2]:
             if MOOD_SFX.get(m):
                 cues.append((start + 0.15, MOOD_SFX[m]))
                 break
-    if any(e in (v.icon or "") + (v.number or "") + v.headline for e in MONEY) or "$" in (v.number or ""):
+    if _money(v) - (_money(old) if same_room else set()):
         cues.append((start + 0.5, "cash"))
     for k, name in enumerate(getattr(scene, "sfx", []) or []):
         cues.append((start + 0.1 + 0.25 * k, name))
