@@ -6792,5 +6792,749 @@
       "name": "reel-2026-12-25-test-1618"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-25-4",
+    "date": "2026-12-25",
+    "status": "awaiting_approval",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Family skit: a kid's AI wins a bigger allowance, then mom's AI adds the chores",
+      "niche": "Family",
+      "angle": "Both sides use AI to negotiate, and the kid's raise comes with a longer chore list",
+      "funny": true,
+      "hook_pattern": "My AI says [bold demand]",
+      "hook_line": "Mom. My AI says you underpay me.",
+      "style": "Midnight",
+      "why": "Everyone has asked for a raise from their parents; the reversal is clear with the sound off, and it's a new topic for the Family series."
+    },
+    "script": {
+      "title": "He asked AI for a bigger allowance",
+      "scenes": [
+        {
+          "narration": "Mom. My AI says you *underpay* me.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "He asked AI for a *bigger allowance*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "smug",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "rest"
+            ],
+            "holds": [
+              "tablet:RAISE!",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium kid",
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "dead serious, like a tiny lawyer",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Is that... a slideshow?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "happy",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "chin"
+            ],
+            "holds": [
+              "tablet:SLIDE 1",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two mom",
+              "insert tablet"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "amused and suspicious, slowly",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Slide one. I take out the trash. *Mostly.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "crossed"
+            ],
+            "holds": [
+              "tablet:SLIDE 1",
+              ""
+            ],
+            "props": [
+              "trash"
+            ],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium kid",
+              "insert trash"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "proud salesman, then the last word quick and quiet",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*Mostly?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "sweating",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "collar",
+              "crossed"
+            ],
+            "holds": [
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "flat, one eyebrow up",
+          "pause": 0.35,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Slide two! Everything costs more now. Even *gum!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "throw",
+              "chin"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "low kid",
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "rushing on, dramatic, like breaking news",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Fine. Ten dollars a week.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "shrug"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "giving in with a sigh, secretly amused",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*YES!* Best robot ever!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "laughing",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "cheer",
+              "rest"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "screaming with joy, out of breath",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Great. So I asked *my* AI too.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "happy",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "cheer+rest",
+              "phone_out"
+            ],
+            "holds": [
+              "",
+              "phone"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "low mom",
+              "insert phone"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "sweet as sugar, but dangerous",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "What?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "phone_out"
+            ],
+            "holds": [
+              "",
+              "phone"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "tiny voice, all the joy gone",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Ten dollars. Plus dishes, laundry, and the *dog.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "panicking",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "phone_out"
+            ],
+            "holds": [
+              "",
+              "phone"
+            ],
+            "props": [
+              "trash",
+              "dishes",
+              "laundry",
+              "dog"
+            ],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "reading a list out loud, very cheerful",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It sold me *OUT!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "crying",
+              "laughing"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "head",
+              "belly"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup kid",
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "wailing, betrayed, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "deadpan",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "mug"
+            ],
+            "props": [
+              "trash",
+              "dishes",
+              "laundry",
+              "dog",
+              "washer"
+            ],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.7,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "",
+      "world": [
+        "christmas"
+      ],
+      "machine": [],
+      "things": [],
+      "chapters": [],
+      "timer": false,
+      "voice": "",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [],
+    "campaign": "",
+    "video": {
+      "seconds": 25.4,
+      "theme": "Midnight",
+      "cover_ms": 1400,
+      "caption": "He came with a slideshow. Mom came with an AI too 😭 What did you do for your allowance?\n\n#funny #family #ai",
+      "youtube_title": "He asked AI for a bigger allowance 💀"
+    },
+    "artifact": {
+      "run_id": "51861639673",
+      "name": "reel-2026-12-25-4"
+    },
+    "platforms": {}
   }
 ]
