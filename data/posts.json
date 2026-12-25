@@ -5144,5 +5144,462 @@
       "name": "reel-2026-12-25"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-25-2",
+    "date": "2026-12-25",
+    "status": "awaiting_approval",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "'In this world' skit: everyone can see your credit card bill after Christmas shopping; pay in full to avoid roughly 20% interest",
+      "niche": "Business & money",
+      "angle": "Office skit where the credit card bill floats above everyone's head; the robot pays in full ($0), the guy's bill keeps growing from interest, twist: the boss's 'bill' is his phone number",
+      "funny": true,
+      "hook_pattern": "POV: you finally [relatable money/tech moment].",
+      "hook_line": "In this world, everyone sees your credit card bill.",
+      "style": "Mint",
+      "why": "Rule skit with the strange thing on screen in every scene, relatable post-holiday money pain, one real takeaway (pay in full, skip the ~20% interest) and a twist ending."
+    },
+    "script": {
+      "title": "In this world everyone can see your credit card bill",
+      "scenes": [
+        {
+          "narration": "In this world, everyone sees your credit card bill.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "In this world, your *card bill* floats above you",
+            "subtext": "",
+            "icon": "💳",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "shocked",
+              "laughing"
+            ],
+            "setting3d": "office",
+            "camera": "whip",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Whoa. Nine thousand dollars? Over one holiday?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Bill: *$9,999*",
+            "subtext": "",
+            "icon": "💳",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "sweating",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It was on sale! Everything was half off!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Everything was *50% OFF*",
+            "subtext": "",
+            "icon": "💳",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "smug"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "My bill is zero. I pay it in full.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Robot's bill: *$0*",
+            "subtext": "",
+            "icon": "💳",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "office",
+            "camera": "orbit",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Wait, why does mine keep growing?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Bill: *growing*",
+            "subtext": "",
+            "icon": "💳",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "thinking",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "closeup",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Interest. Around twenty percent a year, on what you carry.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Interest: *~20%* a year",
+            "subtext": "",
+            "icon": "💳",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "smug"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Pay it in full each month, interest stays zero.",
+          "visual": {
+            "layout": "compare",
+            "headline": "Pay the *full bill*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [
+              "Interest piles up",
+              "Bill keeps growing"
+            ],
+            "right_items": [
+              "Interest: $0",
+              "Usually, yes"
+            ],
+            "left_label": "Minimum only",
+            "right_label": "In full",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "smug",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "tada"
+          ]
+        },
+        {
+          "narration": "Fine. I'm paying it all today.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Bill: *$0*",
+            "subtext": "",
+            "icon": "💳",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "happy",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "orbit",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Great! Now what's my bill say?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Boss: *?????*",
+            "subtext": "",
+            "icon": "💳",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "sweating",
+              "smug"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Sir... that's just your phone number.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Boss: *555-0142*",
+            "subtext": "",
+            "icon": "💳",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "laughing",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "closeup",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "record_scratch"
+          ]
+        }
+      ],
+      "sources_needed": [
+        "Average credit card interest rate in the US is roughly 20% a year (Bankrate 19.77% Dec 2026, Fed 21.19% Q3 2026)",
+        "If you pay your statement balance in full each month you usually pay no interest (grace period)"
+      ],
+      "captions": "single",
+      "series": "",
+      "chapters": [],
+      "timer": false,
+      "voice": "extra_hype",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.bankrate.com/finance/credit-cards/current-interest-rates/",
+      "https://www.lendingtree.com/credit-cards/study/average-credit-card-interest-rate-in-america/",
+      "https://www.experian.com/blogs/ask-experian/research/current-credit-card-interest-rate/"
+    ],
+    "campaign": "",
+    "video": {
+      "seconds": 29.0,
+      "theme": "Mint",
+      "cover_ms": 1400,
+      "caption": "Post-Christmas bill check: what if everyone could see yours? 💳 What's the one thing you bought on sale that you didn't need? Follow for more.\n\n#money #creditcard #funny #skit #personalfinance",
+      "youtube_title": "In this world everyone can see your credit card bill 💀"
+    },
+    "artifact": {
+      "run_id": "51820311959",
+      "name": "reel-2026-12-25-2"
+    },
+    "platforms": {}
   }
 ]
