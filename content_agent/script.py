@@ -14,7 +14,7 @@ from . import llm, skills
 from .config import Config
 from .scenes import LAYOUT_GUIDE, SceneVisual
 from .scenes3d import Part, Thing
-from .studio.machines import names
+from .studio.machines import mentioned
 from .strategy import Plan
 
 log = logging.getLogger(__name__)
@@ -60,7 +60,8 @@ class Script(BaseModel):
                 if not self.machine:
                     raise ValueError("a cutaway scene needs the script's `machine` (a list of parts)")
                 said = sc.narration.replace("*", " ").split()  # only what's named in this scene gets its label
-                sc.visual.parts = [p if names(p.label, said) else p.model_copy(update={"label": ""}) for p in self.machine]
+                found = mentioned([x.label.strip() for x in [*self.machine, *sc.visual.flows]], said)
+                sc.visual.parts = [p if found.get(p.label.strip()) else p.model_copy(update={"label": ""}) for p in self.machine]
         return self
 
     @model_validator(mode="after")

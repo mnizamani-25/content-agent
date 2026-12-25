@@ -288,6 +288,16 @@ def test_a_machine_stays_in_the_picture_and_its_labels_on_their_parts(camera):
     assert not [1 for a, b in busy if abs(a["x"] - b["x"]) < (a["w"] + b["w"]) / 2 and abs(a["y"] - b["y"]) < (a["h"] + b["h"]) / 2], "labels on top of each other"
 
 
+def test_a_shared_word_belongs_to_the_part_thats_said_most_fully():
+    def said(text, *labels):
+        return [q for q, h in machines.mentioned(labels, text.split()).items() if h]
+
+    assert said("A fan blows the cold air over it", "Cold coil", "Cold air", "Fan") == ["Cold air", "Fan"]
+    assert said("The hot coil warms the cold air", "Cold coil", "Hot coil", "Cold air") == ["Hot coil", "Cold air"]
+    assert said("It breathes in air and a mist of fuel.", "Air and fuel", "Piston") == ["Air and fuel"]
+    assert said("It doesn't make cold", "Cold coil", "Cold air") == ["Cold coil"] and said("Nothing here", "", "Fan") == []
+
+
 def test_every_sentence_about_a_machine_gets_its_own_framing():
     script, at, scenes = Script.model_validate_json(Path("examples/car_engine.json").read_text()), 0.0, []
     for i, sc in enumerate(script.scenes):

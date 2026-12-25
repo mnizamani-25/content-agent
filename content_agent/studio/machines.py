@@ -163,6 +163,7 @@ class Machine:
         lo, hi = body.min(0), body.max(0)
         x, y, z = (hi - lo) / 2
         self.k, self.mid = 1 / max(.2, .95 * x + .45 * y, 1.02 * z), (lo + hi) / 2
+        self.high = z * self.k  # half its height
         for p in self.parts:
             p.at, p.half, p.move = (p.at - self.mid) * self.k, p.half * self.k, p.move * self.k
             p.size = [q * self.k if i < 2 or p.shape == "box" else q for i, q in enumerate(p.size)]
@@ -256,8 +257,10 @@ def views(m: Machine, scene: dict, cuts, whole: bool = True) -> list[View]:
             turn = {"orbit": (-38, 30), "whip": (-20, 0), "low_angle": (-24, -4)}.get(cam, (-30, -8))
             up = {"low_angle": (-1, 3), "orbit": (15, 10)}.get(cam, (14, 10))
             wide = {"push_in": (2.42, 2.12), "low_angle": (2.35, 2.2)}.get(cam, (2.3, 2.2))
-            small = 1.06 if title and k == 0 else 1.0  # room for the title above it
-            out.append(View(a, b, (side * turn[0], side * turn[1]), up, (wide[0] * small, wide[1] * small), (zero, zero), cam == "whip" and k == 0, line=MIDDLE + .012 * (small > 1)))
+            if title and k == 0:  # room for the title above it
+                wide = (max(wide[0] * 1.06, 2.75 * m.high),) * 2
+            out.append(View(a, b, (side * turn[0], side * turn[1]), up, (wide[0], wide[1] * (.97 if title and k == 0 else 1)), (zero, zero), cam == "whip" and k == 0,
+                            line=MIDDLE + .022 * (title and k == 0)))
             continue
         q = _about(m, scene, a, b)
         mid = q.line[len(q.line) // 2] if isinstance(q, Stream) else q.at if isinstance(q, Flash) else q.where(0)
@@ -294,11 +297,26 @@ def names(label: str, words) -> list[int]:
     return [i for i, w in enumerate(words) if _norm(w) in keys]
 
 
+def mentioned(labels, words) -> dict[str, list[int]]:
+    """{label: positions of the words that name it}. A word that two parts share belongs to the one that's said most fully right
+    there: "cold air" is no "Cold coil"."""
+    hits = {q: names(q, words) for q in labels if q}
+    keys = {q: {_norm(w) for w in q.split()} for q in hits}
+    out: dict[str, list[int]] = {q: [] for q in hits}
+    for i in sorted({i for h in hits.values() for i in h}):
+        near = {_norm(w) for w in words[max(0, i - 2):i + 3]}
+        score = {q: len(keys[q] & near) for q, h in hits.items() if i in h}
+        best = max(score.values())
+        out[next(q for q, n in score.items() if n == best)].append(i)
+    return out
+
+
 def _times(m: Machine, scene: dict, only_said: bool = False) -> list[tuple[float, object]]:
     """When each label comes up (seconds into the scene): on the word that names it, or one after the other."""
     d, words, out, rest = scene["end"] - scene["start"], scene["words"], [], []
+    found = mentioned([q.label for q in m.named()], [w["w"] for w in words])
     for q in m.named():
-        hit = names(q.label, [w["w"] for w in words])
+        hit = found[q.label]
         if hit:
             out.append((max(.05, words[hit[0]]["s"] - .05), q))
         else:
@@ -358,6 +376,8 @@ def labels(m: Machine, scene: dict, shots: list[View], font: Path, size: int = 5
             spot = m.spot
             if getattr(q, "line", None) is not None:  # a pipe or what flows in it: as far out as we can see it all the time
                 inside = [p for p in q.line[::3] if all(70 < x < W - 70 and 300 < y < 1150 for x, y in (v.seen(p, t) for t in (s, mid, e)))]
+                taken = [min(b["line"], key=lambda q: abs(q[0] - mid))[1:] for b in out if b["end"] > s and b["start"] < e]  # not where another label points already  # noqa: B023
+                inside = [p for p in inside if all(math.dist(v.seen(p, mid), q) > 230 for q in taken)] or inside
                 if inside:
                     end_of_it = max(inside, key=lambda p: abs(p[0]) + .5 * abs(p[2]))
                     spot = lambda *_: end_of_it  # noqa: E731, B023
