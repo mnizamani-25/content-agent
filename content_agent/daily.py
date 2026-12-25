@@ -17,7 +17,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ValidationError
 
-from . import approval, research, state, video
+from . import approval, research, skills, state, video
 from .config import MEDIA_DIR, Config, feature_ready
 from .scenes import LAYOUT_GUIDE
 from .script import SCRIPT_SYSTEM, Script
@@ -87,13 +87,6 @@ def _inspiration() -> str:
     return "\n\n".join(out)[:24000] or "(not made yet: run the 'Study popular Shorts' workflow)"
 
 
-def _skills() -> str:
-    """Skills learned from YouTube tutorials (data/skills/*.md, made by the 'Learn a skill' workflow)."""
-    folder = Path(__file__).resolve().parent.parent / "data" / "skills"
-    files = sorted(folder.glob("*.md")) if folder.exists() else []
-    return "\n\n".join(f.read_text() for f in files)[:16000] or "(none yet)"
-
-
 def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False) -> int:
     post_id = post_id_for(cfg, dry_run, extra)
     if not post_id:
@@ -131,7 +124,7 @@ Today: {now:%A %B %d, %Y}. Funny day: {"YES: make it a comedic skit" if funny el
 Channel: **{cfg.get("channel", {}).get("name", "")}**. Personality: {cfg.get("channel", {}).get("personality", "")}
 
 ## 1. Plan (strategy)
-{STRATEGY_RULES}
+{STRATEGY_RULES}{skills.section("strategy", "research")}
 Niches (name, weight, description):
 {j(cfg["niches"])}
 
@@ -155,9 +148,6 @@ Today's research, YouTube Shorts beating their channel's average (ratio = views 
 What the top Shorts actually do (an AI watched them; copy the FORMAT, never their content or characters):
 {j(watched) if watched else "(not available today)"}
 
-Skills learned from YouTube tutorials (follow their rules unless they clash with the rules in this brief):
-{_skills()}
-
 Playbook from studying the most popular Shorts in our styles (data/inspiration.md; ideas there are ours to use):
 {_inspiration()}
 
@@ -168,7 +158,7 @@ follow its format and rules exactly, put its caption_must_include text in the ca
 {j(cfg.get("campaigns") or []) if cfg.get("campaigns") else "(none)"}
 
 ## 2. Script
-{rules}
+{rules}{skills.section("script", "visuals", "sound")}
 ## 2b. Voice
 Set the script's `voice` field to one of these names, matching the video's mood (vary it between days):
 {chr(10).join(f"- `{v['name']}`: {v.get('use_for', '')}" for v in cfg.get("voices", []))}
@@ -176,7 +166,7 @@ Set the script's `voice` field to one of these names, matching the video's mood 
 ## 3. Packaging
 Caption: 1-3 short lines, at most 2 emojis, no hashtag spam. {cta}
 Hashtags: 3-6, without '#'. YouTube title: under 90 characters.
-""")
+{skills.section("packaging")}""")
     log.info("Brief written to %s for post %s", BRIEF, post_id)
     return 0
 

@@ -11,16 +11,18 @@ the hook agent looks at how it opens and saves the pattern into the hook bank.
 """
 from __future__ import annotations
 
+import json
 import logging
 import statistics
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 import requests
 from pydantic import BaseModel
 
-from . import llm, state
+from . import gemini, llm, skills, state
 from datetime import datetime, timedelta, timezone
 
 from .config import Config, feature_ready, secret
@@ -176,7 +178,8 @@ def extract_hook(reel: dict, cfg: Config) -> Hook:
         })
         return llm.ask(
             Hook,
-            "You analyze short-form video hooks. Be concrete. Don't invent details you can't see or read.",
+            "You analyze short-form video hooks. Be concrete. Don't invent details you can't see or read."
+            + skills.section("research"),
             content,
             model=cfg.model,
             effort="medium",
@@ -247,22 +250,10 @@ WATCH_PROMPT = """You are studying a viral YouTube Short for a faceless animated
  "steal_this": "one specific thing our channel should copy (format, not content)"}"""
 
 
-def watch(url: str, model: str) -> dict | None:
-    """Ask Gemini (free tier, GEMINI_API_KEY) to watch a public YouTube video."""
-    import json
-    import requests
-    from .config import secret
-
-    r = requests.post(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-        headers={"x-goog-api-key": secret("GEMINI_API_KEY")},
-        json={"contents": [{"parts": [{"file_data": {"file_uri": url}}, {"text": WATCH_PROMPT}]}],
-              "generationConfig": {"responseMimeType": "application/json"}},
-        timeout=180,
-    )
-    r.raise_for_status()
-    parts = r.json()["candidates"][0]["content"]["parts"]
-    text = "".join(p.get("text", "") for p in parts)
+def watch(url: str, cfg: Config, deadline: float | None = None) -> dict:
+    """Have Gemini (free tier, GEMINI_API_KEY) watch a public YouTube video. Tries its models for up to 4 minutes."""
+    text, _ = gemini.ask(url, WATCH_PROMPT + skills.section("research"), gemini.models(cfg), deadline or time.time() + 240,
+                         as_json=True)
     return json.loads(text)
 
 
@@ -272,9 +263,10 @@ def watch_outliers(cfg: Config, outliers: list[dict], n: int = 3) -> list[dict]:
     if not feature_ready("gemini"):
         return []
     out = []
+    deadline = time.time() + 360  # for all of them together: the day's video doesn't wait long for a busy Gemini
     for r in outliers[:n]:
         try:
-            notes = watch(r["url"], cfg.get("gemini_model", "gemini-flash-latest"))
+            notes = watch(r["url"], cfg, deadline)
             if notes:
                 out.append({"url": r["url"], "views": r["views"], "ratio": r["ratio"], **notes})
         except Exception as e:

@@ -3,7 +3,11 @@
 Daily short-video pipeline (research → strategy → script → fact check → animated video → Telegram
 approval → posting → replies → analytics). See README.md.
 
-- To make or change a video in chat, use the `make-reel` skill (`.claude/skills/make-reel/SKILL.md`).
+- **Before you do a job for this channel, read its rulebook**, `data/skills/<job>.md`: research, strategy, script, visuals,
+  sound, packaging, clips, replies or analytics. It's what we learned from YouTube videos, and it applies to sub-agents
+  too: if you're a sub-agent, read the rulebooks for your task before you start; if you start one, tell it which to read.
+- To make or change a video in chat, use the `make-reel` skill (`.claude/skills/make-reel/SKILL.md`). To teach the agents
+  from a YouTube link, use the `learn-from-youtube` skill.
 - Videos are animated HTML scenes (`content_agent/scenes.py`) recorded by headless Chromium
   (`content_agent/render.py`) with a free local voice (`content_agent/tts.py`). No video credits.
 - Agent memory lives in `data/` and is committed by the workflows; don't hand-edit `posts.json` while a run is going.

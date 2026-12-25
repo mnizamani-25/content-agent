@@ -1,68 +1,157 @@
-name: Learn a skill from YouTube
+name: Learn from YouTube
 
-# Paste YouTube links (tutorials, breakdowns, Shorts). Gemini (free) watches each one and writes the
-# techniques as rules to data/skills/. Every video the agents make after this follows those rules.
+# Paste YouTube links and the agents learn from them. Gemini (free) watches each video and writes down everything
+# that's said and shown. Claude, on your subscription, studies that and improves the rulebooks in data/skills/,
+# which every agent reads before it works. One video per run; the next one starts by itself.
+#
+# Links go into a queue first and stay there until they're learned, so if Gemini is busy or your Claude limit is used
+# up, it tries again every 3 hours. Telegram tells you what failed, and when all the learning is done.
 on:
   workflow_dispatch:
     inputs:
       urls:
-        description: "YouTube links (separate with spaces)"
-        required: true
-      name:
-        description: "Optional name for the skill (e.g. hooks, pacing, captions)"
+        description: "YouTube links, separated by spaces (leave empty to carry on with the queue now)"
         default: ""
-      last:
-        description: "Last video in a batch: message Telegram when it's done"
+      again:
+        description: "Study these again, even if the agents already learned them"
         type: boolean
         default: false
+  schedule:
+    - cron: "25 */3 * * *" # carries on with anything still in the queue
 
 permissions:
   contents: write
-
-concurrency:
-  group: learn-skills
-  cancel-in-progress: false
+  actions: write # starts the run for the next video
+  id-token: write # lets the Claude Code action sign in to GitHub as the Claude app
 
 jobs:
-  learn:
+  # Not in the "learn" job's waiting line below: GitHub drops the older of two waiting runs, and links must never get lost.
+  add:
+    name: Add the links to the queue
+    if: inputs.urls != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Watch and learn
+      - env:
+          URLS: ${{ inputs.urls }}
+        run: python -m content_agent learn-add --urls "$URLS" ${{ inputs.again && '--again' || '' }}
+      - run: scripts/commit_state.sh "Videos to learn from"
+      - name: Tell Telegram if that failed
+        if: failure() || cancelled()
+        env:
+          URLS: ${{ inputs.urls }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -sf "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" -o /dev/null \
+            --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
+            --data-urlencode "text=❌ I couldn't save these links to learn from. Please send them again: $URLS
+          $RUN"
+
+  learn:
+    name: Learn the next video
+    needs: add
+    if: always() && needs.add.result != 'failure' && needs.add.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    concurrency: # one at a time: each video builds on the rulebooks the last one left
+      group: learn-skills
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # the newest commit, with the links that were just added
+      - name: Is there anything to learn?
+        id: queue
+        run: |
+          if grep -sqE '"status": "queued"|"announced": false' data/skills/videos/*.json; then echo "yes=true"; else echo "yes=false"; fi | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.queue.outputs.yes == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: steps.queue.outputs.yes == 'true'
+        run: pip install -r requirements.txt
+      - name: Watch the next video (Gemini, free)
+        id: watch
+        if: steps.queue.outputs.yes == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          URLS: ${{ inputs.urls }}
-          NAME: ${{ inputs.name }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m content_agent learn-watch
+
+      # Claude only gets the notes and a copy of the rulebooks: no other secrets are in this step, and the check in the
+      # next one decides whether its work is kept.
+      - name: Claude studies it (your subscription)
+        id: claude
+        if: steps.watch.outputs.video != ''
+        continue-on-error: true # the next step says what went wrong and keeps the video in the queue
+        timeout-minutes: 60
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: >-
+            --model claude-opus-5-6
+            --effort max
+            --permission-mode acceptEdits
+            --max-turns 150
+            --allowedTools "Read,Glob,Grep,LS,Write,Edit,Bash(python -m content_agent learn-check)"
+            --disallowedTools "WebFetch,WebSearch,Edit(content_agent/**),Edit(data/**),Edit(.github/**),Edit(.claude/**),Edit(scripts/**),Edit(config.yaml),Write(content_agent/**),Write(data/**),Write(.github/**),Write(.claude/**),Write(scripts/**)"
+          prompt: |
+            Teach this channel's agents what the YouTube video ${{ steps.watch.outputs.video }} knows.
+            Its notes are in media/learn/notes.md and the rulebooks to improve are in media/learn/skills/.
+            Read .claude/skills/learn-from-youtube/SKILL.md and follow its section "Studying a video" step by step.
+            Take your time: study every line of the notes before you write a single rule.
+            You're finished when `python -m content_agent learn-check` says "All good."
+            Only write files inside media/learn/skills/.
+      - name: Check Claude's rules and give them to the agents
+        id: save
+        if: steps.watch.outputs.video != ''
+        env:
+          CLAUDE_LOG: ${{ steps.claude.outputs.execution_file }}
+        run: python -m content_agent learn-save
+      - name: Save the agents' memory
+        if: always() && steps.watch.outcome != 'skipped' && steps.watch.outcome != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python scripts/learn.py --name "$NAME" $URLS
-          for f in data/skills/*.md; do echo "## $f" >> "$GITHUB_STEP_SUMMARY"; cat "$f" >> "$GITHUB_STEP_SUMMARY"; done
-      - name: Save to memory
-        if: always()
-        run: bash scripts/commit_state.sh "Learned a skill from YouTube"
-      - name: Tell Telegram
-        if: always() && (failure() || cancelled() || inputs.last)
+          # The Claude step signs git out when it ends; sign back in with this run's own token.
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          scripts/commit_state.sh "Learned from YouTube"
+      - name: Tell Telegram what failed, or that all the learning is done
+        if: steps.queue.outputs.yes == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          URLS: ${{ inputs.urls }}
-          FAILED: ${{ job.status != 'success' }}
+        run: |
+          python -m content_agent learn-report
+          scripts/commit_state.sh "Told the owner what was learned"
+      - name: Start on the next video
+        if: steps.save.outputs.more == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run learn.yml --ref "$GITHUB_REF_NAME"
+      - name: Tell Telegram if this run broke
+        if: failure() || cancelled()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          python - <<'PY'
-          import os, pathlib
-          from content_agent import approval
-          skills = sorted(pathlib.Path("data/skills").glob("*.md"))
-          if os.environ["FAILED"] == "true":
-              text = f"❌ Learning failed for {os.environ['URLS']}\n{os.environ['RUN']}"
-          else:
-              text = ("✅ All the learning is done. The agents now know " + str(len(skills)) + " skills:\n"
-                      + "\n".join("• " + f.stem.replace("-", " ") for f in skills)
-                      + "\nEvery new video follows them.")
-          approval.notify(text)
-          PY
+          curl -sf "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" -o /dev/null \
+            --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
+            --data-urlencode "text=❌ Learning from YouTube broke partway. Nothing is lost: the videos are still in the queue and I'll try again within 3 hours.
+          $RUN"

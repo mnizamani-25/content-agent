@@ -1,0 +1,29 @@
+# Clips rulebook
+
+What we learned from YouTube videos about turning long videos into Shorts, and about paid campaigns.
+The end of each rule says where it was learned: video id and time. Notes on each video are in `videos/`.
+
+## Choosing the moment
+- Choose by emotion: someone shocked, furious, in tears laughing, or losing something. The moment is most of a clip's success, and editing can't save a dull one. [IpREF5mdP3c 2:57; IpREF5mdP3c 3:38; IpREF5mdP3c 3:56; o_i3MscQJ70 2:33]
+- If you'd have to explain why it's interesting, skip it. [IpREF5mdP3c 4:08]
+- Go where people already reacted: loud moments, chat going crazy, and comments with a timestamp and lots of likes, if the source has comments. [o_i3MscQJ70 2:06; o_i3MscQJ70 2:11; o_i3MscQJ70 2:50]
+- Start right on the reaction or the wild line, with only as much setup as people need to know something's about to happen. [o_i3MscQJ70 3:31; o_i3MscQJ70 2:59; o_i3MscQJ70 3:03]
+- Never start in the middle of a sentence or a conversation nobody can follow. A good moment with a confusing start gets no views. [IpREF5mdP3c 5:52; IpREF5mdP3c 7:02; IpREF5mdP3c 7:09]
+- Pick the tightest stretch: no long silences, no point made twice, nothing slow between the start and the payoff. [IpREF5mdP3c 6:45; IpREF5mdP3c 6:51; IpREF5mdP3c 6:54]
+
+## Title and caption
+- Write a title on the clip that names who and what ("The beef between 50 Cent and Floyd Mayweather"), so half a second with the sound off is enough to get it. [IpREF5mdP3c 6:27; IpREF5mdP3c 6:32; IpREF5mdP3c 7:50]
+- Write the caption as one line saying exactly what happens in the clip, with the names of the people in it. [IpREF5mdP3c 10:44; IpREF5mdP3c 11:00; IpREF5mdP3c 11:08]
+
+## Never
+- Never make the person or brand paying us look bad. Campaigns ask for clips that show them in a good light. [o_i3MscQJ70 5:25; o_i3MscQJ70 5:38]
+- Leave out kids, anything that looks violent near a child, and reckless stunts people could copy. [o_i3MscQJ70 4:38; o_i3MscQJ70 4:50; o_i3MscQJ70 4:57]
+- No swearing in the first few seconds. [o_i3MscQJ70 5:12; o_i3MscQJ70 5:20]
+
+## Paid campaigns
+- Choose campaigns with money left: a budget of at least $5,000 to $10,000 that isn't nearly used up. Small ones run dry within days. [IpREF5mdP3c 1:35; IpREF5mdP3c 1:44; IpREF5mdP3c 2:14]
+- Choose creators people already know. The same work gets far more views than clips of someone nobody has heard of. [IpREF5mdP3c 0:56; IpREF5mdP3c 1:06; IpREF5mdP3c 1:50]
+- Read all of a campaign's rules before picking moments, and check every clip against them again at the end: a person reviews each one. If one is rejected, use the reason for the next. [IpREF5mdP3c 12:40; IpREF5mdP3c 12:46; IpREF5mdP3c 13:48]
+- Post a campaign's clips on a channel about the same kind of thing. Some campaigns reject clips from channels about something else, or want most viewers in English-speaking countries. [IpREF5mdP3c 12:35]
+- When a campaign clip is posted, tell the owner to submit its link right away, and how many views it needs before it pays. [IpREF5mdP3c 11:19; IpREF5mdP3c 13:07]
+- Join several campaigns we could make great clips for, so one ending doesn't stop everything. [o_i3MscQJ70 6:10; o_i3MscQJ70 6:39; o_i3MscQJ70 6:48]

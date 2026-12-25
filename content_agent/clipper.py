@@ -21,6 +21,7 @@ from typing import Literal
 import numpy as np
 from pydantic import BaseModel, Field
 
+from . import skills
 from .config import ROOT, Config
 
 log = logging.getLogger(__name__)
@@ -172,7 +173,7 @@ Make {count} clips.
 - Gameplay streams (GTA 6 etc.): the best clips are the streamer's reaction to chaos (police chases, physics
   fails, crashes, wild NPCs, chat trolling them). Avoid long story cutscenes and ending spoilers, which campaigns
   and Rockstar both dislike; a clip is the streamer's moment, not a replay of the game's story.
-
+{skills.section("clips", "packaging")}
 ## Loud moments (seconds where the audio jumps: yelling, laughing, hype)
 {json.dumps(loud)}
 

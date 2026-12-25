@@ -109,6 +109,16 @@ the creator, and post clips on a separate account from your original-content cha
 
 ## Teach the agents from YouTube
 
-Actions → **Learn a skill from YouTube** → paste one or more YouTube links (tutorials, breakdowns, Shorts)
-and optionally a name. Gemini (free) watches each video and saves its techniques as rules in
-`data/skills/<name>.md`. Every video made after that follows them. Delete a file to forget a skill.
+Actions → **Learn from YouTube** → Run workflow → paste one or more YouTube links. For each video:
+
+1. Gemini (free) watches it and writes down everything that's said and shown, checking that no part was skipped.
+2. Claude (your subscription, at max effort) studies that and improves the rulebooks: one per job in
+   `data/skills/`, for research, strategy, script, visuals, sound, packaging, clips, replies and analytics.
+3. Every agent reads the rulebooks for its job before it works, starting with the next video. So do chat sessions and any
+   sub-agents they start (see `CLAUDE.md`).
+
+Links wait in a queue until they're learned. If Gemini is busy or your Claude limit is used up, it tries again every 3
+hours. Telegram tells you about anything that failed, and when the whole queue is done.
+
+`data/skills/videos/` has notes on each video: what it teaches, what we took from it, and which claims nobody checked. To make
+the agents forget a rule, delete its line. `python -m content_agent rules` prints everything they've learned.
