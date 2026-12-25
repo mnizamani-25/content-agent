@@ -36,6 +36,7 @@ jobs:
     outputs:
       id: ${{ steps.id.outputs.id }}
       parts: ${{ steps.plan.outputs.parts }}
+      commit: ${{ steps.id.outputs.commit }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,6 +53,7 @@ jobs:
         run: |
           id="${ID:-try-$(date -u +%m%d-%H%M)-$(basename "${SCRIPT%.json}")}"
           echo "id=$id" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT" # every computer films with exactly this version
           mkdir -p media
           if [ -z "$ID" ]; then cp "$SCRIPT" "media/$id.json"; fi
       - name: Get the script
@@ -99,7 +101,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ needs.plan.outputs.commit }}
       - uses: ./.github/actions/blender
       - uses: actions/download-artifact@v4
         with:
@@ -127,7 +129,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ needs.plan.outputs.commit }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
