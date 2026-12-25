@@ -61,8 +61,7 @@ def test_build_real_video(tmp_path, monkeypatch):
     sheets = video.stills(out, timeline * 5)  # every scene is on one, 8 to a picture
     assert [s.name for s in sheets] == ["v-scenes-1.jpg", "v-scenes-2.jpg"] and all(s.stat().st_size > 10_000 for s in sheets)
     dur = video.duration_of(out)
-    expected = 2 * (1.2 + video.SCENE_PAD) + video.END_PAD
-    assert abs(dur - expected) < 0.2, dur
+    assert abs(dur - timeline[-1]["end"]) < 0.1 and 2.9 < dur < 3.6, dur  # two 1.2 s lines, short pauses, a held ending
     size = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                            "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout.strip()
     assert size == "1080,1920"

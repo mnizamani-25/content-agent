@@ -1,0 +1,309 @@
+{
+ "title": "Help Desk #4: the dead tablet",
+ "music_mood": "funny",
+ "sources_needed": [],
+ "captions": "single",
+ "series": "HELP DESK #4",
+ "world": [
+  "christmas"
+ ],
+ "scenes": [
+  {
+   "narration": "It's Christmas and my brand new tablet is *DEAD!*",
+   "speaker": "customer",
+   "how": "shouting in panic, fast, voice cracking",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "Calling tech support on *Christmas*",
+    "setting3d": "home",
+    "cast": [
+     "customer"
+    ],
+    "moods": [
+     "panicking"
+    ],
+    "holds": [
+     "tablet:dead"
+    ],
+    "actions": [
+     "show"
+    ],
+    "shots": [
+     "medium customer",
+     "closeup customer"
+    ],
+    "camera": "shake"
+   }
+  },
+  {
+   "narration": "Help Desk, Merry Christmas! Is it plugged in?",
+   "speaker": "guy",
+   "how": "bright customer service voice, a little too cheerful",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "callcenter",
+    "cast": [
+     "guy",
+     "bot"
+    ],
+    "moods": [
+     "happy",
+     "happy"
+    ],
+    "actions": [
+     "type+right",
+     ""
+    ],
+    "shots": [
+     "two guy",
+     "closeup guy"
+    ]
+   }
+  },
+  {
+   "narration": "Yes! It's glowing! It's plugged into the little *bulbs!*",
+   "speaker": "customer",
+   "how": "proud, excited, sure of himself",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "customer"
+    ],
+    "moods": [
+     "happy"
+    ],
+    "actions": [
+     "phone"
+    ],
+    "holds": [
+     "phone"
+    ],
+    "state": [
+     "plugged"
+    ],
+    "shots": [
+     "medium customer",
+     "insert plug"
+    ]
+   },
+   "pause": 0.35
+  },
+  {
+   "narration": "Sir. That's the *Christmas tree* lights.",
+   "speaker": "guy",
+   "how": "deadpan, slow, a pause after the first word",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "callcenter",
+    "cast": [
+     "guy",
+     "bot"
+    ],
+    "moods": [
+     "deadpan",
+     "shocked"
+    ],
+    "shots": [
+     "closeup guy",
+     "closeup bot"
+    ]
+   },
+   "pause": 0.25
+  },
+  {
+   "narration": "Tip one: use the charger and cable from the box.",
+   "speaker": "bot",
+   "how": "chirpy, precise robot helper",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "callcenter",
+    "cast": [
+     "guy",
+     "bot"
+    ],
+    "moods": [
+     "smug",
+     "happy"
+    ],
+    "actions": [
+     "",
+     "point_up"
+    ],
+    "shots": [
+     "medium bot",
+     "two bot"
+    ]
+   }
+  },
+  {
+   "narration": "The box? I recycled it with the *wrapping paper!*",
+   "speaker": "customer",
+   "how": "horrified, voice rising to a shriek",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "customer"
+    ],
+    "moods": [
+     "panicking"
+    ],
+    "actions": [
+     "phone+head"
+    ],
+    "holds": [
+     "phone"
+    ],
+    "shots": [
+     "closeup customer",
+     "medium customer"
+    ]
+   }
+  },
+  {
+   "narration": "Go dig it out. Then tip two: run the updates.",
+   "speaker": "guy",
+   "how": "calm, amused, taking his time",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "callcenter",
+    "cast": [
+     "guy",
+     "bot"
+    ],
+    "moods": [
+     "smug",
+     "thinking"
+    ],
+    "actions": [
+     "point+left",
+     ""
+    ],
+    "shots": [
+     "medium guy",
+     "closeup guy"
+    ]
+   }
+  },
+  {
+   "narration": "It's alive! It says one hundred *percent!*",
+   "speaker": "customer",
+   "how": "overjoyed, laughing with relief",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "card": "5 minutes later",
+    "setting3d": "home",
+    "cast": [
+     "customer"
+    ],
+    "moods": [
+     "happy"
+    ],
+    "actions": [
+     "show"
+    ],
+    "holds": [
+     "tablet:100%"
+    ],
+    "state": [
+     "lights off"
+    ],
+    "shots": [
+     "medium customer",
+     "insert tablet"
+    ]
+   }
+  },
+  {
+   "narration": "Great! Now, why is the whole tree *dark?*",
+   "speaker": "bot",
+   "how": "cheerful at first, then suspicious",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "callcenter",
+    "cast": [
+     "guy",
+     "bot"
+    ],
+    "moods": [
+     "confused",
+     "thinking"
+    ],
+    "state": [
+     "lights off@home"
+    ],
+    "shots": [
+     "closeup bot",
+     "insert tree@home"
+    ]
+   }
+  },
+  {
+   "narration": "Sir, the tablet works. The *tree* is the dead one.",
+   "speaker": "guy",
+   "how": "tired, deadpan, very dry",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "callcenter",
+    "cast": [
+     "guy",
+     "bot"
+    ],
+    "moods": [
+     "deadpan",
+     "laughing"
+    ],
+    "actions": [
+     "facepalm+right",
+     ""
+    ],
+    "shots": [
+     "medium guy",
+     "closeup guy"
+    ]
+   }
+  },
+  {
+   "narration": "",
+   "speaker": "customer",
+   "how": "",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "customer"
+    ],
+    "moods": [
+     "shocked"
+    ],
+    "actions": [
+     "hold"
+    ],
+    "holds": [
+     "tablet:100%"
+    ],
+    "state": [
+     "lights off"
+    ],
+    "shots": [
+     "closeup customer"
+    ]
+   },
+   "seconds": 1.5,
+   "sfx": [
+    "fail"
+   ]
+  }
+ ]
+}

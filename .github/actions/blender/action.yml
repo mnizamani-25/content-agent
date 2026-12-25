@@ -1,0 +1,31 @@
+name: Blender
+description: Blender as a Python package (free, runs on the CPU) with everything it needs, plus ffmpeg. Sets BLENDER_PYTHON.
+
+runs:
+  using: composite
+  steps:
+    - name: Python for Blender (it needs exactly 3.13)
+      id: py
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+        update-environment: false
+    - name: Blender from an earlier run
+      id: cache
+      uses: actions/cache@v4
+      with:
+        path: ~/blender
+        key: blender-5.2.6-${{ steps.py.outputs.python-version }}
+    - name: Install Blender
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        "${{ steps.py.outputs.python-path }}" -m venv ~/blender
+        ~/blender/bin/pip install -q bpy==5.2.6 opencv-python-headless
+    - name: Install ffmpeg and the few system libraries Blender opens
+      shell: bash
+      run: |
+        sudo apt-get update -q
+        sudo apt-get install -yq --no-install-recommends ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6
+        ~/blender/bin/python -c "import bpy, cv2; print('Blender', bpy.app.version_string)"
+        echo "BLENDER_PYTHON=$HOME/blender/bin/python" >> "$GITHUB_ENV"

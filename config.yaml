@@ -133,7 +133,30 @@ themes:
 # `like` copies the sound of a Kokoro voice. Without Chatterbox installed, those fall back to Kokoro.
 default_voice: upbeat
 # Each character's voice when a script line is spoken by them (dialogue skits).
-cast: {guy: casual, boss: calm, bot: upbeat_hype, customer: sassy, mom: mom, kid: kid}
+cast: {guy: casual, boss: calm, bot: upbeat_hype, customer: friendly, mom: mom, kid: kid}
+
+# Voices that can act: Google's free Gemini voices. Every line gets a stage direction from the script ("panicking, out of
+# breath"). The free quota is small (a few recordings a day), so when it's used up the voices above speak instead.
+# Listen to them: https://ai.google.dev/gemini-api/docs/speech-generation
+acting_voices:
+  on: true
+  models: [gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts]
+  cast:
+    guy: {voice: Zubenelgenubi, style: "laid-back young tech support guy with dry humor"}
+    customer: {voice: Fenrir, style: "excitable customer on the phone, big emotions"}
+    boss: {voice: Algenib, style: "gruff, self-important boss"}
+    bot: {voice: Puck, style: "cheerful helper robot, crisp and chirpy"}
+    mom: {voice: Sulafat, style: "warm but worn-out mom, sarcastic"}
+    kid: {voice: Leda, style: "cheeky ten-year-old kid"}
+  narrator: # by the script's `voice`; a name that isn't here uses its own voice from the list above
+    calm: {voice: Charon, style: "calm, clear storyteller"}
+    upbeat: {voice: Puck, style: "upbeat, quick, like telling a friend something great"}
+    friendly: {voice: Achird, style: "light and friendly"}
+    casual: {voice: Zubenelgenubi, style: "young and casual, relaxed"}
+    british: {voice: Algieba, style: "dry British storyteller, British accent"}
+    hype: {voice: Fenrir, style: "excited and energetic, building up"}
+    extra_hype: {voice: Fenrir, style: "over the top, huge reactions"}
+    upbeat_hype: {voice: Puck, style: "upbeat with a lot of energy and punch"}
 voices:
   - {name: calm, engine: kokoro, voice: am_michael, speed: 1.08, use_for: "#1 calm, clear explainer: money tips, serious or surprising facts"}
   - {name: upbeat, engine: kokoro, voice: am_fenrir, speed: 1.12, use_for: "#2 upbeat all-rounder: AI tricks, tips, lists"}

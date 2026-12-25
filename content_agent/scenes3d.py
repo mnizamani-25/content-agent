@@ -397,6 +397,7 @@ def spec(v, dur: float, speaker: str) -> dict:
     if v.layout == "skit3d":
         cast = list(v.cast or [v.who if v.who in ("guy", "boss") else "guy"])[:3]
         moods = [(v.moods[k] if k < len(v.moods) else (v.human if k == 0 else "happy")) for k in range(len(cast))]
+        moods = [{"neutral": "happy", "deadpan": "smug", "confused": "thinking", "sad": "crying"}.get(m, m) for m in moods]  # this older look has fewer faces
         return {"mode": "skit", "cast": [{"kind": c, "mood": m} for c, m in zip(cast, moods)],
                 "speaker": cast.index(speaker) if speaker in cast else -1, "setting": v.setting3d,
                 "camera": v.camera, "icon": v.icon, "dur": dur}

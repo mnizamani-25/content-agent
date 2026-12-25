@@ -56,6 +56,9 @@ def pick_music(mood: str) -> Path | None:
 
 def build(script: Script, theme: dict, cfg: Config, work: Path, out: Path) -> list[dict]:
     """Make the video file. Returns the timeline: [{index, start, end, words}]."""
+    if not script.soundtrack:
+        from .studio import director
+        return director.build(script, theme, cfg, work, out)
     import soundfile as sf
 
     work.mkdir(parents=True, exist_ok=True)

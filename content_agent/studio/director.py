@@ -1,0 +1,375 @@
+"""Directs a video: from a script to voices, exact timing, sound, captions and the final cut.
+
+    plan()   voices, word timings, soundtrack, captions and the shot list, all in one folder ("the job")
+    film()   the 3D shots, in Blender's own Python (shoot.py). Several computers can each take a part.
+    join()   parts + sound + captions = the finished video
+
+Scenes with the skit3d layout are filmed in 3D; every other layout is an animated page (scenes.py), recorded in plan().
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import math
+import os
+import re
+import subprocess
+from pathlib import Path
+
+import numpy as np
+
+from .. import align, sound, tts, voices
+from ..config import ROOT, Config
+from . import act
+
+log = logging.getLogger(__name__)
+
+SIZE = [720, 1280]  # what's drawn; the finished picture is 1080x1920
+LEAD, GAP, HOLD = .07, .13, .55  # silence before a line, after it, and extra at the very end (seconds)
+FONTS = ROOT / "assets" / "fonts"
+CUE = re.compile(r"\s*\[([a-z_ ]+)\]\s*")
+
+
+def blender() -> str | None:
+    """The Python that has Blender in it, if this computer has one (BLENDER_PYTHON)."""
+    exe = os.environ.get("BLENDER_PYTHON", "")
+    return exe if exe and Path(exe).exists() else None
+
+
+def fingerprint(script_file: Path) -> str:
+    """So a finished video can be matched with the exact script it was made from."""
+    return hashlib.sha256(script_file.read_bytes()).hexdigest()
+
+
+def is_3d(scene) -> bool:
+    return scene.visual.layout == "skit3d"
+
+
+def can_film(script) -> bool:
+    """Game-screen, stopwatch and chapter videos have overlays that only the animated pages can draw."""
+    return any(map(is_3d, script.scenes)) and not (script.hud or script.timer or script.chapters)
+
+
+def cues_in(text: str) -> tuple[str, list[tuple[int, str]]]:
+    """"Sir. [crickets] That's a mug." -> the words to say, and which sound comes before which word."""
+    out, cues = [], []
+    for k, part in enumerate(CUE.split(text)):
+        if k % 2:
+            cues.append((len([w for w in " ".join(out).replace("*", "").split() if align.spoken(w)]), part.strip().replace(" ", "_")))
+        elif part.strip():
+            out.append(part.strip())
+    return " ".join(out), cues
+
+
+# ----- 1. everything but the 3D pictures -----
+def plan(script, theme: dict, cfg: Config, job: Path, in_3d: bool = True, pages: bool = True) -> dict:
+    """Writes job/job.json, sound.wav, captions.ass and (for scenes that aren't 3D, unless pages is off) parts/*.mp4."""
+    in_3d = in_3d and can_film(script)
+    job.mkdir(parents=True, exist_ok=True)
+    (job / "parts").mkdir(exist_ok=True)
+    for old in (job / "parts").glob("*.mp4"):
+        old.unlink()
+    fps = int(cfg.get("fps", 60))
+    said, lines = [cues_in(s.narration) for s in script.scenes], []
+    for sc, (text, _) in zip(script.scenes, said):
+        if text:
+            who = sc.speaker
+            name = script.voice if who == "narrator" else (cfg.get("cast") or {}).get(who)
+            lines.append({"who": who, "text": text, "mood": _mood(sc), "how": sc.how, "preset": tts.preset(cfg, name)})
+    recorded = iter(voices.record(lines, cfg, job / "tts"))
+    t, scenes, takes, tracks, marks = 0.0, [], [], [], []
+    for i, (sc, (text, cues)) in enumerate(zip(script.scenes, said)):
+        audio = next(recorded) if text else np.zeros(0, np.float32)
+        long = len(audio) / voices.RATE
+        d = (LEAD + long + GAP + sc.pause if text else (sc.seconds or 1.2) + sc.pause) + (HOLD if i == len(script.scenes) - 1 else 0)
+        d = math.ceil(d * fps) / fps
+        words = (align.words(audio, voices.RATE, text) or tts.word_times(text, long)) if text else []
+        keys = _keys(text)
+        words = [{**w, "s": round(w["s"] + LEAD, 3), "e": round(w["e"] + LEAD, 3), "p": [[p, round(a + LEAD, 3), round(b + LEAD, 3)] for p, a, b in w.get("p", [])],
+                  **({"key": 1} if k < len(keys) and keys[k] else {})} for k, w in enumerate(words)]
+        solid = in_3d and is_3d(sc)
+        scenes.append({"index": i, "start": round(t, 4), "end": round(t + d, 4), "speaker": sc.speaker, "narration": text, "words": words,
+                       "visual": sc.visual.model_dump(), "solid": solid, "place": sc.visual.setting3d if solid else ""})
+        if text:
+            tracks.append((t + LEAD, audio, i))
+        for k, name in cues:
+            marks.append((t + (words[k]["s"] - .03 if k < len(words) else words[-1]["e"] + .05 if words else .05), name))
+        marks += [(t + .02 + .25 * k, name) for k, name in enumerate(sc.sfx)]
+        t += d
+    total = round(t, 4)
+    loud = _loudness(tracks, total)
+    data = {"fps": fps, "size": SIZE, "samples": 5, "accent": theme.get("accent2", "#ff7a5c"), "world": list(script.world), "seconds": total, "loud": loud, "loud_rate": 100,
+            "scenes": [s for s in scenes if s["solid"]], "flat": [s["index"] for s in scenes if not s["solid"]],
+            "timeline": [{k: s[k] for k in ("index", "start", "end", "words")} for s in scenes]}
+    takes = act.make_takes(data["scenes"])
+    shots = act.plan_shots(takes, [s["visual"] for s in data["scenes"]])
+    where = {s["index"]: take for s, take in zip(data["scenes"], takes)}
+    pan = {i: next((max(-1, min(1, m.at[0] / .7)) for m in where[i].members if m.speaks), 0.0) if i in where else 0.0 for i in range(len(scenes))}
+    more, foley = _noises(takes, shots)
+    for i, (s, sc) in enumerate(zip(scenes, script.scenes)):
+        if not s["solid"]:
+            from .. import sfx
+            marks += [c for c in sfx.cues_for_scene(sc, s["start"], s["end"] - s["start"], script.scenes[i - 1] if i else None) if c[1] not in sc.sfx]
+    from ..video import pick_music
+    sound.build([(at, a, pan[i], scenes[i]["place"]) for at, a, i in tracks], scenes, marks + more, foley, script.music_mood, total, job / "sound.wav",
+                music_db=20 * math.log10(max(.01, cfg.get("music_volume", .3)) / .3), seed=sum(map(ord, script.title)) % 1000, song=pick_music(script.music_mood))
+    captions(script, scenes, job / "captions.ass")
+    (job / "job.json").write_text(json.dumps(data))
+    if pages:
+        _pages(script, scenes, theme, job, fps)
+    log.info("Planned %.1fs: %d lines, %d scenes in 3D, %d shots", total, len(lines), len(takes), len(shots))
+    return data
+
+
+def _mood(sc) -> str:
+    v = sc.visual
+    if sc.speaker in v.cast:
+        i = v.cast.index(sc.speaker)
+        return v.moods[i] if i < len(v.moods) else "neutral"
+    return "happy" if sc.speaker == "narrator" else "neutral"
+
+
+def _keys(text: str) -> list[bool]:
+    """Which words are marked with *asterisks*."""
+    out = []
+    for i, part in enumerate(text.split("*")):
+        out += [bool(i % 2) for w in part.split() if align.spoken(w)]
+    return out
+
+
+def _loudness(tracks, total: float) -> list[float]:
+    """How loud the voices are, 100 times a second, from 0 to 1: this opens the mouths."""
+    out, hop = np.zeros(int(total * 100) + 2), voices.RATE // 100
+    for at, a, _ in tracks:
+        n = len(a) // hop
+        if n:
+            e = np.sqrt(np.mean(a[:n * hop].reshape(n, hop) ** 2, axis=1))
+            e = np.convolve(np.clip(e / (np.percentile(e, 92) or 1), 0, 1), np.ones(3) / 3, mode="same")
+            i = int(at * 100)
+            out[i:i + n] = np.maximum(out[i:i + n], e[:len(out) - i])
+    return [round(float(x), 2) for x in out]
+
+
+def _noises(takes, shots) -> tuple[list, list]:
+    """The sounds that come from the picture itself: (effects, small noises of clothes, hands and things)."""
+    cues, foley, had, signs = [], [], {}, {}
+    for s in shots:
+        if s.whip:
+            cues.append((s.start, "whoosh"))
+        if s.shake:
+            foley.append((s.start, "thud_*", -13, 0))
+    for a, b in zip(shots, shots[1:]):
+        if a.lit and not b.lit:
+            cues.append((b.start, "lights_out"))
+    for take in takes:
+        for m in take.members:
+            perf, pan = act.Performance(m, take), max(-1, min(1, m.at[0] / .7))
+            hands = [act.IDX[h + a] for h in ("hr", "hl") for a in "xyz"]
+            parts = m.action.split("+")
+            before = perf.events[0][1]
+            for k, (at, goal) in enumerate(perf.events[1:]):
+                far = float(np.abs(goal[hands] - before[hands]).sum())
+                if far > .22 and m.who != "bot":
+                    foley.append((take.start + at + .02, "cloth_*", -31 + min(7, far * 6), pan))
+                elif far > .22:
+                    foley.append((take.start + at, "servo_*", -31, pan))
+                doing = parts[min(k, len(parts) - 1)]
+                if doing == "facepalm" and far > .1:
+                    foley.append((take.start + at + .17, "land", -19, pan))
+                if doing in ("desk", "lean_in") and far > .1:
+                    foley.append((take.start + at + .15, "put_*", -25, pan))
+                before = goal
+            if parts[0] == "type":
+                foley.append((take.start + .03, "typing", -22, pan))
+            thing = m.holds.split(":")[0]
+            if thing and had.get(m.who) != thing:
+                foley.append((take.start + .05, "pick_1" if thing != "phone" else "handset", -21, pan))
+            had[m.who] = thing
+            if m.sign and signs.get(m.who) != m.sign:
+                cues.append((take.start + .02, "pop"))
+            signs[m.who] = m.sign
+    return cues, foley
+
+
+def _page(script, s: dict, theme: dict, total: int) -> str:
+    from ..scenes import scene_html
+
+    sc = script.scenes[s["index"]]
+    return scene_html(sc.visual, theme, s["words"], s["end"] - s["start"], s["index"], total, s["start"], script.timer, script.captions,
+                      sc.speaker, script.series, script.chapters, sc.chapter, script.hud)
+
+
+def _pages(script, scenes, theme, job: Path, fps: int) -> None:
+    """Record the scenes that aren't 3D, named after their first frame."""
+    from .. import render
+
+    for s in scenes:
+        if not s["solid"]:
+            n = round(s["end"] * fps) - round(s["start"] * fps)
+            render.render([(_page(script, s, theme, len(scenes)), n / fps)], job / "parts" / f"{round(s['start'] * fps):05d}.mp4", fps)
+
+
+# ----- captions -----
+HEAD = """[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: word,Fredoka Bold,128,&H00FFFFFF,&H00180F14,&H78000000,0,1,11,4,5,60,60,0,1
+Style: title,Fredoka Bold,92,&H00FFFFFF,&H00180F14,&H78000000,0,1,10,4,8,60,60,0,1
+Style: label,Fredoka Bold,44,&H00FFFFFF,&H00180F14,&H78000000,0,1,7,2,8,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+YELLOW = r"{\c&H2FD9FF&}"
+WORD_Y = 1310
+
+
+def _ts(t: float) -> str:
+    c = max(0, round(t * 100))
+    return f"{c // 360000}:{c // 6000 % 60:02d}:{c // 100 % 60:02d}.{c % 100:02d}"
+
+
+def _shouted(w: dict) -> bool:
+    return bool(w.get("key")) or (w["w"].isupper() and len(re.sub(r"\W", "", w["w"])) > 1)
+
+
+def chunks(words: list[dict]) -> list[list[dict]]:
+    """One word at a time. Very quick ones share a caption so nothing flickers; the word that matters stands alone."""
+    out, cur = [], []
+    for w, nxt in zip(words, [*words[1:], None]):
+        cur.append(w)
+        if nxt is None:
+            out.append(cur)
+            break
+        shown = nxt["s"] - cur[0]["s"]
+        if (shown >= .27 or re.search(r"[.!?,;:…]$", w["w"]) or len(" ".join(x["w"] for x in cur)) + 1 + len(nxt["w"]) > 14
+                or (_shouted(nxt) != _shouted(w) and shown >= .12)):
+            out.append(cur)
+            cur = []
+    return out
+
+
+def _wrap(text: str, size: int, width: int = 900) -> str:
+    """Two lines at most (three for long ones), split where they come out equally long."""
+    words, per = text.split(), .56 * size
+    if len(text.replace("*", "")) * per <= width:
+        return text
+    best = min(range(1, len(words)), key=lambda k: max(len(" ".join(words[:k]).replace("*", "")), len(" ".join(words[k:]).replace("*", "")))) if len(words) > 1 else 0
+    return r"\N".join((" ".join(words[:best]), " ".join(words[best:]))) if best else text
+
+
+def captions(script, scenes: list[dict], out: Path) -> Path:
+    ev = []
+    for s in scenes:
+        if not s["solid"]:
+            continue
+        groups = chunks(s["words"])
+        for g, nxt in zip(groups, [*groups[1:], None]):
+            a, b = s["start"] + g[0]["s"] - .04, s["start"] + g[-1]["e"] + .16
+            if nxt:
+                b = min(b, s["start"] + nxt[0]["s"] - .04) if nxt[0]["s"] - g[-1]["e"] > .2 else s["start"] + nxt[0]["s"] - .04
+            b = min(b, s["end"])
+            text = " ".join(f"{YELLOW}{w['w']}{{\\c}}" if _shouted(w) else w["w"] for w in g)
+            text = re.sub(r"[.,;:](?=(\{\\c\})?$)", "", text)
+            size = min(128, int(900 / max(1, len(" ".join(w["w"] for w in g))) / .56))
+            ev.append(f"Dialogue: 1,{_ts(max(s['start'], a))},{_ts(b)},word,,0,0,0,,{{\\pos(540,{WORD_Y})\\fs{size}\\fscx80\\fscy80\\t(0,60,\\fscx107\\fscy107)\\t(60,110,\\fscx100\\fscy100)}}{text}")
+        if s["visual"].get("card"):
+            ev.append(f"Dialogue: 2,{_ts(s['start'])},{_ts(min(s['end'], s['start'] + 1.5))},title,,0,0,0,,{{\\pos(540,230)\\fs100\\fad(60,160)}}{YELLOW}{_wrap(s['visual']['card'], 100)}")
+    first = scenes[0]
+    if first["solid"] and script.scenes[0].visual.headline.strip():  # who and what, for people watching without sound
+        head = script.scenes[0].visual.headline.strip()
+        size = 92 if len(head) <= 34 else 78
+        rich = re.sub(r"\*([^*]+)\*", lambda m: YELLOW + m.group(1) + r"{\\c}".replace(r"\\", "\\"), _wrap(head, size))
+        end = min(first["end"], max(first["start"] + 2.2, first["end"])) - .02
+        pop = r"\fscx70\fscy70\t(0,90,\fscx105\fscy105)\t(90,150,\fscx100\fscy100)\fad(0,120)"
+        y = 210
+        if script.series:
+            ev.append(f"Dialogue: 2,{_ts(0)},{_ts(end)},label,,0,0,0,,{{\\pos(540,{y - 62})\\fad(0,120)}}{script.series}")
+        ev.append(f"Dialogue: 2,{_ts(0)},{_ts(end)},title,,0,0,0,,{{\\pos(540,{y})\\fs{size}{pop}}}{rich}")
+    out.write_text(HEAD + "\n".join(ev) + "\n")
+    return out
+
+
+# ----- 2. filming -----
+def film(job: Path, part: str = "1/1") -> None:
+    """Film (part k of n of) the 3D scenes on this computer. It already uses the whole processor: one at a time is fastest."""
+    exe = blender()
+    if not exe:
+        raise RuntimeError("No Blender here: set BLENDER_PYTHON to a Python with `bpy` and `opencv-python-headless`")
+    subprocess.run([exe, str(Path(__file__).with_name("shoot.py")), str((job / "job.json").resolve()), str((job / "parts").resolve()), "--part", part],
+                   check=True, stderr=subprocess.DEVNULL)
+
+
+def storyboard(script, theme: dict, cfg: Config, job: Path, out: Path, together: int = 4) -> list[Path]:
+    """A picture of every shot with its captions on it, 10 to a sheet, to check the staging before filming (about a minute)."""
+    from .. import render
+
+    exe = blender()
+    data = plan(script, theme, cfg, job, in_3d=bool(exe), pages=False)
+    for old in job.glob("shot-*.jpg"):
+        old.unlink()
+    pics: list[tuple[float, str, Path]] = []
+    if data["scenes"]:
+        (job / "small.json").write_text(json.dumps({**data, "size": [360, 640], "out": [540, 960]}))
+        shoot = str(Path(__file__).with_name("shoot.py"))
+        runs = [subprocess.Popen([exe, shoot, str((job / "small.json").resolve()), str((job / "shot.jpg").resolve()), "--stills", "shots", "--part", f"{q + 1}/{together}"],
+                                 stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL) for q in range(together)]
+        if any([r.wait() for r in runs]):
+            raise RuntimeError("The test pictures stopped with an error")
+        for i, s in enumerate(act.plan_shots(act.make_takes(data["scenes"]), [s["visual"] for s in data["scenes"]])):
+            pics.append(((s.start + s.end) / 2, f"scene {data['scenes'][s.scene]['index'] + 1}   {s.kind} {s.on}", job / f"shot-{i + 1:02d}.jpg"))
+    for s in data["timeline"]:
+        if s["index"] in data["flat"]:
+            pic, d = job / f"shot-flat-{s['index'] + 1:02d}.jpg", s["end"] - s["start"]
+            render.still(_page(script, s, theme, len(data["timeline"])), max(0, d - .35), pic)
+            pics.append((s["end"] - .35, f"scene {s['index'] + 1}   {script.scenes[s['index']].visual.layout}", pic))
+    done = []
+    for k, (t, name, pic) in enumerate(sorted(pics)):
+        burn = "" if "flat" in pic.name else f"setpts=PTS+{t:.3f}/TB,ass={job / 'captions.ass'}:fontsdir={FONTS},setpts=PTS-STARTPTS,"
+        label = f"{k + 1}   {int(t // 60)}\\:{t % 60:04.1f}   {name}"
+        cap = job / f"cap-{k + 1:02d}.jpg"
+        _ff("-loop", "1", "-i", str(pic), "-frames:v", "1", "-vf", f"{burn}scale=360:640,drawtext=fontfile={FONTS / 'Anton-Regular.ttf'}:text='{label}':x=6:y=5:"
+            "fontsize=19:fontcolor=white:box=1:boxcolor=black@0.7:boxborderw=4", str(cap))
+        done.append(cap)
+    sheets = []
+    for k in range(0, len(done), 10):
+        some, sheet = done[k:k + 10], out.with_name(f"{out.stem}-board-{k // 10 + 1}.jpg")
+        _ff(*[x for p in some for x in ("-i", str(p))], "-filter_complex",
+            "".join(f"[{q}:v]" for q in range(len(some))) + f"concat=n={len(some)}:v=1:a=0,tile=5x{(len(some) + 4) // 5}:padding=5", "-frames:v", "1", "-q:v", "3", str(sheet))
+        sheets.append(sheet)
+    return sheets
+
+
+# ----- 3. the final cut -----
+def _ff(*args: str) -> None:
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *args], check=True)
+
+
+def join(job: Path, out: Path) -> Path:
+    data = json.loads((job / "job.json").read_text())
+    parts = sorted((job / "parts").glob("[0-9]*.mp4"))
+    have = sum(int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(p)],
+                                  capture_output=True, text=True, check=True).stdout.strip().strip(",")) for p in parts)
+    want = round(data["seconds"] * data["fps"])
+    if abs(have - want) > 2:
+        raise RuntimeError(f"Some of the film is missing: {have} of {want} frames in {len(parts)} parts")
+    (job / "parts.txt").write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    _ff("-f", "concat", "-safe", "0", "-i", str(job / "parts.txt"), "-i", str(job / "sound.wav"), "-vf", f"ass={job / 'captions.ass'}:fontsdir={FONTS}", "-map", "0:v", "-map", "1:a",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p", "-profile:v", "high", "-r", str(data["fps"]), "-g", str(data["fps"] * 2),
+        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out))
+    return out
+
+
+def build(script, theme: dict, cfg: Config, job: Path, out: Path) -> list[dict]:
+    """The whole thing on this computer. 3D scenes use the older, simpler 3D look if there's no Blender here."""
+    data = plan(script, theme, cfg, job, in_3d=bool(blender()))
+    if data["scenes"]:
+        film(job)
+    join(job, out)
+    (job / "timeline.json").write_text(json.dumps(data["timeline"]))
+    return data["timeline"]

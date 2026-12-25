@@ -11,12 +11,14 @@ import re
 from typing import Literal
 
 from .scenes3d import CSS3D, GUIDE, Camera, Character, Flow, Part, Set3D, script_tag
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 Layout = Literal["title", "big_number", "chat", "list", "compare", "app", "chart", "quote", "story", "step", "comment",
                  "skit3d", "cutaway"]
 Mood = Literal["happy", "shocked", "thinking", "smug", "sad", "none"]
 HumanMood = Literal["sleeping", "happy", "shocked", "thinking", "smug", "panicking", "crying", "sweating", "angry", "laughing"]
+SkitMood = Literal["neutral", "sleeping", "happy", "shocked", "thinking", "smug", "panicking", "crying", "sweating", "angry", "laughing",
+                   "deadpan", "confused", "sad"]
 
 
 class ChatMessage(BaseModel):
@@ -43,15 +45,42 @@ class SceneVisual(BaseModel):
     setting: Literal["night", "office"] = "night"  # story: his desk at night, or a bright office in the day
     # 3D layouts (see scenes3d.GUIDE)
     cast: list[Character] = Field(default_factory=list)
-    moods: list[HumanMood] = Field(default_factory=list)
+    moods: list[SkitMood] = Field(default_factory=list)
     setting3d: Set3D = "office"
     camera: Camera = "push_in"
+    # skit3d staging, one entry per cast member (see scenes3d.GUIDE)
+    actions: list[str] = Field(default_factory=list)  # what they do with their hands: "point", or "phone+shrug" (one after the other)
+    holds: list[str] = Field(default_factory=list)  # what's in their hands: "phone", "tablet:dead", "gift"...
+    signs: list[str] = Field(default_factory=list)  # a floating sign above their head: "4%|red"
+    state: list[str] = Field(default_factory=list)  # what's different about the place in this scene: "lights off"
+    shots: list[str] = Field(default_factory=list)  # 1-3 camera shots, in order: "medium guy", "closeup boss", "two guy", "insert tablet"
+    card: str = ""  # a few words over the start of the scene, for a jump in time: "5 minutes later"
     parts: list[Part] = Field(default_factory=list)
     flows: list[Flow] = Field(default_factory=list)
     # game-screen overlay (when the script's `hud` is on)
     wanted: int = 0  # 0-5 wanted stars lit in this scene
     objective: str = ""  # mission text at the bottom, e.g. "Get the *milk* before mom gets home"
     banner: Literal["", "passed", "failed", "wasted", "busted"] = ""  # big end banner in this scene (usually the last)
+
+    @field_validator("actions", "holds", "state", "shots")
+    @classmethod
+    def _known(cls, got: list[str], info):
+        """Say which words the 3D studio knows, instead of silently doing something else."""
+        from .studio import act
+
+        for x in got:
+            if info.field_name == "actions":
+                bad = [a for a in x.split("+") if a and a not in act.POSES and a not in ("nod", "shake")]
+                known = sorted([*act.POSES, "nod", "shake"])
+            elif info.field_name == "holds":
+                bad, known = [x] if x and x.split(":")[0] not in act.THINGS else [], act.THINGS
+            elif info.field_name == "state":
+                bad, known = [x] if x.split("@")[0] not in act.STATES else [], act.STATES
+            else:
+                bad, known = [x] if x.split(" ")[0] not in act.SIZES else [], act.SIZES
+            if bad:
+                raise ValueError(f"{info.field_name}: {bad[0]!r} doesn't exist. Pick from: {', '.join(known)}")
+        return got
 
 
 LAYOUT_GUIDE = """Each scene's `visual` picks ONE layout:

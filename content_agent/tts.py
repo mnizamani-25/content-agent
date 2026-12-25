@@ -53,7 +53,8 @@ def _model():
 
 
 def _clean(text: str) -> str:
-    return re.sub(r"\s+", " ", text.replace("*", "")).strip()
+    """Only what's said: no *asterisks*, no [sound] cues."""
+    return re.sub(r"\s+", " ", re.sub(r"\[[a-z_ ]+\]", " ", text).replace("*", "")).strip()
 
 
 def speak(text: str, voice: str = "am_michael", speed: float = 1.08) -> np.ndarray:

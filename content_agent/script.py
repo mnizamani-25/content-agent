@@ -22,8 +22,10 @@ class Scene(BaseModel):
     narration: str = ""  # what the voiceover says (max ~20 words, about 9 in a skit)
     visual: SceneVisual  # what's on screen while it's said
     speaker: Literal["narrator", "guy", "boss", "bot", "customer", "mom", "kid"] = "narrator"  # who says it (each character has a voice)
+    how: str = ""  # acting direction for the voice, a few words: "whispering, scared", "deadpan, slow" ("" = from the mood)
+    pause: float = 0.0  # extra silence after the line (seconds, 0-1.2): room for a look or a reaction before the next one
     chapter: int = 0  # with the script's `chapters`: which chapter this scene is in (1 = first)
-    seconds: float = 0.0  # soundtrack videos only: how long this scene lasts (cut on the beat, e.g. 1.5-3)
+    seconds: float = 0.0  # how long a scene without narration lasts (a silent reaction: 0.8-1.6; soundtrack videos: cut on the beat, e.g. 1.5-3)
     # extra sound effects at the start of this scene (on top of automatic ones): whoosh, pop, ding, boing,
     # record_scratch, cash, fail (sad trombone), thud, tick, keyboard, sparkle, buzzer, tada, drumroll,
     # swoosh_up, bonk, rimshot, alarm. Use 0-2 per scene, on the beat that's funny.
@@ -37,6 +39,7 @@ class Script(BaseModel):
     sources_needed: list[str]  # factual claims made in the narration
     captions: Literal["classic", "punchy", "single"] = "classic"  # 3 words / 2 big words / 1 huge word at a time
     series: str = ""  # small label at the top, e.g. "HOW NETFLIX WAS BUILT"
+    world: list[Literal["night", "christmas"]] = Field(default_factory=list)  # skit3d: true in the whole video (dark windows; a tree and lights)
     chapters: list[str] = Field(default_factory=list)  # 2-5 short chapter names shown as a timeline
     timer: bool = False  # show a running stopwatch, for "speedrun" how-tos ("do X in 30 seconds")
     voice: str = ""  # a voice preset name from config.yaml `voices` ("" = default_voice)

@@ -5,6 +5,7 @@ import subprocess
 
 import pytest
 
+from content_agent.studio import director
 from content_agent import daily, llm, state
 from content_agent.config import load_config
 
@@ -54,6 +55,7 @@ def test_brief_then_finish(sandbox):
     work = sandbox / f"work-{post_id}"
     work.mkdir()
     (work / "timeline.json").write_text(json.dumps([{"index": 0, "start": 0, "end": 3.0, "words": []}]))
+    (work / "made_from.txt").write_text(director.fingerprint(sandbox / f"{post_id}.json"))  # this video is from this script
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=108x192:d=2", str(sandbox / f"{post_id}.mp4")], check=True)
 
     assert daily.finish(cfg) == 0

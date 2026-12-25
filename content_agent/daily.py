@@ -22,6 +22,7 @@ from .config import MEDIA_DIR, Config, feature_ready
 from .script import Script, instructions
 from .strategy import SYSTEM as STRATEGY_RULES
 from .strategy import Plan
+from .studio import director
 
 log = logging.getLogger(__name__)
 
@@ -193,7 +194,8 @@ def finish(cfg: Config) -> int:
     work = MEDIA_DIR / f"work-{post_id}"
     timeline_file = work / "timeline.json"
     script_file = MEDIA_DIR / f"{post_id}.json"
-    fresh = out.exists() and timeline_file.exists() and out.stat().st_mtime >= script_file.stat().st_mtime
+    made_from = work / "made_from.txt"
+    fresh = out.exists() and timeline_file.exists() and made_from.exists() and made_from.read_text() == director.fingerprint(script_file)
     if fresh:
         timeline = json.loads(timeline_file.read_text())
     else:  # Claude didn't render the final script, so render it now

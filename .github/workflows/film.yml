@@ -1,0 +1,165 @@
+name: Film a video
+
+# Turns a script into the finished video: voices, sound and captions on one computer, the 3D shots on several at once,
+# then the final cut. "Make today's reel" uses this for every video. To try a script by hand, put it in the repo and run
+# this workflow on it: the video lands on the `previews` branch and is never posted.
+
+on:
+  workflow_call:
+    inputs:
+      id:
+        description: "The post's id; its script is in the artifact script-<id>"
+        type: string
+        required: true
+      theme:
+        type: string
+        default: ""
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Which script to film (a file in this repo)"
+        type: string
+        default: "examples/helpdesk_christmas.json"
+      theme:
+        description: "Optional: a theme from config.yaml"
+        type: string
+        default: ""
+
+permissions:
+  contents: write # only for the previews branch
+
+jobs:
+  plan:
+    name: Voices, sound and shot list
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      id: ${{ steps.id.outputs.id }}
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Which video is this?
+        id: id
+        env:
+          ID: ${{ inputs.id }}
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          id="${ID:-try-$(date -u +%m%d-%H%M)-$(basename "${SCRIPT%.json}")}"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          mkdir -p media
+          if [ -z "$ID" ]; then cp "$SCRIPT" "media/$id.json"; fi
+      - name: Get the script
+        if: inputs.id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: script-${{ inputs.id }}
+          path: media
+      - name: Install video tools (ffmpeg, fonts, headless browser)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-inter fonts-noto-color-emoji fonts-dejavu-core
+          pip install -q -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Cache the free voice model
+        uses: actions/cache@v4
+        with:
+          path: models
+          key: kokoro-v1.0
+      - name: Record the voices, mix the sound, plan every shot
+        id: plan
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }} # voices that act; without it the local voices speak
+          ID: ${{ steps.id.outputs.id }}
+          THEME: ${{ inputs.theme }}
+        run: python -m content_agent film-plan --script "media/$ID.json" --job job --theme "$THEME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: job-${{ steps.id.outputs.id }}
+          path: |
+            job
+            !job/tts
+          retention-days: 3
+
+  film:
+    name: Film part ${{ matrix.part }}
+    needs: plan
+    if: needs.plan.outputs.parts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: ./.github/actions/blender
+      - uses: actions/download-artifact@v4
+        with:
+          name: job-${{ needs.plan.outputs.id }}
+          path: job
+      - name: Film it
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          film() { "$BLENDER_PYTHON" content_agent/studio/shoot.py job/job.json film --part "$PART"; }
+          film || { echo "::warning::Filming stopped, trying once more"; film; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-${{ needs.plan.outputs.id }}-${{ strategy.job-index }}
+          path: film/*.mp4
+          retention-days: 3
+
+  cut:
+    name: Final cut
+    needs: [plan, film]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.film.result == 'success' || needs.film.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg
+          pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: job-${{ needs.plan.outputs.id }}
+          path: job
+      - uses: actions/download-artifact@v4
+        if: needs.film.result == 'success'
+        with:
+          pattern: film-${{ needs.plan.outputs.id }}-*
+          path: job/parts
+          merge-multiple: true
+      - name: Put it together
+        env:
+          ID: ${{ needs.plan.outputs.id }}
+        run: |
+          mkdir -p "video/work-$ID"
+          python -m content_agent film-join --job job --out "video/$ID.mp4"
+          cp job/timeline.json job/made_from.txt "video/work-$ID/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ needs.plan.outputs.id }}
+          path: video
+          retention-days: 3
+      - name: Save it to the previews branch (only when run by hand)
+        if: github.event_name == 'workflow_dispatch' && inputs.script != ''
+        env:
+          ID: ${{ needs.plan.outputs.id }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/new" && cp "video/$ID.mp4" job/sound.wav job/job.json job/captions.ass "$RUNNER_TEMP/new/"
+          scripts/preview_branch.sh "$ID" "$RUNNER_TEMP/new"

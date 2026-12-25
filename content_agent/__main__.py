@@ -9,6 +9,11 @@
     python -m content_agent check     # test each connected service with a small call
     python -m content_agent render --script reel.json --out reel.mp4 [--theme Paper]
                                       # build a video from a script file, no AI calls (free)
+    python -m content_agent storyboard --script reel.json [--theme Paper]
+                                      # a picture of every shot with its captions, in about a minute: check these before filming
+    python -m content_agent film-plan --script reel.json --job DIR   # voices, timing, sound, captions and the shot list
+    python -m content_agent film-part --job DIR [--part 2/5]         # film (part of) the 3D shots
+    python -m content_agent film-join --job DIR --out reel.mp4       # put it all together
     python -m content_agent clip-prep --url URL [--count 3] [--rules "..."] [--start 1:00:00 --end 1:30:00]
     python -m content_agent clip-auto     # nightly: clip the newest video from data/clip_sources.yaml
     python -m content_agent clip-render   # after Claude wrote media/clips/plan.json: cut, reframe, caption, send
@@ -23,6 +28,7 @@ Add --now to post to skip the post-time check.
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import os
 import subprocess
@@ -313,12 +319,47 @@ def cmd_listen(cfg, minutes: float) -> int:
 
 def cmd_render(cfg, script_path: str, out: str, theme: str | None) -> int:
     from .script import Script
+    from .studio import director
 
     script = Script.model_validate_json(Path(script_path).read_text())
     out_path = Path(out or Path(script_path).with_suffix(".mp4"))
-    timeline = video.build(script, video.theme_for(cfg, theme or ""), cfg, out_path.parent / f"work-{out_path.stem}", out_path)
+    work = out_path.parent / f"work-{out_path.stem}"
+    timeline = video.build(script, video.theme_for(cfg, theme or ""), cfg, work, out_path)
+    (work / "timeline.json").write_text(json.dumps(timeline))
+    (work / "made_from.txt").write_text(director.fingerprint(Path(script_path)))
     log.info("Video written to %s (%.1fs)", out_path, video.duration_of(out_path))
     log.info("A still of every scene is in: %s. Look at all of them.", ", ".join(map(str, video.stills(out_path, timeline))))
+    return 0
+
+
+def cmd_film(cfg, step: str, script_path: str, job: str, part: str, out: str, theme: str | None) -> int:
+    """The steps of making a video, one at a time, so GitHub can film the parts on several computers at once."""
+    from .script import Script
+    from .studio import director
+
+    if step == "film-join":
+        director.join(Path(job), Path(out))
+        log.info("Video written to %s (%.1fs)", out, video.duration_of(Path(out)))
+        return 0
+    if step == "film-part":
+        director.film(Path(job), part)
+        return 0
+    script = Script.model_validate_json(Path(script_path).read_text())
+    look = video.theme_for(cfg, theme or "")
+    if step == "storyboard":
+        os.environ.pop("CHATTERBOX_PYTHON", None)  # the quick voices are fine for checking pictures
+        path = Path(script_path)
+        sheets = director.storyboard(script, look, cfg, Path(job) if job else path.parent / f"board-{path.stem}", path)
+        log.info("A picture of every shot is in: %s. Look at all of them.", ", ".join(map(str, sheets)))
+        return 0
+    data = director.plan(script, look, cfg, Path(job), in_3d=True)
+    (Path(job) / "timeline.json").write_text(json.dumps(data["timeline"]))
+    (Path(job) / "made_from.txt").write_text(director.fingerprint(Path(script_path)))
+    if os.environ.get("GITHUB_OUTPUT"):  # how many computers should film: about 6 seconds of 3D each, 5 at most
+        seconds = sum(s["end"] - s["start"] for s in data["scenes"])
+        n = min(5, max(1, round(seconds / 6))) if seconds else 0
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"parts={json.dumps([f'{k + 1}/{n}' for k in range(n)])}\n")
     return 0
 
 
@@ -345,7 +386,7 @@ def cmd_engage(cfg) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="content_agent")
-    p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render", "clip-prep", "clip-render", "clip-auto", "clip-done", "listen",
+    p.add_argument("command", choices=["brief", "finish", "create", "post", "engage", "status", "check", "render", "storyboard", "film-plan", "film-part", "film-join", "clip-prep", "clip-render", "clip-auto", "clip-done", "listen",
                                        "learn-add", "learn-watch", "learn-check", "learn-save", "learn-report", "rules"])
     p.add_argument("jobs", nargs="*", help="rules: which rulebooks to print (all of them if you name none)")
     p.add_argument("--dry-run", action="store_true")
@@ -357,6 +398,8 @@ def main(argv=None) -> int:
     p.add_argument("--script", help="render: path to a script JSON file")
     p.add_argument("--out", help="render: output .mp4 path")
     p.add_argument("--theme", help="render: theme name from config.yaml")
+    p.add_argument("--job", default="", help="film-*: the folder all the pieces of this video are in")
+    p.add_argument("--part", default="1/1", help="film-part: which part to film, e.g. 2/5")
     p.add_argument("--url", help="clip-prep: video link (Twitch/Kick VOD or clip, Drive/Dropbox link, file path)")
     p.add_argument("--count", type=int, default=3, help="clip-prep: how many clips")
     p.add_argument("--rules", default="", help="clip-prep: the campaign's rules / credit line")
@@ -371,6 +414,8 @@ def main(argv=None) -> int:
         return 0
     if args.command == "render":
         return cmd_render(cfg, args.script, args.out, args.theme)
+    if args.command == "storyboard" or args.command.startswith("film-"):
+        return cmd_film(cfg, args.command, args.script, args.job, args.part, args.out, args.theme)
     if args.command.startswith("clip-"):
         from . import clipper
         if args.command == "clip-auto":

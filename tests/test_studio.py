@@ -1,0 +1,197 @@
+"""The 3D studio without Blender: acting, camera, captions, sound, voices, and putting the pieces together."""
+import base64
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import numpy as np
+import pytest
+from pydantic import ValidationError
+
+from content_agent import align, gemini, sound, tts, voices
+from content_agent.config import load_config
+from content_agent.scenes import SceneVisual
+from content_agent.script import Scene, Script
+from content_agent.studio import act, director, moods
+
+SAMPLE = Path("examples/helpdesk_christmas.json")
+needs_ffmpeg = pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+
+
+def words(text: str, each: float = .3) -> list[dict]:
+    return [{"w": w.replace("*", ""), "s": round(.1 + i * each, 2), "e": round(.1 + (i + .85) * each, 2), **({"key": 1} if "*" in w else {})} for i, w in enumerate(text.split())]
+
+
+def scene(start, end, speaker="guy", **visual) -> dict:
+    v = SceneVisual(layout="skit3d", headline="", **{"cast": ["guy", "bot"], "moods": ["happy", "happy"], **visual})
+    return {"start": start, "end": end, "speaker": speaker, "words": words("one two three four five"), "visual": v.model_dump()}
+
+
+def shots_of(*scenes) -> list[act.Shot]:
+    return act.plan_shots(act.make_takes(list(scenes)), [s["visual"] for s in scenes])
+
+
+# ----- the words -----
+def test_a_sound_written_in_a_line_lands_on_its_word_and_is_never_said():
+    text, cues = director.cues_in("Sir. [crickets] That's a *mug*. [boom]")
+    assert text == "Sir. That's a *mug*." and cues == [(1, "crickets"), (4, "boom")]
+    assert tts._clean("Sir. [crickets] That's a *mug*.") == "Sir. That's a mug."
+
+
+def test_numbers_are_matched_the_way_theyre_said():
+    assert align.spoken("$9,999") == "nine thousand nine hundred ninety nine dollars".split()
+    assert align.spoken("100%") == ["one", "hundred", "percent"] and align.spoken("—") == []
+
+
+def test_silence_cant_be_cut_into_lines():
+    assert align.split(np.zeros(24000, np.float32), 24000, ["Hello there", "Who is this"]) is None
+
+
+# ----- captions -----
+def test_the_word_that_matters_gets_its_own_caption():
+    groups = [" ".join(w["w"] for w in g) for g in director.chunks(words("why is the tree *dark?*", .16))]
+    assert groups[-1] == "dark?" and all(len(g) <= 14 for g in groups)
+    slow = director.chunks(words("Merry Christmas everyone", .4))
+    assert [len(g) for g in slow] == [1, 1, 1]
+
+
+def test_captions_stay_inside_their_scene(tmp_path):
+    script = Script(title="t", sources_needed=[], music_mood="funny", series="HELP DESK #9", scenes=[
+        Scene(narration="Is it *plugged* in?", speaker="guy", visual=SceneVisual(layout="skit3d", headline="He called *tech support*", cast=["guy"]))])
+    ass = director.captions(script, [{"index": 0, "start": 0, "end": 1.4, "solid": True, "words": words("Is it *plugged* in?"),
+                                      "visual": script.scenes[0].visual.model_dump()}], tmp_path / "c.ass").read_text()
+    lines = [x.split(",", 9) for x in ass.splitlines() if x.startswith("Dialogue")]
+    assert all("0:00:00.00" <= x[1] < x[2] <= "0:00:01.40" for x in lines)
+    assert any(x[3] == "label" and x[9].endswith("HELP DESK #9") for x in lines) and any(x[3] == "title" and "tech support" in x[9] for x in lines)
+    assert any(f"{director.YELLOW}plugged" in x[9] for x in lines)
+
+
+# ----- acting and camera -----
+@pytest.mark.parametrize("desk", [True, False])
+def test_every_pose_and_mood_moves_and_never_breaks(desk):
+    feelings = list(moods.MOODS)
+    takes = act.make_takes([scene(i * 2., i * 2. + 2, setting3d="callcenter" if desk else "home", moods=[feelings[i % len(feelings)], "neutral"], actions=[pose, ""])
+                            for i, pose in enumerate([*act.POSES, *act.POSES])])
+    for take in takes:
+        for m in take.members:
+            p = act.Performance(m, take)
+            poses = [np.array(list(p.at(t)[0].values()), dtype=object) for t in (0, .5, 1.2, 1.9)]
+            assert all(np.isfinite(float(x)) for q in poses for x in q if np.isscalar(x)), m.action
+
+
+def test_the_camera_cuts_often_and_never_to_the_same_picture():
+    shots = shots_of(scene(0, 2.4), scene(2.4, 5.6, "bot"), scene(5.6, 9.8), scene(9.8, 11, "bot", moods=["shocked", "happy"]))
+    assert all(a.end == pytest.approx(b.start) for a, b in zip(shots, shots[1:]))
+    assert all((a.kind, a.on) != (b.kind, b.on) for a, b in zip(shots, shots[1:]))
+    assert max(s.end - s.start for s in shots) < 3.3
+
+
+def test_what_someone_shows_is_never_under_the_caption():
+    shots = shots_of(scene(0, 3, "customer", cast=["customer"], moods=["panicking"], holds=["tablet:dead"], actions=["show"], shots=["medium customer", "closeup customer"]))
+    assert [(s.kind, s.on) for s in shots] == [("medium", "customer"), ("insert", "tablet")]
+
+
+def test_the_lights_go_out_while_we_watch():
+    shots = shots_of(scene(0, 3, "bot", setting3d="callcenter", state=["lights off@home"], shots=["closeup bot", "insert tree@home"]))
+    assert [(s.kind, s.lit) for s in shots] == [("closeup", False), ("insert", True), ("insert", False)]
+    assert ("lights_out") in [name for _, name in director._noises(act.make_takes([scene(0, 3)]), shots)[0]]
+
+
+def test_every_frame_is_filmed_exactly_once():
+    scenes = [{"start": 0, "end": 2.45}, {"start": 2.45, "end": 5.0}, {"start": 7.5, "end": 9.05}]  # 5.0-7.5 is an animated page
+    want = [*range(0, 300), *range(450, 543)]
+    for n in (1, 3, 5):
+        got = [f for k in range(1, n + 1) for a, b in act.stretches(scenes, 60, k, n) for f in range(a, b)]
+        assert sorted(got) == want, n
+
+
+def test_a_word_the_studio_doesnt_know_is_refused():
+    with pytest.raises(ValidationError, match="'moonwalk' doesn't exist. Pick from: .*facepalm"):
+        SceneVisual(layout="skit3d", headline="", actions=["point+moonwalk"])
+    SceneVisual(layout="skit3d", headline="", actions=["phone+shrug", ""], holds=["phone", ""], state=["lights off@home"], shots=["two guy", "insert tree@home"])
+
+
+# ----- sound -----
+def test_every_sound_can_be_played():
+    rng = np.random.default_rng(0)
+    for name, layers in sound.EFFECTS.items():
+        for rec, *_ in layers:
+            x = sound.pick(rec, rng)
+            assert x.shape[0] == 2 and np.isfinite(x).all() and np.abs(x).max() > .01, (name, rec)
+    for name in Scene.model_fields["sfx"].annotation.__args__[0].__args__:
+        assert name in sound.EFFECTS, name
+
+
+@needs_ffmpeg
+def test_the_mix_is_as_loud_as_other_shorts(tmp_path):
+    t = np.arange(24000 * 2) / 24000
+    voice = (.2 * np.sin(2 * np.pi * 220 * t) * (np.sin(2 * np.pi * 3 * t) > -.2)).astype(np.float32)
+    out = sound.build([(.1, voice, -.8, "callcenter"), (2.4, voice, .8, "home")], [{"start": 0, "end": 2.3, "place": "callcenter"}, {"start": 2.3, "end": 5, "place": "home"}],
+                      [(2.2, "crickets"), (4.5, "ding")], [(1.0, "cloth_*", -28, .2)], "funny", 5.0, tmp_path / "s.wav")
+    level = sound.loudness(out)
+    assert -15.5 < level["lufs"] < -12.5 and level["peak"] < -.5, level
+    assert abs(float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout) - 5) < .05
+
+
+# ----- voices -----
+class Answer:
+    def __init__(self, data, ok=True, code=200):
+        self.data, self.ok, self.status_code = data, ok, code
+
+    def json(self):
+        return self.data
+
+
+def lines(cfg):
+    return [{"who": "guy", "text": "Help Desk.", "mood": "happy", "how": "", "preset": tts.preset(cfg, "casual")},
+            {"who": "customer", "text": "It's *dead!* [boom]", "mood": "panicking", "how": "crying out", "preset": tts.preset(cfg, "friendly")}]
+
+
+def test_google_voices_get_stage_directions(tmp_path, monkeypatch):
+    cfg, sent = load_config(), []
+    pcm = (np.sin(np.arange(24000)) * 9000).astype("<i2").tobytes()
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(voices.requests, "post", lambda url, **kw: sent.append((url, kw["json"])) or Answer(
+        {"candidates": [{"content": {"parts": [{"inlineData": {"mimeType": "audio/L16;rate=24000", "data": base64.b64encode(pcm).decode()}}]}}]}))
+    monkeypatch.setattr(align, "split", lambda audio, rate, texts: [(0, 12000), (12000, 24000)])
+    monkeypatch.setattr(tts, "say", lambda *a: pytest.fail("a local voice spoke"))
+    got = voices.record(lines(cfg), cfg, tmp_path)
+    assert len(got) == 2 and all(.3 < len(x) / voices.RATE < .6 for x in got)
+    url, body = sent[0]
+    said = body["contents"][0]["parts"]
+    assert "tts" in url and [p["text"] for p in said] == ["Help Desk.", "It's dead!"]
+    assert "crying out" in said[1]["speechMetadata"]["style"] and said[0]["speechMetadata"]["speaker"] == "guy"
+    assert {x["speaker"] for x in body["generationConfig"]["speechConfig"]["multiSpeakerVoiceConfig"]["speakerVoiceConfigs"]} == {"guy", "customer"}
+
+
+def test_local_voices_step_in_when_the_free_quota_is_used_up(tmp_path, monkeypatch):
+    cfg, spoken = load_config(), []
+    monkeypatch.setattr(gemini, "_out", set())
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(voices.requests, "post", lambda url, **kw: Answer({"error": {"message": "Quota exceeded: requests PerDay"}}, False, 429))
+    monkeypatch.setattr(tts, "say", lambda text, preset, cache: spoken.append(preset["name"]) or np.ones(12000, np.float32) * .1)
+    assert len(voices.record(lines(cfg), cfg, tmp_path)) == 2
+    assert spoken == ["casual", "friendly"] and set(cfg["acting_voices"]["models"]) <= gemini._out
+
+
+# ----- all together -----
+@needs_ffmpeg
+def test_plan_and_final_cut(tmp_path, monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(tts, "say", lambda text, preset, cache: (.1 * np.sin(np.linspace(0, 900, 6000 * len(text.split())))).astype(np.float32))
+    cfg, script = load_config(), Script.model_validate_json(SAMPLE.read_text())
+    script.scenes = script.scenes[:3]
+    job = tmp_path / "job"
+    data = director.plan(script, cfg["themes"][0], cfg, job)
+    assert (job / "sound.wav").exists() and "DEAD!" in (job / "captions.ass").read_text()
+    assert len(data["scenes"]) == 3 and data["flat"] == [] and json.loads((job / "job.json").read_text())["world"] == ["christmas"]
+    n, half = round(data["seconds"] * 60), round(data["seconds"] * 30)
+    for first, count in ((0, half), (half, n - half)):
+        director._ff("-f", "lavfi", "-i", "color=c=navy:s=108x192:r=60", "-frames:v", str(count), "-pix_fmt", "yuv420p", str(job / "parts" / f"{first:05d}.mp4"))
+    out = director.join(job, tmp_path / "v.mp4")
+    got = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout)
+    assert abs(got - data["seconds"]) < .1
+    (job / "parts" / f"{half:05d}.mp4").unlink()
+    with pytest.raises(RuntimeError, match="missing"):
+        director.join(job, tmp_path / "v2.mp4")
