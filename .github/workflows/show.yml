@@ -43,7 +43,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends ffmpeg
+          scripts/apt.sh ffmpeg
           pip install -q -r requirements.txt
           python scripts/watch_ours.py "video/$ID.mp4" > video/review.md && cat video/review.md >> "$GITHUB_STEP_SUMMARY"
       - name: Save it

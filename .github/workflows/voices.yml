@@ -24,7 +24,7 @@ jobs:
           cache: pip
       - name: Install
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg
+          scripts/apt.sh ffmpeg
           pip install -r requirements.txt
       - name: Install Chatterbox (CPU)
         if: inputs.chatterbox

@@ -25,7 +25,6 @@ runs:
     - name: Install ffmpeg and the few system libraries Blender opens
       shell: bash
       run: |
-        sudo apt-get update -q
-        sudo apt-get install -yq --no-install-recommends ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6
+        scripts/apt.sh ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6
         ~/blender/bin/python -c "import bpy, cv2; print('Blender', bpy.app.version_string)"
         echo "BLENDER_PYTHON=$HOME/blender/bin/python" >> "$GITHUB_ENV"
