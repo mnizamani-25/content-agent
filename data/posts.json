@@ -1171,8 +1171,8 @@
   {
     "id": "2026-12-21-2",
     "date": "2026-12-21",
-    "status": "expired",
-    "approval": null,
+    "status": "approved",
+    "approval": "approve",
     "made_with": "claude-subscription",
     "plan": {
       "topic": "FAMILY skit: Mom vs the big open-world game (kid 'doing homework' for 9 hours, mom confiscates the controller and gets obsessed herself)",
@@ -1827,8 +1827,8 @@
   {
     "id": "2026-12-21-4",
     "date": "2026-12-21",
-    "status": "expired",
-    "approval": null,
+    "status": "approved",
+    "approval": "approve",
     "made_with": "claude-subscription",
     "plan": {
       "topic": "What happens inside a contactless card payment: no-battery chip, one-time code, payment network, bank approval",
@@ -2827,8 +2827,8 @@
   {
     "id": "2026-12-21-5",
     "date": "2026-12-21",
-    "status": "expired",
-    "approval": null,
+    "status": "approved",
+    "approval": "approve",
     "made_with": "claude-subscription",
     "plan": {
       "topic": "CHAT COMEDY: POV you let AI run your money for one week (cancels subscriptions, snack budget into index funds, negotiates with landlord, gives you an allowance)",
@@ -3099,8 +3099,8 @@
   {
     "id": "2026-12-22",
     "date": "2026-12-22",
-    "status": "awaiting_approval",
-    "approval": null,
+    "status": "approved",
+    "approval": "approve",
     "made_with": "claude-subscription",
     "plan": {
       "topic": "Help Desk #1 skit: customer demands a refund on a free app; free apps make money from ads, in-app purchases and data",
