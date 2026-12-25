@@ -190,3 +190,66 @@ def test_approve_tap_posts_right_away(monkeypatch, tmp_path):
     assert posts[0]["status"] == "posted" and posts[1]["status"] == "skipped"
     assert not list(tmp_path.glob("*.json"))
     assert any("youtu.be/x" in m for m in sent)
+
+
+class FakeYouTube:
+    """Just enough of the YouTube API: what's on the channel, and a count of uploads."""
+    def __init__(self, titles, published):
+        self.items = [{"snippet": {"title": t, "publishedAt": published, "resourceId": {"videoId": f"id{i}"}}} for i, t in enumerate(titles)]
+        self.inserted = []
+
+    def channels(self): return self
+    def playlistItems(self): return self
+    def videos(self): return self
+
+    def list(self, part, **kw):
+        import types
+        body = {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU1"}}}]} if part == "contentDetails" else {"items": self.items}
+        return types.SimpleNamespace(execute=lambda: body)
+
+    def insert(self, part, body, media_body):
+        import types
+        self.inserted.append(body["snippet"]["title"])
+        return types.SimpleNamespace(next_chunk=lambda: (None, {"id": "new"}))
+
+
+def test_same_video_never_goes_up_twice(monkeypatch, tmp_path):
+    import datetime as dt
+    from content_agent.publishers import youtube
+
+    (tmp_path / "v.mp4").write_bytes(b"x")
+    now = dt.datetime.now(dt.timezone.utc)
+    yt = FakeYouTube(["Help Desk #4 #Shorts"], now.isoformat().replace("+00:00", "Z"))
+    monkeypatch.setattr(youtube, "_service", lambda *a, **k: yt)
+    assert youtube.publish(tmp_path / "v.mp4", "Help Desk #4", "d")["url"].endswith("/id0") and not yt.inserted
+    assert youtube.publish(tmp_path / "v.mp4", "Help Desk #5", "d")["id"] == "new" and yt.inserted == ["Help Desk #5 #Shorts"]
+    old = FakeYouTube(["Help Desk #4 #Shorts"], "2020-01-01T00:00:00Z")  # an old video with the same title doesn't count
+    monkeypatch.setattr(youtube, "_service", lambda *a, **k: old)
+    assert youtube.publish(tmp_path / "v.mp4", "Help Desk #4", "d")["id"] == "new"
+
+
+def test_each_upload_is_saved_before_the_next(monkeypatch, tmp_path):
+    from content_agent import __main__ as cli, state
+    from content_agent.config import load_config
+
+    cfg = load_config()
+    day = cfg.now().date().isoformat()
+    posts = [{"id": f"{day}-{n}", "date": day, "status": "approved", "video": {"youtube_title": f"t{n}", "caption": "c", "cover_ms": 0}, "platforms": {}}
+             for n in (1, 2)]
+    order = []
+    monkeypatch.setattr(state, "save_posts", lambda p: None)
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setattr(cli.subprocess, "run", lambda cmd, **k: (order.append(cmd[1]), type("R", (), {"returncode": 0, "stderr": ""}))[1])
+    monkeypatch.setattr(cli, "feature_ready", lambda f: f == "youtube")
+    monkeypatch.setattr(cli, "_publish", lambda cfg, p: (order.append(p["id"]), True)[1])
+    assert cli._post_approved(cfg, posts, every=True) == 0
+    assert order == [f"{day}-1", f"Posted {day}-1", f"{day}-2", f"Posted {day}-2"]
+
+
+def test_every_run_that_keeps_memory_starts_from_the_newest_commit():
+    from pathlib import Path
+
+    for f in Path(".github/workflows").glob("*.yml"):
+        text = f.read_text()
+        if "commit_state.sh" in text or "content_agent listen" in text:
+            assert text.count("actions/checkout@") == text.count("ref: ${{ github.ref_name }}"), f.name

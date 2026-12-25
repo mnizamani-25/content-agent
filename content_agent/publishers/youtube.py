@@ -34,11 +34,34 @@ def _service(api: str = "youtube", version: str = "v3", scopes: list[str] | None
     return build(api, version, credentials=creds, cache_discovery=False)
 
 
+def find_upload(title: str, days: int = 3) -> dict | None:
+    """A video with this title that went up in the last few days, if there is one."""
+    import datetime as dt
+
+    api = _service()
+    channel = api.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+    items = api.playlistItems().list(part="snippet", maxResults=25,
+                                     playlistId=channel["contentDetails"]["relatedPlaylists"]["uploads"]).execute()["items"]
+    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)
+    for s in (i["snippet"] for i in items):
+        if s["title"].strip() == title.strip() and dt.datetime.fromisoformat(s["publishedAt"].replace("Z", "+00:00")) > since:
+            vid = s["resourceId"]["videoId"]
+            return {"id": vid, "url": f"https://youtube.com/shorts/{vid}"}
+    return None
+
+
 def publish(video: Path, title: str, description: str) -> dict:
     from googleapiclient.http import MediaFileUpload
 
+    title = title[:95] + " #Shorts"
+    try:  # never the same video twice, whatever our own list says
+        if same := find_upload(title):
+            log.warning("Already on the channel, not uploading again: %s", same["url"])
+            return same
+    except Exception as e:
+        log.warning("Couldn't look for an earlier upload: %s", str(e)[:200])
     body = {
-        "snippet": {"title": title[:95] + " #Shorts", "description": description, "categoryId": "28"},
+        "snippet": {"title": title, "description": description, "categoryId": "28"},
         # AI-generated visuals and voice: YouTube asks creators to disclose synthetic media.
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True},
     }

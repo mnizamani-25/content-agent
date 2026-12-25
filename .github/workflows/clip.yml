@@ -51,6 +51,8 @@ jobs:
       COUNT: ${{ inputs.count || 3 }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # the newest commit, not the one from when this run was queued
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -146,3 +148,10 @@ jobs:
           git -c user.name="content-agent[bot]" -c user.email="content-agent@users.noreply.github.com" commit -qm "Clips $id"
           git push origin previews
           echo "Saved to previews/$id"
+      - name: Tell the owner if something broke
+        if: failure() || cancelled()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git show ${{ github.ref_name }}:scripts/alert.sh | bash -s -- "Making clips broke partway, so there are no clips from this run."

@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # the newest commit, not the one from when this run was queued
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -47,3 +49,10 @@ jobs:
       - name: Save the agent's memory
         if: always()
         run: scripts/commit_state.sh "Post run"
+      - name: Tell the owner if something broke
+        if: failure() && env.TOLD != '1'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git show ${{ github.ref_name }}:scripts/alert.sh | bash -s -- "Something broke while posting. I'll try again within the hour, and I check the channel first so nothing goes up twice."

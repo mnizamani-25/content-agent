@@ -10,7 +10,7 @@ if git diff --cached --quiet; then
 fi
 git commit -m "${1:-Update agent memory}"
 for i in 1 2 3; do
-  git pull --rebase --quiet && git push && exit 0
+  if git pull --rebase --quiet; then git push && exit 0; else git rebase --abort || true; fi
   sleep $((i * 5))
 done
 echo "Couldn't push memory changes" >&2

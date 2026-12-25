@@ -170,8 +170,17 @@ def _post_approved(cfg, all_posts: list[dict], every: bool) -> int:
     failed = False
     for post in todo if every else todo[:1]:
         failed |= not _publish(cfg, post)
-        state.save_posts(all_posts)
+        _save_now(all_posts, f"Posted {post['id']}")
     return 1 if failed else 0
+
+
+def _save_now(all_posts: list[dict], message: str) -> None:
+    """Save posts.json and, on GitHub, push it straight away: the next run must know this one is posted."""
+    state.save_posts(all_posts)
+    if os.environ.get("GITHUB_ACTIONS"):
+        r = subprocess.run(["scripts/commit_state.sh", message], capture_output=True, text=True)
+        if r.returncode:
+            log.warning("Not saved to GitHub yet, trying again at the end of the run: %s", r.stderr[-300:])
 
 
 def _publish(cfg, post: dict) -> bool:
@@ -207,6 +216,9 @@ def _publish(cfg, post: dict) -> bool:
     title = v.get("youtube_title") or post["id"]
     approval.notify(f"Posted: {title}\n" + "\n".join(lines) if results
                     else f"Posting {title} failed. I'll retry every hour.\n" + "\n".join(lines))
+    if not results and os.environ.get("GITHUB_ENV"):  # so the workflow doesn't send a second alert about it
+        with open(os.environ["GITHUB_ENV"], "a") as f:
+            f.write("TOLD=1\n")
     return bool(results) or not errors
 
 

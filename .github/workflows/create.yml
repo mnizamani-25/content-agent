@@ -49,6 +49,8 @@ jobs:
           fi
       - uses: actions/checkout@v4
         if: steps.token.outputs.ready == 'true'
+        with:
+          ref: ${{ github.ref_name }} # the newest commit, not the one from when this run was queued
       - uses: actions/setup-python@v5
         if: steps.token.outputs.ready == 'true'
         with:
@@ -185,3 +187,10 @@ jobs:
           git add -f "previews/${{ env.POST_ID }}"
           git -c user.name="content-agent[bot]" -c user.email="content-agent@users.noreply.github.com" commit -qm "Preview ${{ env.POST_ID }}"
           git push origin previews
+      - name: Tell the owner if something broke
+        if: (failure() || cancelled()) && steps.token.outputs.ready == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git show ${{ github.ref_name }}:scripts/alert.sh | bash -s -- "Making a video broke partway, so this one won't reach you."

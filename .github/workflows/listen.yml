@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 230
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # the newest commit, not the one from when this run was queued
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -35,3 +37,10 @@ jobs:
           git config user.name "content-agent[bot]"
           git config user.email "content-agent@users.noreply.github.com"
           python -m content_agent listen --minutes 200
+      - name: Tell the owner if something broke
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git show ${{ github.ref_name }}:scripts/alert.sh | bash -s -- "I stopped listening for your taps. A new listener starts within 3 hours, and taps still count: the hourly run picks them up."
