@@ -5155,8 +5155,8 @@
   {
     "id": "2026-12-25-2",
     "date": "2026-12-25",
-    "status": "awaiting_approval",
-    "approval": null,
+    "status": "posted",
+    "approval": "approve",
     "made_with": "claude-subscription",
     "plan": {
       "topic": "'In this world' skit: everyone can see your credit card bill after Christmas shopping; pay in full to avoid roughly 20% interest",
@@ -5607,6 +5607,13 @@
       "run_id": "51820311959",
       "name": "reel-2026-12-25-2"
     },
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "id": "5yitru22HKE",
+        "url": "https://youtube.com/shorts/5yitru22HKE"
+      }
+    },
+    "posted_at": "2026-12-25T12:39:32.210306-06:00",
+    "post_errors": {}
   }
 ]
