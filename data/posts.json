@@ -4670,8 +4670,8 @@
   {
     "id": "2026-12-25",
     "date": "2026-12-25",
-    "status": "awaiting_approval",
-    "approval": null,
+    "status": "posted",
+    "approval": "approve",
     "made_with": "claude-subscription",
     "plan": {
       "topic": "Help Desk #4 skit: Christmas morning, the customer's new tablet is 'dead' because it's plugged into the tree lights; charge with the box charger and cable, then run updates",
@@ -5143,7 +5143,14 @@
       "run_id": "51778218869",
       "name": "reel-2026-12-25"
     },
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "id": "YLQ2VekHsQw",
+        "url": "https://youtube.com/shorts/YLQ2VekHsQw"
+      }
+    },
+    "posted_at": "2026-12-25T11:47:04.065157-06:00",
+    "post_errors": {}
   },
   {
     "id": "2026-12-25-2",
