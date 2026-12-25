@@ -3099,7 +3099,7 @@
   {
     "id": "2026-12-22",
     "date": "2026-12-22",
-    "status": "approved",
+    "status": "posted",
     "approval": "approve",
     "made_with": "claude-subscription",
     "plan": {
@@ -3429,7 +3429,14 @@
       "run_id": "51046878240",
       "name": "reel-2026-12-22"
     },
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "id": "C3s9k_jWPww",
+        "url": "https://youtube.com/shorts/C3s9k_jWPww"
+      }
+    },
+    "posted_at": "2026-12-25T00:07:42.409706-06:00",
+    "post_errors": {}
   },
   {
     "id": "2026-12-23",
