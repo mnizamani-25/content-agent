@@ -147,7 +147,7 @@ def _approved(cfg, all_posts: list[dict]) -> list[dict]:
     import datetime as dt
     today = cfg.now().date()
     return [p for p in sorted(all_posts, key=lambda p: p["id"]) if p["status"] == "approved"
-            and dt.date.fromisoformat(p["date"]) >= today - dt.timedelta(days=3)]
+            and dt.date.fromisoformat(p["date"]) >= today - dt.timedelta(days=7)]
 
 
 def _post_approved(cfg, all_posts: list[dict], every: bool) -> int:
