@@ -14,7 +14,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 from .act import MARKS
-from .shapes import ball, block, clay, empty, fade, material, rgb, ring, rod
+from .shapes import ball, block, clay, empty, fade, material, rgb, ring, rod, turned
 
 FONT = Path(__file__).resolve().parents[2] / "assets" / "fonts" / "Anton-Regular.ttf"
 WOOD, DARKWOOD, INK, PAPER = "#dca06a", "#8a5a3c", "#262a35", "#fbf8f1"
@@ -124,9 +124,9 @@ def keyboard(p, at, yaw=0, color="#f3f1ec"):
 
 def mug(p, at, color="#ff6b5e", yaw=30):
     g = group("mug", at, yaw, p)
-    rod("cup", (0, 0, .02), (0, 0, .085), .036, material(color, "gloss"), g)
-    rod("coffee", (0, 0, .100), (0, 0, .108), .029, material("#4a2a18", "gloss"), g)
-    ring("handle", .024, .007, material(color, "gloss"), g, (.045, 0, .052), (-90, 90), 16)
+    turned("cup", [(0, -.016), (.030, -.016), (.037, -.010), (.040, .004), (.041, .094), (.0395, .098), (.0365, .097), (.035, .090), (.035, .080)], material(color, "gloss"), g)
+    turned("coffee", [(.0352, .082), (.034, .0815), (0, .0815)], material("#4a2a18", "gloss"), g)
+    ring("handle", .025, .0075, material(color, "gloss"), g, (.040, 0, .042), (-90, 90), 16, 1.15)
     return g
 
 

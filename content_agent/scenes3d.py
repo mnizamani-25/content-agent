@@ -79,7 +79,8 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   `actions`: one per cast member, what the hands do; "" = we pick something that fits the mood; "a+b" = first a, then b:
   {poses}.
   `holds`: one per cast member: phone, tablet, gift, card, mug, papers. "tablet:dead" has an empty battery on its screen,
-  "tablet:glow" is charging, "tablet:4%" shows that text. With the action "show" we get a close look at it.
+  "tablet:glow" is charging, "tablet:4%" shows that text. With the action "show" we get a close look at it. A big mug held
+  in both hands is a great way to end smug.
   `signs`: one per cast member, a tag floating above the head, as "text|colour": "4%|red", "$12|green". For an
   "In this world..." skit: keep it there in every scene and let the number change.
   `state`: what just changed in the room: "lights off", "plugged" (home at Christmas: a tablet hangs on the tree lights).

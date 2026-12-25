@@ -215,6 +215,8 @@ class Performance:
             return parts[min(i, len(parts) - 1)]
         if m.holds.split(":")[0] in ("tablet", "gift", "papers", "laptop"):
             return "show" if speaks else "hold"
+        if m.holds == "mug":
+            return "hold"
         if m.holds.split(":")[0] == "phone" or m.action.startswith("phone"):
             return "phone"
         if speaks and not first:

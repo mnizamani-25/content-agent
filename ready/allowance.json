@@ -1,0 +1,358 @@
+{
+ "title": "He asked AI for a bigger allowance",
+ "music_mood": "funny",
+ "sources_needed": [],
+ "captions": "single",
+ "world": [
+  "christmas"
+ ],
+ "scenes": [
+  {
+   "narration": "Mom. My AI says you *underpay* me.",
+   "speaker": "kid",
+   "how": "dead serious, like a tiny lawyer",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "He asked AI for a *bigger allowance*",
+    "setting3d": "home",
+    "cast": [
+     "kid",
+     "mom"
+    ],
+    "moods": [
+     "smug",
+     "confused"
+    ],
+    "shots": [
+     "medium kid",
+     "closeup mom"
+    ],
+    "actions": [
+     "show",
+     "rest"
+    ],
+    "holds": [
+     "tablet:RAISE!",
+     ""
+    ]
+   }
+  },
+  {
+   "narration": "Is that... a slideshow?",
+   "speaker": "mom",
+   "how": "amused and suspicious, slowly",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "kid",
+     "mom"
+    ],
+    "moods": [
+     "happy",
+     "thinking"
+    ],
+    "shots": [
+     "two mom",
+     "insert tablet"
+    ],
+    "actions": [
+     "show",
+     "chin"
+    ],
+    "holds": [
+     "tablet:SLIDE 1",
+     ""
+    ]
+   }
+  },
+  {
+   "narration": "Slide one. I take out the trash. *Mostly.*",
+   "speaker": "kid",
+   "how": "proud salesman, then the last word quick and quiet",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "kid",
+     "mom"
+    ],
+    "moods": [
+     "smug",
+     "deadpan"
+    ],
+    "shots": [
+     "medium kid",
+     "closeup kid"
+    ],
+    "actions": [
+     "show",
+     "crossed"
+    ],
+    "holds": [
+     "tablet:SLIDE 1",
+     ""
+    ]
+   }
+  },
+  {
+   "narration": "*Mostly?*",
+   "speaker": "mom",
+   "how": "flat, one eyebrow up",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "kid",
+     "mom"
+    ],
+    "moods": [
+     "sweating",
+     "deadpan"
+    ],
+    "shots": [
+     "closeup mom"
+    ],
+    "actions": [
+     "collar",
+     "crossed"
+    ],
+    "holds": [
+     "",
+     ""
+    ]
+   },
+   "pause": 0.35
+  },
+  {
+   "narration": "Slide two! Everything costs more now. Even *gum!*",
+   "speaker": "kid",
+   "how": "rushing on, dramatic, like breaking news",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "kid",
+     "mom"
+    ],
+    "moods": [
+     "shocked",
+     "thinking"
+    ],
+    "shots": [
+     "low kid",
+     "closeup mom"
+    ],
+    "actions": [
+     "throw",
+     "chin"
+    ]
+   }
+  },
+  {
+   "narration": "Fine. Ten dollars a week.",
+   "speaker": "mom",
+   "how": "giving in with a sigh, secretly amused",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "kid",
+     "mom"
+    ],
+    "moods": [
+     "shocked",
+     "smug"
+    ],
+    "shots": [
+     "medium mom",
+     "closeup kid"
+    ],
+    "actions": [
+     "cheeks",
+     "shrug"
+    ]
+   }
+  },
+  {
+   "narration": "*YES!* Best robot ever!",
+   "speaker": "kid",
+   "how": "screaming with joy, out of breath",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "kid",
+     "mom"
+    ],
+    "moods": [
+     "laughing",
+     "happy"
+    ],
+    "shots": [
+     "two kid"
+    ],
+    "actions": [
+     "cheer",
+     "rest"
+    ],
+    "camera": "shake"
+   }
+  },
+  {
+   "narration": "Great. So I asked *my* AI too.",
+   "speaker": "mom",
+   "how": "sweet as sugar, but dangerous",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "kid",
+     "mom"
+    ],
+    "moods": [
+     "happy",
+     "smug"
+    ],
+    "shots": [
+     "low mom",
+     "insert phone"
+    ],
+    "actions": [
+     "cheer+rest",
+     "phone_out"
+    ],
+    "holds": [
+     "",
+     "phone"
+    ]
+   }
+  },
+  {
+   "narration": "What?",
+   "speaker": "kid",
+   "how": "tiny voice, all the joy gone",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "kid",
+     "mom"
+    ],
+    "moods": [
+     "shocked",
+     "smug"
+    ],
+    "shots": [
+     "closeup kid"
+    ],
+    "actions": [
+     "rest",
+     "phone_out"
+    ],
+    "holds": [
+     "",
+     "phone"
+    ]
+   },
+   "pause": 0.3
+  },
+  {
+   "narration": "Ten dollars. Plus dishes, laundry, and the *dog.*",
+   "speaker": "mom",
+   "how": "reading a list out loud, very cheerful",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "kid",
+     "mom"
+    ],
+    "moods": [
+     "panicking",
+     "happy"
+    ],
+    "shots": [
+     "medium mom",
+     "closeup kid"
+    ],
+    "actions": [
+     "cheeks",
+     "phone_out"
+    ],
+    "holds": [
+     "",
+     "phone"
+    ]
+   }
+  },
+  {
+   "narration": "It sold me *OUT!*",
+   "speaker": "kid",
+   "how": "wailing, betrayed, voice cracking",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "kid",
+     "mom"
+    ],
+    "moods": [
+     "crying",
+     "laughing"
+    ],
+    "shots": [
+     "closeup kid",
+     "two kid"
+    ],
+    "actions": [
+     "head",
+     "belly"
+    ]
+   }
+  },
+  {
+   "narration": "",
+   "speaker": "mom",
+   "how": "",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": [
+     "kid",
+     "mom"
+    ],
+    "moods": [
+     "deadpan",
+     "smug"
+    ],
+    "shots": [
+     "two mom"
+    ],
+    "actions": [
+     "rest",
+     "hold"
+    ],
+    "holds": [
+     "",
+     "mug"
+    ]
+   },
+   "seconds": 1.4,
+   "sfx": [
+    "rimshot"
+   ]
+  }
+ ]
+}

@@ -155,7 +155,7 @@ class Studio:
         if key not in self.things:
             g = shapes.empty("held")
             {"phone": lambda: sets.phone(g), "tablet": lambda: sets.tablet(g, screen=how or "glow"), "gift": lambda: sets.gift(g, (0, 0, -.12), (.26, .22, .22), how or "#e8443c"),
-             "card": lambda: sets.card(g), "mug": lambda: sets.mug(g, (0, 0, -.06)), "papers": lambda: setattr(sets.papers(g, yaw=0), "rotation_euler", (math.pi / 2, 0, 0)),
+             "card": lambda: sets.card(g), "mug": lambda: sets.mug(g, (0, 0, -.042), "#fff1dc", 8), "papers": lambda: setattr(sets.papers(g, yaw=0), "rotation_euler", (math.pi / 2, 0, 0)),
              }.get(name, lambda: sets.phone(g))()
             sets.fuse(g)
             self.things[key] = g
@@ -204,7 +204,10 @@ class Studio:
             f.face.drip(face["drip"], local)
             if m.holds:
                 g, name = self._thing(f, m.holds)
-                if name in ("phone", "card", "mug"):
+                if name == "mug":  # a big one, between both hands
+                    g.parent, g.scale = f.chest, (2.2, 2.2, 2.2)
+                    g.location, g.rotation_euler = (Vector(p["hr"]) + Vector(p["hl"])) / 2 + Vector((0, -.03, .03)), (math.radians(6), 0, 0)
+                elif name in ("phone", "card"):
                     g.parent = f.arm["l" if name == "phone" else "r"][3]
                     g.location, g.rotation_euler = (0, .040, .075), (0, 0, math.pi if name == "phone" else 0)
                 else:

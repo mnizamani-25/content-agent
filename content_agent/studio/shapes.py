@@ -175,6 +175,18 @@ def rod(name, a, b, r, mat, parent=None, r2=None, segs=20):
     return o
 
 
+def turned(name, rows, mat, parent=None, at=(0, 0, 0), segs=36):
+    """An outline [(radius, height)] turned around the upright axis: cups, vases."""
+    bm = bmesh.new()
+    rings = [[bm.verts.new((r * math.cos(a), r * math.sin(a), z)) for a in np.linspace(0, 2 * math.pi, segs, endpoint=False)] if r > 1e-5 else [bm.verts.new((0, 0, z))] for r, z in rows]
+    for p, q in zip(rings, rings[1:]):
+        for i in range(segs):
+            j = (i + 1) % segs
+            bm.faces.new(list(dict.fromkeys((p[i % len(p)], p[j % len(p)], q[j % len(q)], q[i % len(q)]))))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _finish(name, bm, mat, parent, at)
+
+
 def ring(name, radius, thick, mat, parent=None, at=(0, 0, 0), arc=(0, 360), segs=48, squash=1.0):
     """A ring (or part of one) standing up, facing the front. For glasses, headsets, handles."""
     bm = bmesh.new()
