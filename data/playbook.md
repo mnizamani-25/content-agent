@@ -93,6 +93,17 @@ What we found about Instagram itself (second-hand: single reels can be watched f
 - Instagram's boss names watch time, likes and sends as what counts most, and sends matter most for reaching new people. So make
   the video someone sends to one particular friend: "this is literally you".
 
+# Reels the owner sent us (they like these: use the idea, never the characters, words or look)
+- **The robot that did it all while you were out** (3D, about 44 seconds, 1-2 second shots, sent Dec 26, 2026). A man comes back
+  from the gym, his phone won't stop buzzing, and his little AI helper calmly explains that it made a hit video and lined up 50
+  more. He has nothing left to do but sip his shake. What to take from it:
+  - Open on a small mystery with a sound ("Why is my phone buzzing?" [phone]), and let the answer be bigger than anyone expects.
+  - Two who belong together: one panics, the other is calm and far too good at the job. That's our guy or boss and the robot.
+  - Success is a number that climbs where we can see it: a sign or a tablet, higher in every scene.
+  - Ours needs a joke it doesn't have: the robot does it TOO well. The guy asks it to answer one ticket, and it answers all 500,
+    each more honest than the last. The boss asks for "a few views", and now the whole street is at the door.
+  - It's an ad for a setup (comment a word, get a link). Never promise viewers easy money or that everything runs by itself.
+
 # How to build the story (Dec 26, 2026, from open-source video projects)
 - **"But" and "so", never "and then".** Say the scenes to yourself with a word between them. "He asks for two lines, BUT he gets
   three pages, SO he shouts, BUT now it's twenty" is a story. With "and then" in between, it's a list: cut that scene, or make it
