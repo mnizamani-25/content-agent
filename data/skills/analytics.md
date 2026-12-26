@@ -8,4 +8,6 @@ The end of each rule says where it was learned: video id and time. Notes on each
 - Before blaming the topic, check the small things: music, font, how it was edited, and the format. [IpREF5mdP3c 11:50; IpREF5mdP3c 11:57]
 - Don't judge a Short by its views alone: one with 16.8M views had only 7.9M engaged ones, and only those earn money. Look at how much of it people watched. [V_t51u1tBJc 2:08; V_t51u1tBJc 2:15]
 - Read every video's numbers for two things: one to do more of, and one to stop doing. [IpREF5mdP3c 9:49]
-- Learn the most from the first few videos of a new format. Their own numbers tell more than any advice. [IpREF5mdP3c 14:16]
+- Learn the most from the first few videos of a new format. Their own numbers tell more than any advice, because advice about what works goes out of date. [IpREF5mdP3c 14:16; A8PxRHQrLJ8 2:24; A8PxRHQrLJ8 2:29]
+- Don't let one flop kill a topic. Look at the plan's `why` first: if the idea was untested, most of those fail, so the lesson is small. If it had already won elsewhere, we made it badly: name the scene that lost people, and what to do there instead. [A8PxRHQrLJ8 3:17; A8PxRHQrLJ8 4:28]
+- Look at the comments next to the views. A video with few views but a lot of comments for its size isn't a plain flop: it hit a nerve. Say which opinion or character people had something to say about, and use that again in a stronger video. [A8PxRHQrLJ8 15:03; A8PxRHQrLJ8 15:06; A8PxRHQrLJ8 15:13]

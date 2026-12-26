@@ -1,6 +1,14 @@
 {
- "status": "queued",
+ "status": "learned",
  "tries": 0,
  "error": "",
- "added": "2026-12-26 11:06:39"
+ "added": "2026-12-26 11:06:39",
+ "title": "How I'd Create Content in 2027 (If I Had To Start Over)",
+ "channel": "Ali Abdaal",
+ "published": "2026-03-26",
+ "seconds": 956,
+ "views": 453389,
+ "likes": 12181,
+ "learned": "2026-12-26",
+ "announced": false
 }
