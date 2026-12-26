@@ -2,6 +2,7 @@
 
     python scripts/voice_samples.py               # free Kokoro voices
     python scripts/voice_samples.py --voxcpm      # our cast in a small scene, spoken by VoxCPM2
+    python scripts/voice_samples.py --qwen        # the same scene, spoken by Qwen3-TTS
     python scripts/voice_samples.py --chatterbox  # also Chatterbox, an expressive model with an emotion setting
 """
 from __future__ import annotations
@@ -76,6 +77,27 @@ def voxcpm() -> list[tuple[str, Path, str]]:
     return [("9 - VoxCPM2, our cast", path, f" ({secs:.0f}s of speech took {time.time() - start:.0f}s)")]
 
 
+def qwen() -> list[tuple[str, Path, str]]:
+    """Qwen3-TTS (Apache-2.0): voices that are always the same person, and still take a direction for every line."""
+    import torch
+    from qwen_tts import Qwen3TTSModel
+
+    torch.set_num_threads(4)
+    start = time.time()
+    model = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice", device_map="cpu", dtype=torch.float32)
+    print(f"Qwen3-TTS loaded in {time.time() - start:.0f}s", flush=True)
+    who_is = {"boss": "Uncle_Fu", "guy": "Aiden", "customer": "Ryan"}
+    start, scene, rate = time.time(), [], 24000
+    for who, how, line in SCENE:
+        wavs, rate = model.generate_custom_voice(text=line, language="English", speaker=who_is[who], instruct=how)
+        scene += [np.asarray(wavs[0], dtype=np.float32), np.zeros(int(rate * 0.2), dtype=np.float32)]
+        print(f"{who}: {len(wavs[0]) / rate:.1f}s of speech, {time.time() - start:.0f}s of work so far", flush=True)
+    path = OUT / "qwen.wav"
+    sf.write(path, np.concatenate(scene), rate)
+    secs = sum(map(len, scene)) / rate
+    return [("10 - Qwen3-TTS, our cast", path, f" ({secs:.0f}s of speech took {time.time() - start:.0f}s)")]
+
+
 def chatterbox(reference: Path) -> list[tuple[str, Path, str]]:
     import torch
     from chatterbox.tts import ChatterboxTTS
@@ -104,10 +126,11 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--chatterbox", action="store_true")
     p.add_argument("--voxcpm", action="store_true", help="only our cast in a small scene, spoken by VoxCPM2")
+    p.add_argument("--qwen", action="store_true", help="the same scene, spoken by Qwen3-TTS")
     args = p.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    if args.voxcpm:
-        for label, path, note in voxcpm():
+    if args.voxcpm or args.qwen:
+        for label, path, note in qwen() if args.qwen else voxcpm():
             send(label, path, note)
         return 0
     approval.notify("🎙 Voice samples coming: the same line in each voice. Reply with the number you like best.")

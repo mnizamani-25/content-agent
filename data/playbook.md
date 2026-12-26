@@ -93,6 +93,16 @@ What we found about Instagram itself (its reels can't be listed or watched by a 
 - Instagram's boss names watch time, likes and sends as what counts most, and sends matter most for reaching new people. So make
   the video someone sends to one particular friend: "this is literally you".
 
+# How to build the story (Dec 26, 2026, from open-source video projects)
+- **"But" and "so", never "and then".** Say the scenes to yourself with a word between them. "He asks for two lines, BUT he gets
+  three pages, SO he shouts, BUT now it's twenty" is a story. With "and then" in between, it's a list: cut that scene, or make it
+  cause the next one.
+- **Tips and cutaways: show what everybody wrongly believes first**, let it go wrong on screen, then show what's really going on.
+  People learn more from that than from hearing the right answer straight away (Derek Muller, who makes Veritasium, studied it).
+- **One new idea per video** in 15 to 30 seconds. The second-best tip is the next video.
+- **Write what we see, not how it should feel**: "the robot is buried under twenty pages, only an arm sticks out", not "a hilarious
+  reveal". The studio can only film the first one.
+
 # Top 100 Shorts of the last 30 days (Dec 2026): what changes for us
 From data/trending.md (100 most-viewed Shorts in comedy, animation, AI/tech, money, how-it-works; 80 watched by Gemini).
 - 70% of the watched ones are skits (43 live-action, 13 animated). Explainers are only 2. Teach inside a joke, not a lecture.

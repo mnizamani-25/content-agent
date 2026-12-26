@@ -8,13 +8,14 @@ on:
         description: "Also try Chatterbox (expressive, emotion control; slower to install)"
         type: boolean
         default: true
-      voxcpm:
-        description: "Only try VoxCPM2 (free, open source): our cast in a small scene"
-        type: boolean
-        default: false
+      scene:
+        description: "Only our cast in a small scene, by one of these free, open-source voices"
+        type: choice
+        options: [none, voxcpm, qwen]
+        default: none
 
 permissions:
-  contents: write # the VoxCPM2 test is kept on the previews branch
+  contents: write # the scene is kept on the previews branch
 
 jobs:
   voices:
@@ -31,15 +32,17 @@ jobs:
           scripts/apt.sh ffmpeg
           pip install -r requirements.txt
       - name: Install Chatterbox (CPU)
-        if: inputs.chatterbox && !inputs.voxcpm
+        if: inputs.chatterbox && inputs.scene == 'none'
         run: |
           pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install chatterbox-tts
-      - name: Install VoxCPM2 (CPU)
-        if: inputs.voxcpm
+      - name: Install the scene's voices (CPU)
+        if: inputs.scene != 'none'
+        env:
+          SCENE: ${{ inputs.scene }}
         run: |
           pip install torch==2.9.1 torchaudio==2.9.1 torchcodec==0.9.1 --index-url https://download.pytorch.org/whl/cpu # newer ones lack torch.jit.script
-          pip install voxcpm
+          if [ "$SCENE" = qwen ]; then sudo apt-get install -yq sox && pip install qwen-tts; else pip install voxcpm; fi
       - uses: actions/cache@v4
         with:
           path: models
@@ -48,7 +51,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/voice_samples.py ${{ inputs.voxcpm && '--voxcpm' || inputs.chatterbox && '--chatterbox' || '' }}
-      - name: Keep the VoxCPM2 test on the previews branch
-        if: inputs.voxcpm
-        run: scripts/preview_branch.sh voxcpm media/voices
+        run: python scripts/voice_samples.py ${{ inputs.scene != 'none' && format('--{0}', inputs.scene) || inputs.chatterbox && '--chatterbox' || '' }}
+      - name: Keep the scene on the previews branch
+        if: inputs.scene != 'none'
+        run: scripts/preview_branch.sh "voices-${{ inputs.scene }}" media/voices
