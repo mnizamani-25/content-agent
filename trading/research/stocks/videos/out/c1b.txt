@@ -1,0 +1,18 @@
+                                              | 2009-17: %/yr  win  drop  tr/yr  in use  Shrp better | 2018-26: %/yr  win  drop  tr/yr  in use  Shrp better |
+LIVE RULE                                     |           +19.2   72   -22     75     78%  1.05     0% |           +23.4   69   -28     98     71%  1.10     0% |
+Vortex cross above 200 EMA, 1:1.5             |            +8.1   47   -31     42     83%  0.55     0% |            -3.2   40   -54     45     72% -0.07     0% |
+Chandelier Exit flip above 200 EMA, 1:1.5     |            +5.9   48   -28     25     81%  0.46     0% |            +2.8   45   -48     28     74%  0.24     0% |
+UT Bot (1, ATR 10) buy, sell on its sell signal|            +5.9   39   -33     78     79%  0.44     0% |            +0.2   38   -45     91     70%  0.11     0% |
+UT Bot (1, ATR 10) buy above 200 EMA, 1:2     |            +8.6   41   -40     41     81%  0.57     0% |            -0.2   36   -51     45     72%  0.08     0% |
+Squeeze Momentum fires up, sell when it fades |            +0.8   43   -25     94     62%  0.13     0% |            -6.4   40   -51     95     58% -0.36     0% |
+Williams %R out of under -80, above 200 EMA, 1:1.5|            +1.6   41   -30     88     70%  0.18     0% |            +5.5   42   -33     92     63%  0.37     0% |
+CCI crosses over 100, sell under 0            |            +9.4   38   -25     41     85%  0.65     0% |            +3.1   36   -37     49     75%  0.25     0% |
+CCI back over -100, above 200 EMA, 1:1.5      |            +3.5   43   -36     69     72%  0.30     0% |            +4.7   42   -37     71     67%  0.34     0% |
+MFI under 20, sell over 80                    |            +6.5   53   -36     18     81%  0.44     0% |            -4.1   39   -52     21     75% -0.11     0% |
+Awesome Oscillator crosses zero above 200 EMA, 1:1.5|           +14.9   53   -23     27     82%  0.98     0% |            +2.5   45   -47     30     74%  0.23     0% |
+OBV over its 20 EMA + price over 50 EMA, 1:1.5|           +11.5   46   -27     46     84%  0.74     0% |            +5.7   43   -34     50     74%  0.38     0% |
+Chaikin money flow over 0.05 + price over 50 EMA, 1:1.5|            +9.7   47   -30     36     83%  0.64     0% |            -0.7   40   -56     39     74%  0.06     0% |
+Turtle 20-day breakout, sell at 10-day low, stop 2 ATR|            +4.2   37   -24     30     85%  0.33     0% |            +2.7   32   -42     35     76%  0.23     0% |
+Turtle 55-day breakout, sell at 20-day low, stop 2 ATR|            +5.7   35   -25     19     87%  0.42     0% |            -2.8   26   -45     24     76% -0.04     0% |
+52-week high breakout on 1.5x volume, trail 50-day|            +6.0   43   -25     14     74%  0.47     0% |            +6.4   34   -31     17     63%  0.41     0% |
+200-day average cross up, sell on cross down  |           +15.5   26   -26     17     90%  0.91    25% |           +11.4   26   -35     25     82%  0.58     0% |

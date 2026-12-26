@@ -1,0 +1,35 @@
+449 scored, 9 skipped: ['academic/bab (not understood: DictComp)', 'gtja191/alpha_177 (not understood: .apply)', 'academic/corr_rewire (not understood: For)', 'alpha101/alpha_097 (almost empty)', 'gtja191/alpha_133 (not understood: .apply)', 'gtja191/alpha_149 (not understood: name downside_beta)', 'gtja191/alpha_030 (not understood: ListComp)', 'alpha101/alpha_092 (not understood: Assign)', 'gtja191/alpha_103 (not understood: .apply)']
+live picks: 448 usable | past |t|>2 in 2009-17: 225 (luck alone about 20) | of those same direction later: 216, and |t|>2 again: 158 | |t|>3 first: 130, again >2: 101 | link between halves 0.90
+   qlib158/klen               2009-17 IC +0.141 t +10.4 | 2018-26 IC +0.130 t +9.5
+   gtja191/alpha_158          2009-17 IC +0.141 t +10.3 | 2018-26 IC +0.131 t +9.5
+   gtja191/alpha_159          2009-17 IC +0.171 t +10.2 | 2018-26 IC +0.166 t +9.3
+   qlib158/max10              2009-17 IC +0.134 t +8.9 | 2018-26 IC +0.135 t +8.3
+   qlib158/max20              2009-17 IC +0.136 t +8.9 | 2018-26 IC +0.127 t +7.8
+   qlib158/max30              2009-17 IC +0.131 t +8.8 | 2018-26 IC +0.119 t +7.4
+   qlib158/std30              2009-17 IC +0.138 t +8.8 | 2018-26 IC +0.125 t +7.7
+   academic/rmw               2009-17 IC -0.166 t -8.7 | 2018-26 IC -0.150 t -8.2
+   qlib158/std20              2009-17 IC +0.138 t +8.6 | 2018-26 IC +0.112 t +7.5
+   gtja191/alpha_185          2009-17 IC -0.084 t -8.4 | 2018-26 IC -0.069 t -6.5
+   qlib158/std10              2009-17 IC +0.122 t +8.2 | 2018-26 IC +0.122 t +7.9
+   qlib158/max5               2009-17 IC +0.131 t +8.1 | 2018-26 IC +0.138 t +9.0
+   academic/carhart_mom       2009-17 IC +0.119 t +8.0 | 2018-26 IC +0.083 t +5.5
+   qlib158/max60              2009-17 IC +0.124 t +8.0 | 2018-26 IC +0.121 t +7.5
+   qlib158/std60              2009-17 IC +0.141 t +7.9 | 2018-26 IC +0.144 t +8.8
+   qlib158/qtlu10             2009-17 IC +0.111 t +7.8 | 2018-26 IC +0.121 t +8.4
+whole pool: 448 usable | past |t|>2 in 2009-17: 387 (luck alone about 20) | of those same direction later: 384, and |t|>2 again: 346 | |t|>3 first: 356, again >2: 335 | link between halves 0.98
+   alpha101/alpha_042         2009-17 IC +0.096 t +14.1 | 2018-26 IC +0.074 t +11.3
+   gtja191/alpha_120          2009-17 IC +0.096 t +14.1 | 2018-26 IC +0.074 t +11.3
+   qlib158/qtlu5              2009-17 IC +0.129 t +12.3 | 2018-26 IC +0.122 t +13.9
+   alpha101/alpha_025         2009-17 IC +0.074 t +12.1 | 2018-26 IC +0.065 t +12.9
+   gtja191/alpha_163          2009-17 IC +0.074 t +12.1 | 2018-26 IC +0.065 t +12.9
+   qlib158/max5               2009-17 IC +0.147 t +12.0 | 2018-26 IC +0.143 t +13.5
+   gtja191/alpha_124          2009-17 IC -0.069 t -11.9 | 2018-26 IC -0.056 t -11.4
+   alpha101/alpha_009         2009-17 IC +0.061 t +11.9 | 2018-26 IC +0.052 t +11.4
+   gtja191/alpha_178          2009-17 IC -0.072 t -11.8 | 2018-26 IC -0.063 t -12.5
+   alpha101/alpha_033         2009-17 IC +0.073 t +11.8 | 2018-26 IC +0.063 t +12.4
+   qlib158/kmid               2009-17 IC -0.073 t -11.8 | 2018-26 IC -0.063 t -12.4
+   qlib158/ksft               2009-17 IC -0.060 t -11.7 | 2018-26 IC -0.048 t -10.4
+   qlib158/qtlu10             2009-17 IC +0.122 t +11.5 | 2018-26 IC +0.116 t +12.2
+   alpha101/alpha_083         2009-17 IC +0.058 t +11.4 | 2018-26 IC +0.048 t +11.1
+   gtja191/alpha_114          2009-17 IC +0.058 t +11.4 | 2018-26 IC +0.048 t +11.1
+   qlib158/max10              2009-17 IC +0.143 t +11.4 | 2018-26 IC +0.140 t +12.7

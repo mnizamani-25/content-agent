@@ -1,0 +1,29 @@
+how well the scores sort unseen trades: results by fifth, worst to best predicted
+2012 2017 trades 19116 all: avg +0.88% win 70.6%
+  gbwin  AUC 0.476  avg +1.27 +0.95 +0.67 +0.40 +1.12   win   74   73   69   66   72
+  gbret  AUC 0.474  avg +1.52 +0.70 +0.61 +0.40 +1.18   win   76   70   70   66   72
+  lrwin  AUC 0.495  avg +1.08 +0.94 +0.78 +0.63 +0.96   win   72   71   70   69   71
+  lrret  AUC 0.510  avg +0.93 +0.75 +0.67 +0.81 +1.24   win   71   70   70   70   73
+2018 2026 trades 27892 all: avg +0.85% win 68.8%
+  gbwin  AUC 0.538  avg +0.11 +0.60 +0.85 +0.89 +1.79   win   65   67   69   69   74
+  gbret  AUC 0.541  avg +0.05 +0.46 +0.62 +1.05 +2.07   win   64   68   68   70   74
+  lrwin  AUC 0.534  avg +0.26 +0.52 +0.87 +1.08 +1.51   win   65   67   69   70   72
+  lrret  AUC 0.529  avg +0.37 +0.52 +0.58 +0.98 +1.79   win   67   67   68   71   72
+
+                                                  |  2012-17: %/yr  win  drop  >12%L Shrp better |  2018-26: %/yr  win  drop  >12%L Shrp better |
+live                                              |          +18.5   72   -18    2.6 1.08    0%  |          +23.9   69   -27    7.7 1.12    0%  |
+trees, profit: skip its worst 20%                 |          +15.5   71   -18    2.8 0.95   18%  |          +23.5   69   -28    8.5 1.08   42%  |
+trees, profit: skip its worst 40%                 |          +17.6   73   -18    2.8 1.08   38%  |          +22.1   69   -26    8.2 1.04   28%  |
+trees, profit: it picks the order                 |          +15.8   70   -18    2.8 0.96   25%  |          +22.2   70   -33    8.8 1.07   25%  |
+trees, win chance: skip its worst 20%             |          +17.8   72   -17    2.6 1.06   48%  |          +24.0   69   -26    7.0 1.15   50%  |
+trees, win chance: skip its worst 40%             |          +16.9   72   -17    2.5 1.05   28%  |          +23.6   69   -24    6.4 1.15   45%  |
+trees, win chance: it picks the order             |          +11.5   70   -19    2.2 0.76    8%  |          +20.0   70   -25    5.8 1.02   20%  |
+linear, profit: skip its worst 20%                |          +19.3   72   -17    2.5 1.12   57%  |          +23.1   69   -30    9.2 1.06   45%  |
+linear, profit: skip its worst 40%                |          +23.8   74   -19    2.8 1.32   85%  |          +21.7   68   -37   10.6 1.00   30%  |
+linear, profit: it picks the order                |          +14.9   70   -17    3.0 0.94   18%  |          +21.5   69   -32   10.5 1.01   32%  |
+
+trees (profit), 2018-26: best against worst half inside each VIX range (avg %, win %)
+  VIX 0-15:  5596 trades  best +0.81 69%   worst -0.41 61%
+  VIX 15-20: 10553 trades  best +0.53 67%   worst +0.05 65%
+  VIX 20-30:  8856 trades  best +1.67 74%   worst +0.97 70%
+  VIX 30-99:  2887 trades  best +2.10 70%   worst +3.28 84%

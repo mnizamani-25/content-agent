@@ -1,0 +1,35 @@
+                                              | 2009-17: %/yr  win  drop  tr/yr  in use  Shrp better | 2018-26: %/yr  win  drop  tr/yr  in use  Shrp better |
+LIVE RULE                                     |           +19.2   72   -22     75     78%  1.05     0% |           +23.4   69   -28     98     71%  1.10     0% |
+Minervini trend template + tight base breakout, 1:3|            +7.3   47   -25     15     79%  0.56     0% |            +2.4   40   -32     16     72%  0.23     0% |
+trend template breakout, +20% / -7% (O'Neil)  |            +5.2   44   -24     16     76%  0.41     0% |            +5.4   38   -32     25     68%  0.38     0% |
+Qullamaggie breakout, trail 10-day average    |            -7.0   24   -48     51     35% -0.58     0% |            -0.8   29   -35     55     37%  0.02     0% |
+episodic pivot: gap up 5%+ on 3x volume, trail 20-day|            +0.8   40   -11      9     12%  0.19     0% |            +7.7   40   -17     15     18%  0.67     0% |
+pullback to the 20 EMA in an uptrend, 1:2     |           +10.9   40   -19     70     80%  0.72     0% |            -6.2   33   -56     79     71% -0.24     0% |
+pullback to the 50-day in an uptrend, 1:2     |            +9.2   38   -26     65     81%  0.62     8% |            -5.0   33   -51     65     72% -0.16     0% |
+Darvas box: new high out of a box under 12%, stop at box low|           +10.6   50   -19     13     90%  0.75     8% |            +1.2   39   -40     16     86%  0.15     0% |
+monthly momentum: top 3 of the pool, hold a month|           +14.3   60   -24     20     46%  0.83     8% |           +13.2   52   -48     21     34%  0.66     0% |
+RSI(2) under 10 above 200-day, sell above 5-day|           +17.5   63   -19    130     60%  1.11    33% |            +2.9   61   -42    132     57%  0.24     0% |
+RSI(2) under 5 above 200-day, sell above 5-day|           +13.0   63   -19     99     48%  0.94     8% |            +2.6   61   -35     99     46%  0.24     0% |
+RSI(10) under 30 above 200-day, sell RSI over 40|           +13.3   71   -19     53     35%  1.07     8% |            +7.7   65   -29     54     36%  0.53     0% |
+RSI(3) under 20 above 200-day, sell RSI over 80|           +20.7   72   -17     48     79%  1.15    42% |            +7.3   66   -35     47     70%  0.43     0% |
+cumulative RSI(2) under 35, sell RSI(2) over 65|           +16.7   65   -20    118     63%  1.04    33% |            +5.1   64   -45    123     60%  0.34     0% |
+double 7s: 7-day low above 200-day, sell at 7-day high|           +15.6   69   -23     77     76%  0.87    17% |            +7.1   66   -41     79     68%  0.42     0% |
+IBS under 0.2, sell when it closes over yesterday's high|           +15.9   65   -22    152     71%  0.87    17% |           +23.3   66   -28    163     62%  1.03    42% |
+3 down days above 200-day, sell first up close|           +11.6   60   -19    210     48%  0.85     0% |            +3.6   57   -45    227     45%  0.29     0% |
+4 down days above 200-day, sell above 5-day   |           +13.9   66   -22    107     46%  1.01     8% |            +2.4   62   -42    109     46%  0.22     0% |
+close under lower Bollinger above 200-day, sell at middle|            +9.4   69   -20     41     65%  0.65     0% |           +10.0   69   -33     43     62%  0.56     0% |
+3% under the 5-day above 200-day, sell above 5-day|           +14.3   61   -25     86     42%  0.92    17% |            +4.9   63   -36    117     45%  0.33     0% |
+Williams %R(2) under -90 above 200-day, sell over -30|           +10.1   65   -28    142     63%  0.66     8% |            +6.2   64   -29    154     57%  0.41     0% |
+bullish engulfing at a 10-day low, above 200-day, 1:2|            +1.3   35   -25     49     52%  0.17     0% |            -2.3   34   -45     49     43% -0.10     0% |
+hammer at a 10-day low, above 200-day, 1:2    |            +4.5   37   -26     91     58%  0.38     0% |            +2.6   36   -32    103     43%  0.25     0% |
+morning star, above 200-day, 1:2              |            +4.0   37   -33     53     72%  0.35     0% |            +0.9   34   -33     58     60%  0.13     0% |
+three white soldiers, 1:1.5                   |            +5.6   45   -30     30     75%  0.44     0% |            +5.7   45   -32     33     69%  0.41     0% |
+inside day breaks up, above 50-day, 1:2       |            +7.4   40   -22     45     80%  0.56     0% |            +1.8   34   -37     51     69%  0.19     0% |
+NR7 breakout, above 50-day, 1:2               |            +6.5   37   -25     80     71%  0.51     0% |            -1.6   34   -44     88     62% -0.01     0% |
+sweep of the 10-day low and close back above, 1:2|            +3.3   35   -33    106     68%  0.28     0% |            +3.2   34   -35    127     59%  0.26     0% |
+sweep of the 10-day low, above 200-day, 1:2   |            +6.5   35   -23     97     63%  0.49     0% |            -0.7   33   -41    109     54%  0.05     0% |
+fair value gap: first dip into it, above 50-day, 1:2|            +5.3   37   -21     55     64%  0.46     0% |            +8.5   38   -26     53     57%  0.60     0% |
+order block: first return to it, above 50-day, 1:2|            +0.8   34   -19     21     24%  0.14     0% |            -1.3   32   -22     21     19% -0.11     0% |
+break and retest of a 55-day high, 1:2        |            -1.7   33   -35     65     77% -0.06     0% |            +3.9   35   -33     84     66%  0.33     0% |
+Fibonacci golden zone 0.5-0.65, green day, goal the old high|            +8.3   55   -16     14     52%  0.72     0% |            -5.6   39   -48     17     51% -0.28     0% |
+double bottom breaks its neckline, 1:2        |            +9.1   49   -31     18     85%  0.66     0% |            +6.9   47   -27     20     78%  0.49     0% |

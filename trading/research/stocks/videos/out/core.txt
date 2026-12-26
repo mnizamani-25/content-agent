@@ -1,0 +1,6 @@
+every signal, same trades as the study engine: 55040 55040 largest gap 0.0
+account, live rule in the first and in the second seat: True True 1547 1547 1547 money at work 74%
+                                              | 2009-17: trades  win  avg%  days | any day: win  avg% | edge%    t | 2018-26: trades  win  avg%  days | any day: win  avg% | edge%    t |
+live rule                                     |           27148   70 +0.81   9.8 |           69 +0.42 | +0.24 +4.7 |           27892   69 +0.85   8.3 |           68 +0.38 | +0.36 +5.4 |
+                                              | 2009-17: %/yr  win  drop  tr/yr  in use  Shrp better | 2018-26: %/yr  win  drop  tr/yr  in use  Shrp better |
+live rule                                     |           +18.8   72   -22     75     78%  1.04     0% |           +23.8   69   -28     98     71%  1.12     0% |

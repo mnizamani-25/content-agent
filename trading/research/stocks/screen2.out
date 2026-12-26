@@ -1,0 +1,15 @@
+pool of 100: 66900 screeners tried, 36035 helped in every training block (34s)
+Trained on 2000-2013. Top 6:
+  N=100 score 4.08  any            macd_below_signal            trending(adx>20) rank mix mom0.5 dip1 vol0 macd0.5 fib0 edge +0.47%/pick (t +4.8) | up 55% | raw +0.61% | ≥3 names on 98% of days, avg 29
+  N=100 score 4.04  any            none                         trending(adx>20) rank mix mom0.5 dip1 vol0 macd0.5 fib0 edge +0.46%/pick (t +4.9) | up 55% | raw +0.60% | ≥3 names on 100% of days, avg 59
+  N=100 score 4.03  any            macd_below_signal            trending(adx>20) rank mix mom1 dip2 vol0.5 macd0 fib0 edge +0.49%/pick (t +4.8) | up 55% | raw +0.63% | ≥3 names on 98% of days, avg 29
+  N=100 score 4.00  any            macd_below_signal            trending(adx>20) rank mix mom0.5 dip0.5 vol0 macd0.5 fib0 edge +0.47%/pick (t +4.7) | up 55% | raw +0.61% | ≥3 names on 98% of days, avg 29
+  N=100 score 3.99  any            macd_below_signal            trending(adx>20) rank mix mom1 dip2 vol0 macd0.5 fib0 edge +0.45%/pick (t +4.7) | up 55% | raw +0.59% | ≥3 names on 98% of days, avg 29
+  N=100 score 3.98  any            macd_below_signal            trending(adx>20) rank mix mom1 dip2 vol0.5 macd0.5 fib0 edge +0.52%/pick (t +4.7) | up 55% | raw +0.66% | ≥3 names on 98% of days, avg 29
+UNSEEN 2014-2018:
+  picked: any            macd_below_signal            trending(adx>20) rank mix mom0.5 dip1 vol0 macd0.5 fib0 edge +0.13%/pick (t +1.2) | up 53% | raw +0.25% | ≥3 names on 100% of days, avg 31
+  top 20 screeners on unseen years: 20/20 still beat the pool, median edge +0.16%/pick
+
+real	0m38.432s
+user	1m56.216s
+sys	0m1.560s

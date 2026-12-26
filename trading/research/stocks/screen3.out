@@ -1,0 +1,17 @@
+pool of 50: 22644 screeners tried, 12164 helped in every training block (27s)
+pool of 100: 47328 screeners tried, 24587 helped in every training block (56s)
+pool of 150: 67626 screeners tried, 36998 helped in every training block (88s)
+Trained on 2000-2018. Top 6:
+  N=100 score 4.46  any            rsi2<30                      trending(adx>20) rank mix mom0.5 dip0.5 vol0 macd0.5 fib0 edge +0.43%/pick (t +5.0) | up 55% | raw +0.57% | ≥3 names on 93% of days, avg 18
+  N=100 score 4.45  any            rsi2<30                      trending(adx>20) rank mix mom0.5 dip0 vol0 macd0.5 fib0 edge +0.43%/pick (t +5.1) | up 55% | raw +0.58% | ≥3 names on 93% of days, avg 18
+  N=100 score 4.44  any            rsi2<30                      trending(adx>20) rank mix mom1 dip0.5 vol0 macd0.5 fib0 edge +0.43%/pick (t +5.0) | up 55% | raw +0.58% | ≥3 names on 93% of days, avg 18
+  N=100 score 4.43  any            rsi2<30                      trending(adx>20) rank mix mom1 dip0 vol0 macd0.5 fib0 edge +0.44%/pick (t +5.1) | up 55% | raw +0.58% | ≥3 names on 93% of days, avg 18
+  N=100 score 4.39  any            rsi2<30                      trending(adx>20) rank mix mom1 dip1 vol0 macd0.5 fib0 edge +0.42%/pick (t +4.9) | up 55% | raw +0.57% | ≥3 names on 93% of days, avg 18
+  N=100 score 4.37  mom12up        rsi2<30                      trending(adx>20) rank mix mom1 dip0.5 vol0 macd0 fib0 edge +0.45%/pick (t +5.1) | up 56% | raw +0.59% | ≥3 names on 82% of days, avg 12
+UNSEEN 2019-2023:
+  picked: any            rsi2<30                      trending(adx>20) rank mix mom0.5 dip0.5 vol0 macd0.5 fib0 edge +0.10%/pick (t +0.5) | up 52% | raw +0.40% | ≥3 names on 91% of days, avg 17
+  top 20 screeners on unseen years: 20/20 still beat the pool, median edge +0.17%/pick
+
+real	1m35.321s
+user	4m55.477s
+sys	0m2.763s

@@ -1,0 +1,24 @@
+                                                  |  2009-17: %/yr  win  drop  >12%L Shrp better |  2018-26: %/yr  win  drop  >12%L Shrp better |
+live rule                                         |          +18.7   71   -22    3.3 1.04    0%  |          +23.9   69   -27    7.7 1.12    0%  |
+qlib158/klen (picks) half weight                  |          +16.4   70   -23    3.7 0.93   25%  |          +24.5   69   -25    8.6 1.13   57%  |
+qlib158/max10 (picks) half weight                 |          +18.2   70   -25    3.5 1.04   45%  |          +25.9   69   -29    8.2 1.19   72%  |
+qlib158/std30 (picks) half weight                 |          +16.8   70   -24    3.7 0.95   32%  |          +24.1   69   -27    8.8 1.11   45%  |
+academic/rmw (picks) half weight                  |          +17.0   70   -24    3.5 0.95   25%  |          +23.7   69   -29    9.0 1.10   45%  |
+gtja191/alpha_185 (picks) half weight             |          +18.9   70   -24    3.2 1.06   48%  |          +20.9   69   -28    7.9 1.02   18%  |
+academic/carhart_mom (picks) half weight          |          +19.5   71   -22    3.2 1.08   70%  |          +24.5   69   -27    7.9 1.14   65%  |
+qlib158/klen (picks) alone                        |          +16.0   69   -20    3.6 0.92   32%  |          +15.5   67   -31   10.3 0.77    2%  |
+qlib158/max10 (picks) alone                       |          +13.7   69   -23    3.7 0.83   12%  |          +15.1   67   -35    9.1 0.77    5%  |
+qlib158/std30 (picks) alone                       |          +13.2   69   -28    4.0 0.79    5%  |          +19.3   68   -29   10.0 0.93   12%  |
+six picks formulas mixed, half weight             |          +19.8   71   -24    3.5 1.08   62%  |          +24.6   69   -27    8.6 1.14   62%  |
+six picks formulas mixed, alone                   |          +18.8   70   -22    4.1 1.04   48%  |          +21.6   67   -30   11.0 1.00   32%  |
+alpha101/alpha_042 (pool) half weight             |          +16.9   70   -23    3.4 0.97   25%  |          +26.7   70   -26    7.2 1.25   75%  |
+qlib158/qtlu5 (pool) half weight                  |          +18.0   70   -21    3.4 1.02   38%  |          +23.5   69   -29    7.4 1.11   42%  |
+alpha101/alpha_025 (pool) half weight             |          +16.7   71   -23    3.1 0.97   20%  |          +19.6   68   -27    7.8 0.96   15%  |
+gtja191/alpha_124 (pool) half weight              |          +17.9   70   -22    3.1 1.01   38%  |          +20.7   68   -26    7.0 1.01   22%  |
+gtja191/alpha_178 (pool) half weight              |          +15.1   70   -24    3.4 0.89   10%  |          +22.6   69   -28    8.1 1.08   32%  |
+alpha101/alpha_083 (pool) half weight             |          +14.8   69   -25    2.6 0.88   12%  |          +21.3   69   -26    6.9 1.03   25%  |
+alpha101/alpha_042 (pool) alone                   |          +15.2   69   -24    3.3 0.89   18%  |          +16.0   67   -30    6.8 0.84    0%  |
+qlib158/qtlu5 (pool) alone                        |          +12.4   68   -25    3.6 0.77    8%  |          +17.1   67   -27    8.8 0.86   10%  |
+alpha101/alpha_025 (pool) alone                   |          +13.4   67   -20    2.5 0.85    8%  |          +11.4   66   -37    7.4 0.64    0%  |
+six pool formulas mixed, half weight              |          +18.7   70   -22    3.1 1.06   52%  |          +21.1   68   -27    7.6 1.02   22%  |
+six pool formulas mixed, alone                    |          +14.1   68   -23    2.9 0.87   10%  |          +16.4   67   -31    7.7 0.85    2%  |

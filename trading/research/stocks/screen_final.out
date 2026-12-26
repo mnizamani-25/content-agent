@@ -1,0 +1,12 @@
+pool of 100: 46614 screeners tried, 15113 helped in every training block (43s)
+Trained on 2000-2023. Top 6:
+  N=100 score 4.14  mom12up        rsi2<30                      trending(adx>20) rank mix mom1 dip0.5 vol0 macd0.5 fib0 edge +0.39%/pick (t +4.7) | up 55% | raw +0.56% | ≥3 names on 81% of days, avg 12
+  N=100 score 4.12  mom12up        rsi2<30                      trending(adx>20) rank mix mom1 dip0.5 vol0 macd0 fib0 edge +0.39%/pick (t +4.7) | up 55% | raw +0.56% | ≥3 names on 81% of days, avg 12
+  N=100 score 4.09  any            rsi2<30                      trending(adx>20) rank mix mom1 dip0.5 vol0 macd0.5 fib0 edge +0.37%/pick (t +4.6) | up 55% | raw +0.55% | ≥3 names on 93% of days, avg 18
+  N=100 score 4.07  mom12up        rsi2<30                      trending(adx>20) rank mix mom0.5 dip0.5 vol0 macd0.5 fib0 edge +0.37%/pick (t +4.6) | up 55% | raw +0.55% | ≥3 names on 81% of days, avg 12
+  N=100 score 4.07  mom12up        rsi2<30                      trending(adx>20) rank mix mom0.5 dip0 vol0 macd0.5 fib0 edge +0.38%/pick (t +4.6) | up 55% | raw +0.55% | ≥3 names on 81% of days, avg 12
+  N=100 score 4.06  mom12up        rsi2<30                      trending(adx>20) rank mom+dip            edge +0.37%/pick (t +4.6) | up 55% | raw +0.55% | ≥3 names on 81% of days, avg 12
+
+real	0m47.725s
+user	2m30.475s
+sys	0m1.796s

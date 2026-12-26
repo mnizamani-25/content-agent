@@ -14,3 +14,5 @@ approval → posting → replies → analytics). See README.md.
   or local ones as a fallback. `film.yml` films a script on several computers at once. No video credits.
 - Agent memory lives in `data/` and is committed by the workflows; don't hand-edit `posts.json` while a run is going.
 - Tests: `pytest`. Locally, Chromium may need `CHROMIUM_PATH` set.
+- Owner preference: when something should repeat or run on its own, build it in Zapier (Zap workflows)
+  rather than other schedulers, unless they say otherwise.
