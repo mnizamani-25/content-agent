@@ -1,6 +1,7 @@
 """Send the same line in several voices to Telegram so you can pick one by ear.
 
     python scripts/voice_samples.py               # free Kokoro voices
+    python scripts/voice_samples.py --voxcpm      # our cast in a small scene, spoken by VoxCPM2
     python scripts/voice_samples.py --chatterbox  # also Chatterbox, an expressive model with an emotion setting
 """
 from __future__ import annotations
@@ -39,6 +40,42 @@ def send(label: str, wav: Path, note: str = "") -> None:
                                           "caption": f"Voice {label}{note}"}, files={"audio": f})
 
 
+# A small scene in the voices of our cast: made-up voices, described in words, never a copy of a real person's.
+CAST = {"boss": "A gruff man around sixty, deep voice, impatient", "guy": "A dry, tired young man around twenty-five, relaxed American voice",
+        "customer": "A loud, high-strung man around forty, fast American voice"}
+SCENE = [("customer", "panicking, almost shouting", "I was charged fifteen dollars for a FREE trial!"),
+         ("guy", "deadpan, bored", "Sir. Did you cancel it?"),
+         ("customer", "offended, voice cracking", "I set a reminder! The reminder app wanted ten dollars!"),
+         ("guy", "flat, slowly", "So you paid ten dollars to not pay fifteen."),
+         ("boss", "whispering, impressed", "Hire him.")]
+
+
+def voxcpm() -> list[tuple[str, Path, str]]:
+    """VoxCPM2 (Apache-2.0): takes a description of the voice and how to say it. Slow without a graphics card, so we time it."""
+    import torch
+    from voxcpm import VoxCPM
+
+    torch.set_num_threads(4)
+    start = time.time()
+    model = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False)
+    rate = model.tts_model.sample_rate
+    print(f"VoxCPM2 loaded in {time.time() - start:.0f}s", flush=True)
+    refs = {}
+    for who, voice in CAST.items():
+        refs[who] = OUT / f"vox-{who}.wav"
+        sf.write(refs[who], model.generate(text=f"({voice})Okay, listen. I'm only going to say this one more time.", cfg_value=2.0, inference_timesteps=10), rate)
+        print(f"{who} has a voice after {time.time() - start:.0f}s", flush=True)
+    start, scene = time.time(), []
+    for who, how, line in SCENE:
+        audio = model.generate(text=f"({how}){line}", reference_wav_path=str(refs[who]), cfg_value=2.0, inference_timesteps=10)
+        scene += [np.asarray(audio, dtype=np.float32), np.zeros(int(rate * 0.2), dtype=np.float32)]
+        print(f"{who}: {len(audio) / rate:.1f}s of speech, {time.time() - start:.0f}s of work so far", flush=True)
+    path = OUT / "voxcpm.wav"
+    sf.write(path, np.concatenate(scene), rate)
+    secs = sum(map(len, scene)) / rate
+    return [("9 - VoxCPM2, our cast", path, f" ({secs:.0f}s of speech took {time.time() - start:.0f}s)")]
+
+
 def chatterbox(reference: Path) -> list[tuple[str, Path, str]]:
     import torch
     from chatterbox.tts import ChatterboxTTS
@@ -66,8 +103,13 @@ def chatterbox(reference: Path) -> list[tuple[str, Path, str]]:
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--chatterbox", action="store_true")
+    p.add_argument("--voxcpm", action="store_true", help="only our cast in a small scene, spoken by VoxCPM2")
     args = p.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    if args.voxcpm:
+        for label, path, note in voxcpm():
+            send(label, path, note)
+        return 0
     approval.notify("🎙 Voice samples coming: the same line in each voice. Reply with the number you like best.")
     for label, voice, speed in KOKORO:
         path = OUT / f"{voice}.wav"

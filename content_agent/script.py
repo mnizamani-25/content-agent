@@ -116,8 +116,12 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
 - Skits and dialogue: about {n_shots} scenes. One scene is one line of about 8 words, said by one person, or a silent look.
   Everything else: {n_scenes} scenes, each with narration of at most 20 words.
 - Write for the ear, like a funny friend talking fast: contractions, short punchy sentences mixed with a
-  longer one, questions, reactions ("Wait.", "Nope.", "Here's the crazy part."), and an exclamation mark
+  longer one, questions, reactions ("Wait.", "Nope.", "He did WHAT?"), and an exclamation mark
   where you'd raise your voice. No jargon. Never sound like a textbook or a news anchor.
+- Nobody may hear that an AI wrote it, in the lines, the title or the caption. Leave out: announcing what's coming ("Here's the
+  thing", "Here's the crazy part", "Let's dive in"), "It's not X, it's Y", three things in a row only because three sounds nice,
+  a last line that explains the joke or the lesson, long dashes, and words like "game-changer", "unlock", "effortless",
+  "seamless". Say the odd, exact thing a real person would ("the lawyer above my dentist"), and never explain a joke.
 - The whole video lasts around {seconds} seconds, never more than 35.
 - A skit is one gag that happens three times, bigger each time, in the PICTURE: decide what we see each time (a prop, a heap, a
   sign whose number changes) before you write a word. At most two scenes in a row where people only talk.

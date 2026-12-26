@@ -131,7 +131,8 @@ jobs:
                It says how long the video will be and makes a picture of every shot, 10 to a sheet:
                media/${{ env.POST_ID }}-board-1.jpg, -board-2.jpg... Look at every sheet, picture by picture, like a strict editor:
                is the joke clear with the sound off, do the faces and poses fit the line, does the reaction land, is the
-               camera on the right person, does any text cover a face or run off the edge? Fix the script and make a new
+               camera on the right person, does any text cover a face or run off the edge? Write down every problem with its
+               picture number and the exact fix, look for the same problem in the other pictures, then fix the script and make a new
                storyboard (at most 4 in total). Don't render the video yourself: the studio films it after you.
             6. Write media/${{ env.POST_ID }}.post.json with exactly these fields:
                topic, niche, angle, funny (true/false), hook_pattern, hook_line, style (the theme name), why,

@@ -380,7 +380,7 @@ def captions(script, scenes: list[dict], out: Path, tags: dict | None = None) ->
         rich = re.sub(r"\*([^*]+)\*", lambda m: YELLOW + m.group(1) + r"{\\c}".replace(r"\\", "\\"), _wrap(head, size))
         end = min(first["end"], max(first["start"] + 2.2, first["end"])) - .02
         pop = r"\fscx70\fscy70\t(0,90,\fscx105\fscy105)\t(90,150,\fscx100\fscy100)\fad(0,120)"
-        y = 210
+        y = 272 if script.series else 214  # Instagram's buttons cover the top 210
         if script.series:
             ev.append(f"Dialogue: 2,{_ts(0)},{_ts(end)},label,,0,0,0,,{{\\pos(540,{y - 62})\\fad(0,120)}}{script.series}")
         ev.append(f"Dialogue: 2,{_ts(0)},{_ts(end)},title,,0,0,0,,{{\\pos(540,{y})\\fs{size}{pop}}}{rich}")

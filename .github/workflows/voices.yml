@@ -8,9 +8,13 @@ on:
         description: "Also try Chatterbox (expressive, emotion control; slower to install)"
         type: boolean
         default: true
+      voxcpm:
+        description: "Only try VoxCPM2 (free, open source): our cast in a small scene"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write # the VoxCPM2 test is kept on the previews branch
 
 jobs:
   voices:
@@ -27,10 +31,15 @@ jobs:
           scripts/apt.sh ffmpeg
           pip install -r requirements.txt
       - name: Install Chatterbox (CPU)
-        if: inputs.chatterbox
+        if: inputs.chatterbox && !inputs.voxcpm
         run: |
           pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install chatterbox-tts
+      - name: Install VoxCPM2 (CPU)
+        if: inputs.voxcpm
+        run: |
+          pip install torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu
+          pip install voxcpm
       - uses: actions/cache@v4
         with:
           path: models
@@ -39,4 +48,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/voice_samples.py ${{ inputs.chatterbox && '--chatterbox' || '' }}
+        run: python scripts/voice_samples.py ${{ inputs.voxcpm && '--voxcpm' || inputs.chatterbox && '--chatterbox' || '' }}
+      - name: Keep the VoxCPM2 test on the previews branch
+        if: inputs.voxcpm
+        run: scripts/preview_branch.sh voxcpm media/voices
