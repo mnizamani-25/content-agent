@@ -14,7 +14,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 from .act import MARKS
-from .shapes import ball, block, clay, empty, fade, material, rgb, ring, rod, turned
+from .shapes import ball, block, channels, clay, empty, fade, material, rgb, ring, rod, turned
 
 FONT = Path(__file__).resolve().parents[2] / "assets" / "fonts" / "Anton-Regular.ttf"
 WOOD, DARKWOOD, INK, PAPER = "#dca06a", "#8a5a3c", "#262a35", "#fbf8f1"
@@ -39,7 +39,7 @@ def group(name, at=(0, 0, 0), yaw=0.0, parent=None):
 
 def dark(color: str, k=.5) -> str:
     """The same colour in the shade."""
-    return "#" + "".join(f"{round(int(color.lstrip('#')[i:i + 2], 16) * k):02x}" for i in (0, 2, 4))
+    return "#" + "".join(f"{round(x * k):02x}" for x in channels(color))
 
 
 def text(s, size, color, parent=None, at=(0, 0, 0), depth=0.02, glow=0.0, kind="plastic", tilt=90, edge=""):

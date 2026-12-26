@@ -19,12 +19,7 @@ WALLS = ("#23445f", "#33406e", "#1f4f52", "#4b3a63")  # one per video
 
 def _stuff(color: str):
     """Greys are metal, colours are smooth plastic."""
-    c = color.lstrip("#")
-    try:
-        r, g, b = (int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
-    except ValueError:
-        r, g, b = .56, .72, 1
-    h, s, v = colorsys.rgb_to_hsv(r, g, b)
+    h, s, v = colorsys.rgb_to_hsv(*(x / 255 for x in shapes.channels(color)))
     v = min(.93, max(.16, v))  # black and pure white have no shape left under these lights
     r, g, b = colorsys.hsv_to_rgb(h, min(s, .88), v)
     name = "#%02x%02x%02x" % tuple(round(q * 255) for q in (r, g, b))

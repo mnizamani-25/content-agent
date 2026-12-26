@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import re
 
 import bmesh
 import bpy
@@ -11,11 +12,21 @@ from mathutils import Matrix, Vector
 _mats: dict = {}
 
 
+def is_color(c: str) -> bool:
+    return bool(re.fullmatch("#(?:[0-9a-fA-F]{3}){1,2}", c))
+
+
+def channels(c: str) -> list[int]:
+    """Red, green and blue of '#rrggbb' or '#rgb', 0-255. Anything else is grey: better than no video."""
+    c = c[1:] if is_color(c) else "9aa3b0"
+    return [int(x, 16) for x in ([c[i:i + 2] for i in (0, 2, 4)] if len(c) == 6 else [q * 2 for q in c])]
+
+
 def rgb(c) -> tuple[float, float, float]:
     """'#rrggbb' as the linear colour Blender wants."""
     if not isinstance(c, str):
         return tuple(c)
-    v = [int(c.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    v = [x / 255 for x in channels(c)]
     return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in v)
 
 

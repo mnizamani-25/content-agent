@@ -648,7 +648,7 @@ LOOK = """
 import json, math, sys
 sys.path.insert(0, sys.argv[1])
 import numpy as np
-from content_agent.studio import props, sets, things
+from content_agent.studio import props, sets, shapes, things
 from content_agent.studio.sets import Vector
 from content_agent.studio.shoot import Studio
 s, out = Studio(json.load(open(sys.argv[2]))), []
@@ -675,6 +675,9 @@ for shot in s.shots:
         out.append(dict(shot=[shot.kind, shot.on], faces=faces))
 for name, how in (("trophy", "#1"), ("balloon", "#e0322b"), ("box", "FREE")):  # words, a colour, words
     props.make(name, how)
+out.append(dict(colors=[shapes.channels(c) for c in ("#ff8000", "#f80", "red", "#12345")]))
+for held in (*things.HANDS, "gift:red", "gift:#0af", "tablet:4%", "duck:#ff5aa0"):  # everything a script may put in someone's hands
+    assert s._thing(s._person("guy", "street"), held)[0]
 tall = [sets.text(w, .2, "#ffffff") for w in ("H", "W4N")]
 out.append(dict(tall=[round(o.dimensions.y, 4) for o in tall], sides=[len({q.material_index for q in o.data.polygons}) for o in tall]))
 print("LOOK" + json.dumps(out))
@@ -700,6 +703,7 @@ def test_signs_fit_the_picture_and_whoever_holds_the_thing_stays_in_it(tmp_path)
     cut = [q for q in signs if not (-.005 <= q["box"][0] and q["box"][1] <= 1.005 and q["box"][2] >= (.205 if q["titled"] else -.005))]
     assert not cut, cut
     assert max(q["off"] for q in signs) < 25, [q for q in signs if q["off"] >= 25]  # you look at the front, also from below or from the side
+    assert next(q["colors"] for q in seen if "colors" in q) == [[255, 128, 0], [255, 136, 0], [154, 163, 176], [154, 163, 176]]  # a typo is grey
     letters = next(q for q in seen if "tall" in q)
     assert letters["tall"][1] < letters["tall"][0] * 1.03 and letters["sides"] == [2, 2], letters  # no spikes on a W or a 4, darker sides
     faces = [q["faces"] for q in seen if "faces" in q]

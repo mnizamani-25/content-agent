@@ -196,8 +196,8 @@ class Studio:
             self.things[key] = g
         if key not in self.things:
             g = shapes.empty("held")
-            {"phone": lambda: sets.phone(g), "tablet": lambda: sets.tablet(g, screen=how or "glow"), "gift": lambda: sets.gift(g, (0, 0, -.12), (.26, .22, .22), how or "#e8443c"),
-             "card": lambda: sets.card(g), "mug": lambda: sets.mug(g, (0, 0, -.042), "#fff1dc", 8), "papers": lambda: setattr(sets.papers(g, yaw=0), "rotation_euler", (math.pi / 2, 0, 0)),
+            {"phone": lambda: sets.phone(g), "tablet": lambda: sets.tablet(g, screen=how or "glow"), "gift": lambda: sets.gift(g, (0, 0, -.12), (.26, .22, .22), how if shapes.is_color(how) else SIGN.get(how, "#e8443c")),
+             "card": lambda: sets.card(g), "mug": lambda: sets.mug(g, (0, 0, -.042), "#fff1dc", 8), "papers": lambda: setattr(sets.papers(g, (0, 0, 0), 0), "rotation_euler", (math.pi / 2, 0, 0)),
              }.get(name, lambda: sets.phone(g))()
             sets.fuse(g)
             self.things[key] = g
