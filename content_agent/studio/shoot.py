@@ -278,7 +278,8 @@ class Studio:
                 s *= min(1.0, *((q - .04) / g["wide"] for q in beside)) if beside else 1  # two signs never run into each other
                 g.location = (0, -.05, self._top(f) + .20 + .012 * math.sin(t * 2.4))
                 g.scale = (s, s, s)
-                g.rotation_euler = (0, math.radians(2.0 * math.sin(t * 1.7)), self.turned.get(id(g), .2 * f.root.rotation_euler.z) - f.root.rotation_euler.z)
+                lean, yaw = self.turned.get(id(g), (0, .2 * f.root.rotation_euler.z))
+                g.rotation_euler = (lean, math.radians(2.0 * math.sin(t * 1.7)), yaw - f.root.rotation_euler.z)
         for p, objs in self.falling:
             for q, o in zip(p.spots, objs):
                 self._drop(p, q, o, t)
@@ -425,7 +426,7 @@ class Studio:
             if m.sign:
                 g = self._sign(self._person(m.who, take.setting), m.sign)
                 to = pos - g.matrix_world.translation
-                self.turned[id(g)] = .85 * math.atan2(to.x, -to.y)
+                self.turned[id(g)] = .8 * math.atan2(-to.z, math.hypot(to.x, to.y)), .85 * math.atan2(to.x, -to.y)
         if any(m.sign for m in take.members):
             self._pose(take, shot.start)
         if shot.kind in ("closeup", "medium", "low", "insert"):  # nobody else's half face at the edge of the picture

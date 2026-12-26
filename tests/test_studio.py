@@ -645,10 +645,11 @@ def test_the_automatic_camera_mixes_close_ups_faces_and_side_shots():
 
 # ----- in Blender -----
 LOOK = """
-import json, sys
+import json, math, sys
 sys.path.insert(0, sys.argv[1])
 import numpy as np
 from content_agent.studio import sets, things
+from content_agent.studio.sets import Vector
 from content_agent.studio.shoot import Studio
 s, out = Studio(json.load(open(sys.argv[2]))), []
 s._render = lambda box: np.zeros((s.h, s.w, 3), np.uint8)
@@ -660,16 +661,20 @@ for shot in s.shots:
         f = s._person(m.who, take.setting)
         holds = bool(m.holds) and things.thing(m.holds)[0] == shot.on
         if m.sign:
-            o = next(o for o in sets._all(s._sign(f, m.sign)) if o.type == "MESH")
+            g = s._sign(f, m.sign)
+            o = next(o for o in sets._all(g) if o.type == "MESH")
             x, y = s._screen([o])
+            face, to = (g.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized(), (s.cam.matrix_world.translation - g.matrix_world.translation).normalized()
             z = max(shot.zoom)
             box = [.5 + (v / s.w - .5) * z for v in (x.min(), x.max())] + [.43 + (v / s.h - .43) * z for v in (y.min(), y.max())]
-            out.append(dict(shot=[shot.kind, shot.on], who=m.who, sign=m.sign, titled=shot.titled, there=not o.hide_render, box=[round(float(v), 3) for v in box]))
+            out.append(dict(shot=[shot.kind, shot.on], who=m.who, sign=m.sign, titled=shot.titled, there=not o.hide_render, box=[round(float(v), 3) for v in box], off=round(math.degrees(face.angle(to)))))
         if holds:
             out.append(dict(shot=[shot.kind, shot.on], holder=any(not o.hide_render for o in sets._all(f.root) if o.type == "MESH")))
     if shot.kind == "over":
         faces = sorted([round(float(v) / s.w, 3) for v in (x.min(), x.max())] for x, _ in (s._screen([o for o in s._person(m.who, take.setting).head.children if o.name.startswith("skull")]) for m in take.members))
         out.append(dict(shot=[shot.kind, shot.on], faces=faces))
+tall = [sets.text(w, .2, "#ffffff") for w in ("H", "W4N")]
+out.append(dict(tall=[round(o.dimensions.y, 4) for o in tall], sides=[len({q.material_index for q in o.data.polygons}) for o in tall]))
 print("LOOK" + json.dumps(out))
 """
 
@@ -692,6 +697,9 @@ def test_signs_fit_the_picture_and_whoever_holds_the_thing_stays_in_it(tmp_path)
     assert len(signs) > 30 and {q["shot"][0] for q in signs} == {"medium", "two", "closeup", "low", "wide", "over"}
     cut = [q for q in signs if not (-.005 <= q["box"][0] and q["box"][1] <= 1.005 and q["box"][2] >= (.205 if q["titled"] else -.005))]
     assert not cut, cut
+    assert max(q["off"] for q in signs) < 25, [q for q in signs if q["off"] >= 25]  # you look at the front, also from below or from the side
+    letters = next(q for q in seen if "tall" in q)
+    assert letters["tall"][1] < letters["tall"][0] * 1.03 and letters["sides"] == [2, 2], letters  # no spikes on a W or a 4, darker sides
     faces = [q["faces"] for q in seen if "faces" in q]
     assert len(faces) == 6 and all(-.06 < a[0] and b[1] < 1.06 and a[1] - b[0] < .08 for a, b in faces), faces  # both heads, next to each other
     held = [q for q in seen if "holder" in q]

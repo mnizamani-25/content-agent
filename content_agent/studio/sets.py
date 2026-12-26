@@ -37,12 +37,17 @@ def group(name, at=(0, 0, 0), yaw=0.0, parent=None):
     return g
 
 
-def text(s, size, color, parent=None, at=(0, 0, 0), depth=0.02, glow=0.0, kind="plastic", tilt=90):
-    """Solid 3D letters, centred, facing the front."""
+def dark(color: str, k=.5) -> str:
+    """The same colour in the shade."""
+    return "#" + "".join(f"{round(int(color.lstrip('#')[i:i + 2], 16) * k):02x}" for i in (0, 2, 4))
+
+
+def text(s, size, color, parent=None, at=(0, 0, 0), depth=0.02, glow=0.0, kind="plastic", tilt=90, edge=""):
+    """Solid 3D letters, centred, facing the front. Their sides are darker: seen from below or from the side in the same
+    colour, a 6 reads like an 8. (No rounded edges: Blender's grow spikes at the sharp corners of a 4 or a W.)"""
     c = bpy.data.curves.new("text", "FONT")
     c.body, c.size, c.align_x, c.align_y = s, size, "CENTER", "CENTER"
-    c.extrude, c.bevel_depth, c.bevel_resolution, c.resolution_u, c.space_character = depth / 2, min(.005, size * .022), 2, 4, 1.05
-    c.offset = -c.bevel_depth
+    c.extrude, c.resolution_u, c.space_character = depth / 2, 4, 1.05
     c.font = next((f for f in bpy.data.fonts if f.filepath == str(FONT)), None) or bpy.data.fonts.load(str(FONT))
     o = bpy.data.objects.new("text", c)
     bpy.context.scene.collection.objects.link(o)
@@ -52,6 +57,9 @@ def text(s, size, color, parent=None, at=(0, 0, 0), depth=0.02, glow=0.0, kind="
     bpy.context.scene.collection.objects.link(o)
     me.materials.clear()
     me.materials.append(material(color, kind, glow))
+    me.materials.append(material(edge or dark(color), "matte"))
+    for f in me.polygons:
+        f.material_index = 0 if f.normal.z > .5 else 1
     o.parent, o.location, o.rotation_euler = parent, at, (math.radians(tilt), 0, 0)
     return o
 
@@ -444,7 +452,7 @@ def sign(words, color="#ff4d5e", size=.17, most=.72):
     """A floating tag that hangs above someone's head: a price, a battery level, a secret. Never wider than a close-up shows
     (`most`): long words get smaller letters, a long sentence gets two lines."""
     g, words, rows = group("sign"), " ".join(words.split()), 1
-    letters = lambda s: text(s, size, "#ffffff", g, (0, -.032, 0), .02, glow=.35, kind="plastic")
+    letters = lambda s: text(s, size, "#ffffff", g, (0, -.032, 0), .018, glow=.35, edge=dark(color, .55))
     t = letters(words)
     wide = t.dimensions.x + size * .9
     if most / wide < .62 and " " in words:
@@ -558,7 +566,7 @@ def home(p, accent):
     picture(p, (.42, 1.94, 1.72), .46, .56)
     picture(p, (1.02, 1.94, 1.62), .46, .56, "HOME|SWEET|WI-FI", "#8a5a3c")
     sofa(p, (.35, 1.25, 0), 0, "#efb04c", 1.9)
-    floor_lamp(p, (-1.52, 1.45, 0))  # never right behind a head, or it's a hat
+    floor_lamp(p, (-2.15, .80, 0))  # in the corner: right behind a head it would be a hat
     shelf(p, (2.30, 1.70, 0), .95, 1.75, seed=9)
     rug(p, (0, -.05, 0), 2.6, 1.7, ("#f6e4c8", "#d95a4c"))
     side = group("side", (-.78, .30, 0), 0, p)
@@ -592,7 +600,7 @@ def home(p, accent):
     lit, dead = (next(q for q in tree.children if q.name.startswith(n)) for n in ("treelit", "treedead"))
     return Place(
         lights=[("AREA", (-1.8, -2.5, 2.3), (0, 0, 1.0), 1.4, 90, "#ffe6c8"), ("AREA", (2.0, -2.0, 1.7), (0, 0, .9), 1.8, 24, "#d5dcff"),
-                ("AREA", (.2, 1.5, 2.5), (0, -.1, 1.1), .9, 48, "#ffdcae"), ("POINT", (-1.52, 1.40, 1.45), None, .12, 14, "#ffc27a")],
+                ("AREA", (.2, 1.5, 2.5), (0, -.1, 1.1), .9, 48, "#ffdcae"), ("POINT", (-2.12, .74, 1.45), None, .12, 18, "#ffc27a")],
         air=("#fff3e6", .66),
         marks=MARKS["home"],
         parts=[(day, lambda q: not q & {"night", "christmas"}), (night, lambda q: bool(q & {"night", "christmas"})), (snow, lambda q: "christmas" in q),
@@ -679,7 +687,7 @@ def shopfront(p, evening, x, w, h, wall, awning, words, y=4.4, seed=1):
         o = block("stripe", (w * .92 / n + .002, .52, .035), material((awning, "#ffffff")[k % 2], "cloth"), g, (-w * .46 + (k + .5) * w * .92 / n, -.24, 1.42), .008, 2)
         o.rotation_euler = (math.radians(24), 0, 0)
     block("board", (w * .72, .05, .30), material(awning, "plastic"), g, (0, -.02, 1.78), .03)
-    text(words, .23, "#ffffff", g, (0, -.05, 1.78), .015, glow=.8)
+    text(words, .23, "#ffffff", g, (0, -.05, 1.78), .015, glow=.8, edge=dark(awning, .55))
     for z in np.arange(2.25, h - .35, .85):
         for k in (-1, 1):
             block("window", (w * .24, .04, .50), material("#a9d3ee", "gloss", glow=.15), g, (k * w * .22, -.02, z), .02)
@@ -810,7 +818,7 @@ def store(p, accent):
     for x, words, c in ((-.9, "SNACKS", "#3f83e0"), (1.0, "SALE -50%", "#ff4d5e")):
         g = group("hanging", (x, 1.35, 2.12), 0, p)
         block("sign", (1.22, .05, .36), material(c, "plastic"), g, (0, 0, 0), .05, 5)
-        text(words, .20, "#ffffff", g, (0, -.035, 0), .02, glow=.35)
+        text(words, .22, "#ffffff", g, (0, -.035, 0), .018, glow=.35, edge=dark(c, .55))
         for k in (-.5, .5):
             rod("wire", (k, 0, .17), (k, 0, .62), .002, material("#c9cdd4", "matte"), g, segs=6)
     cart(p, (1.28, .42, 0), -24)
