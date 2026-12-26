@@ -8169,8 +8169,8 @@
   {
     "id": "2026-12-25-5",
     "date": "2026-12-25",
-    "status": "awaiting_approval",
-    "approval": null,
+    "status": "approved",
+    "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
       "topic": "Skit: the boss sets up his new Wi-Fi camera and picks admin, PASSWORD and 123456 as its password",
