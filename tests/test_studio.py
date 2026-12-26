@@ -401,6 +401,9 @@ def test_every_sound_can_be_played():
             assert x.shape[0] == 2 and np.isfinite(x).all() and np.abs(x).max() > .01, (name, rec)
     asked = {*Scene.model_fields["sfx"].annotation.__args__[0].__args__, *re.findall(r"\[([a-z_]+)\]", scenes3d.GUIDE.split("In the `visual`")[0])}
     assert {"buzzer", "crickets", "door"} <= asked <= set(sound.EFFECTS), asked - set(sound.EFFECTS)
+    for family in ("pop_*", "cloth_*", "whoosh_*", "click_*", "thud_*"):  # another version of a sound is never suddenly weaker
+        loud = [sound._loud(sound.pick(family, rng)) for _ in range(12)]
+        assert max(loud) - min(loud) < .5, (family, loud)
 
 
 @needs_ffmpeg

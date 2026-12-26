@@ -23,7 +23,7 @@ SR = 44100
 SOUNDS = ROOT / "assets" / "sounds"
 # What scripts can ask for by name (Script scenes' `sfx`) and which recordings play it: (recording, dB, later by seconds)
 EFFECTS = {
-    "whoosh": [("whoosh_*", -9, 0)], "swoosh_up": [("whoosh_1", -8, 0)], "pop": [("pop_*", -9, 0)], "ding": [("ding", -10, 0)], "boing": [("boing_*", -10, 0)],
+    "whoosh": [("whoosh_*", -9, 0)], "swoosh_up": [("whoosh_1", -8, 0)], "pop": [("pop_*", -5, 0)], "ding": [("ding", -10, 0)], "boing": [("boing_*", -10, 0)],
     "record_scratch": [("record_scratch", -3, 0), ("record_scratch", -8, .22)], "cash": [("cash", -7, 0)], "thud": [("thud_*", -4, 0), ("put_1", -9, 0)],
     "tick": [("click_*", -10, 0)], "keyboard": [("typing", -9, 0)], "sparkle": [("chime", -13, 0)], "bonk": [("bonk", -7, 0), ("thud_2", -10, 0)],
     "drumroll": [("drumroll", -9, 0)], "tada": [("tada", -8, 0), ("kit_cymbal_soft", -12, 0)], "alarm": [("ring", -11, 0)], "buzzer": [("buzzer", -13, 0)], "fail": [("trombone", -9, 0)],
@@ -47,11 +47,26 @@ def load(name: str) -> np.ndarray:
     return x / (np.max(np.abs(x)) or 1)
 
 
+def _loud(x: np.ndarray) -> float:
+    """How loud the loudest twentieth of a second is, in dB. That's what we hear, not the highest peak."""
+    n = int(.05 * SR)
+    m = np.cumsum(np.concatenate([[0.0], np.pad((x ** 2).mean(0), (0, n))], dtype=np.float64))
+    return float(10 * np.log10((m[n:] - m[:-n]).max() / n + 1e-12))
+
+
+@lru_cache(maxsize=32)
+def _versions(pattern: str) -> tuple[tuple[str, float], ...]:
+    """The recordings of one sound, and how much louder (dB) each has to be to sound as loud as the others."""
+    names = sorted(p.stem for p in SOUNDS.glob(pattern + ".ogg"))
+    levels = [_loud(load(n)) for n in names]
+    return tuple((n, sum(levels) / len(levels) - x) for n, x in zip(names, levels))
+
+
 def pick(pattern: str, rng) -> np.ndarray:
     if "*" not in pattern:
         return load(pattern)
-    names = sorted(p.stem for p in SOUNDS.glob(pattern + ".ogg"))
-    return load(str(rng.choice(names)))
+    name, more = _versions(pattern)[int(rng.integers(len(_versions(pattern))))]
+    return load(name) * 10 ** (more / 20)
 
 
 def _t(sec):
