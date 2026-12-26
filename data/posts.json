@@ -8169,7 +8169,7 @@
   {
     "id": "2026-12-25-5",
     "date": "2026-12-25",
-    "status": "approved",
+    "status": "posted",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
@@ -8946,6 +8946,14 @@
       "run_id": "51879242578",
       "name": "reel-2026-12-25-5"
     },
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "id": "4I5kI_O1nl8",
+        "url": "https://youtube.com/shorts/4I5kI_O1nl8"
+      }
+    },
+    "tries": 1,
+    "posted_at": "2026-12-26T00:00:43.851783-06:00",
+    "post_errors": {}
   }
 ]
