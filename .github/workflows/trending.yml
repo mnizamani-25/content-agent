@@ -12,11 +12,18 @@ on:
         description: "How many top Shorts to study"
         default: "15"
       queries:
-        description: "Optional: your own comma-separated searches (e.g. GTA 6 funny, GTA 6 clips)"
+        description: "Optional: your own comma-separated searches (e.g. GTA 6 funny, GTA 6 clips), or just: reels"
         default: ""
       name:
         description: "Optional: name for the results file (data/<name>.md)"
         default: "trending"
+
+      skip:
+        description: "Optional: leave out what this earlier study already watched (e.g. trending)"
+        default: ""
+      ours:
+        description: "Optional: which of our videos on the previews branch to critique (default: the newest two)"
+        default: ""
 
 permissions:
   contents: write
@@ -34,10 +41,13 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Get our latest test videos
+      - name: Get our latest videos
+        env:
+          OURS: ${{ inputs.ours }}
         run: |
           git fetch --depth 1 origin previews && git archive FETCH_HEAD | tar -x -C . || echo "no previews yet"
-          ls -t previews/*/*.mp4 2>/dev/null | head -2 | tee ours.txt
+          if [ -n "$OURS" ]; then echo "$OURS"; else ls -d previews/*/*.mp4 2>/dev/null | sort | tail -2; fi | tee ours.txt
+          scripts/apt.sh ffmpeg
       - name: Study what's popular and critique ours
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -45,7 +55,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python scripts/trending.py --days "${{ inputs.days }}" --top "${{ inputs.top }}" \
+          python scripts/trending.py --days "${{ inputs.days }}" --top "${{ inputs.top }}" --skip ${{ inputs.skip }} \
             --queries "${{ inputs.queries }}" --name "${{ inputs.name }}" --ours $(cat ours.txt)
           cat "data/${{ inputs.name }}.md" >> "$GITHUB_STEP_SUMMARY" || true
       - name: Save to memory

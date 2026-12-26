@@ -95,6 +95,6 @@ Lessons from our flops:
 """
     if topic:
         prompt += f"\nThe owner picked today's topic: {topic}\nPlan the video around it.\n"
-    plan = llm.ask(Plan, SYSTEM + skills.section("strategy", "research"), prompt, model=cfg.model, effort="high")
+    plan = llm.ask(Plan, SYSTEM + skills.section("strategy", "research", "business", "trading"), prompt, model=cfg.model, effort="high")
     plan.funny = funny or plan.funny
     return plan

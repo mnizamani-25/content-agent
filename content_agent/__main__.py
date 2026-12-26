@@ -19,6 +19,7 @@
     python -m content_agent clip-auto     # nightly: clip the newest video from data/clip_sources.yaml
     python -m content_agent clip-render   # after Claude wrote media/clips/plan.json: cut, reframe, caption, send
     python -m content_agent learn-add --urls "LINK LINK" [--again]   # queue YouTube videos for the agents to learn from
+    python -m content_agent learn-find --count 4   # find and queue the top videos on each of learn_topics (config.yaml)
     python -m content_agent learn-watch | learn-check | learn-save | learn-report   # the steps after that: see learn.py
     python -m content_agent rules script visuals   # print what we learned from YouTube for these jobs
 
@@ -396,7 +397,7 @@ def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="content_agent")
     p.add_argument("command", choices=["brief", "hand-over", "finish", "create", "post", "engage", "status", "check", "render", "storyboard", "film-plan", "film-part", "film-join", "clip-prep", "clip-render", "clip-auto", "clip-done", "listen",
-                                       "learn-add", "learn-watch", "learn-check", "learn-save", "learn-report", "rules"])
+                                       "learn-add", "learn-find", "learn-watch", "learn-check", "learn-save", "learn-report", "rules"])
     p.add_argument("jobs", nargs="*", help="rules: which rulebooks to print (all of them if you name none)")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--minutes", type=float, default=200, help="listen: how long to wait on Telegram")
@@ -410,7 +411,7 @@ def main(argv=None) -> int:
     p.add_argument("--job", default="", help="film-*: the folder all the pieces of this video are in")
     p.add_argument("--part", default="1/1", help="film-part: which part to film, e.g. 2/5")
     p.add_argument("--url", help="clip-prep: video link (Twitch/Kick VOD or clip, Drive/Dropbox link, file path)")
-    p.add_argument("--count", type=int, default=3, help="clip-prep: how many clips")
+    p.add_argument("--count", type=int, default=3, help="clip-prep: how many clips. learn-find: how many videos per topic (0 only lists them)")
     p.add_argument("--rules", default="", help="clip-prep: the campaign's rules / credit line")
     p.add_argument("--start", default="", help="clip-prep: only download from here (e.g. 1:02:00)")
     p.add_argument("--end", default="", help="clip-prep: only download up to here")
@@ -448,6 +449,8 @@ def main(argv=None) -> int:
         from . import learn
         if args.command == "learn-add":
             return learn.add(cfg, args.urls, args.again)
+        if args.command == "learn-find":
+            return learn.find(cfg, args.count)
         if args.command == "learn-check":
             return learn.check()
         return {"learn-watch": learn.watch_next, "learn-save": learn.save, "learn-report": learn.report}[args.command](cfg)

@@ -5,8 +5,9 @@ import shutil
 import subprocess
 import sys
 import time
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -98,7 +99,7 @@ def test_strategy_script_and_packaging_agents(taught, asked):
     strategy.plan_today(cfg)
     script.write(PLAN, cfg)
     video.package(script.Script(title="t", scenes=[], sources_needed=[], music_mood="funny"), cfg)
-    assert [jobs_in(p) for p in asked] == [{"strategy", "research"}, {"script", "visuals", "sound"}, {"packaging"}]
+    assert [jobs_in(p) for p in asked] == [{"strategy", "research", "business", "trading"}, {"script", "visuals", "sound"}, {"packaging"}]
 
 
 def test_reply_and_analytics_agents(taught, asked, monkeypatch):
@@ -196,6 +197,13 @@ def test_the_planner_sees_every_summary(home):
     assert daily.INSPIRATION_CHARS - 600 < len(text) < daily.INSPIRATION_CHARS and text.endswith("x**")  # full, and no half lines
 
 
+def test_the_planner_only_gets_the_newest_critique(home):
+    for name in ("trending", "reels"):
+        (home / f"{name}.md").write_text(f"# x\n\nFOUND-{name}\n\n## Lessons from each\n\n**1. L-{name}**\n\n## Our video vs the top Shorts: a.mp4\n\nCRITIQUE-{name}\n")
+    text = daily._inspiration()
+    assert all(x in text for x in ("FOUND-reels", "FOUND-trending", "CRITIQUE-reels", "L-reels", "L-trending")) and "CRITIQUE-trending" not in text
+
+
 def test_clip_agent(taught, monkeypatch, tmp_path):
     monkeypatch.setattr(clipper, "WORK", tmp_path / "clips")
     monkeypatch.setattr(clipper, "fetch", lambda *a: (tmp_path / "v.mp4", {"title": "Stream"}))
@@ -213,7 +221,7 @@ def test_the_daily_run_gets_every_rule_in_the_right_part(taught, monkeypatch, tm
     daily.brief(load_config(), True, None)
     plan, rest = (tmp_path / "media" / "brief.md").read_text().split("\n## 2. Script\n")
     write, package = rest.split("\n## 3. Packaging\n")
-    assert [jobs_in(part) for part in (plan, write, package)] == [{"strategy", "research"}, {"script", "visuals", "sound"}, {"packaging"}]
+    assert [jobs_in(part) for part in (plan, write, package)] == [{"strategy", "research", "business", "trading"}, {"script", "visuals", "sound"}, {"packaging"}]
 
 
 def test_chat_sessions_and_sub_agents_are_told_to_read_them():
@@ -293,6 +301,49 @@ def test_the_rulebooks_in_use_are_good():
 ])
 def test_every_kind_of_link(url):
     assert learn.video_id(url) == VID
+
+
+class YouTube:
+    """Search finds everything; a video's number of views is in its id."""
+    def __init__(self, **snippets):
+        self.known, self.asked = snippets, []
+
+    def search(self):
+        return SimpleNamespace(list=lambda **k: (self.asked.append(k), self.answer([{"id": {"videoId": v}} for v in self.known]))[1])
+
+    def videos(self):
+        return SimpleNamespace(list=lambda **k: self.answer([
+            {"id": v, "snippet": {"title": v, "publishedAt": "2026-12-01T00:00:00Z", "channelTitle": v, **self.known[v]},
+             "statistics": {"viewCount": str(int(v[-3:]))}, "contentDetails": {"duration": "PT30S"}} for v in k["id"].split(",")]))
+
+    @staticmethod
+    def answer(items):
+        return SimpleNamespace(execute=lambda: {"items": items})
+
+
+def test_the_agents_find_the_top_videos_themselves(home, sent, monkeypatch):
+    from content_agent.publishers import youtube
+
+    yt = YouTube(aaaaaaaa500={}, aaaaaaaa900={"defaultAudioLanguage": "hi"}, aaaaaaaa800={}, aaaaaaaa700={"channelTitle": "aaaaaaaa800"},
+                 aaaaaaaa600={"liveBroadcastContent": "live"}, aaaaaaaa400={}, aaaaaaaa300={}, aaaaaaaa999={})
+    monkeypatch.setattr(youtube, "_service", lambda: yt)
+    skills.save_video("aaaaaaaa999", {"status": "learned"})
+    cfg = load_config()
+    assert list(cfg["learn_topics"]) == ["content creation", "building a business using AI", "stock trading"]
+    cfg.raw["learn_topics"] = {"one": ["q1", "q2"], "two": ["q3"]}
+    learn.find(cfg, 0)
+    assert learn.queue() == [] and [k["q"] for k in yt.asked] == ["q1", "q2", "q3"]
+    learn.find(cfg, 2)  # not in English, live, already learned, or a second one from one channel on the same topic: never
+    assert set(learn.queue()) == {"aaaaaaaa800", "aaaaaaaa500", "aaaaaaaa700", "aaaaaaaa400"} and not sent
+
+
+def test_the_reels_study_leaves_out_weapons_and_what_we_studied_before(monkeypatch):
+    yesterday = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    yt = YouTube(**{k: {"title": t, "publishedAt": yesterday} for k, t in
+                    {"aaaaaaaa500": "My boss begun it", "aaaaaaaa400": "Best guns", "aaaaaaaa300": "Seen it"}.items()})
+    monkeypatch.setattr(trending.youtube, "_service", lambda: yt)
+    assert [v["title"] for v in trending.find(30, ["x"], chart=False, skip={"aaaaaaaa300"})] == ["My boss begun it"]
+    assert len(trending.find(30, ["x"], chart=False, block=False)) == 3
 
 
 def test_links_are_queued_once(home, sent):

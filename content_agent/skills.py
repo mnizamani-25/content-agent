@@ -28,6 +28,8 @@ JOBS = {
     "clips": "turning long videos and streams into Shorts, and paid clipping campaigns",
     "replies": "answering comments",
     "analytics": "reading a video's numbers and turning them into lessons",
+    "business": "building a business with AI: topics, true details and jokes for our AI and money videos, and turning this channel into income",
+    "trading": "stock trading: topics, the right words, how it really goes and the jokes traders laugh at, for our money videos (never advice)",
 }
 
 MAX_RULES = 25  # per rulebook: past this an agent stops following them all

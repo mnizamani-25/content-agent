@@ -54,6 +54,13 @@ research_queries:
   - POV funny skit
   - funny business
 
+# What the agents study on YouTube when you run "Learn from YouTube" with a number under "find": the most-watched videos
+# of the last year for these searches. Each topic is a list of searches.
+learn_topics:
+  content creation: [how to go viral on YouTube Shorts, how to make viral Instagram reels, content creation tips that get views]
+  building a business using AI: [how to build a business with AI, one person business using AI agents, how I make money with AI automation]
+  stock trading: [stock trading for beginners, day trading explained, what I learned from stock trading mistakes]
+
 # Free Gemini model that watches YouTube for the agents: the top 3 Shorts each morning, and every video you ask
 # them to learn from (needs GEMINI_API_KEY). When it's busy or out of free requests, the backups take over, in this
 # order. (Measured on two videos: 3.1-flash-lite writes down 95-97% of what's said, 3.5-flash-lite 74-87%.)

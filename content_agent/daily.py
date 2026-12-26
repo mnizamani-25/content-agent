@@ -29,7 +29,7 @@ from .studio import director
 
 log = logging.getLogger(__name__)
 
-INSPIRATION_CHARS = 36000
+INSPIRATION_CHARS = 44000
 BRIEF = MEDIA_DIR / "brief.md"
 TODAY = MEDIA_DIR / "today.json"  # {"post_id", "dry_run", "topic"}, shared by brief and finish
 
@@ -84,9 +84,13 @@ def _inspiration() -> str:
         path = state.DATA_DIR / name
         return "\n".join(x for x in path.read_text().splitlines() if not x.startswith("|")).strip() if path.exists() else ""
 
-    popular, _, lessons = read("trending.md").partition("\n## Lessons from each\n")
-    lessons, ours, critique = lessons.partition("\n## Our video vs the top Shorts")
-    out = "\n\n".join(x for x in (read("playbook.md"), popular + ours + critique, read("inspiration.md")) if x)
+    summaries, lessons, critique = [read("playbook.md")], "", ""
+    for name in ("reels.md", "trending.md"):  # the newest study first: only its critique still fits how our videos look now
+        popular, _, rest = read(name).partition("\n## Lessons from each\n")
+        rest, ours, said = rest.partition("\n## Our video vs the top Shorts")
+        summaries.append(popular if critique else popular + ours + said)
+        critique, lessons = critique or said, lessons + rest + "\n"
+    out = "\n\n".join(x for x in (*summaries, read("inspiration.md")) if x)
     for line in lessons.splitlines():
         if line and len(out) + len(line) < INSPIRATION_CHARS:
             out += "\n" + line
@@ -137,7 +141,7 @@ Today: {now:%A %B %d, %Y}. Funny day: {"YES: make it a comedic skit" if funny el
 Channel: **{cfg.get("channel", {}).get("name", "")}**. Personality: {cfg.get("channel", {}).get("personality", "")}
 
 ## 1. Plan (strategy)
-{STRATEGY_RULES}{skills.section("strategy", "research")}
+{STRATEGY_RULES}{skills.section("strategy", "research", "business", "trading")}
 Niches (name, weight, description):
 {j(cfg["niches"])}
 

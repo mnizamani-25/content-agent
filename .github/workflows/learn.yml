@@ -12,6 +12,9 @@ on:
       urls:
         description: "YouTube links, separated by spaces (leave empty to carry on with the queue now)"
         default: ""
+      find:
+        description: "Or let the agents find the top videos themselves: how many per topic in config.yaml -> learn_topics (0 only lists them)"
+        default: ""
       again:
         description: "Study these again, even if the agents already learned them"
         type: boolean
@@ -28,7 +31,7 @@ jobs:
   # Not in the "learn" job's waiting line below: GitHub drops the older of two waiting runs, and links must never get lost.
   add:
     name: Add the links to the queue
-    if: inputs.urls != ''
+    if: inputs.urls != '' || inputs.find != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -43,7 +46,15 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - env:
+      - if: inputs.find != ''
+        env:
+          FIND: ${{ inputs.find }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m content_agent learn-find --count "$FIND"
+      - if: inputs.urls != ''
+        env:
           URLS: ${{ inputs.urls }}
         run: python -m content_agent learn-add --urls "$URLS" ${{ inputs.again && '--again' || '' }}
       - run: scripts/commit_state.sh "Videos to learn from"
@@ -55,7 +66,7 @@ jobs:
         run: |
           curl -sf "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" -o /dev/null \
             --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" \
-            --data-urlencode "text=❌ I couldn't save these links to learn from. Please send them again: $URLS
+            --data-urlencode "text=❌ I couldn't add videos to learn from. If you sent links, please send them again: $URLS
           $RUN"
 
   learn:

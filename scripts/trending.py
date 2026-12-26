@@ -14,6 +14,7 @@ import argparse
 import json
 import logging
 import re
+import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -35,6 +36,14 @@ QUERIES = [
     "office skit", "customer service funny", "AI funny", "ChatGPT funny", "tech funny",
     "money tips", "how it works animation", "satisfying animation", "POV skit", "funny animation shorts",
     "funny shorts", "comedy shorts", "life hacks", "did you know", "funny relatable",
+]
+
+# The same kind of video people scroll through as reels. (Instagram itself doesn't let programs list or watch its reels.)
+REELS = [
+    "instagram reels funny", "viral reels comedy", "funny reels skit", "3d animation reels funny", "ai animation story", "animated skit funny",
+    "3d animated short comedy", "office humor animation", "boss vs employee funny", "customer service animation", "mom and son funny animation",
+    "talking objects ai animation", "what would you choose animation", "in this world animation", "ai agent funny", "explained in 3d animation",
+    "rich vs poor animation", "money animation story", "stock market funny", "trading meme funny",
 ]
 
 WATCH = """You are a short-form video strategist. Watch this viral YouTube Short all the way through and answer in JSON:
@@ -82,12 +91,21 @@ Notes:
 {notes}"""
 
 
+def small(p: Path) -> Path:
+    """Gemini only takes 19 MB."""
+    if p.stat().st_size < 19_000_000:
+        return p
+    to = p.with_name("small-" + p.name)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(p), "-vf", "scale=720:-2,fps=30", "-crf", "24", "-c:a", "aac", "-b:a", "192k", str(to)], check=True)
+    return to
+
+
 def seconds(iso: str) -> int:
     m = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
     return (int(m[1] or 0) * 3600 + int(m[2] or 0) * 60 + int(m[3] or 0)) if m else 0
 
 
-def find(days: int, queries: list[str] = QUERIES, chart: bool = True) -> list[dict]:
+def find(days: int, queries: list[str] = QUERIES, chart: bool = True, block: bool = True, skip: set[str] = frozenset()) -> list[dict]:
     yt = youtube._service()
     after = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     ids: list[str] = []
@@ -98,14 +116,14 @@ def find(days: int, queries: list[str] = QUERIES, chart: bool = True) -> list[di
     if chart:
         res = yt.videos().list(part="id", chart="mostPopular", regionCode="US", maxResults=50).execute()
         ids += [v["id"] for v in res.get("items", [])]
-    ids = list(dict.fromkeys(ids))
+    ids = [i for i in dict.fromkeys(ids) if i not in skip]
     vids = []
     for k in range(0, len(ids), 50):
         res = yt.videos().list(part="snippet,statistics,contentDetails,status", id=",".join(ids[k:k + 50])).execute()
         for v in res.get("items", []):
             sn, st = v["snippet"], v["statistics"]
             text = (sn.get("title", "") + " " + sn.get("description", "")[:300]).lower()
-            if seconds(v["contentDetails"].get("duration")) > 180 or (chart and any(b in text for b in BLOCK)):
+            if seconds(v["contentDetails"].get("duration")) > 180 or (block and any(re.search(rf"\b{b}s?\b", text) for b in BLOCK)):
                 continue
             if sn.get("publishedAt", "") < after or for_kids(v) or not english(sn):
                 continue
@@ -130,7 +148,8 @@ def main() -> int:
     ap.add_argument("--days", type=int, default=30)
     ap.add_argument("--top", type=int, default=15)
     ap.add_argument("--ours", nargs="*", default=[])
-    ap.add_argument("--queries", default="", help="comma-separated searches instead of the default ones")
+    ap.add_argument("--queries", default="", help="comma-separated searches instead of the default ones, or `reels` for our reels list")
+    ap.add_argument("--skip", nargs="*", default=[], help="leave out what these studies already watched, e.g. trending")
     ap.add_argument("--name", default="trending", help="output name: data/<name>.md and .json")
     args = ap.parse_args()
     names, stop = gemini.models(load_config()), time.time() + 240 * 60  # the workflow gives us 5 hours
@@ -138,7 +157,9 @@ def main() -> int:
         log.error("YouTube secrets are missing")
         return 1
     qs = [q.strip() for q in args.queries.split(",") if q.strip()]
-    top = find(args.days, qs or QUERIES, chart=not qs)[: args.top]
+    reels = qs == ["reels"]
+    seen = {r["id"] for n in args.skip if (f := ROOT / "data" / f"{n}.json").exists() for r in json.loads(f.read_text()).get("top", [])}
+    top = find(args.days, REELS if reels else qs or QUERIES, chart=not qs, block=reels or not qs, skip=seen)[: args.top]
     log.info("Found %d top Shorts (top: %s views)", len(top), f"{top[0]['views']:,}" if top else 0)
     out = {"made": datetime.now(timezone.utc).isoformat(timespec="minutes"), "days": args.days, "top": top, "critiques": {}}
     save = lambda: (ROOT / "data" / f"{args.name}.json").write_text(json.dumps(out, indent=1))  # noqa: E731
@@ -171,11 +192,11 @@ def main() -> int:
                 log.warning("pattern summary failed: %s", str(e)[:200])
         for path in args.ours:
             p = ROOT / path
-            if not p.exists() or p.stat().st_size > 19_000_000:
-                log.warning("skipping %s (missing or too big)", path)
+            if not p.exists():
+                log.warning("skipping %s (it isn't there)", path)
                 continue
             try:
-                out["critiques"][p.name], _ = gemini.ask(p, CRITIQUE.format(n=len(watched), notes=notes) + skills.section("script", "visuals", "sound"),
+                out["critiques"][p.name], _ = gemini.ask(small(p), CRITIQUE.format(n=len(watched), notes=notes) + skills.section("script", "visuals", "sound"),
                                                          names, time.time() + 600)
                 log.info("critiqued %s", p.name)
                 save()
@@ -184,8 +205,8 @@ def main() -> int:
     else:
         log.warning("GEMINI_API_KEY isn't set: listing without watching")
     save()
-    md = [f"# What's popular right now\n\n_Most-viewed Shorts of the last {args.days} days in our kind of content, plus "
-          f"YouTube's US trending chart. Made {out['made']}._\n\n| # | Views | Likes | Length | Title | Channel | Why it went viral |\n|---|---|---|---|---|---|---|\n"]
+    md = [f"# {'Top reels' if reels else 'What is popular right now'}\n\n_Most-viewed Shorts of the last {args.days} days in our kind of content"
+          f"{'' if qs else ', plus the US trending chart of YouTube'}. Made {out['made']}._\n\n| # | Views | Likes | Length | Title | Channel | Why it went viral |\n|---|---|---|---|---|---|---|\n"]
     for k, r in enumerate(top, 1):
         n = r.get("notes", {})
         md.append(f"| {k} | {r['views']:,} | {r['likes']:,} | {r['seconds']}s | [{r['title'].replace('|', '/')[:70]}]({r['url']}) | "

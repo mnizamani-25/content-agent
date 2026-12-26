@@ -1,6 +1,8 @@
 """Learn from YouTube videos: links go in, better rulebooks for every agent come out.
 
     python -m content_agent learn-add --urls "LINK LINK"   queue the links (nothing is forgotten if a later step fails)
+    python -m content_agent learn-find --count 4   find the top videos on every topic in config.yaml -> learn_topics and queue
+                                           the best 4 of each (--count 0 only lists them)
     python -m content_agent learn-watch    the next video in the queue: Gemini writes down everything that's said, twice, and
                                            everything on screen, part by part, and we check that nothing is missing
     (Claude, on the subscription, studies those notes and edits a copy of the rulebooks: see
@@ -21,6 +23,7 @@ import re
 import shutil
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -59,6 +62,44 @@ def add(cfg: Config, text: str, again: bool = False) -> int:
         log.info("Queued %s", vid)
     if not_videos:
         approval.notify("❌ These aren't links to a YouTube video, so I can't learn from them:\n" + "\n".join(not_videos)[:1500])
+    return 0
+
+
+def top_videos(queries: list[str], known: set[str], days: int = 365) -> list[dict]:
+    """The most-watched videos about something: English, 4 to 20 minutes (short enough to study every word), from the last
+    `days`, one per channel, and none we've already been sent."""
+    from .publishers import youtube
+
+    yt, found, out = youtube._service(), [], []
+    after = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for q in queries:  # YouTube picks what's about it, the views decide which of those are the top ones
+        res = yt.search().list(part="id", q=q, type="video", videoDuration="medium", order="relevance", publishedAfter=after,
+                               maxResults=50, relevanceLanguage="en", regionCode="US").execute()
+        found += [i["id"]["videoId"] for i in res.get("items", [])]
+    found = [v for v in dict.fromkeys(found) if v not in known]
+    for k in range(0, len(found), 50):
+        for v in yt.videos().list(part="snippet,statistics", id=",".join(found[k:k + 50])).execute().get("items", []):
+            s = v["snippet"]
+            if (s.get("defaultAudioLanguage") or s.get("defaultLanguage") or "en")[:2] == "en" and s.get("liveBroadcastContent", "none") == "none":
+                out.append({"id": v["id"], "title": s["title"], "channel": s["channelTitle"], "published": s["publishedAt"][:10],
+                            "views": int(v.get("statistics", {}).get("viewCount", 0))})
+    best: dict[str, dict] = {}
+    for v in sorted(out, key=lambda v: -v["views"]):
+        best.setdefault(v["channel"], v)
+    return list(best.values())
+
+
+def find(cfg: Config, count: int) -> int:
+    """The agents do their own research: the top videos on each of learn_topics go into the queue."""
+    known = set(skills.videos())
+    for topic, queries in (cfg.get("learn_topics") or {}).items():
+        top = top_videos(queries, known)
+        log.info("Top videos about %s:\n%s", topic, "\n".join(
+            f"{'->' if n < count else '  '} {v['views']:>10,}  {v['published']}  https://www.youtube.com/watch?v={v['id']}  {v['title'][:80]} ({v['channel']})"
+            for n, v in enumerate(top[:15])))
+        known |= {v["id"] for v in top[:count]}  # one video can be about two topics
+        if count:
+            add(cfg, " ".join(f"https://www.youtube.com/watch?v={v['id']}" for v in top[:count]))
     return 0
 
 

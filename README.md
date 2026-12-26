@@ -137,10 +137,13 @@ Actions → **Learn from YouTube** → Run workflow → paste one or more YouTub
 1. Gemini (free) watches it and writes down everything that's said, twice, and everything that's shown. If too much is
    missing, it's tried again later.
 2. Claude (your subscription, at max effort) studies that and improves the rulebooks: one per job in
-   `data/skills/`, for research, strategy, script, visuals, sound, packaging, clips, replies and analytics.
+   `data/skills/`, for research, strategy, script, visuals, sound, packaging, clips, replies, analytics, AI business and trading.
 3. Every agent reads the rulebooks for its job before it works, starting with the next video. So do chat sessions and any
    sub-agents they start (see `CLAUDE.md`). On style and pacing the rules win over the agents' built-in instructions; on
    safety, facts and campaign rules the built-in instructions win.
+
+Or let the agents pick: type a number under **find** and they search YouTube for the most-watched videos of the last year on
+each of `learn_topics` in `config.yaml` (content creation, building a business using AI, stock trading) and learn from that many.
 
 Links wait in a queue until they're learned. If Gemini is busy or your Claude limit is used up, it tries again every 3
 hours. Telegram tells you about anything that failed, and when the whole queue is done.

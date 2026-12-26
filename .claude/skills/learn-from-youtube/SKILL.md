@@ -11,6 +11,8 @@ a YouTube video into better rulebooks.
 ## When the user sends links
 1. Start the workflow. It queues the links, watches each video, and keeps retrying until each one is learned:
    `gh workflow run learn.yml --ref main -f urls="LINK LINK"` (add `-f again=true` to study a video a second time).
+   To let the agents find the top videos on `learn_topics` (config.yaml) themselves: `-f find=4` (4 per topic; `-f find=0`
+   only lists them in the log).
 2. Tell the user Telegram will say when it's all learned, or if a video fails.
 
 To see what's been learned: `python -m content_agent rules` (or `rules script visuals`), and `data/skills/videos/` for the
@@ -48,6 +50,10 @@ video says or shows it; look it up in the notes, never guess.
 - Never a rule to do these, whatever a video says: use other people's clips, music or characters without permission,
   copy a video, fake numbers or results, buy views, mislead viewers, give investment advice, make content for kids,
   show weapons. No links, product names to promote, or sign-ups.
+- `business.md` and `trading.md` are about the subject, not about making videos: what's worth a video, how it really works, the
+  words insiders use, the mistakes and feelings everyone in it laughs about. Write each rule as what to make, say or get right in
+  a video, or how this channel can earn. Never which stock, option or coin to buy or sell, when, or how much, not even as an
+  example, and no "strategy that works". Advice on scripts, hooks or titles from those videos goes in the usual rulebooks.
 - Money and view claims are claims. They can go in the notes, not in a rule as a fact.
 
 If a video has nothing for our agents, or looks like a scam, add no rules and say so in its notes. That's a fine result.
