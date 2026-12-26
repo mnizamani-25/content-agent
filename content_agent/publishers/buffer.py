@@ -39,7 +39,7 @@ def _ask(query: str, **variables) -> dict:
         data = {}
     errors = "; ".join(str(e.get("message", e)) for e in data.get("errors") or [])
     if not r.ok or errors or not data.get("data"):
-        hint = " (the key in BUFFER_API_KEY is wrong or was deleted)" if r.status_code == 401 else ""
+        hint = " (the key in BUFFER_API_KEY is wrong, was deleted or has run out: make a new one in Buffer and save it over the old one)" if r.status_code == 401 else ""
         raise RuntimeError(f"Buffer: {r.status_code} {errors[:300]}{hint}")
     return data["data"]
 

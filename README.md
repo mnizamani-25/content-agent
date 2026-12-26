@@ -64,9 +64,11 @@ bot any message, open `https://api.telegram.org/bot<TOKEN>/getUpdates` in a brow
 
 **Instagram and TikTok:**
 1. Make the accounts in the apps. Instagram: Settings → Account type and tools → switch to a professional account (Creator).
-   Buffer can't post to a personal one.
-2. Sign up at [buffer.com](https://buffer.com) (free plan) and connect both under Channels, with automatic publishing.
-3. In Buffer: Settings → API → Personal Access → New Key, allowed to use account, posts and assets.
+   Buffer can't post to a personal one. TikTok: leave it a personal account; its Creator Rewards program doesn't take business ones.
+2. Sign up at [buffer.com](https://buffer.com) (free plan), confirm your email, and connect both under Channels, with automatic
+   publishing. Be logged into the new accounts in that browser first: Buffer takes whichever account is logged in.
+3. In Buffer: Settings → API → Personal Access → New Key. Leave all permissions ticked and let it last 1 year (the most there
+   is). Copy it right away: it's shown once. When it runs out, Telegram tells you; make a new one and save it over the old one.
 4. Save the key here as the secret `BUFFER_API_KEY`, then run **Check setup**: it says "ready" for each account.
 
 From then on every video you approve goes to YouTube, TikTok and Instagram. One that refuses a video doesn't hold up the

@@ -123,7 +123,7 @@ def test_buffers_own_words_reach_the_owner(buf, clip, monkeypatch):
         buffer.publish("tiktok", clip, "x", 0)
     monkeypatch.setattr(buffer.requests, "post", lambda *a, **k: Answer({"errors": [{"message": "Not authorized"}]}, 401))
     buffer.accounts.cache_clear()
-    with pytest.raises(RuntimeError, match="BUFFER_API_KEY is wrong"):
+    with pytest.raises(RuntimeError, match="BUFFER_API_KEY is wrong, was deleted or has run out"):
         buffer.accounts()
 
 
