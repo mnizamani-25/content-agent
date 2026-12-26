@@ -7543,7 +7543,8 @@
     },
     "tries": 1,
     "posted_at": "2026-12-25T17:43:43.435886-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "handled_comment_ids": []
   },
   {
     "id": "2026-12-25-test-1739",
