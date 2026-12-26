@@ -648,7 +648,7 @@ LOOK = """
 import json, math, sys
 sys.path.insert(0, sys.argv[1])
 import numpy as np
-from content_agent.studio import sets, things
+from content_agent.studio import props, sets, things
 from content_agent.studio.sets import Vector
 from content_agent.studio.shoot import Studio
 s, out = Studio(json.load(open(sys.argv[2]))), []
@@ -673,6 +673,8 @@ for shot in s.shots:
     if shot.kind == "over":
         faces = sorted([round(float(v) / s.w, 3) for v in (x.min(), x.max())] for x, _ in (s._screen([o for o in s._person(m.who, take.setting).head.children if o.name.startswith("skull")]) for m in take.members))
         out.append(dict(shot=[shot.kind, shot.on], faces=faces))
+for name, how in (("trophy", "#1"), ("balloon", "#e0322b"), ("box", "FREE")):  # words, a colour, words
+    props.make(name, how)
 tall = [sets.text(w, .2, "#ffffff") for w in ("H", "W4N")]
 out.append(dict(tall=[round(o.dimensions.y, 4) for o in tall], sides=[len({q.material_index for q in o.data.polygons}) for o in tall]))
 print("LOOK" + json.dumps(out))

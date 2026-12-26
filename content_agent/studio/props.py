@@ -8,6 +8,7 @@ The names and how big they are on the floor are in things.py.
 from __future__ import annotations
 
 import math
+import re
 
 import bpy
 import numpy as np
@@ -808,7 +809,7 @@ def make(name: str, how: str = "", parts: list | None = None):
         built = workshop.Built(machines.Machine({"parts": [{**p, "solid": True, "spin": 0, "move": [], "label": ""} for p in parts], "flows": []}), "#ffffff")
         built.root.parent = g
     else:
-        color = how if how.startswith("#") else ""
+        color = how if re.fullmatch("#[0-9a-fA-F]{6}", how) else ""  # "trophy:#1" is words
         ALL[name](g, "" if color else how, color)
     sets.fuse(g)
     o = next(q for q in sets._all(g) if q.type == "MESH")
