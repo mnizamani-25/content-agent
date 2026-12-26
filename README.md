@@ -8,10 +8,10 @@ needs to be running on your computer.
 
 | Time (your time zone) | What runs | |
 |---|---|---|
-| ~5am, 10:40am, 3:40pm | **Make today's reel** | Research → outliers → hooks → strategy → script → fact check → video → frame check → cover + caption → sends it to your Telegram |
-| whenever you're free | **You** | Tap **✅ Approve** or **⏭ Skip** in Telegram. The Telegram listener answers within seconds and uploads an approved reel right away (`post_on_approval` in config.yaml) |
+| ~5am, 10:40am, 3:40pm | **Make today's reel** | Research → outliers → hooks → strategy → script → fact check → video → frame check → cover + caption |
+| only if you turn approval on | **You** | Tap **✅ Approve** or **⏭ Skip** in Telegram. The Telegram listener answers within seconds and uploads an approved reel right away (`post_on_approval` in config.yaml) |
 | every 2 hours | **Approvals, replies and analytics** | Confirms your tap, replies to comments, DMs the guide to anyone who comments the keyword, checks posts that are 3 days old |
-| noon, 4pm, 7pm | **Post approved reels** | Posts anything you approved that isn't up yet, then messages you the links |
+| noon, 4pm, 7pm | **Post approved reels** | Posts the next finished video by itself, then messages you the link |
 
 **The agents**
 1. **Research** (free) searches YouTube Shorts for your `research_queries` and compares each Short's views with
@@ -32,8 +32,8 @@ needs to be running on your computer.
    Music: made in code, or drop royalty-free tracks into `assets/music/<mood>/` (see the README there).
 8. **Looks**: 5 color themes in `config.yaml` (Midnight, Paper, Neon, Mint, Sunset), rotated daily.
 9. **Cover + caption**: the hook scene is the cover; Claude writes the caption and hashtags.
-10. **Approval**: you get the video on Telegram. After **12 approvals in a row** with no skips, it posts without asking. One skip turns approval back on until there's a new streak. Change this in `config.yaml` → `approval`.
-11. **Posting** as soon as you approve. AI content is labeled where the platform supports it (TikTok `is_aigc`, YouTube "altered or synthetic content").
+10. **Approval** is off: videos post by themselves. To check them first, set `config.yaml` → `approval` → `mode: always`: you then get each video on Telegram with a ✅ and a ⏭.
+11. **Posting** one video at noon, 4pm and 7pm (`post_hours`). AI content is labeled where the platform supports it (TikTok `is_aigc`, YouTube "altered or synthetic content").
 12. **Reply agent** answers genuine comments on Instagram and YouTube and ignores spam. TikTok's API doesn't allow comment replies.
 13. **Analytics agent**, 3 days after each post: a **hit** (2x your normal) adds its hook as proven and writes 3 variants to test. A **flop** (0.5x) becomes one lesson in `data/lessons.md`, which the strategy agent reads every morning.
 
@@ -71,7 +71,7 @@ bot any message, open `https://api.telegram.org/bot<TOKEN>/getUpdates` in a brow
    is). Copy it right away: it's shown once. When it runs out, Telegram tells you; make a new one and save it over the old one.
 4. Save the key here as the secret `BUFFER_API_KEY`, then run **Check setup**: it says "ready" for each account.
 
-From then on every video you approve goes to YouTube, TikTok and Instagram. One that refuses a video doesn't hold up the
+From then on every video goes to YouTube, TikTok and Instagram. One that refuses a video doesn't hold up the
 others: it's tried again within two hours, and nothing is ever posted twice.
 
 **Then edit `config.yaml`:** your time zone, the 10 accounts to study, your niches, and the guide link

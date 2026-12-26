@@ -59,11 +59,11 @@ room tone and music are mixed in. All free: no AI or paid calls, so you (Claude)
 The **Make today's reel** workflow runs Claude Code on the owner's Claude subscription: it writes `media/brief.md`, Claude
 follows this skill to make `media/<id>.json`, checks a storyboard, and writes `media/<id>.post.json` (plan, caption,
 hashtags, youtube_title, sources). `python -m content_agent hand-over` checks both files, the studio films the script on
-several computers, and `python -m content_agent finish` saves the post and sends it to Telegram.
+several computers, and `python -m content_agent finish` saves the post. It goes out by itself at the next free time in `post_hours` (config.yaml → `approval`).
 
 To post a video made here: put its script in `ready/<slug>.json` with `ready/<slug>.post.json` beside it (topic, niche, angle,
 funny, hook_pattern, hook_line, style, why, caption, hashtags, youtube_title, sources), commit both, and run
-`gh workflow run create.yml -f script=ready/<slug>.json`. It's filmed as it is and sent to the owner's Telegram for approval.
+`gh workflow run create.yml -f script=ready/<slug>.json`. It's filmed as it is and posted by itself at the next free time in `post_hours`.
 
 ## Game-screen music edits (campaigns)
 Set `"hud": true` for an open-world-game screen (mini-map, health, wanted stars, `objective` per scene and a

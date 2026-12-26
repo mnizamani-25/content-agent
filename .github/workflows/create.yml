@@ -226,7 +226,7 @@ jobs:
         with:
           name: video-${{ env.POST_ID }}
           path: media
-      - name: Save the video and send it for approval (no AI)
+      - name: Save the video (no AI)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -262,4 +262,4 @@ jobs:
       - env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: bash scripts/alert.sh "Making a video broke partway, so this one won't reach you. To try again, open this and press 'Re-run failed jobs':"
+        run: bash scripts/alert.sh "Making a video broke partway, so this one is not made. To try again, open this and press 'Re-run failed jobs':"

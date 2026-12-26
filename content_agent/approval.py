@@ -170,6 +170,11 @@ def read_decisions(all_posts: list[dict]) -> dict[str, str]:
     return changed
 
 
+def goes_out_by_itself(post: dict, cfg: Config) -> str:
+    hours = ", ".join(f"{(h - 1) % 12 + 1}{'am' if h < 12 else 'pm'}" for h in sorted(cfg.get("post_hours") or [cfg["post_hour"]]))
+    return f"New video made: {post['video'].get('youtube_title') or post['plan']['topic']}\nIt posts by itself at the next free time ({hours}). You'll get the link."
+
+
 def approval_required(all_posts: list[dict], cfg: Config) -> bool:
     """While True, every post waits for your Approve.
 

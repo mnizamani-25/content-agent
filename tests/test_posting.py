@@ -167,6 +167,20 @@ def test_one_platform_saying_no_doesnt_hold_up_the_others(buf, post):
     assert not cli._unfinished(cfg, [p])
 
 
+def test_videos_nobody_approves_go_out_one_per_slot_and_never_at_night(post, monkeypatch):
+    cfg, p, said = post
+    day, base = p["date"], cfg.now()
+    made = [{**p, "id": f"{day}-{i}", "approval": "auto", "platforms": {}} for i in (1, 2)]
+    tapped = {**p, "id": f"{day}-3", "approval": "approve", "platforms": {}}
+    out = []
+    for hour in (1, 6, 11, 12, 13, 15, 16, 18):
+        monkeypatch.setattr(type(cfg), "now", lambda self, h=hour: base.replace(hour=h, minute=5))
+        cli._post_approved(cfg, made + ([tapped] if hour >= 13 else []), every=False)
+        out.append([q["id"][-1] for q in [*made, tapped] if q["status"] == "posted"])
+    assert out == [[], [], [], ["1"], ["1", "3"], ["1", "3"], ["1", "2", "3"], ["1", "2", "3"]]  # a tap still goes right away
+    assert not cli.approval.approval_required([], cfg)  # what the owner asked for
+
+
 def test_we_stop_trying_after_a_while(buf, post):
     cfg, p, said = post
     buf(TT).fail["c-tiktok"] = "No"

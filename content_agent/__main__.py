@@ -106,7 +106,7 @@ def cmd_create(cfg, dry_run: bool, topic: str | None = None) -> int:
         else:
             log.warning("Approval is required but Telegram isn't set up; the reel won't post until you approve it.")
     else:
-        approval.notify(f"Today's reel is ready and will post automatically at {cfg['post_hour']}:00: {plan.topic}")
+        approval.notify(approval.goes_out_by_itself(post, cfg))
     return 0
 
 
@@ -125,32 +125,36 @@ def _slots(cfg) -> list[int]:
     return sorted(cfg.get("post_hours") or [cfg["post_hour"]])
 
 
-def cmd_post(cfg, now: bool) -> int:
-    """Post approved, not-yet-posted reels. With post_on_approval (the default) every approved reel goes out
-    right away; otherwise one per run, at each hour in post_hours (or right away with --now)."""
+def _due(cfg, all_posts: list[dict]) -> list[dict]:
+    """What may go out now. A reel you tapped on goes right away (post_on_approval); the ones nobody has to approve
+    go one at a time, at each hour in post_hours, so they never land all at once or in the middle of the night."""
     import datetime as dt
 
-    local = cfg.now()
+    local, at_once = cfg.now(), cfg.get("post_on_approval", True)
+    ready = _approved(cfg, all_posts)
+    tapped = [p for p in ready if at_once and p.get("approval") != "auto"]
+    waiting = [p for p in ready if p not in tapped]
+    slot = max((h for h in _slots(cfg) if h <= local.hour), default=None)
+    if not waiting or slot is None:
+        return tapped
+    since = local.replace(hour=slot, minute=0, second=0, microsecond=0)
+    if any(p.get("posted_at") and dt.datetime.fromisoformat(p["posted_at"]) >= since and (p.get("approval") == "auto" or not at_once) for p in all_posts):
+        log.info("Already posted in the %s:00 slot.", slot)
+        return tapped
+    return tapped + waiting[:1]
+
+
+def cmd_post(cfg, now: bool) -> int:
+    """Post the approved reels that are due (see _due), or every one of them with --now."""
+    import datetime as dt
+
     all_posts = state.posts()
     _confirm(approval.read_decisions(all_posts))
-    today = local.date()
+    today = cfg.now().date()
     # Waiting for approval for more than 2 days: give up on it.
     for p in all_posts:
         if p["status"] == "awaiting_approval" and dt.date.fromisoformat(p["date"]) < today - dt.timedelta(days=2):
             p["status"] = "expired"
-    if cfg.get("post_on_approval", True):
-        now = True
-    if not now:
-        slot = max((h for h in _slots(cfg) if h <= local.hour), default=None)
-        if slot is None:
-            log.info("Not post time yet (%s local); skipping.", local.strftime("%H:%M"))
-            state.save_posts(all_posts)
-            return 0
-        slot_start = local.replace(hour=slot, minute=0, second=0, microsecond=0)
-        if any(p.get("posted_at") and dt.datetime.fromisoformat(p["posted_at"]) >= slot_start for p in all_posts):
-            log.info("Already posted in the %s:00 slot.", slot)
-            state.save_posts(all_posts)
-            return 0
     return _post_approved(cfg, all_posts, every=now)
 
 
@@ -170,11 +174,11 @@ def _unfinished(cfg, all_posts: list[dict]) -> list[dict]:
 
 
 def _post_approved(cfg, all_posts: list[dict], every: bool) -> int:
-    """Post the approved reels (all of them, or just the oldest), saving posts.json after each."""
-    todo = _approved(cfg, all_posts) + _unfinished(cfg, all_posts)
+    """Post the approved reels (all of them, or just what's due), saving posts.json after each."""
+    todo = (_approved(cfg, all_posts) if every else _due(cfg, all_posts)) + _unfinished(cfg, all_posts)
     if not todo:
         waiting = [p["id"] for p in all_posts if p["status"] == "awaiting_approval"]
-        log.info("Nothing approved to post%s.", f" ({len(waiting)} waiting for approval)" if waiting else "")
+        log.info("Nothing to post right now%s.", f" ({len(waiting)} waiting for approval)" if waiting else "")
         state.save_posts(all_posts)
         return 0
     if not any(cfg["platforms"].get(n) and (feature_ready(n) or feature_ready("buffer")) for n in publishers.ORDER):
@@ -183,7 +187,7 @@ def _post_approved(cfg, all_posts: list[dict], every: bool) -> int:
         approval.notify("A reel is approved, but no platform is connected yet, so nothing was posted.")
         return 0
     failed = False
-    for post in todo if every else todo[:1]:
+    for post in todo:
         failed |= not _publish(cfg, post)
         _save_now(all_posts, f"Posted {post['id']}")
     return 1 if failed else 0
@@ -246,7 +250,7 @@ def _start_post_run() -> bool:
     """It waits its turn if something else is running; starting one too many does no harm (there's nothing left to post)."""
     import subprocess
     repo = os.environ.get("GITHUB_REPOSITORY", "")
-    r = subprocess.run(["gh", "workflow", "run", "post.yml", "-R", repo, "-f", "now=true"], capture_output=True, text=True)
+    r = subprocess.run(["gh", "workflow", "run", "post.yml", "-R", repo], capture_output=True, text=True)
     if r.returncode:
         log.warning("Couldn't start a post run: %s", r.stderr.strip()[:300])
     return r.returncode == 0
@@ -379,8 +383,8 @@ def cmd_engage(cfg) -> int:
     changed = approval.read_decisions(all_posts)
     state.save_posts(all_posts)
     _confirm(changed)
-    if cfg.get("post_on_approval", True) and (_approved(cfg, all_posts) or _unfinished(cfg, all_posts)):
-        _post_approved(cfg, all_posts, every=True)
+    if _due(cfg, all_posts) or _unfinished(cfg, all_posts):
+        _post_approved(cfg, all_posts, every=False)
     if llm.ready():
         engage.run_replies(cfg)
         engage.run_analytics(cfg)

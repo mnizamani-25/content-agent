@@ -6,7 +6,7 @@ timezone: America/Chicago
 
 # Local time to post each day (24-hour clock).
 post_hour: 19
-# With several approved reels, one goes out at each of these hours (Central), oldest first.
+# Reels that don't need your approval go out one at each of these hours (Central), oldest first.
 post_hours: [12, 16, 19]
 # Post an approved reel the moment you tap Approve (the Telegram listener starts the upload).
 # Set to false to hold approved reels for the post_hours slots instead.
@@ -175,11 +175,11 @@ target_seconds: 25
 # Frames per second. 60 looks smoother on phones; 30 renders twice as fast.
 fps: 60
 
-# Approval before posting. The agent asks you on Telegram until it has
-# `auto_after_approvals` approved posts in a row with no skips, then posts on its own.
-# Set `mode: always` to always ask, or `mode: never` to never ask.
+# Approval before posting. `mode: never` (what the owner asked for on Dec 26, 2026) posts without asking.
+# `mode: always` always asks on Telegram; `mode: auto_after` asks until there are `auto_after_approvals`
+# approved posts in a row with no skips.
 approval:
-  mode: auto_after
+  mode: never
   auto_after_approvals: 12
 
 # Platforms to post to. A platform is skipped automatically until its secrets are added.

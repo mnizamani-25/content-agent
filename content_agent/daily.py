@@ -266,5 +266,5 @@ def finish(cfg: Config) -> int:
         else:
             log.warning("Approval is required but Telegram isn't set up; the reel won't post until you approve it.")
     else:
-        approval.notify(f"Today's reel is ready and will post automatically at {cfg['post_hour']}:00: {plan.topic}")
+        approval.notify(approval.goes_out_by_itself(post, cfg))
     return 0
