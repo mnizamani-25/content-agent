@@ -1,0 +1,165 @@
+{
+ "title": "The boss and the new camera password",
+ "music_mood": "funny",
+ "voice": "casual",
+ "sources_needed": [
+  "New internet-connected gadgets often ship with default passwords that are easy to find online; change them (CISA)",
+  "'123456', 'admin' and 'password' were the most common passwords in 2025 leaked data (Comparitech)"
+ ],
+ "captions": "single",
+ "world": [
+  "christmas"
+ ],
+ "scenes": [
+  {
+   "narration": "Best gift ever! My new *WI-FI CAMERA!*",
+   "speaker": "boss",
+   "how": "booming, proud, like he won a trophy",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "Got a *new gadget*? Watch this first",
+    "setting3d": "home",
+    "cast": ["boss", "bot"],
+    "moods": ["happy", "happy"],
+    "actions": ["show", ""],
+    "holds": ["camera", ""],
+    "shots": ["medium boss", "insert camera"]
+   }
+  },
+  {
+   "narration": "Step one: change its password before you plug in.",
+   "speaker": "bot",
+   "how": "chirpy, precise robot helper",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["boss", "bot"],
+    "moods": ["confused", "happy"],
+    "actions": ["", "point_up"],
+    "holds": ["camera", ""],
+    "shots": ["closeup bot", "two bot"]
+   }
+  },
+  {
+   "narration": "Why? It already has one. It's *admin!*",
+   "speaker": "boss",
+   "how": "smug, tapping his head, sure he's smart",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["boss", "bot"],
+    "moods": ["smug", "deadpan"],
+    "actions": ["chin", ""],
+    "holds": ["camera", ""],
+    "shots": ["medium boss", "closeup boss"]
+   },
+   "pause": 0.3
+  },
+  {
+   "narration": "Sir. [crickets] Everybody on the internet knows *admin.*",
+   "speaker": "bot",
+   "how": "deadpan, slow, a pause after the first word",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["boss", "bot"],
+    "moods": ["smug", "deadpan"],
+    "shots": ["closeup bot", "two"]
+   }
+  },
+  {
+   "narration": "Fine. I'll make it something nobody guesses: *PASSWORD!*",
+   "speaker": "boss",
+   "how": "offended, then triumphant, voice rising",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["boss", "bot"],
+    "moods": ["angry", "shocked"],
+    "actions": ["fists", ""],
+    "holds": ["camera", ""],
+    "shots": ["medium boss", "closeup boss"]
+   }
+  },
+  {
+   "narration": "That one's in the top three most common.",
+   "speaker": "bot",
+   "how": "gentle, sympathetic, almost a whisper",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["boss", "bot"],
+    "moods": ["sweating", "sad"],
+    "actions": ["", "shrug"],
+    "shots": ["closeup bot", "closeup boss"]
+   }
+  },
+  {
+   "narration": "Okay, okay. Then... *ONE TWO THREE FOUR FIVE SIX!*",
+   "speaker": "boss",
+   "how": "panicking, proud of a brilliant idea",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["boss", "bot"],
+    "moods": ["panicking", "shocked"],
+    "actions": ["cheer", ""],
+    "shots": ["medium boss", "closeup bot"],
+    "camera": "shake"
+   },
+   "pause": 0.3
+  },
+  {
+   "narration": "That's number one. Make it long. Make it unique.",
+   "speaker": "bot",
+   "how": "dry, patient, a little tired",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["boss", "bot"],
+    "moods": ["deadpan", "deadpan"],
+    "actions": ["facepalm", "point_up"],
+    "shots": ["two bot", "closeup bot"]
+   }
+  },
+  {
+   "narration": "Done! It's *PASSWORDPASSWORD.*",
+   "speaker": "boss",
+   "how": "beaming, very pleased with himself",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["boss", "bot"],
+    "moods": ["smug", "deadpan"],
+    "actions": ["thumbs_up", ""],
+    "holds": ["camera", ""],
+    "shots": ["medium boss", "insert camera"]
+   },
+   "pause": 0.35
+  },
+  {
+   "narration": "",
+   "speaker": "bot",
+   "how": "",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["boss", "bot"],
+    "moods": ["smug", "deadpan"],
+    "actions": ["thumbs_up", "facepalm"],
+    "shots": ["closeup bot"]
+   },
+   "seconds": 1.5,
+   "sfx": []
+  }
+ ]
+}

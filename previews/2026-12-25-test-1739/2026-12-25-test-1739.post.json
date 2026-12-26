@@ -1,0 +1,19 @@
+{
+ "topic": "Skit: the boss gets a new Wi-Fi camera for Christmas and tries 'admin', 'password' and '123456' as its new password; change a gadget's default password to a long, unique one before using it",
+ "niche": "AI & tech",
+ "angle": "Boss and robot at home on Christmas: every password the boss picks is one of the most common ones, ending on 'PASSWORDPASSWORD'",
+ "funny": true,
+ "hook_pattern": "If you [common behavior], watch this before you [next step].",
+ "hook_line": "Got a new gadget? Watch this first",
+ "style": "Neon",
+ "why": "Everyone unwraps a gadget on Christmas; the boss's wrong guesses are relatable and funny, and the tip (change the default password, make it long and unique) is real and takes a minute. New topic: not a repeat of the help desk, family or credit card skits.",
+ "caption": "He changed the password. Technically. What's the worst password you've ever used? 😅 Follow for more!",
+ "hashtags": ["tech", "funny", "cybersecurity", "christmas"],
+ "youtube_title": "New gadget? DON'T plug it in yet 💀",
+ "sources": [
+  "https://cisa.gov/news-events/alerts/2019/12/31/secure-new-internet-connected-devices",
+  "https://www.cisa.gov/tips/st15-002",
+  "https://www.comparitech.com/news/minecraft-qwerty-and-india123-among-2025s-most-common-passwords-repo",
+  "https://www.theregister.com/2025/11/06/most_common_passwords/"
+ ]
+}
