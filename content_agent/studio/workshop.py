@@ -297,7 +297,7 @@ def room(p, accent, wall=WALLS[0]):
     bm, rows = bmesh.new(), []
     line = [(-7.0, 0.0), (2.2, 0.0)] + [(2.2 + 2.2 * math.sin(a), 2.2 - 2.2 * math.cos(a)) for a in np.linspace(.08, math.pi / 2, 14)] + [(4.4, 9.0)]
     for y, z in line:
-        rows.append([bm.verts.new((x, y, z)) for x in (-9, 9)])
+        rows.append([bm.verts.new((x, y, z)) for x in (-22, 22)])  # so wide that a fast swing never sees its end
     for a, b in zip(rows, rows[1:]):
         bm.faces.new((a[0], a[1], b[1], b[0]))
     _object("cove", bm, [material(wall, "matte", **{"Roughness": .62})], p)

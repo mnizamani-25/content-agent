@@ -32,7 +32,7 @@ POSES = {
     "chin": dict(hr=(-.075, -.27, .455), hl=(-.02, -.225, .20), hrf=(-.5, -.8, 0), hrd=(.1, .1, 1), hlf=(0, -1, .2), hld=(-1, 0, .1), tilt=-6),
     "cheeks": dict(hr=(-.285, -.17, .62), hl=(.285, -.17, .62), er=(-1, -.1, -.6), el=(1, -.1, -.6), hrf=(-1, -.2, 0), hlf=(1, -.2, 0), hrd=(.1, 0, 1), hld=(-.1, 0, 1)),
     "head": dict(hr=(-.33, -.06, .72), hl=(.33, -.06, .72), er=(-1, .1, .1), el=(1, .1, .1), hrf=(-1, -.1, .1), hlf=(1, -.1, .1), hrd=(.45, 0, 1), hld=(-.45, 0, 1)),
-    "facepalm": dict(hr=(-.045, -.335, .665), er=(-1, -.2, -.5), hrf=(0, -1, .1), hrd=(.55, .10, .85), nod=20, tilt=-7, lean=5),
+    "facepalm": dict(hr=(-.105, -.30, .690), er=(-1, -.2, -.5), hrf=(0, -1, .1), hrd=(.40, .10, .90), nod=20, tilt=-7, lean=5, reach=.32),
     "belly": dict(hr=(-.10, -.225, .14), hl=(.10, -.225, .11), hrf=(0, -1, 0), hlf=(0, -1, 0), hrd=(1, 0, .1), hld=(-1, 0, .1), lean=9, nod=-6),
     "fists": dict(hr=(-.315, -.10, .095), hl=(.315, -.10, .095), hrf=(-1, -.3, 0), hlf=(1, -.3, 0), lean=9),
     "cheer": dict(hr=(-.33, -.07, .78), hl=(.33, -.07, .78), er=(-1, 0, .2), el=(1, 0, .2), hrf=(0, 1, 0), hlf=(0, 1, 0), hrd=UP, hld=UP, bob=.02, nod=-8, lean=-3),
@@ -76,7 +76,7 @@ MARKS = {
     "stage": {"centre": (0, 0, 0), "left": (-.42, 0, 18), "right": (.42, .02, -18), "far left": (-.62, .02, 20), "middle": (0, .38, 0), "far right": (.62, .04, -20)},
 }
 
-CH = ["lean", "sway", "twist", "bob", "squash", "nod", "turn", "tilt", "one_r", "one_l"]
+CH = ["lean", "sway", "twist", "bob", "squash", "nod", "turn", "tilt", "one_r", "one_l", "reach"]
 VEC = ["hr", "hl", "hrf", "hlf", "hrd", "hld", "er", "el"]
 FACE = ("open", "arc", "wide", "slant", "low", "brow", "angle", "curve", "lift", "mw", "mo", "smile", "round", "side", "wavy", "gx", "gz")
 KEYS = CH + [f"{v}{a}" for v in VEC for a in "xyz"] + [f"f_{k}" for k in FACE]
@@ -196,7 +196,9 @@ class Performance:
         else:  # listeners react after they've heard enough
             react = min(max(.25, talk_end * .55), max(.25, d - .7)) if m.before != m.mood else .12
             ev.append((react, self._target(base, m.mood, self._pose(m.mood, False, 0), glance=0)))
-            if not words and m.mood not in ("deadpan", "sleeping", "crying", "laughing"):  # a silent look: a glance at the trouble, then right at us
+            if not words and self._pose(m.mood, False, 0) == "facepalm":  # and then they look at us from behind that hand
+                ev.append((react + .55 * (d - react), self._target(base, m.mood, "facepalm", glance=3)))
+            elif not words and m.mood not in ("deadpan", "sleeping", "crying", "laughing"):  # a silent look: a glance at the trouble, then right at us
                 ev += [(react + at * (d - react), self._target(base, m.mood, self._pose(m.mood, False, 0), glance=g)) for at, g in ((.30, 2), (.62, 3))]
             elif d - react > 1.8:
                 ev.append((react + 1.2, self._target(base, m.mood, self._pose(m.mood, False, 0), glance=1)))
@@ -242,6 +244,9 @@ class Performance:
         v.update(_mood_face(mood))
         if mood == "happy" and not glance:
             v.update(f_arc=0.0, f_open=1.0, f_brow=.6)
+        if pose == "facepalm":  # eyes closed. The hand only opens up for a look at us
+            v["nod"] -= 9 * (glance == 3)
+            v.update({} if glance == 3 else dict(f_open=0.0, f_arc=0.0, f_wide=0.0))
         yaw = m.at[2]
         if m.look is None:  # alone: talk to somewhere just beside the camera
             aim = -yaw * .8 + (7 if m.seed % 2 else -7) * (0 if glance else 1)

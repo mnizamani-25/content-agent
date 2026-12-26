@@ -348,6 +348,7 @@ class Figure:
 
     def pose(self, p: dict):
         """p: x, y, z, yaw (degrees); lean (forward), sway, twist (body, degrees); bob (up/down); squash; nod (down), turn, tilt (head, degrees);
+        reach: how much longer the arms may get (.3 = 30%); free: which hands are empty ("rl"), so they stay out of the head;
         hr, hl: hand targets (x, y, z) measured from the chest's base; hrf, hlf: which way each palm's back faces;
         fr, fl: feet targets measured from the root; sit: 0-1."""
         k = self.k
@@ -364,13 +365,20 @@ class Figure:
         self.head.rotation_euler = Euler((math.radians(p["nod"] * .65), math.radians(p["tilt"] * .7), math.radians(p["turn"] * .6)))
         for sd, (s, up, low, hand) in self.arm.items():
             a = Vector((s * self.sh.x, self.sh.y, self.sh.z))
-            hint = Vector(p.get("e" + sd) or (s * .7, .35, -.6))
-            elbow, wrist = self._bend(a, Vector(p["h" + sd]), self.l1, self.l2, hint)
+            hint, goal, aim = Vector(p.get("e" + sd) or (s * .7, .35, -.6)), Vector(p["h" + sd]), p.get(f"h{sd}d")
+            arm = self.l1 + self.l2
+            long = min(max(1.0, (goal - a).length / arm), 1 + max(0.0, p.get("reach", 0)))  # cartoon arms: some poses may stretch them
+            elbow, wrist = self._bend(a, goal, self.l1 * long, self.l2 * long, hint)
+            if sd in p.get("free", ""):
+                out = self._clear(wrist, Vector(aim) if aim else wrist - elbow)
+                if out.length > 1e-4:
+                    long = min(max(long, (wrist + out - a).length / arm), 1.35)
+                    elbow, wrist = self._bend(a, wrist + out, self.l1 * long, self.l2 * long, hint)
+            up.scale = low.scale = (1, 1, long)
             front = Vector(p.get(f"h{sd}f") or (0, -1, 0))
             self._aim(up, a, elbow, front)
             self._aim(low, elbow, wrist, front)
-            aim = p.get(f"h{sd}d")  # which way the fingers point (default: along the forearm)
-            to = wrist + (Vector(aim) if aim else (wrist - elbow))
+            to = wrist + (Vector(aim) if aim else (wrist - elbow))  # which way the fingers point (default: along the forearm)
             self._aim(hand, wrist, to, front)
             self.index[sd].hide_render = p.get("one_" + sd, 0) < .5
         for sd, (s, up, low, foot) in self.leg.items():
@@ -382,6 +390,30 @@ class Figure:
             self._aim(low, knee, ankle, Vector((0, -1, 0)))
             foot.location = ankle - Vector((0, 0, .075))
             foot.rotation_euler = (math.radians(p.get("f" + sd + "p", 0)), 0, math.radians(s * 7))
+
+    def _clear(self, wrist: Vector, way: Vector) -> Vector:
+        """How far a hand has to move so it lies on the head instead of going into it."""
+        tip = self.neck.rotation_euler.to_matrix()
+        turn, at, move = tip @ self.head.rotation_euler.to_matrix(), self.neck.location + tip @ self.head.location, Vector((0, 0, 0))
+        back, way, s = turn.transposed(), way.normalized(), self.skull
+        b = s.b + (.014 if self.kind == "bot" else 0)  # its screen sticks out
+        for _ in range(4):
+            push = Vector((0, 0, 0))
+            for d, r in ((.030, .042), (.074, .028)):  # the palm and the fingers
+                q = back @ (wrist + move + way * d - at)
+                k = float(s.k(q.z))
+                size = (s.a * k, b * k, s.c)
+                f = sum(abs(q[i] / size[i]) ** s.n for i in range(3)) ** (1 / s.n)  # 1 on the skin, less inside
+                if f < .2:
+                    continue
+                n = Vector([math.copysign(abs(q[i]) ** (s.n - 1) / size[i] ** s.n, q[i]) for i in range(3)]) / f ** (s.n - 1)
+                gap = (f - 1) / n.length
+                if gap < r and (r - gap) > push.length:
+                    push = n.normalized() * (r - gap)
+            if push.length < 5e-4:
+                break
+            move += turn @ push
+        return move
 
     def rest(self) -> dict:
         """A relaxed standing pose: every number `pose` needs."""

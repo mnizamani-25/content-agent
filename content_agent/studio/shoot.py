@@ -109,7 +109,7 @@ class Studio:
             d.shadow_soft_size = size
         o = bpy.data.objects.new("lamp", d)
         self.sc.collection.objects.link(o)
-        o.location = at
+        o.location, o.visible_camera = at, False
         if aim:
             o.rotation_euler = (Vector(aim) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
         return o
@@ -243,7 +243,8 @@ class Studio:
                 low = (self.places[take.setting].desk + .035) / f.k - (f.legs_h + .04)
                 for k in ("hr", "hl"):
                     p[k] = (p[k][0], p[k][1], max(p[k][2], low) if p[k][1] < -.16 else p[k][2])
-            p.update(x=x, y=y, z=.0, yaw=yaw)
+            what = things.thing(m.holds)[0] if m.holds else ""
+            p.update(x=x, y=y, z=.0, yaw=yaw, free="rl" if not what else "" if what not in things.ONE_HAND else "r" if what == "phone" else "l")
             f.pose(p)
             talk, shape = act.mouth(take.words, local, loud) if m.speaks and loud > .05 else (0.0, 0.0)
             f.face.set(face, talk=talk, shape=shape, blink=face["blink"], t=t)
@@ -301,7 +302,7 @@ class Studio:
             az, el = 8, 8
             if held:
                 g, _ = self._thing(self._person(held.who, take.setting), held.holds)
-                target, wide = g.matrix_world.translation.copy(), .74 if shot.titled else .58
+                target, wide = g.matrix_world.translation.copy(), .80 if shot.titled else .58
                 if "wide" in g:
                     wide = max(wide, 1.75 * g["wide"] * g.matrix_world.to_scale().x, 1.3 * g["high"] * g.matrix_world.to_scale().x)
                     if held.holds.startswith("balloon"):
@@ -344,7 +345,7 @@ class Studio:
                 wide *= 1.16
                 target.z += .10
         high = wide * self.h / self.w
-        line = .56 if shot.titled and kind == "insert" else FACE_LINE.get(kind, .4)
+        line = .57 if shot.titled and kind == "insert" else FACE_LINE.get(kind, .4)
         if kind in ("two", "wide") and things.at_their_feet(take.props):  # a little more floor
             line -= .055
         target = target - Vector((0, 0, (.5 - line) * high))
@@ -571,7 +572,7 @@ class Studio:
         whip = 0
         if shot.whip and q < .2:
             whip = (1 - q / .2) ** 3
-            dx += 420 * whip
+            dx += 0 if shot.view else 420 * whip  # around a machine the camera itself swings
         W, H = self.job.get("out", [1080, 1920])
         s = W / self.w * z
         m = cv2.getRotationMatrix2D((self.w / 2, self.h * .43), rot, s)

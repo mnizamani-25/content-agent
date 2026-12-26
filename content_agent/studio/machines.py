@@ -217,7 +217,7 @@ class View:
         mix = lambda p: p[0] + (p[1] - p[0]) * u  # noqa: E731
         a = mix(self.around)
         if self.whip:
-            a += 70 * max(0.0, 1 - (t - self.start) / .32) ** 3
+            a += math.copysign(40, self.around[0]) * max(0.0, 1 - (t - self.start) / .32) ** 3
         high = mix(self.wide) * H / W
         target = mix(self.aim) - np.array([0, 0, (.5 - self.line) * high])
         far, a, e = high / 2 * self.lens / 18, math.radians(a), math.radians(mix(self.up))

@@ -240,6 +240,13 @@ def test_a_silent_look_goes_to_the_trouble_and_then_to_us():
     assert abs(turn[0]) > abs(turn[1]) + 8, turn
 
 
+def test_a_facepalm_shuts_the_eyes_and_then_looks_at_us():
+    s = {**scene(0, 2, cast=["bot"], moods=["deadpan"], actions=["facepalm"], setting3d="home"), "words": []}
+    take = act.make_takes([s])[0]
+    (before, shut), (after, eyes) = (act.Performance(take.members[0], take).at(t) for t in (.8, 1.9))
+    assert shut["open"] < .1 and eyes["open"] > .3 and before["nod"] > after["nod"] + 3 and min(before["reach"], after["reach"]) > .25
+
+
 def test_a_card_is_gone_before_the_camera_cuts_to_a_face(tmp_path):
     script = Script.model_validate_json(SAMPLE.read_text())
     s = {**scene(5, 9, card="5 minutes later"), "solid": True}
@@ -286,6 +293,15 @@ def test_a_machine_stays_in_the_picture_and_its_labels_on_their_parts(camera):
             assert max(ys) - min(ys) > 60 and abs(view.seen(m.parts[1].where(t), t)[1] - y) < 45
     busy = [(a, b) for i, a in enumerate(tags) for b in tags[i + 1:] if a["start"] < b["end"] - .01 and b["start"] < a["end"] - .01]
     assert not [1 for a, b in busy if abs(a["x"] - b["x"]) < (a["w"] + b["w"]) / 2 and abs(a["y"] - b["y"]) < (a["h"] + b["h"]) / 2], "labels on top of each other"
+
+
+def test_a_fast_swing_never_looks_past_the_end_of_the_backdrop():
+    for i in (0, 1):  # from the left, from the right
+        s = {**machine_scene(4, 6.5, "Water comes in here", camera="whip"), "index": i}
+        view = act.plan_shots(act.make_takes([s]), [s])[0].view
+        spots = [view.camera(4 + k / 60) for k in range(30)]
+        turn = [float(np.degrees(np.arctan2(at[0] - aim[0], aim[1] - at[1]))) for at, aim, _ in spots]
+        assert view.whip and 50 < abs(turn[0]) < 62 and abs(turn[-1]) < 22 and turn[0] * turn[-1] > 0, turn
 
 
 def test_a_shared_word_belongs_to_the_part_thats_said_most_fully():
