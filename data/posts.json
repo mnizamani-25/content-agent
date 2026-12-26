@@ -9579,7 +9579,7 @@
   {
     "id": "2026-12-26-2",
     "date": "2026-12-26",
-    "status": "approved",
+    "status": "posted",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
@@ -10221,11 +10221,15 @@
       "run_id": "52015913144",
       "name": "reel-2026-12-26-2"
     },
-    "platforms": {},
-    "tries": 1,
-    "post_errors": {
-      "youtube": "Command '['gh', 'run', 'download', '52015913144', '-n', 'reel-2026-12-26-2', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4."
-    }
+    "platforms": {
+      "youtube": {
+        "id": "qKnHMbWkwTA",
+        "url": "https://youtube.com/shorts/qKnHMbWkwTA"
+      }
+    },
+    "tries": 2,
+    "post_errors": {},
+    "posted_at": "2026-12-26T17:25:39.393991-06:00"
   },
   {
     "id": "2026-12-26-3",
