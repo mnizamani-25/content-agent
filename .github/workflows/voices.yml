@@ -38,7 +38,7 @@ jobs:
       - name: Install VoxCPM2 (CPU)
         if: inputs.voxcpm
         run: |
-          pip install torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu
+          pip install torch==2.9.1 torchaudio==2.9.1 torchcodec==0.9.1 --index-url https://download.pytorch.org/whl/cpu # newer ones lack torch.jit.script
           pip install voxcpm
       - uses: actions/cache@v4
         with:
