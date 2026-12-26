@@ -10226,5 +10226,656 @@
     "post_errors": {
       "youtube": "Command '['gh', 'run', 'download', '52015913144', '-n', 'reel-2026-12-26-2', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4."
     }
+  },
+  {
+    "id": "2026-12-26-3",
+    "date": "2026-12-26",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Office #1 skit: the boss pastes the secret recipe into a chatbot; chats can train the chatbot, so switch off training in settings and never paste what you'd hate to see leaked",
+      "niche": "AI & tech",
+      "angle": "Boss thinks a chatbot chat is private; the guy and the robot explain it, and the twist is a cake labelled BOSS SECRET",
+      "funny": true,
+      "hook_pattern": "If you [common behavior], watch this before you [next step].",
+      "hook_line": "The boss pasted the secret into a chatbot",
+      "style": "Mint",
+      "why": "Relatable everyday AI mistake in a proven skit format (boss, guy, robot) with one visual gag and a real, sourced tip."
+    },
+    "script": {
+      "title": "The boss pasted the secret into the chatbot",
+      "scenes": [
+        {
+          "narration": "Done! I pasted our *SECRET* recipe into the chatbot!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "The boss pasted the *secret* into a chatbot",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "neutral",
+              "neutral"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "type",
+              ""
+            ],
+            "holds": [
+              "laptop:SECRET RECIPE",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "insert laptop"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "proud, booming, thrilled with himself",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Sir. You did *what?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "shocked",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "stop",
+              "cheeks"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup guy",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "frozen, quiet, slowly turning",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's private. It's *just* me and the robot.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "panicking",
+              "sweating"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "shrug",
+              "",
+              ""
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "dismissive, waving it off",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Sir, chats can train the chatbot. Even the secret ones.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "confused",
+              "deadpan",
+              "sad"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "facepalm",
+              "point_up"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "chirpy, apologetic, tiny voice",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Samsung's engineers did that. Then *Samsung* banned it.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "deadpan",
+              "neutral"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "explain",
+              ""
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "dry, matter of fact, like reading the news",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Okay. Okay! How do I *un-paste* it?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "beg",
+              "",
+              ""
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup boss",
+              "medium boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "panicking, fast, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You can't. Next time, switch off *training* in settings.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "sad",
+              "smug",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "show",
+              ""
+            ],
+            "holds": [
+              "",
+              "laptop:TRAINING: OFF",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "insert laptop"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "calm, kind, slow like teaching a toddler",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And never paste anything you'd hate to see *leaked.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "sad",
+              "neutral",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "head",
+              "",
+              "thumbs_up"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "cheerful, robotic, a little too happy",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Sir? I asked it for a cake recipe. Look.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "neutral",
+              "confused",
+              "neutral"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "show",
+              ""
+            ],
+            "holds": [
+              "",
+              "cake:BOSS SECRET",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "insert cake"
+            ],
+            "card": "Next morning",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "puzzled, holding it out",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "confused",
+              "laughing"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "show",
+              ""
+            ],
+            "holds": [
+              "",
+              "cake:BOSS SECRET",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.5,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "Samsung engineers uploaded internal source code to ChatGPT in 2023 and Samsung then banned generative AI on company devices",
+        "Many AI chatbots can use your chats to train unless you switch it off in settings (OpenAI: 'Improve the model for everyone' is on by default for personal accounts and can be turned off in Data controls)"
+      ],
+      "captions": "single",
+      "series": "OFFICE #1",
+      "world": [],
+      "machine": [],
+      "things": [],
+      "chapters": [],
+      "timer": false,
+      "voice": "",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.bloomberg.com/news/articles/2023-05-02/samsung-bans-chatgpt-and-other-generative-ai-use-by-staff-after-leak",
+      "https://www.techradar.com/news/samsung-bans-chatgpt-use-after-employee-leak",
+      "https://help.openai.com/en/articles/7730893-data-controls-faq"
+    ],
+    "campaign": "",
+    "video": {
+      "seconds": 27.0,
+      "theme": "Mint",
+      "cover_ms": 1400,
+      "caption": "He thought the chatbot chat was private 😂 What's the last thing you pasted into AI? Follow for more office chaos.\n\n#aifails #officehumor #chatgpt #techtips",
+      "youtube_title": "The boss pasted the secret into a chatbot 💀"
+    },
+    "artifact": {
+      "run_id": "51979978778",
+      "name": "reel-2026-12-26-3"
+    },
+    "platforms": {}
   }
 ]
