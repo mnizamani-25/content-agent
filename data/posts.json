@@ -8956,5 +8956,605 @@
     "posted_at": "2026-12-26T00:00:43.851783-06:00",
     "post_errors": {},
     "handled_comment_ids": []
+  },
+  {
+    "id": "2026-12-26",
+    "date": "2026-12-26",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Help Desk #5 skit: customer charged $14.99 after a 'free' trial; free trials renew unless you cancel, set a reminder for the day before, or ask your card company to stop the payments",
+      "niche": "Business & money",
+      "angle": "The impossible customer: his cancel reminder lives in an app that wants $9.99 to open it",
+      "funny": true,
+      "hook_pattern": "This is why you're always broke at the end of the month.",
+      "hook_line": "I was charged $14.99 for a FREE trial!",
+      "style": "Paper",
+      "why": "Post-holiday free trials are a relatable money pain; the impossible-customer Help Desk format with a reversal twist, and one clear takeaway (reminder, or call your card company)."
+    },
+    "script": {
+      "title": "Help Desk #5: the free trial",
+      "scenes": [
+        {
+          "narration": "I was charged *$14.99* for a FREE trial!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "The *free trial* that wasn't",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer"
+            ],
+            "moods": [
+              "angry"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "show"
+            ],
+            "holds": [
+              "tablet:$14.99"
+            ],
+            "props": [
+              "receipt"
+            ],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "insert tablet"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "outraged, shouting, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Help Desk, happy holidays! Was it seven days?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "happy"
+            ],
+            "setting3d": "callcenter",
+            "camera": "push_in",
+            "actions": [
+              "type+right",
+              ""
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two guy",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "bright customer service voice, too cheerful",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Yes! And I used it for *one* day!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer"
+            ],
+            "moods": [
+              "angry"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hips"
+            ],
+            "holds": [
+              "phone"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "indignant, whiny, sure he is right",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Sir. [crickets] Free trials renew unless you cancel.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "deadpan",
+              "shocked"
+            ],
+            "setting3d": "callcenter",
+            "camera": "push_in",
+            "actions": [],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup guy",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "deadpan, slow, a pause after the first word",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Tip: set a reminder for the day *before* it ends.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "happy"
+            ],
+            "setting3d": "callcenter",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "point_up"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "chirpy, precise robot helper",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I DID! My reminder app said *cancel today!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer"
+            ],
+            "moods": [
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show"
+            ],
+            "holds": [
+              "tablet:CANCEL!"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "insert tablet"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "triumphant, then confused",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Great! So why didn't you cancel?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "confused",
+              "thinking"
+            ],
+            "setting3d": "callcenter",
+            "camera": "push_in",
+            "actions": [
+              "lean_in",
+              ""
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup guy",
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "amused, leaning in",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "The reminder app wanted *$9.99* to open the reminder.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer"
+            ],
+            "moods": [
+              "sad"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "head"
+            ],
+            "holds": [
+              "tablet:$9.99"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup customer",
+              "insert tablet"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "small, defeated, mumbling",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[record_scratch] Or call your card company. They can stop it.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "happy"
+            ],
+            "setting3d": "callcenter",
+            "camera": "push_in",
+            "actions": [
+              "facepalm",
+              "thumbs_up"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "cheerful, helpful",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer"
+            ],
+            "moods": [
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold"
+            ],
+            "holds": [
+              "tablet:$9.99"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.5,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "Free trials can automatically convert to paid subscriptions unless you cancel before the trial ends (FTC)",
+        "FTC advice: put a reminder on your calendar to cancel before the trial ends",
+        "FTC advice: if you can't cancel, call your card company and ask them to stop the payments"
+      ],
+      "captions": "single",
+      "series": "HELP DESK #5",
+      "world": [],
+      "machine": [],
+      "things": [],
+      "chapters": [],
+      "timer": false,
+      "voice": "",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://consumer.ftc.gov/getting-out-free-trials-auto-renewals-negative-option-subscriptions",
+      "https://consumer.ftc.gov/consumer-alerts/2023/03/pros-cons-free-trials-auto-renewals-subscriptions",
+      "https://consumer.ftc.gov/blog/2020/09/free-trials-can-be-costly"
+    ],
+    "campaign": "",
+    "video": {
+      "seconds": 28.1,
+      "theme": "Paper",
+      "cover_ms": 1400,
+      "caption": "He set a reminder to cancel his free trial. The reminder app wanted $9.99 😭 What free trial got you? Follow for more Help Desk!\n\n#helpdesk #freetrial #moneytips #funny #skit",
+      "youtube_title": "Help Desk #5: the free trial that wasn't 💀"
+    },
+    "artifact": {
+      "run_id": "51940647895",
+      "name": "reel-2026-12-26"
+    },
+    "platforms": {}
   }
 ]
