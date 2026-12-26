@@ -10221,6 +10221,10 @@
       "run_id": "52015913144",
       "name": "reel-2026-12-26-2"
     },
-    "platforms": {}
+    "platforms": {},
+    "tries": 1,
+    "post_errors": {
+      "youtube": "Command '['gh', 'run', 'download', '52015913144', '-n', 'reel-2026-12-26-2', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4."
+    }
   }
 ]
