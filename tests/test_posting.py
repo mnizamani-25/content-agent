@@ -208,3 +208,57 @@ def test_the_approval_message_says_what_a_tap_does_and_what_else_is_waiting(monk
     assert "approve:d" in sent["reply_markup"] and "skip:d" in sent["reply_markup"]
     approval.send_for_approval(post("d"), video)
     assert "still waiting" not in sent["caption"]
+
+
+@pytest.fixture
+def channel(monkeypatch):
+    """A pretend YouTube channel, and scripts/channel.py to work on it."""
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location("channel", Path(__file__).resolve().parent.parent / "scripts/channel.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    there = {i: {"id": i, "snippet": {"title": t, "channelId": c}, "statistics": {"viewCount": n}}
+             for i, t, c, n in (("tracked", "Desk", "us", "9"), ("extra", "Desk", "us", "0"), ("busy", "Desk", "us", "5000"), ("theirs", "Song", "them", "1"))}
+    log = []
+
+    class Api:
+        def __init__(self, *call):
+            self.call = call
+
+        def __getattr__(self, name):
+            return lambda **kw: Api(*self.call, (name, kw))
+
+        def execute(self):
+            what, (verb, kw) = self.call[0][0], self.call[1]
+            if what == "channels":
+                return {"items": [{"id": "us"}]}
+            if verb == "delete":
+                log.append(("gone", kw["id"]))
+                return there.pop(kw["id"])
+            return {"items": [there[i] for i in kw["id"].split(",") if i in there]}
+
+    posts = [{"id": "p1", "platforms": {"youtube": {"id": "tracked", "url": "u"}}, "video": {"youtube_title": "Desk", "caption": "Hi"}}, {"id": "p2", "platforms": {}}]
+    monkeypatch.setattr(tool.youtube, "_service", lambda *a, **k: Api())
+    monkeypatch.setattr(tool.youtube, "publish", lambda v, t, d, replaces="": log.append(("up", t, replaces)) or {"id": "new", "url": "new-url"})
+    monkeypatch.setattr(tool.state, "posts", lambda: posts)
+    monkeypatch.setattr(tool.state, "save_posts", lambda p: log.append(("saved", p[0]["platforms"]["youtube"]["id"])))
+    return tool, log
+
+
+def test_only_extra_copies_come_down(channel):
+    tool, log = channel
+    assert tool.remove(["extra", "unknown"], 100) == ["Removed the extra copy of “Desk” (extra, 0 views).", "unknown is already gone."] and log == [("gone", "extra")]
+    for ids, words in ((["tracked"], "copy we track"), (["busy"], "5000 views"), (["theirs"], "isn't on our channel")):
+        with pytest.raises(SystemExit, match=words):
+            tool.remove(ids, 100)
+    assert log == [("gone", "extra")], "nothing else was touched"
+
+
+def test_a_swap_puts_the_new_one_up_first(channel, tmp_path):
+    tool, log = channel
+    said = tool.swap("p1", tmp_path / "better.mp4")
+    assert log == [("up", "Desk", "tracked"), ("saved", "new"), ("gone", "tracked")] and "new-url" in said[0] and "9 views" in said[0]
+    with pytest.raises(SystemExit, match="isn't on YouTube"):
+        tool.swap("p2", tmp_path / "better.mp4")

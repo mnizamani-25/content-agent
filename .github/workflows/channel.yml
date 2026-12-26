@@ -1,0 +1,57 @@
+name: Swap or remove a video on the channel
+
+# Only for what the owner has said yes to: takes extra copies down, or puts a better version of a posted video up and then
+# takes the old one down. The better version is previews/<post id>/better.mp4 on the `previews` branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      remove:
+        description: "Extra copies to take down: the ids at the end of their links, separated by spaces"
+        type: string
+        default: ""
+      swap:
+        description: "The post to swap for its better version, like 2026-12-25-4"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency: # the agent's memory: one job at a time, everyone waits their turn
+  group: content-agent-state
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  channel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # the newest commit, not the one from when this run was queued
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Do it
+        env:
+          REMOVE: ${{ inputs.remove }}
+          SWAP: ${{ inputs.swap }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          mkdir -p media
+          if [ -n "$SWAP" ]; then
+            git fetch -q --depth=1 origin previews
+            git show "FETCH_HEAD:previews/$SWAP/better.mp4" > media/better.mp4
+          fi
+          python scripts/channel.py --remove "$REMOVE" --swap "$SWAP" --video media/better.mp4
+      - name: Save the agent's memory
+        if: always()
+        run: scripts/commit_state.sh "Channel tidied up"

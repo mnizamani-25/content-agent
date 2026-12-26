@@ -52,12 +52,13 @@ def find_upload(title: str, days: int = 3) -> dict | None:
     return next(({"id": u["id"], "url": u["url"]} for u in recent_uploads(days) if u["title"] == title.strip()), None)
 
 
-def publish(video: Path, title: str, description: str) -> dict:
+def publish(video: Path, title: str, description: str, replaces: str = "") -> dict:
+    """replaces: the id of an older version that comes down after this one is up (scripts/channel.py)."""
     from googleapiclient.http import MediaFileUpload
 
     title = title[:95] + " #Shorts"
     try:  # never the same video twice, whatever our own list says
-        if same := find_upload(title):
+        if (same := find_upload(title)) and same["id"] != replaces:
             log.warning("Already on the channel, not uploading again: %s", same["url"])
             return same
     except Exception as e:
