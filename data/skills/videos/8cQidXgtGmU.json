@@ -1,6 +1,12 @@
 {
  "status": "queued",
- "tries": 0,
- "error": "",
- "added": "2026-12-26 11:06:39"
+ "tries": 1,
+ "error": "Claude didn't finish studying it (You've hit your 5-hour limit · resets 9:50pm (UTC))",
+ "added": "2026-12-26 11:06:39",
+ "title": "How Social Media Algorithms Actually Work (And How to Beat Them)",
+ "channel": "Kallaway",
+ "published": "2026-03-25",
+ "seconds": 1041,
+ "views": 1513489,
+ "likes": 50991
 }
