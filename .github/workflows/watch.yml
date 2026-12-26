@@ -1,0 +1,40 @@
+name: Watch TikToks and reels
+
+# Paste TikTok or Instagram links: Gemini (free) watches them and says why they work. Only its notes are kept, never the videos.
+on:
+  workflow_dispatch:
+    inputs:
+      links:
+        description: "TikTok or Instagram links, with a space between them (at most 10)"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    name: Watch them
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg and the newest downloader
+        run: |
+          scripts/apt.sh ffmpeg
+          pip install -q -r requirements.txt
+          pip install -q -U "yt-dlp[default,curl-cffi]"
+      - name: Watch
+        env:
+          LINKS: ${{ inputs.links }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -o pipefail
+          python scripts/watch_link.py | tee notes.md
+      - name: Show the notes
+        if: always()
+        run: cat notes.md >> "$GITHUB_STEP_SUMMARY"
