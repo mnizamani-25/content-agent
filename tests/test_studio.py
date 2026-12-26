@@ -543,3 +543,26 @@ def test_only_the_sound_in_a_sound_file_is_played():
     assert np.allclose(voices._sound(still_going, "")[0] * 32768, said), "a file whose length wasn't known when it was started"
     with pytest.raises(RuntimeError, match="don't know"):
         voices._sound(b"RIFF" + b"\0" * 4 + b"WAVE" + chunk(b"fmt ", b"\3\0\2\0" + form[4:]) + chunk(b"data", b"\0" * 8), "")
+
+
+def test_the_kids_high_voice_is_understood_too():
+    """The model only knows grown-ups. A voice that's as high as a kid's is matched by letting it sound a bit deeper."""
+    ways = align.TRIES
+    assert ways[0][3] < 1 and any(w[3] == 1 for w in ways) and all(.7 < w[3] <= 1 for w in ways)
+    heard = {}
+
+    class Hears:  # finds two words, .5 s each, in what it's played
+        def lookup_word(self, w):
+            return "AH"
+
+    def hear(d, pcm, names):
+        heard["long"] = len(pcm) / 2 / 16000
+        return [(n, 100 + 50 * k, 150 + 50 * k) for k, n in enumerate(names)]
+
+    old, align._hear = align._hear, hear
+    try:
+        got = align._match(Hears(), np.zeros(24000 * 2, np.float32), 24000, ["a", "b"], .1, .2, 0, .8)
+    finally:
+        align._hear = old
+    assert abs(heard["long"] - (2 / .8 + .3)) < .01, "played slower, so it takes longer"
+    assert [(a, b) for a, b, _ in got] == [(.72, 1.12), (1.12, 1.52)], "and the times are those of the real recording"

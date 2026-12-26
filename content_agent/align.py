@@ -20,8 +20,9 @@ LETTERS = {"a": "AE", "b": "B", "c": "K", "d": "D", "e": "EH", "f": "F", "g": "G
            "q": "K", "r": "R", "s": "S", "t": "T", "u": "AH", "v": "V", "w": "W", "x": "K S", "y": "IY", "z": "Z"}
 
 GOOD = .5  # a line that fits its text at least this well was read as written
-# Silence before, silence after, and hiss: what fails on one line with one of these works with another.
-TRIES = ((.1, .1, 1e-3), (.1, .3, 1e-4), (.25, .1, 1e-4), (.1, 0, 1e-4), (0, .1, 1e-3), (.17, .2, 3e-4))
+# Silence before, silence after, hiss, and how much deeper we let it sound: what fails on one line with one of these works
+# with another. The model knows grown-ups; it understands our lively voices, and the kid's most of all, better a bit deeper.
+TRIES = ((.17, .2, 3e-4, .92), (.1, .1, 1e-3, .85), (.1, .1, 1e-3, 1), (.25, .1, 1e-4, .92), (.1, .3, 1e-4, .85), (.17, .2, 3e-4, 1), (0, .1, 1e-3, .78), (.1, 0, 1e-4, 1))
 
 
 def number(n: int) -> str:
@@ -93,12 +94,12 @@ def _hear(d, pcm: bytes, names: list[str]) -> list[tuple[str, int, int]]:
     return [(w.word, w.start_frame, w.end_frame + 1) for w in d.seg() if w.word[0] not in "<["]
 
 
-def _match(d, audio: np.ndarray, rate: int, said: list[str], front: float, back: float, hiss: float) -> list[tuple] | None:
+def _match(d, audio: np.ndarray, rate: int, said: list[str], front: float, back: float, hiss: float, deeper: float = 1) -> list[tuple] | None:
     """(start, end, sounds) of every spoken word."""
-    length, pcm = len(audio) / rate, _pcm(audio, rate, front, back, hiss)
+    length, pcm = len(audio) / rate, _pcm(audio, round(rate * deeper), front, back, hiss)  # played slower it's deeper, and longer
 
     def sec(frame: int) -> float:
-        return round(min(length, max(0.0, frame / 100 - front)), 3)
+        return round(min(length, max(0.0, (frame / 100 - front) * deeper)), 3)
 
     got = _hear(d, pcm, said)
     if len(got) != len(said):
@@ -202,7 +203,7 @@ def _by_words(audio: np.ndarray, rate: int, lines: list[str]) -> list[tuple[int,
 def fits(audio: np.ndarray, rate: int, text: str) -> float:
     """How well a recording fits a text, 0 to 1. Sounds that aren't there get squeezed into the shortest time the model allows."""
     got = [p for w in words(audio, rate, text) or [] for p in w["p"]]
-    return float(np.mean([b - a > .035 for _, a, b in got])) if got else 0.0
+    return float(np.mean([b - a > .0315 for _, a, b in got])) if got else 0.0  # the shortest is 3 frames of .01 s
 
 
 def _by_pauses(audio: np.ndarray, rate: int, lines: list[str]) -> list[tuple[int, int]] | None:
