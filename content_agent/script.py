@@ -119,6 +119,8 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
   longer one, questions, reactions ("Wait.", "Nope.", "Here's the crazy part."), and an exclamation mark
   where you'd raise your voice. No jargon. Never sound like a textbook or a news anchor.
 - The whole video lasts around {seconds} seconds, never more than 35.
+- A skit is one gag that happens three times, bigger each time, in the PICTURE: decide what we see each time (a prop, a heap, a
+  sign whose number changes) before you write a word. At most two scenes in a row where people only talk.
 - A skit ends on its punchline and one silent look right after it. No goodbye, no "follow for more": the question for the
   comments goes in the caption. Other videos end with a payoff, then a one-line call to action (follow for more, or
   comment {keyword} for the guide).

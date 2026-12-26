@@ -61,12 +61,43 @@ password is "password".
 5. End a cutaway with a question or a "spot the mistake"; end a skit with "Comment the worst caller you've had".
 6. Never weapons, real brands' logos, real people's voices or kids-targeted content.
 
+# Top 100 reels of the last year (Dec 26, 2026): follow these first
+From data/reels.md: 100 other Shorts with 11M to 600M views in our kind of content; 96 watched. The biggest, and a few more, look like
+ads somebody paid to show around: don't copy those. About two thirds are animated, 36 in 3D like ours.
+- **Show the joke, don't discuss it.** This is where ours fall short: nine lines of talk and one prop. In theirs, one gag happens
+  three or four times and gets bigger every time, and you'd get it with the sound off: the baby kicks dad out of bed again and
+  again (26M), every friend rings the doorbell and it goes worse each time (72M), the ketchup packet grows until it covers the
+  chips (28M). Plan the three pictures first (small, bigger, ridiculous: props, heaps, signs that change), then the few words.
+- **The first frame says the situation in 3 to 6 words**, and it's already going wrong: "FIRST TIME DRIVING MANUAL UPHILL" (104M),
+  "Desi moms give no privacy" (58M), "2 days without mom" (61M). 70 of 96 open with words on screen. Write the headline like
+  that: who or what everybody knows, not a clever title.
+- **Something on screen keeps count**: scores, floors, a list being ticked off, one cookie fewer each time (12M). Ours: a sign over
+  a head, a tablet or a board whose number or word changes in every scene.
+- **The payoff is something that happens**: it bursts, lands, runs out, was on her own wrist all along (13M). Then one silent look
+  from whoever has to live with it. Not one more clever line, and no advice at the end.
+- **Length**: the 3D ones are 30 seconds in the middle, and 11 to 20 is plenty for one gag. A new shot about every 2 seconds.
+- **Everybody's life beats tech talk**: parents, kids, bosses, food, sleep, driving, money. Put the AI or money idea inside one of
+  those. Work and money ones that made it: the corporate translator who says what the boss really means (19M), the new Gen Z
+  employee (13M), scammers who are too advanced (40M), a smart trade that ends in tears (27M), why the rich get richer (17M), a
+  kid cheating on a test who gets the wrong answers (20M).
+- **Cutaways: put characters inside.** A tiny cleaning crew at work in an artery (134M), a pill as a tough guy among bacteria (47M):
+  two to three times what the plain ones got (bridge pillars 42M, faucet 22M, egg 16M).
+- **A bent rule for the whole world** still works: "In this world, if you grow too tall you can't breathe" (12M).
+- Not for us, however many views: famous characters or footballers, real people, religion, and anything for small children.
+
+What we found about Instagram itself (its reels can't be listed or watched by a program, so this is second-hand):
+- The very top is paid celebrity ads. The biggest normal reels of July 2026 were one-shot skits, lip-syncs and simple visual
+  tricks, like "POV: telling someone to cross the street in 2026": formats anyone can fill with their own situation.
+- One count of 53 AI animation pages: those with one or two characters who come back got about 110,000 views per reel, those
+  without a character 30,000. Keep our cast, and pair two of them.
+- Instagram's boss names watch time, likes and sends as what counts most, and sends matter most for reaching new people. So make
+  the video someone sends to one particular friend: "this is literally you".
+
 # Top 100 Shorts of the last 30 days (Dec 2026): what changes for us
 From data/trending.md (100 most-viewed Shorts in comedy, animation, AI/tech, money, how-it-works; 80 watched by Gemini).
 - 70% of the watched ones are skits (43 live-action, 13 animated). Explainers are only 2. Teach inside a joke, not a lecture.
 - Length: 24 are 15s or less, 27 are 16-30s. Default to 12-25 seconds; one joke, one payoff.
-- 61 of 80 use sound effects and 50 use music or a trending sound. Ours have neither: always add whooshes, pops,
-  record scratches, cash registers and a music bed.
+- 61 of 80 use sound effects and 50 use music or a trending sound.
 - Hooks that repeat: a text label naming a type of person ("That one friend who...", "When your dad is..."),
   "X vs Y" (summer vs winter, pink vs black, live action vs cartoon), "POV:", "Did you know...", "What if...",
   "Wait for it...", or starting mid-action with something already going wrong.
