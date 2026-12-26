@@ -619,6 +619,21 @@ def test_the_kids_high_voice_is_understood_too():
     assert [(a, b) for a, b, _ in got] == [(.72, 1.12), (1.12, 1.52)], "and the times are those of the real recording"
 
 
+def test_we_watch_a_listeners_face_fall():
+    line = "Number one most *leaked.* Make it long. Make it unique."
+    s = scene(0, 3.4, "bot", moods=["sad", "deadpan"], shots=["medium bot", "closeup guy", "over bot"])
+    s["words"] = [{"w": w.strip("*"), "s": .1 + i * .3, "e": .1 + i * .3 + .25, **({"key": 1} if "*" in w else {})} for i, w in enumerate(line.split())]
+    before = scene(-2, 0, moods=["laughing", "deadpan"])
+    takes = act.make_takes([before, s])
+    assert abs(act.heard(takes[1]) - 1.33) < .01  # after "leaked"
+    shots = act.plan_shots(takes, [before, s])
+    guy, look = takes[1].members[0], next(q for q in shots if (q.kind, q.on, q.scene) == ("closeup", "guy", 1))
+    assert look.start + .1 < guy.turn < look.end - .4
+    face = act.Performance(guy, takes[1])
+    first, last = (face.at(t)[1] for t in (look.start + .05, look.end - .05))
+    assert first["arc"] > .6 and last["arc"] < .2, (first["arc"], last["arc"])  # still laughing when we cut to them, not anymore when we leave
+
+
 def test_the_automatic_camera_mixes_close_ups_faces_and_side_shots():
     lines = [scene(i * 1.8, i * 1.8 + 1.8, ("guy", "bot")[i % 2]) for i in range(10)]
     shots = shots_of(*lines)

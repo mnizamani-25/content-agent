@@ -117,6 +117,7 @@ class Member:
     desk: bool = False
     look: float | None = None  # which way the others are (degrees), None = nobody there
     seed: int = 0
+    turn: float | None = None  # when a listener's face changes: on camera if there's a shot of them (plan_shots knows)
 
 
 @dataclass
@@ -165,6 +166,12 @@ def beats(words: list) -> list[float]:
     return out
 
 
+def heard(take: Take) -> float:
+    """When a listener has heard enough to react: right after the first key word, or a bit past the middle of the line."""
+    key = next((w["e"] + .08 for w in take.words if w.get("key") or (w["w"].isupper() and len(re.sub(r"\W", "", w["w"])) > 1)), None)
+    return min(max(.25, key or (take.words[-1]["e"] * .55 if take.words else 0)), max(.25, take.end - take.start - .7))
+
+
 def _mood_face(mood: str) -> dict:
     from .moods import MOODS
 
@@ -194,7 +201,7 @@ class Performance:
                 ev.append((s, self._target(base, m.mood, self._pose(m.mood, True, i + 1), glance=(i + 1) % 2)))
             ev.append((talk_end + .10, self._target(base, m.mood, self._pose(m.mood, True, len(switch[:3])), glance=1)))
         else:  # listeners react after they've heard enough
-            react = min(max(.25, talk_end * .55), max(.25, d - .7)) if m.before != m.mood else .12
+            react = .12 if m.before == m.mood else m.turn if m.turn is not None else heard(take)
             ev.append((react, self._target(base, m.mood, self._pose(m.mood, False, 0), glance=0)))
             if not words and self._pose(m.mood, False, 0) == "facepalm":  # and then they look at us from behind that hand
                 self.look = react + min(.95, .45 * (d - react))
@@ -473,6 +480,9 @@ def plan_shots(takes: list[Take], scenes: list[dict]) -> list[Shot]:
         cuts = _cut_times(take, len(plan), on_word)
         for i, (size, on) in enumerate(plan):
             on, _, place = on.partition("@")
+            hears = next((m for m in take.members if m.who == on and not m.speaks and m.turn is None), None) if take.words else None
+            if hears and size in ("closeup", "medium", "low", "over"):  # we watch their face fall
+                hears.turn = max(cuts[i] + .16, min(heard(take), cuts[i + 1] - .45))
             showing = next((thing(m.holds)[0] for m in take.members if m.who == on and m.holds and "show" in m.action.split("+")), "")
             if size == "closeup" and showing:  # in a face close-up the caption would cover the thing they're showing
                 size, on = "insert", showing
