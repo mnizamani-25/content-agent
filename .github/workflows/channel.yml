@@ -55,3 +55,9 @@ jobs:
       - name: Save the agent's memory
         if: always()
         run: scripts/commit_state.sh "Channel tidied up"
+      - name: Tell the owner if something broke
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: bash scripts/alert.sh "Changing a video on the channel didn't work. No video is lost, because an old one only comes down once the new one is up."

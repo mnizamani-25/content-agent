@@ -82,6 +82,7 @@ In GitHub → **Actions**, pick a workflow → **Run workflow**:
   The finished video is attached to the run under **Artifacts**.
 - **Film a video**: films a script file from this repo and puts the result on the `previews` branch.
 - **Post approved reels** (tick *now* to post immediately instead of waiting for the next slot)
+- **Swap or remove a video on the channel**: takes extra copies down, or puts a better version of a posted video up and then takes the old one down
 
 Locally: `pip install -r requirements.txt`, set the secrets as environment variables, then
 `python -m content_agent status` / `create --dry-run` / `post --now` / `engage`.
