@@ -24,7 +24,7 @@ PROPS = {
     "shoe": .34, "suitcase": .68, "board": .54, "dishes": .40, "laundry": .46, "trash": .46, "broccoli": .34,
 }
 IN_HAND = {"board": .48, "receipt": .52, "laptop": .36, "letter": .33, "box": .38, "pizza": .36, "balloon": .92, "fridge": .60, "server": .60, "washer": .46, "chart": .56, "suitcase": .46, "dishes": .36, "laundry": .42, "trash": .40}  # the others: .30
-SOUND = {"duck": "squeak", "teddy": "squeak", "coin": "ding", "clock": "ding", "brain": "pop_*", "dishes": "clatter"}  # besides the thud when it lands
+SOUND = {"duck": "squeak", "teddy": "squeak", "coin": "ding", "clock": "ding", "brain": "pop_*", "dishes": "clatter", "dog": "jingle", "cat": "jingle"}  # besides the thud when it lands
 # Other words for the same thing: it lands on these too.
 ALSO = {"trash": "garbage rubbish", "washer": "washing machine", "fridge": "refrigerator", "money": "cash dollars bucks", "cash": "money dollars bucks", "moneybag": "money", "piggy": "savings", "letter": "mail email envelope",
         "laptop": "computer", "board": "sign", "chart": "graph stocks", "roll": "toilet paper", "vacuum": "robot", "box": "package parcel", "coffee": "latte", "football": "ball soccer", "controller": "game games", "receipt": "bill",

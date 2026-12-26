@@ -211,7 +211,7 @@ def _noises(takes, shots) -> tuple[list, list]:
                 fell.add(id(p))
                 some = p.spots if len(p.spots) < 16 else p.spots[::len(p.spots) // 14]
                 if p.size > .75:
-                    foley += [(p.landed, "thud_*", -5, 0), (p.landed, "boom", -17, 0)]
+                    foley += [(p.landed, "thud_*", -4, 0), (p.landed, "bang", -9, 0), (p.landed, "boom", -13, 0)]  # you should feel it
                 for q in some:
                     pan = max(-1, min(1, q[0] / .7))
                     foley.append((q[5], ("thud_*" if p.size > .3 else "put_*") if len(some) == 1 else "put_*", (-12 if p.size > .3 else -15) if len(some) == 1 else -21, pan))

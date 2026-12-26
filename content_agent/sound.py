@@ -159,6 +159,17 @@ def _squeak():
     return _filter(x * env, 500, 6500)
 
 
+def _jingle():
+    """The tag on a collar, when the dog sits down."""
+    out, rng = np.zeros(int(.62 * SR), np.float32), np.random.default_rng(21)
+    for at, loud in ((0, .8), (.055, 1), (.10, .5), (.165, .75), (.235, .35), (.30, .42), (.385, .2)):
+        t, f = _t(.22), float(rng.uniform(3300, 4300))
+        x = sum(np.sin(2 * np.pi * f * r * t + float(rng.uniform(0, 6))) * np.exp(-t * (24 + 16 * k)) / (1 + .6 * k) for k, r in enumerate((1, 1.58, 2.24)))
+        i = int(at * SR)
+        out[i:i + len(x)] += (loud * x * np.clip(t * 3000, 0, 1))[:len(out) - i]
+    return _filter(out, 1500, 11000)
+
+
 def _clatter():
     """A pile of plates that's put down much too hard."""
     out, rng = np.zeros(int(.95 * SR), np.float32), np.random.default_rng(8)
@@ -236,7 +247,7 @@ def _current():
 
 
 MADE = {"zap": _zap, "bang": _bang, "knock": _knock, "rush": _rush, "gurgle": _gurgle, "current": _current,
-        "crickets": _crickets, "squeak": _squeak, "clatter": _clatter, "lights_out": _lights_out, "power_up": _power_up, "typing": _typing, "ring": _ring, "buzzer": _buzzer, "trombone": _trombone, "tada": _tada}
+        "crickets": _crickets, "squeak": _squeak, "jingle": _jingle, "clatter": _clatter, "lights_out": _lights_out, "power_up": _power_up, "typing": _typing, "ring": _ring, "buzzer": _buzzer, "trombone": _trombone, "tada": _tada}
 
 
 @lru_cache(maxsize=4)
