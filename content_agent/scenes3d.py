@@ -80,8 +80,10 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   "whispering, sure someone's listening"). The voices are actors, so ALWAYS write one, and make neighbours contrast: the
   loud caller, the dry help desk guy. `pause`: silence after the line (0.2-0.8), only where the joke needs a beat.
   `seconds`: how long a scene without narration lasts, for a silent reaction (0.8-1.6). One of those right after the
-  punchline is worth more than another line. A sound on an exact word goes into the narration in brackets:
-  "Sir. [crickets] That's a mug."
+  punchline is worth more than another line. Something that happens is heard: two or three times per skit, put a sound in
+  brackets right before its word: "Sir. [crickets] That's a mug.", "[buzzer] Nope. Everybody uses that one." [buzzer] = wrong,
+  [ding] = right, [crickets] = awkward, [record_scratch] = a twist, [drumroll] = a reveal, [cash] = money, [tada] = a win,
+  and [phone], [door], [typing], [boom], [bonk], [boing], [squeak], [rewind], [power_up], [alarm], [crow].
   In the `visual`:
   `setting3d`: callcenter (desk, headsets, coworkers), home (living room), office, street (shops, cars), store
   (supermarket), stage (theatre). For a phone call, cut between the two sides: the guy in callcenter, the caller at home.
@@ -108,8 +110,8 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   chip, battery, coffee, money, coin, balloon, fridge, washer: "board:WILL PROMPT FOR FOOD", "laptop:ERROR"). "chart:down" goes down.
   Something else? Describe it in the script's `things` (name, parts as for a machine below, all `solid`, and its size in metres)
   and use its name in `holds` or `props`.
-  `signs`: one per cast member, a tag floating above the head, as "text|colour": "4%|red", "$12|green". For an
-  "In this world..." skit: keep it there in every scene and let the number change.
+  `signs`: one per cast member, a tag floating above the head, 1-3 words as "text|colour": "4%|red", "$12|green". For an
+  "In this world..." skit: keep it there in every scene and let the number change. Also good for what someone picks, scores or owes.
   `state`: what just changed in the room: "lights off", "plugged" (home at Christmas: a tablet hangs on the tree lights).
   What's true in the whole video goes in the script's `world`: night, christmas.
   `headline`: only on the FIRST scene: the title, which says who and what ("He called *tech support* on Christmas").

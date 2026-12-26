@@ -122,7 +122,8 @@ def plan(script, theme: dict, cfg: Config, job: Path, in_3d: bool = True, pages:
             marks += [c for c in sfx.cues_for_scene(sc, s["start"], s["end"] - s["start"], script.scenes[i - 1] if i else None) if c[1] not in sc.sfx]
     from ..video import pick_music
     sound.build([(at, a, pan[i], "" if scenes[i]["place"] in ("workshop", "machine") else scenes[i]["place"]) for at, a, i in tracks], scenes, marks + more, foley, script.music_mood, total, job / "sound.wav",
-                music_db=20 * math.log10(max(.01, cfg.get("music_volume", .3)) / .3), seed=sum(map(ord, script.title)) % 1000, song=pick_music(script.music_mood))
+                music_db=20 * math.log10(max(.01, cfg.get("music_volume", .3)) / .3), seed=sum(map(ord, script.title)) % 1000, song=pick_music(script.music_mood),
+                ending=_ending(takes, total))
     for s, take in zip(data["scenes"], takes):  # a card ("5 minutes later") leaves before the camera cuts to a face
         s["cut"] = next(x.end for x in shots if x.scene == take.index)
         both = {m.who for m in take.members if m.holds and things.thing(m.holds)[0] not in things.ONE_HAND}  # words go under what they hold in front of them
@@ -192,6 +193,17 @@ def _running(m: "machines.Machine", scene: dict, tags: list[dict]) -> list:
     return out
 
 
+def _ending(takes, seconds: float) -> tuple[float, bool] | None:
+    """A silent last scene: the music's last note comes when they look at us. If something hits (a thing that lands, a facepalm), the band
+    stops at the last word, so that's all you hear."""
+    last = takes[-1] if takes else None
+    if last is None or last.words or last.setting == "workshop" or last.end < seconds - .05:
+        return None
+    look = min((x for x in (act.Performance(m, last).look for m in last.members) if x), default=.55 * (last.end - last.start))
+    lands = [p.landed for p in last.props if p.landed > last.start]
+    return min(max([last.start + look, *(t + .45 for t in lands)]), seconds - .5), bool(lands) or any("facepalm" in m.action for m in last.members)
+
+
 def _noises(takes, shots) -> tuple[list, list]:
     """The sounds that come from the picture itself: (effects, small noises of clothes, hands and things)."""
     cues, foley, had, signs = [], [], {}, {}
@@ -224,15 +236,19 @@ def _noises(takes, shots) -> tuple[list, list]:
             for k, (at, goal) in enumerate(perf.events[1:]):
                 far = float(np.abs(goal[hands] - before[hands]).sum())
                 if far > .22 and m.who != "bot":
-                    foley.append((take.start + at + .02, "cloth_*", -31 + min(7, far * 6), pan))
+                    foley.append((take.start + at + .02, "cloth_*", -19 + min(7, far * 6), pan))
                 elif far > .22:
-                    foley.append((take.start + at, "servo_*", -24, pan))
+                    foley.append((take.start + at, "servo_*", -18, pan))
+                if far > 1.2 and goal[act.IDX["hrz"]] > .4:  # both hands fly up
+                    foley.append((take.start + at + .03, "whoosh_*", -9, pan))
                 doing = parts[min(k, len(parts) - 1)]
                 if doing == "facepalm" and far > .1:
-                    foley.append((take.start + at + .17, "land", -19, pan))
+                    foley.append((take.start + at + .15, "slap" if m.who != "bot" else "clank", -3 if m.who != "bot" else -5, pan))
                 if doing in ("desk", "lean_in") and far > .1:
                     foley.append((take.start + at + .15, "put_*", -25, pan))
                 before = goal
+            if m.mood != m.before and m.mood in ("sweating", "panicking", "crying"):  # the first drop
+                foley.append((take.start + (.15 if m.speaks else getattr(perf, "react", 0) + .2), "plip", -16, pan))
             if parts[0] == "type":
                 foley.append((take.start + .03, "typing", -22, pan))
             thing = things.thing(m.holds)[0]
@@ -351,8 +367,8 @@ def captions(script, scenes: list[dict], out: Path, tags: dict | None = None) ->
                 b = min(b, s["start"] + nxt[0]["s"] - .04) if nxt[0]["s"] - g[-1]["e"] > .2 else s["start"] + nxt[0]["s"] - .04
             b = min(b, s["end"])
             text = " ".join(f"{YELLOW}{w['w']}{{\\c}}" if _shouted(w) else w["w"] for w in g)
-            text = re.sub(r"[.,;:](?=(\{\\c\})?$)", "", text)
-            size = min(128, int(900 / max(1, len(" ".join(w["w"] for w in g))) / .56))
+            text = re.sub(r"[.,;:](?=(\{\\c\})?$)", "", text.replace("...", "…"))
+            size = min(156 if any(map(_shouted, g)) else 128, int(900 / max(1, len(" ".join(w["w"] for w in g))) / .56))  # the word that matters is bigger
             y = LOW_Y if any(p <= max(a, s["start"]) + .05 < q for p, q in s.get("low", [])) else WORD_Y
             ev.append(f"Dialogue: 1,{_ts(max(s['start'], a))},{_ts(b)},word,,0,0,0,,{{\\pos(540,{y})\\fs{size}\\fscx80\\fscy80\\t(0,60,\\fscx107\\fscy107)\\t(60,110,\\fscx100\\fscy100)}}{text}")
         if s["visual"].get("card"):

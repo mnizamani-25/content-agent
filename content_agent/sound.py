@@ -188,6 +188,27 @@ def _power_up(sec=.9):
     return _filter((np.sin(ph) + .3 * np.sin(2 * ph)) * np.clip(t * 12, 0, 1) * np.clip((sec - t) * 9, 0, 1) * (.4 + .6 * t / sec), 120, 4200)
 
 
+# what hands and faces do (studio/director.py `_noises`)
+def _slap():
+    """A hand on a forehead."""
+    t, n = _t(.24), np.random.default_rng(31).normal(0, 1, int(.24 * SR))
+    body = np.sin(2 * np.pi * (165 * t + .5 * (1 - np.exp(-t * 60)))) * np.exp(-t * 34) * .65
+    return np.tanh((_filter(n * np.exp(-t * 230), 1000, 7000) * 1.7 + _filter(n * np.exp(-t * 62), 380, 1900) * .9 + body) * 1.5) * np.clip(t * 4000, 0, 1)
+
+
+def _clank():
+    """A robot's hand on its own screen."""
+    t, n = _t(.42), np.random.default_rng(32).normal(0, 1, int(.42 * SR))
+    ring = sum(np.sin(2 * np.pi * f * t + f) * np.exp(-t * d) * g for f, d, g in ((412, 20, .7), (934, 16, .8), (1487, 19, .6), (2371, 24, .45), (3590, 33, .3)))
+    return np.tanh(ring * .8 + _filter(n * np.exp(-t * 260), 900, 7500) * 1.3) * np.clip(t * 4000, 0, 1)
+
+
+def _plip():
+    """One drop: sweat or a tear."""
+    t = _t(.16)
+    return np.sin(2 * np.pi * np.cumsum(620 + 1150 * np.clip(t / .07, 0, 1) ** 1.6) / SR) * np.clip(t * 350, 0, 1) * np.exp(-t * 34)
+
+
 # what a see-through machine sounds like (studio/director.py `_running` picks them)
 def _zap():
     """A spark jumps: a hard tick and some angry buzzing."""
@@ -246,7 +267,7 @@ def _current():
     return (_filter(hum.astype(np.float32), 100, 2600) * .6 + spit) * np.clip(t * 14, 0, 1) * np.clip((1.3 - t) * 4, 0, 1)
 
 
-MADE = {"zap": _zap, "bang": _bang, "knock": _knock, "rush": _rush, "gurgle": _gurgle, "current": _current,
+MADE = {"slap": _slap, "clank": _clank, "plip": _plip, "zap": _zap, "bang": _bang, "knock": _knock, "rush": _rush, "gurgle": _gurgle, "current": _current,
         "crickets": _crickets, "squeak": _squeak, "jingle": _jingle, "clatter": _clatter, "lights_out": _lights_out, "power_up": _power_up, "typing": _typing, "ring": _ring, "buzzer": _buzzer, "trombone": _trombone, "tada": _tada}
 
 
@@ -380,8 +401,8 @@ STYLES = {  # beats per minute, swing, chords as (bass note, chord notes), key c
 MOTIFS = [[(0, 0), (.5, 1), (1, 2), (2, 1)], [(0, 2), (1, 1), (1.5, 0), (2.5, 2)], [(0, 0), (.5, 0), (1, 1), (2, 2), (2.5, 1)], [(1, 2), (1.5, 1), (2, 0), (3, 1)]]
 
 
-def music(mood: str, seconds: float, seed: int = 0, end_hit: float | None = None) -> np.ndarray:
-    """A small band that never plays the same thing twice. end_hit: the moment the last note lands."""
+def music(mood: str, seconds: float, seed: int = 0, end_hit: float | None = None, hush: float | None = None) -> np.ndarray:
+    """A small band that never plays the same thing twice. end_hit: the moment the last note lands; hush: when they stop to wait for it."""
     bpm, swing, chords = STYLES.get(mood, STYLES["funny"])
     rng = np.random.default_rng(seed)
     key, bpm = int(rng.integers(-3, 4)), bpm * rng.uniform(.96, 1.04)
@@ -400,7 +421,7 @@ def music(mood: str, seconds: float, seed: int = 0, end_hit: float | None = None
 
         def put(x, b, db, pan=0.0, room=.25):
             t = at(b0 + b)
-            if t < end - .12:
+            if t < min(end - .12, hush or end):
                 m.add(x, t, db, pan, room)
 
         up = [n + key for n in notes]
@@ -492,9 +513,10 @@ def _evened(lines: list[np.ndarray], rate: int) -> list[np.ndarray]:
 
 
 def build(voices: list[tuple[float, np.ndarray, float, str]], scenes: list[dict], cues: list[tuple[float, str]], foley: list[tuple[float, str, float, float]],
-          mood: str, seconds: float, out: Path, voice_rate: int = 24000, music_db: float = 0.0, seed: int = 0, song: Path | None = None) -> Path:
+          mood: str, seconds: float, out: Path, voice_rate: int = 24000, music_db: float = 0.0, seed: int = 0, song: Path | None = None, ending: tuple[float, bool] | None = None) -> Path:
     """voices: (start, sound, pan, place); scenes: {start, end, place}; cues: (time, effect name); foley: (time, recording, dB, pan).
-    A place of "" is a voiceover: no room around it. song: play this instead of music made here. Writes a finished stereo wav."""
+    A place of "" is a voiceover: no room around it. song: play this instead of music made here. ending: when the music's last note
+    comes, and whether the band is silent from the last word until then (default: right after the last word). Writes a finished stereo wav."""
     rng = np.random.default_rng(seed)
     talk: dict[str, Mix] = {}
     for (start, _, pan, place), x in zip(voices, _evened([v[1] for v in voices], voice_rate)):
@@ -522,7 +544,8 @@ def build(voices: list[tuple[float, np.ndarray, float, str]], scenes: list[dict]
     for at, rec, db, pan in foley:
         rest.add(pick(rec, rng), at, db, pan, .5)
     last = max((s + len(x) / voice_rate for s, x, _, _ in voices), default=seconds)
-    tune = _song(song, seconds) if song else music(mood, seconds, seed, end_hit=min(seconds - .35, last + .10))
+    hit, wait = ending if ending and ending[0] > last + .3 else (last + .10, False)
+    tune = _song(song, seconds) if song else music(mood, seconds, seed, end_hit=min(seconds - .35, hit), hush=last + .02 if wait else None)
     for a, b in stops:
         i, j, ramp = int(a * SR), int(b * SR), int(.25 * SR)
         gate = np.ones(tune.shape[1], np.float32)
@@ -530,6 +553,7 @@ def build(voices: list[tuple[float, np.ndarray, float, str]], scenes: list[dict]
         gate[j:j + ramp] = np.linspace(0, 1, len(gate[j:j + ramp]))
         tune = tune * gate
     full = voice + _duck(rest.out(_room(next((s["place"] for s in scenes if s["place"]), "office"))), voice, .28) + _duck(tune, voice, .58) * 10 ** (music_db / 20)
+    full[:, -int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR), dtype=np.float32) ** .7  # the last note fades instead of being cut off
     raw = out.with_suffix(".raw.wav")
     _write(raw, full)
     master(raw, out)

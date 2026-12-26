@@ -180,7 +180,7 @@ class Performance:
     def __init__(self, m: Member, take: Take):
         self.m, self.take = m, take
         rng = np.random.default_rng(1000 + m.seed * 17 + take.index * 131)
-        self.rng, d = rng, take.end - take.start
+        self.rng, self.look, d = rng, 0.0, take.end - take.start  # look: when they look at us in a silent scene
         self.phase = rng.uniform(0, 6.28, 6)
         base = rest(m.desk)
         ev = [(0.0, self._target(base, m.before, self._pose(m.before, m.speaks, 0, first=True), glance=0))]
@@ -197,9 +197,11 @@ class Performance:
             react = min(max(.25, talk_end * .55), max(.25, d - .7)) if m.before != m.mood else .12
             ev.append((react, self._target(base, m.mood, self._pose(m.mood, False, 0), glance=0)))
             if not words and self._pose(m.mood, False, 0) == "facepalm":  # and then they look at us from behind that hand
-                ev.append((react + .55 * (d - react), self._target(base, m.mood, "facepalm", glance=3)))
+                self.look = react + min(.95, .45 * (d - react))
+                ev.append((self.look, self._target(base, m.mood, "facepalm", glance=3)))
             elif not words and m.mood not in ("deadpan", "sleeping", "crying", "laughing"):  # a silent look: a glance at the trouble, then right at us
-                ev += [(react + at * (d - react), self._target(base, m.mood, self._pose(m.mood, False, 0), glance=g)) for at, g in ((.30, 2), (.62, 3))]
+                self.look = react + .62 * (d - react)
+                ev += [(at, self._target(base, m.mood, self._pose(m.mood, False, 0), glance=g)) for at, g in ((react + .30 * (d - react), 2), (self.look, 3))]
             elif d - react > 1.8:
                 ev.append((react + 1.2, self._target(base, m.mood, self._pose(m.mood, False, 0), glance=1)))
             self.react = react

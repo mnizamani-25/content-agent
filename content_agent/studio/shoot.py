@@ -48,7 +48,7 @@ class Studio:
         shapes.forget()
         self.sc = bpy.context.scene
         self._engine(job.get("samples", 5))
-        self.places, self.roots, self.lamps, self.people, self.things = {}, {}, {}, {}, {}
+        self.places, self.roots, self.lamps, self.people, self.things, self.turned = {}, {}, {}, {}, {}, {}
         self.made, self.loose, self.falling = {}, {}, []  # props: one of each kind, the ones in the room, and those still coming down
         self.accent = job.get("accent", "#ff7a5c")
         self.world = set(job.get("world") or [])  # what's true in the whole video: night, christmas
@@ -209,7 +209,7 @@ class Studio:
         if key not in self.things:
             g = shapes.empty("sign")
             s = sets.sign(txt, SIGN.get(color, SIGN["red"]))
-            s.parent = g
+            s.parent, g["wide"], g["top"] = g, s["wide"], s["top"]
             self.things[key] = sets.fuse(g)
         return self.things[key]
 
@@ -274,9 +274,11 @@ class Studio:
                 g.parent = f.root
                 pop = min(1.0, max(.001, local / .16)) if take.index == 0 or self._last_sign(take.index, m.who) != m.sign else 1.0
                 s = pop * (1 + .35 * math.sin(math.pi * min(1, pop)) * (pop < 1)) / f.k
+                beside = [abs(x.at[0] - m.at[0]) for x in take.members if x.sign and x.who != m.who]
+                s *= min(1.0, *((q - .04) / g["wide"] for q in beside)) if beside else 1  # two signs never run into each other
                 g.location = (0, -.05, self._top(f) + .20 + .012 * math.sin(t * 2.4))
                 g.scale = (s, s, s)
-                g.rotation_euler = (0, math.radians(2.0 * math.sin(t * 1.7)), -f.root.rotation_euler.z * .8)
+                g.rotation_euler = (0, math.radians(2.0 * math.sin(t * 1.7)), self.turned.get(id(g), .2 * f.root.rotation_euler.z) - f.root.rotation_euler.z)
         for p, objs in self.falling:
             for q, o in zip(p.spots, objs):
                 self._drop(p, q, o, t)
@@ -322,7 +324,7 @@ class Studio:
             if m is None:
                 return Vector((0, -4, 1.3)), Vector((0, 0, 1.1)), 40
             f = self._person(m.who, take.setting)
-            hz, sign = self._head(f), 1 if m.sign else 0
+            hz = self._head(f)
             target = Vector((m.at[0], m.at[1], hz))
             wide = {"closeup": .74, "medium": 1.0, "low": 1.15, "wide": 2.0, "over": 1.20}.get(kind, 1.2)
             side = 0 if m.look is None else (1 if m.look > 0 else -1)
@@ -339,13 +341,22 @@ class Studio:
                 u = Vector((o.at[0] - m.at[0], o.at[1] - m.at[1], 0)).normalized()
                 back = Vector((o.at[0], o.at[1], 0)) + u * .42 + Vector((0, -.92, 0))
                 back.z = max(hz, self._head(self._person(o.who, take.setting))) + .10
-                t2 = target + Vector((u.x * .10, 0, -.10))
-                return back, t2, 40
-            if sign and kind != "low":
-                wide *= 1.16
-                target.z += .10
+                t2, lens = target + Vector((u.x * (.03 if m.sign else .10), 0, -.10)), 40
+                if m.sign:
+                    g, d = self._sign(f, m.sign), (target - back).length
+                    reach = (self._top(f) + .20) * f.k + g["top"] - hz
+                    half = max(d * 18 / lens, reach / .76, (g["wide"] / 2 + .14) * self.h / self.w)
+                    lens, t2.z = 18 * d / half, hz + reach - .78 * half
+                return back, t2, lens
         high = wide * self.h / self.w
         line = .57 if shot.titled and kind == "insert" else FACE_LINE.get(kind, .4)
+        signed = [] if kind == "insert" else [x for x in (take.members if kind in ("two", "wide") else [m]) if x.sign]
+        if signed:  # the whole sign is in the picture, under the title if there is one
+            made = [(self._person(x.who, take.setting), self._sign(self._person(x.who, take.setting), x.sign), x.at[0]) for x in signed]
+            reach = max((self._top(q) + .20) * q.k + g["top"] for q, g, _ in made) - target.z
+            room, most = (.24, .54) if shot.titled else (.07, .49)
+            high = max(high, reach / (most - room), 2 * max(abs(x - target.x) + g["wide"] / 2 + .07 for _, g, x in made) * self.h / self.w)
+            line = max(line, reach / high + room)
         if kind in ("two", "wide") and things.at_their_feet(take.props):  # a little more floor
             line -= .055
         target = target - Vector((0, 0, (.5 - line) * high))
@@ -411,16 +422,23 @@ class Studio:
         pos, target, lens = self._aim(shot, take)
         self.cam.location, self.cam.data.lens = pos, lens
         self.cam.rotation_euler = (target - pos).to_track_quat("-Z", "Y").to_euler()
+        for m in take.members:  # signs turn to the camera
+            if m.sign:
+                g = self._sign(self._person(m.who, take.setting), m.sign)
+                to = pos - g.matrix_world.translation
+                self.turned[id(g)] = .85 * math.atan2(to.x, -to.y)
+        if any(m.sign for m in take.members):
+            self._pose(take, shot.start)
         if shot.kind in ("closeup", "medium", "low", "insert"):  # nobody else's half face at the edge of the picture
             bpy.context.view_layer.update()
-            people = [m for m in people if m.who == shot.on or self._seen(self._person(m.who, take.setting)) > .8]
+            people = [m for m in people if shot.on in (m.who, things.thing(m.holds)[0]) or self._seen(self._person(m.who, take.setting)) > .8]
         here = {id(self._person(m.who, take.setting)) for m in people}
         used = set()
         for m in people:
             f = self._person(m.who, take.setting)
             if m.holds:
                 used.add(id(self._thing(f, m.holds)[0]))
-            if m.sign:
+            if m.sign and shot.kind != "insert" and (shot.kind != "over" or m.who == shot.on):
                 used.add(id(self._sign(f, m.sign)))
         for f in self.people.values():
             show(f.root, id(f) in here)

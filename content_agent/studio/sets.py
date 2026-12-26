@@ -440,13 +440,25 @@ def card(p, at=(0, 0, 0), color="#6a5cff"):
     return g
 
 
-def sign(words, color="#ff4d5e", size=.17):
-    """A floating tag that hangs above someone's head: a price, a battery level, a secret."""
-    g = group("sign")
-    t = text(words, size, "#ffffff", g, (0, -.032, 0), .02, glow=.35, kind="plastic")
-    w = t.dimensions.x + size * .9
-    block("tag", (w, .045, size * 1.65), material(color, "plastic"), g, (0, 0, 0), .045, 6)
+def sign(words, color="#ff4d5e", size=.17, most=.72):
+    """A floating tag that hangs above someone's head: a price, a battery level, a secret. Never wider than a close-up shows
+    (`most`): long words get smaller letters, a long sentence gets two lines."""
+    g, words, rows = group("sign"), " ".join(words.split()), 1
+    letters = lambda s: text(s, size, "#ffffff", g, (0, -.032, 0), .02, glow=.35, kind="plastic")
+    t = letters(words)
+    wide = t.dimensions.x + size * .9
+    if most / wide < .62 and " " in words:
+        cut = min((i for i, c in enumerate(words) if c == " "), key=lambda i: abs(i - len(words) / 2))
+        bpy.data.objects.remove(t)
+        t, rows = letters(words[:cut] + "\n" + words[cut + 1:]), 2
+        wide = t.dimensions.x + size * .9
+    k = min(1.0 if rows == 1 else .68, most / wide)
+    high = size * k * (1.65 if rows == 1 else 2.65)
+    up = high / 2 - size * .825  # it hangs just above the head, however high it is
+    t.scale, t.location = (k, k, 1), (0, -.032, up)
+    block("tag", (wide * k, .045, high), material(color, "plastic"), g, (0, 0, up), .045 * max(.7, k), 6)
     ball("tip", (.05, .022, .05), material(color, "plastic"), g, (0, 0, -size * .86))
+    g["wide"], g["top"] = wide * k, up + high / 2  # for the camera: how much room it needs
     return g
 
 

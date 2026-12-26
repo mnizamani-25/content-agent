@@ -1,4 +1,4 @@
-"""The 3D studio without Blender: acting, camera, captions, sound, voices, and putting the pieces together."""
+"""The 3D studio: acting, camera, captions, sound, voices, and putting the pieces together. Almost all of it without Blender."""
 import base64
 import json
 import re
@@ -18,6 +18,7 @@ from content_agent.studio import act, director, machines, moods, things
 
 SAMPLE = Path("examples/helpdesk_christmas.json")
 needs_ffmpeg = pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+needs_blender = pytest.mark.skipif(not director.blender(), reason="needs a Python with Blender (BLENDER_PYTHON)")
 
 
 def words(text: str, each: float = .3) -> list[dict]:
@@ -398,8 +399,26 @@ def test_every_sound_can_be_played():
         for rec, *_ in layers:
             x = sound.pick(rec, rng)
             assert x.shape[0] == 2 and np.isfinite(x).all() and np.abs(x).max() > .01, (name, rec)
-    for name in Scene.model_fields["sfx"].annotation.__args__[0].__args__:
-        assert name in sound.EFFECTS, name
+    asked = {*Scene.model_fields["sfx"].annotation.__args__[0].__args__, *re.findall(r"\[([a-z_]+)\]", scenes3d.GUIDE.split("In the `visual`")[0])}
+    assert {"buzzer", "crickets", "door"} <= asked <= set(sound.EFFECTS), asked - set(sound.EFFECTS)
+
+
+@needs_ffmpeg
+@pytest.mark.parametrize("last", ["facepalm", "washer", "look"])
+def test_a_silent_ending_is_never_really_silent(last, tmp_path):
+    says = scene(0, 2.4, setting3d="home")
+    quiet = {**scene(2.4, 4.6, setting3d="home", moods=["smug", "deadpan"], actions=["", "facepalm" if last == "facepalm" else ""], props=["washer"] if last == "washer" else []), "words": []}
+    takes = act.make_takes([says, quiet])
+    hit, hush = director._ending(takes, 4.6)
+    assert 3 < hit <= 4.1 and hush == (last != "look") and director._ending(takes[:1], 2.4) is None
+    talk = (.3 * np.sin(2 * np.pi * 300 * np.arange(24000 * 2) / 24000)).astype(np.float32)
+    cues, foley = director._noises(takes, act.plan_shots(takes, [says, quiet]))
+    assert last != "facepalm" or [f for f in foley if f[1] in ("slap", "clank") and 2.4 < f[0] < 2.9]
+    out = sound.build([(.07, talk, 0, "home")], [{"start": 0, "end": 4.6, "place": "home"}], cues, foley, "funny", 4.6, tmp_path / "s.wav", ending=(hit, hush))
+    raw = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-f", "f32le", "-ac", "1", "-ar", "8000", "-"], capture_output=True).stdout, np.float32)
+    loud = [20 * np.log10(np.sqrt(np.mean(raw[int(t * 8000):int((t + .1) * 8000)] ** 2)) + 1e-9) for t in np.arange(2.5, 4.5, .1)]
+    still = max(len(run) for run in "".join("." if x < -34 else "X" for x in loud).split("X"))
+    assert max(loud) > -22 and still <= 9, [round(x) for x in loud]  # a beat, then something happens
 
 
 @needs_ffmpeg
@@ -582,3 +601,53 @@ def test_the_kids_high_voice_is_understood_too():
         align._hear = old
     assert abs(heard["long"] - (2 / .8 + .3)) < .01, "played slower, so it takes longer"
     assert [(a, b) for a, b, _ in got] == [(.72, 1.12), (1.12, 1.52)], "and the times are those of the real recording"
+
+
+# ----- in Blender -----
+LOOK = """
+import json, sys
+sys.path.insert(0, sys.argv[1])
+import numpy as np
+from content_agent.studio import sets, things
+from content_agent.studio.shoot import Studio
+s, out = Studio(json.load(open(sys.argv[2]))), []
+s._render = lambda box: np.zeros((s.h, s.w, 3), np.uint8)
+for shot in s.shots:
+    s.start_shot(shot)
+    take, t = s.takes[shot.scene], (shot.start + shot.end) / 2
+    s._pose(take, t)
+    for m in take.members:
+        f = s._person(m.who, take.setting)
+        holds = bool(m.holds) and things.thing(m.holds)[0] == shot.on
+        if m.sign:
+            o = next(o for o in sets._all(s._sign(f, m.sign)) if o.type == "MESH")
+            x, y = s._screen([o])
+            z = max(shot.zoom)
+            box = [.5 + (v / s.w - .5) * z for v in (x.min(), x.max())] + [.43 + (v / s.h - .43) * z for v in (y.min(), y.max())]
+            out.append(dict(shot=[shot.kind, shot.on], who=m.who, sign=m.sign, titled=shot.titled, there=not o.hide_render, box=[round(float(v), 3) for v in box]))
+        if holds:
+            out.append(dict(shot=[shot.kind, shot.on], holder=any(not o.hide_render for o in sets._all(f.root) if o.type == "MESH")))
+print("LOOK" + json.dumps(out))
+"""
+
+
+@needs_blender
+def test_signs_fit_the_picture_and_whoever_holds_the_thing_stays_in_it(tmp_path):
+    pairs = [(("guy", "customer"), ("MORTGAGE: 29 YEARS LEFT|blue", "$3|green")), (("bot", "boss"), ("BATTERY 4% LEFT|yellow", "PASSWORDPASSWORD|red")), (("mom", "kid"), ("4%|red", "CREDIT CARD DEBT: $12,482|red"))]
+    scenes, t = [], 0.0
+    for (a, b), signs in pairs:
+        for k, shots in enumerate(([f"medium {a}", "two"], [f"closeup {a}", f"closeup {b}", f"medium {b}"], [f"low {a}", f"low {b}", "wide"], [f"over {a}", f"over {b}", "insert phone"])):
+            v = SceneVisual(layout="skit3d", headline="Everyone sees your *bill*" if not scenes else "", setting3d="street", cast=[a, b], moods=["happy", "happy"], signs=list(signs), holds=["phone", ""] if k == 3 else [], shots=shots)
+            scenes.append({"start": t, "end": t + 3.6, "speaker": a, "words": words("one two three four five"), "visual": v.model_dump()})
+            t += 3.6
+    (tmp_path / "look.py").write_text(LOOK)
+    (tmp_path / "job.json").write_text(json.dumps({"scenes": scenes, "size": [360, 640]}))
+    run = subprocess.run([director.blender(), str(tmp_path / "look.py"), str(Path(__file__).resolve().parents[1]), str(tmp_path / "job.json")], capture_output=True, text=True)
+    assert "LOOK" in run.stdout, run.stderr[-1500:]
+    seen = json.loads(run.stdout.split("LOOK")[1].splitlines()[0])
+    signs = [q for q in seen if q.get("there")]
+    assert len(signs) > 30 and {q["shot"][0] for q in signs} == {"medium", "two", "closeup", "low", "wide", "over"}
+    cut = [q for q in signs if not (-.005 <= q["box"][0] and q["box"][1] <= 1.005 and q["box"][2] >= (.205 if q["titled"] else -.005))]
+    assert not cut, cut
+    held = [q for q in seen if "holder" in q]
+    assert len(held) == 3 and all(q["holder"] for q in held)
