@@ -95,6 +95,7 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   `holds`: one per cast member: phone, tablet, gift, card, mug, papers, or any prop (below). "tablet:dead" has an empty battery
   on its screen, "tablet:glow" is charging, "tablet:4%" shows that text. With the action "show" we get a close look at it. A big
   mug held in both hands is a great way to end smug. Everything but a phone or a card takes both hands: no waving with it.
+  Nothing vanishes out of a hand: keep it in `holds` for as long as it matters, and let its text change ("tablet:SLIDE 2").
   `props`: things in the room. SHOW WHAT THE JOKE IS ABOUT: nobody should have to imagine the forty ducks. "duck" = one,
   "duck*40" = a heap of forty. They stay there until a later scene in the same room lists others (["none"] = all gone). List them
   on the first scene and they're simply there; list them on a later scene and each one falls in from above, with a bump, exactly

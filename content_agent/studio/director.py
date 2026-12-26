@@ -214,8 +214,8 @@ def _noises(takes, shots) -> tuple[list, list]:
                     foley += [(p.landed, "thud_*", -4, 0), (p.landed, "bang", -9, 0), (p.landed, "boom", -13, 0)]  # you should feel it
                 for q in some:
                     pan = max(-1, min(1, q[0] / .7))
-                    foley.append((q[5], ("thud_*" if p.size > .3 else "put_*") if len(some) == 1 else "put_*", (-12 if p.size > .3 else -15) if len(some) == 1 else -21, pan))
-                foley += [(q[5] + .02, things.SOUND[p.name], -15 if len(some) == 1 else -23, max(-1, min(1, q[0] / .7))) for q in some[::1 if len(some) < 4 else 3] if p.name in things.SOUND]
+                    foley.append((q[5], ("thud_*" if p.size > .3 else "put_*") if len(some) == 1 else "put_*", (-6 if p.size > .3 else -9) if len(some) == 1 else -17, pan))
+                foley += [(q[5] + .02, things.SOUND[p.name], -10 if len(some) == 1 else -19, max(-1, min(1, q[0] / .7))) for q in some[::1 if len(some) < 4 else 3] if p.name in things.SOUND]
         for m in take.members:
             perf, pan = act.Performance(m, take), max(-1, min(1, m.at[0] / .7))
             hands = [act.IDX[h + a] for h in ("hr", "hl") for a in "xyz"]
