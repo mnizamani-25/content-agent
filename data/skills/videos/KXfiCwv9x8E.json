@@ -1,6 +1,12 @@
 {
  "status": "queued",
- "tries": 0,
- "error": "",
- "added": "2026-12-26 11:06:39"
+ "tries": 1,
+ "error": "Claude didn't finish studying it",
+ "added": "2026-12-26 11:06:39",
+ "title": "How to Make Viral 3D Animated Reels With Claude (Free Skill File)",
+ "channel": "MIRFAN Studios",
+ "published": "2026-12-05",
+ "seconds": 316,
+ "views": 5766,
+ "likes": 115
 }
