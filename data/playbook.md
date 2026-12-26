@@ -85,7 +85,7 @@ ads somebody paid to show around: don't copy those. About two thirds are animate
 - **A bent rule for the whole world** still works: "In this world, if you grow too tall you can't breathe" (12M).
 - Not for us, however many views: famous characters or footballers, real people, religion, and anything for small children.
 
-What we found about Instagram itself (its reels can't be listed or watched by a program, so this is second-hand):
+What we found about Instagram itself (second-hand: single reels can be watched from a link, but there's no list of the biggest ones):
 - The very top is paid celebrity ads. The biggest normal reels of July 2026 were one-shot skits, lip-syncs and simple visual
   tricks, like "POV: telling someone to cross the street in 2026": formats anyone can fill with their own situation.
 - One count of 53 AI animation pages: those with one or two characters who come back got about 110,000 views per reel, those
