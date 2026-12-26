@@ -121,3 +121,30 @@ Averages of reruns without a random 15% of stocks; 379 stocks, so compare the ro
 - Why: a stock past +4% at a look was sold on the spot at +5.3% on average, and at +5.6% by waiting for the next morning. One past -10% went at -11.7% on the spot and -11.0% by waiting. Same sign in 2009-2017 and 2018-2026.
 - An emergency brake that only day looks use (-8% to -25%) and higher profit lines (+6% to +15%) did not beat the live rule either (`ck_brake.out`). Nor did any single hour from 10am to 3pm.
 - Decision: the extra runs look and report (`trading/check.py`), they do not sell.
+
+**YouTube strategies and two GitHub projects** (`videos/`, Dec 26 2026). Six research agents collected about 200 rule cards on well-known trading videos. YouTube cannot be opened from here, so the rules come from
+descriptions, the creators' own sites and independent re-tests, not from watching. Same tester, costs and 379 stocks as above. Per year / won, 2009-2017 | 2018-2026. The live rule is about +18 / 71% | +24 / 69%.
+
+- **164 rules as their own account** (`yt_rules*.py`): none beat the live rule in both halves. Closest: 12-month momentum plus trend (+24.8 | +13.9, drop 49%), Weinstein stages (+22.7 | +16.4, drop 52%).
+- **Advertised win rates:** the "86%" MACD set-up won 51% | 45% of trades, the "87%" one 67% | 64%, the "89%" golden zone 60% | 58% (no better than a made-up zone).
+- **Day trading** (`yt_day.py`, `yt_dayd.py`): 28 set-ups on real 5-minute bars from Feb 23 2026 lost or came out flat after costs.
+- **Exits, filters, rankings, stops and sizes on the live bot** (`yt_bot.py`, `yt_manage.py`): nothing better in both halves, apart from the looser dip below.
+- **AutoHedge** (github.com/The-Swarm-Corporation/AutoHedge): AI prompts for Solana crypto, no tested rules or results. Nothing to test.
+- **Vibe-Trading** (github.com/HKUDS/Vibe-Trading): 449 of its 458 price and volume formulas scored (`gh_score.py`; 9 could not be read or were almost empty). Many sort trades better than chance, mostly by finding stocks
+  that swing more. The best ones, chosen on 2009-2017 only, did not clearly beat the live ranking (`gh_top.py`). Neither did its season, weekday, volatility and indicator guides (`gh_rules.py`).
+
+**Three rounds on the one candidate: a looser dip** (`three.py`, `luck.py`). The live bot buys when RSI(2) is under 30.
+
+| Test | Live, 30 | 50 | 60 |
+|---|---|---|---|
+| 1. All 379 stocks, 100 reruns | +18.2 / 71 \| +24.1 / 69 | +18.6 / 71 \| +28.4 / 70 | +19.8 / 71 \| +30.1 / 69 |
+| 2. The bot's 161 stocks | +19.3 \| +18.5 | +22.7 \| +23.4 | +21.4 \| +24.1 |
+| 2. Big companies of 2008 (least hindsight) | +16.9 \| +9.6 | +16.5 \| +9.1 | +16.8 \| +8.7 |
+| 2. Last 3 years | +29.6 | +44.7 | +47.1 |
+| 3. Three times the costs | +13.1 \| +18.8 | +13.3 \| +22.2 | +14.3 \| +23.7 |
+| 3. Every second pick missed | +19.6 \| +17.7 | +18.1 \| +19.5 | +18.6 \| +16.1 |
+
+- Better than live in 8 (limit 50) and 12 (limit 60) of 17 years. Without 2026 the gain is +1.4 and +2.0 points a year, with ranges that include zero (-1.4 to +4.1, -1.0 to +4.9).
+- The win rate does not change (69-71%). Trades that lose more than 12% rise from 7.7% to 9.2-9.5% in 2018-2026.
+- Decision: live rule unchanged. The gain is missing on the list with the least hindsight, leans on 2026, and is the best of several hundred tries. Limit 50 to 60 is worth another look once there are live trades to compare.
+- The scripts expect the bar files in the scratch folder named in `videos/r.sh`; they are not in the repo.

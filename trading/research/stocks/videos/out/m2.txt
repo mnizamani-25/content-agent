@@ -1,0 +1,13 @@
+same as the live engine: True 1547 1547
+                                                          | 2009-17: %/yr  win  avgW  avgL  drop Shrp better | 2018-26: %/yr  win  avgW  avgL  drop Shrp better |
+live: +4% / -10% / bounce / 20 days                       |         +18.7   71  +3.9  -6.4   -22 1.04     0% |         +23.9   69  +5.5  -8.5   -27 1.12     0% |
+WR14 half now, half after +2% (add to winners)            |         +10.7   68  +3.5  -6.3   -17 0.90     0% |         +12.9   68  +5.0  -8.5   -19 0.93     0% |
+WR15 half now, half after -3%                             |         +15.3   78  +3.9  -5.3   -16 1.09    15% |         +18.6   75  +5.5  -7.8   -22 1.10     8% |
+WR16 1% risk: a tenth of the account a trade              |          +6.9   70  +3.9  -6.2    -9 1.02     0% |         +11.3   69  +5.4  -8.4   -13 1.07     0% |
+WR17 2% risk: a fifth of the account a trade              |         +13.9   70  +3.9  -6.2   -18 1.02    10% |         +22.6   69  +5.4  -8.4   -24 1.07    30% |
+WR18 equal risk by daily range, 1%                        |         +12.4   70  +3.9  -6.3   -14 1.06     5% |         +11.9   69  +5.4  -8.4   -17 0.99     0% |
+WR18b equal risk by daily range, 2%                       |         +17.6   71  +3.9  -6.5   -22 1.00    40% |         +20.6   69  +5.5  -8.4   -26 1.04     8% |
+WR19 half Kelly from the last 100 trades                  |         +11.9   68  +3.9  -6.4   -20 0.71     8% |          +1.3   64  +3.9  -6.9   -17 0.07     0% |
+WR24 a third of the size after a win                      |         +10.3   70  +3.9  -6.2   -18 0.86     0% |         +15.6   69  +5.4  -8.4   -19 1.10     0% |
+WR28 five smaller positions                               |         +19.9   71  +3.8  -6.0   -21 1.20    60% |         +21.4   69  +5.3  -8.2   -26 1.11    20% |
+WR27 at most one new buy a day                            |         +19.5   72  +4.0  -6.5   -21 1.08    68% |         +20.2   68  +5.5  -8.6   -28 0.99     5% |

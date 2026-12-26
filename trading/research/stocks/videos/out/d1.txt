@@ -1,0 +1,19 @@
+bps per trade                                                 | 2009-17: trades  win  before   after cost  t | 2018-26: trades  win  before   after cost  t |
+buy every close, sell the next open (overnight)               |  216200   45%    +4.2    -6.2  +3.0 |  225500   47%    +5.4    -4.6  +2.6 |
+buy every open, sell the close (day trading, nothing chosen)  |  216200   47%    +1.2    -9.2  +0.7 |  225499   48%    +0.6    -9.4  +0.3 |
+gap up 1%+: buy the open, sell the close                      |   20298   48%    +1.4    -9.3  -1.2 |   33649   48%    +1.7    -8.3  -0.7 |
+gap up 2%+: buy the open, sell the close                      |    5485   50%    +0.4   -10.4  -0.8 |   13150   47%    -3.5   -13.5  -1.0 |
+gap up 4%+: buy the open, sell the close                      |    1058   47%    -8.5   -19.0  -0.5 |    3929   47%    -9.8   -19.8  -1.7 |
+gap down 1%+: buy the open, sell the close                    |   17947   48%    +4.4    -6.2  +1.2 |   30835   50%    +8.2    -1.8  +0.2 |
+gap down 2%+: buy the open, sell the close                    |    5202   50%   +14.2    +3.6  +0.1 |   12832   49%   +14.0    +4.0  -1.1 |
+gap down 4%+: buy the open, sell the close                    |    1043   50%   +20.9   +10.5  -1.3 |    3709   48%   +23.1   +13.1  -1.7 |
+gap down 2%+ but above its 200-day: buy open, sell close      |    2654   52%   +25.2   +14.3  +1.0 |    6984   50%   +17.0    +7.0  -0.9 |
+break of yesterday's high: buy there, sell the close          |  108545   46%    +2.5    -7.9  -6.1 |  113997   46%    +0.8    -9.2  -5.5 |
+same, stock above its 20-day and 200-day                      |   52634   44%    +0.8    -9.7  -5.7 |   50726   45%    -1.0   -11.0  -4.7 |
+volatility breakout: open + 0.5 x daily range, sell the close |   78077   43%    +0.8    -9.6  -9.7 |   80730   45%    +0.7    -9.3  -8.6 |
+volatility breakout: open + 1 x daily range, sell the close   |   18938   41%    -0.8   -11.1  -9.2 |   19732   42%    -3.6   -13.6  -9.8 |
+dip day trade: RSI(2) under 10, above 200-day, open to close  |   12906   49%    +7.7    -2.8  +1.9 |   12688   49%    +5.0    -5.0  -1.3 |
+the live screener's picks: open to close only                 |   27114   48%    +5.7    -4.5  +1.6 |   28018   49%    +7.0    -3.0  +0.5 |
+the live screener's picks: the night before only              |   27114   49%    +8.9    -1.3  +3.3 |   28018   51%   +11.3    +1.3  +2.5 |
+buy a drop to yesterday's low, sell the close                 |   98626   47%    +2.1    -8.3  +8.5 |  104377   47%    -0.8   -10.8  +6.1 |
+strong yesterday (up 5%+): buy the open, sell the close       |    2395   47%    -7.0   -17.8  -0.8 |    7403   47%    -6.6   -16.6  -0.7 |

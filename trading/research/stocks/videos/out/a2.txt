@@ -1,0 +1,30 @@
+                                              | 2009-17: %/yr  win  drop  tr/yr  in use  Shrp better | 2018-26: %/yr  win  drop  tr/yr  in use  Shrp better |
+LIVE RULE                                     |           +19.2   72   -22     75     78%  1.05     0% |           +23.4   69   -28     98     71%  1.10     0% |
+SW02 weekly 50-week high, 20% trailing stop   |           +13.7   44   -20      1     88%  0.91     8% |           +11.5   44   -30      5     84%  0.61     0% |
+SW03 weekly 40-week high, no gaps, 30% trailing stop|            +5.6   31   -28      3     86%  0.43     0% |            +6.3   42   -32      3     80%  0.39     0% |
+SW04 weekly leaders by 80-week gain, sell at a 25-week low|           +10.9   43   -23      3     80%  0.70     0% |            -1.2   40   -51      5     68%  0.06     0% |
+SW05 Donchian weekly: 50-week high in, 40-week low out|           +19.0   55   -26      1     91%  0.95    58% |            +5.0   24   -49      2     89%  0.32     0% |
+SW05b same, 4-week low out                    |           +13.5   50   -28      9     80%  0.80     8% |            +6.1   39   -35     12     72%  0.36     0% |
+SW06 Turtles 55/20 with a market filter, stop 2 ATR|            +7.9   42   -26     15     82%  0.55     0% |            -0.7   27   -41     18     69%  0.07     0% |
+SW07 Qullamaggie: 30% run, tight base, breakout on volume|            -1.0   32   -15     10      9% -0.17     0% |            +0.9   32   -23      9      7%  0.16     0% |
+SW08 episodic pivot: gap 10%+ on 3x volume, 20-day trail|            -0.2   23    -4      2      2% -0.12     0% |            -0.2   36   -12      4      4% -0.06     0% |
+SW08 episodic pivot: gap 5%+ on 3x volume, 20-day trail|            -0.1   33   -10      6      8%  0.01     0% |            +2.8   45   -16     10     13%  0.47     0% |
+SW09 Minervini: trend template + tight 3-week base|            +0.3   35   -18      7     32%  0.08     0% |            +2.6   44   -21      5     24%  0.35     0% |
+SW10 O'Neil flat base, +20% / -8%             |            +9.2   49   -24      8     75%  0.64     0% |            +6.5   45   -27      8     52%  0.49     0% |
+SW12 Weinstein stage 2, sell under the 30-week average|           +16.0   47   -18      3     66%  0.99    25% |            +8.1   31   -49      5     55%  0.40     0% |
+SW12b same without the breakout and volume tests|           +22.7   52   -26      5     80%  1.02    83% |           +16.4   34   -52      7     65%  0.62     8% |
+SW13 Darvas weekly boxes, 20-week average out |            +9.2   56   -20      6     75%  0.66     0% |            +7.2   40   -27      6     63%  0.47     0% |
+SW14 Stockbee: 4% day after a quiet base, +8% or 5 days|            +0.8   50   -34     62     34%  0.13     0% |            +1.1   49   -29     63     32%  0.15     0% |
+SW15 all-time high, 5 ATR trailing stop       |            +8.8   47   -20      9     80%  0.65     0% |            -0.2   39   -42     12     79%  0.08     0% |
+SW15 all-time high, 10 ATR trailing stop      |           +17.3   55   -22      2     86%  1.09    42% |            +3.6   39   -35      4     87%  0.28     0% |
+SW17 pullback to the 21 EMA, 1:2              |            +2.9   39   -29     59     64%  0.27     0% |            +2.1   39   -32     62     57%  0.20     0% |
+SW18 pullback to the 50-day, 1:2              |            +3.0   43   -29     43     59%  0.27     0% |            -4.7   38   -59     45     54% -0.19     0% |
+SW19 RSI(10) under 30, market over its 200-day, lowest first|           +10.3   71   -18     47     33%  0.97     0% |            +4.2   64   -30     47     32%  0.35     0% |
+SW01 monthly: top 3 by 40-week gain, market over 10 months|           +24.4   60   -27      6     69%  1.05   100% |            +3.3   37   -59      8     52%  0.26     0% |
+SW21 dual momentum: top 3 while SPY beats cash|           +24.8   59   -32      5     67%  1.05    92% |           +13.9   52   -49      5     53%  0.55     0% |
+SW22 Clenow: smoothest trends, weekly         |           +12.2   48   -34     13     75%  0.67     8% |            +8.7   47   -38     15     66%  0.46     0% |
+SW23 weekend trend trader: 20-week high, 40% trail|           +18.0   63   -31      0     86%  0.92    42% |            +1.2   21   -47      1     92%  0.15     0% |
+SW24 Oliver Kell: base and break on the 10/20 EMA|            +3.2   39   -26     34     77%  0.30     0% |            -1.4   39   -33     32     68% -0.03     0% |
+SW25 turn of the month in the top 3 by 40-week gain|            +1.2   54   -29     36     23%  0.15     0% |            +4.0   51   -29     36     17%  0.32     0% |
+SW26 weekly rotation: 5/20-week EMA leaders   |           +18.8   43   -25     10     80%  0.92    33% |           +14.9   45   -37     10     67%  0.64     0% |
+SW27 200-day high, 6 ATR trailing stop        |           +13.6   59   -22      6     86%  0.89     8% |            +3.9   37   -36      8     78%  0.28     0% |
