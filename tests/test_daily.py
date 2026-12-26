@@ -84,6 +84,24 @@ def test_brief_then_finish(sandbox):
     assert post["plan"]["style"] == "Paper" and post["sources"] == ["https://example.com"]
 
 
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_a_video_that_was_held_up_takes_the_next_number(sandbox, tmp_path, monkeypatch):
+    test_brief_then_finish(sandbox)
+    first = state.posts()[-1]
+    out = tmp_path / "env.txt"
+    monkeypatch.setenv("GITHUB_ENV", str(out))
+    monkeypatch.setenv("GITHUB_RUN_ID", "2")
+    assert daily.finish(load_config()) == 0
+    one, two = state.posts()[-2:]
+    assert one == first and two["id"] == f"{first['date']}-2" and two["artifact"]["name"] == f"reel-{two['id']}"
+    assert out.read_text() == f"POST_ID={two['id']}\n"
+    assert all((sandbox / f"{two['id']}{end}").exists() for end in (".mp4", ".json", ".post.json"))
+
+    today = json.loads((sandbox / "today.json").read_text())
+    (sandbox / "today.json").write_text(json.dumps({**today, "post_id": two["id"]}))
+    assert daily.finish(load_config()) == 0 and len(state.posts()) == 2  # the same run again: never twice
+
+
 def test_hand_over_tells_the_studio_what_to_film(sandbox, tmp_path, monkeypatch):
     cfg = load_config()
     daily.brief(cfg, True, None)

@@ -210,6 +210,19 @@ def hand_over(cfg: Config) -> int:
     return 0
 
 
+def _renumber(old: str, day: str, taken: set[str]) -> str:
+    n = 2
+    while f"{day}-{n}" in taken:
+        n += 1
+    new = f"{day}-{n}"
+    for name in ("{}.mp4", "{}.json", "{}.post.json", "work-{}"):
+        if (MEDIA_DIR / name.format(old)).exists():
+            (MEDIA_DIR / name.format(old)).rename(MEDIA_DIR / name.format(new))
+    _env("POST_ID", new)  # the steps after this one keep the video under its new number
+    log.info("%s is taken by another video, so this one is %s", old, new)
+    return new
+
+
 def finish(cfg: Config) -> int:
     if not TODAY.exists():
         log.info("No brief for today; nothing to finish.")
@@ -218,6 +231,14 @@ def finish(cfg: Config) -> int:
     post_id, dry_run = today["post_id"], today["dry_run"]
     script: Script = _read(MEDIA_DIR / f"{post_id}.json", Script)
     details: PostDetails = _read(MEDIA_DIR / f"{post_id}.post.json", PostDetails)
+
+    all_posts = state.posts()
+    same = next((p for p in all_posts if p["id"] == post_id), None)
+    if same and same["artifact"]["run_id"] == os.environ.get("GITHUB_RUN_ID", "-"):
+        log.info("%s was saved the first time this ran; not saving it twice.", post_id)
+        return 0
+    if same:  # this video was held up, and a later one took its number
+        post_id = _renumber(post_id, cfg.now().date().isoformat(), {p["id"] for p in all_posts})
 
     out = MEDIA_DIR / f"{post_id}.mp4"
     work = MEDIA_DIR / f"work-{post_id}"
@@ -231,7 +252,6 @@ def finish(cfg: Config) -> int:
         log.info("Rendering %s", out)
         timeline = video.build(script, video.theme_for(cfg, details.style), cfg, work, out)
 
-    all_posts = state.posts()
     needs_ok = approval.approval_required(all_posts, cfg)
     tags = " ".join("#" + h.lstrip("#") for h in details.hashtags)
     plan = Plan(**{k: getattr(details, k) for k in Plan.model_fields})
