@@ -9575,5 +9575,652 @@
     "posted_at": "2026-12-26T12:32:10.976908-06:00",
     "post_errors": {},
     "handled_comment_ids": []
+  },
+  {
+    "id": "2026-12-26-2",
+    "date": "2026-12-26",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "AI habit #1 skit: the guy asks AI for a 2-line text to his boss and gets 3, then 20 pages; the fix is 'Ask me questions before you answer'",
+      "niche": "AI & tech",
+      "angle": "A lazy prompt gets an essay; telling the AI to ask you questions first gets the short text you wanted",
+      "funny": true,
+      "hook_pattern": "Stop using [popular tool] like this.",
+      "hook_line": "Stop asking AI like this.",
+      "style": "Mint",
+      "why": "Everyone has gotten an essay when they wanted two lines; the pages heap up so the joke works with the sound off, and the fix is one sentence to try today. First video of a numbered AI habits series."
+    },
+    "script": {
+      "title": "AI habit #1: ask me questions first",
+      "scenes": [
+        {
+          "narration": "Write my boss a text. I'm *LATE!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Stop asking AI like *this*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "type",
+              ""
+            ],
+            "holds": [
+              "laptop",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "1 PAGE|red"
+            ],
+            "state": [],
+            "shots": [
+              "two guy",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "rushed, panicking, typing fast",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Certainly! Here's your *three-page* apology!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "explain"
+            ],
+            "holds": [],
+            "props": [
+              "letter*3"
+            ],
+            "signs": [
+              "",
+              "3 PAGES|red"
+            ],
+            "state": [],
+            "shots": [
+              "two bot",
+              "insert letter"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "chirpy, proud, way too eager",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Shorter! Two lines!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "beg",
+              ""
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "",
+              "3 PAGES|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "pleading, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Absolutely! Here's *TWENTY* pages!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "head",
+              "cheer"
+            ],
+            "holds": [],
+            "props": [
+              "letter*20"
+            ],
+            "signs": [
+              "",
+              "20 PAGES|red"
+            ],
+            "state": [],
+            "shots": [
+              "two",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "even more cheerful, proud",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[alarm] Nine o'clock! He's *waiting!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "confused"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "collar",
+              ""
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "",
+              "20 PAGES|red"
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy",
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "hysterical, whispering then shrieking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Ask me questions before you answer.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "type",
+              ""
+            ],
+            "holds": [],
+            "props": [
+              "none"
+            ],
+            "signs": [
+              "",
+              "0 PAGES|green"
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "closeup bot"
+            ],
+            "card": "The fix",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "suddenly calm, slow, like he read a tip",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[ding] Why are you late?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "confused",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "chin"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "",
+              "1 QUESTION|green"
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "over guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "curious detective, one eyebrow up",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Traffic. Blame the traffic.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "scratch",
+              "nod"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "",
+              "1 QUESTION|green"
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "shifty, mumbling",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[tada] Done. Two lines. Sent!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "thumbs_up",
+              "cheer"
+            ],
+            "holds": [
+              "tablet:Traffic! 10 min",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "2 LINES|green"
+            ],
+            "state": [],
+            "shots": [
+              "insert tablet",
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "crisp, proud robot",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "smug"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "crossed"
+            ],
+            "holds": [
+              "mug",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "2 LINES|green"
+            ],
+            "state": [],
+            "shots": [
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.4,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "Telling a chatbot to ask you clarifying questions before it answers is a commonly recommended prompting tip (PCWorld, Tom's Guide)"
+      ],
+      "captions": "single",
+      "series": "AI HABITS #1",
+      "world": [],
+      "machine": [],
+      "things": [],
+      "chapters": [],
+      "timer": false,
+      "voice": "extra_hype",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.pcworld.com/article/3093921/add-this-one-line-to-your-ai-prompts-for-faster-better-answers.html",
+      "https://www.tomsguide.com/ai/i-added-one-sentence-to-every-chatgpt-prompt-i-write-and-the-results-were-immediately-better"
+    ],
+    "campaign": "",
+    "video": {
+      "seconds": 18.4,
+      "theme": "Mint",
+      "cover_ms": 1400,
+      "caption": "He wanted two lines. The AI wrote twenty pages 😭 Try 'Ask me questions before you answer' on your next text. What will you give AI first?\n\n#ai #chatgpt #funny #aitips",
+      "youtube_title": "He asked AI for a 2-line text... 20 pages later 💀"
+    },
+    "artifact": {
+      "run_id": "52015913144",
+      "name": "reel-2026-12-26-2"
+    },
+    "platforms": {}
   }
 ]
