@@ -22,6 +22,10 @@ on:
         description: "Optional: a finished script in this repo (ready/x.json, with ready/x.post.json) to film as it is"
         type: string
         default: ""
+      voices:
+        description: "Optional, with a script: use the voices of an earlier try (its name on the previews branch)"
+        type: string
+        default: ""
       extra:
         description: "Extra video: make another real video even if today's already exists"
         type: boolean
@@ -186,6 +190,7 @@ jobs:
     with:
       id: ${{ needs.write.outputs.id }}
       theme: ${{ needs.write.outputs.theme }}
+      voices: ${{ inputs.voices || '' }}
     secrets: inherit
 
   finish:

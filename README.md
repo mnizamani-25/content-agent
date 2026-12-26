@@ -80,7 +80,8 @@ for keyword DMs.
 In GitHub → **Actions**, pick a workflow → **Run workflow**:
 - **Make today's reel** (tick *dry run* for a test video: it's sent to Telegram marked as a test and never posted; type a *topic* to pick it yourself).
   The finished video is attached to the run under **Artifacts**.
-- **Film a video**: films a script file from this repo and puts the result on the `previews` branch.
+- **Film a video**: films a script file from this repo and puts the result on the `previews` branch. To film it again
+  with the same voices, type the first try's name under *voices*.
 - **Post approved reels** (tick *now* to post immediately instead of waiting for the next slot)
 - **Swap or remove a video on the channel**: takes extra copies down, or puts a better version of a posted video up and then takes the old one down
 

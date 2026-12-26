@@ -14,6 +14,9 @@ on:
       theme:
         type: string
         default: ""
+      voices:
+        type: string
+        default: ""
   workflow_dispatch:
     inputs:
       script:
@@ -77,7 +80,7 @@ jobs:
           path: models
           key: kokoro-v1.0
       - name: Take the voices of an earlier try (saves the free requests, there are only a few a day)
-        if: github.event_name == 'workflow_dispatch' && inputs.voices != ''
+        if: inputs.voices != ''
         env:
           VOICES: ${{ inputs.voices }}
         run: |
