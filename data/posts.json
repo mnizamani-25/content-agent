@@ -7544,5 +7544,625 @@
     "tries": 1,
     "posted_at": "2026-12-25T17:43:43.435886-06:00",
     "post_errors": {}
+  },
+  {
+    "id": "2026-12-25-test-1739",
+    "date": "2026-12-25",
+    "status": "dry_run",
+    "approval": null,
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Skit: the boss gets a new Wi-Fi camera for Christmas and tries 'admin', 'password' and '123456' as its new password; change a gadget's default password to a long, unique one before using it",
+      "niche": "AI & tech",
+      "angle": "Boss and robot at home on Christmas: every password the boss picks is one of the most common ones, ending on 'PASSWORDPASSWORD'",
+      "funny": true,
+      "hook_pattern": "If you [common behavior], watch this before you [next step].",
+      "hook_line": "Got a new gadget? Watch this first",
+      "style": "Neon",
+      "why": "Everyone unwraps a gadget on Christmas; the boss's wrong guesses are relatable and funny, and the tip (change the default password, make it long and unique) is real and takes a minute. New topic: not a repeat of the help desk, family or credit card skits."
+    },
+    "script": {
+      "title": "The boss and the new camera password",
+      "scenes": [
+        {
+          "narration": "Best gift ever! My new *WI-FI CAMERA!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Got a *new gadget*? Watch this first",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              ""
+            ],
+            "holds": [
+              "camera",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "insert camera"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "booming, proud, like he won a trophy",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Step one: change its password before you plug in.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "confused",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "point_up"
+            ],
+            "holds": [
+              "camera",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "chirpy, precise robot helper",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Why? It already has one. It's *admin!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "chin",
+              ""
+            ],
+            "holds": [
+              "camera",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "smug, tapping his head, sure he's smart",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Sir. [crickets] Everybody on the internet knows *admin.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "deadpan, slow, a pause after the first word",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Fine. I'll make it something nobody guesses: *PASSWORD!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "fists",
+              ""
+            ],
+            "holds": [
+              "camera",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "offended, then triumphant, voice rising",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "That one's in the top three most common.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "sad"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "shrug"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "gentle, sympathetic, almost a whisper",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Okay, okay. Then... *ONE TWO THREE FOUR FIVE SIX!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "cheer",
+              ""
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "panicking, proud of a brilliant idea",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "That's number one. Make it long. Make it unique.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "deadpan",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "facepalm",
+              "point_up"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two bot",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "dry, patient, a little tired",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Done! It's *PASSWORDPASSWORD.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "thumbs_up",
+              ""
+            ],
+            "holds": [
+              "camera",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "insert camera"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "beaming, very pleased with himself",
+          "pause": 0.35,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "thumbs_up",
+              "facepalm"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.5,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "New internet-connected gadgets often ship with default passwords that are easy to find online; change them (CISA)",
+        "'123456', 'admin' and 'password' were the most common passwords in 2025 leaked data (Comparitech)"
+      ],
+      "captions": "single",
+      "series": "",
+      "world": [
+        "christmas"
+      ],
+      "machine": [],
+      "things": [],
+      "chapters": [],
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://cisa.gov/news-events/alerts/2019/12/31/secure-new-internet-connected-devices",
+      "https://www.cisa.gov/tips/st15-002",
+      "https://www.comparitech.com/news/minecraft-qwerty-and-india123-among-2025s-most-common-passwords-repo",
+      "https://www.theregister.com/2025/11/06/most_common_passwords/"
+    ],
+    "campaign": "",
+    "video": {
+      "seconds": 26.5,
+      "theme": "Neon",
+      "cover_ms": 1400,
+      "caption": "He changed the password. Technically. What's the worst password you've ever used? 😅 Follow for more!\n\n#tech #funny #cybersecurity #christmas",
+      "youtube_title": "New gadget? DON'T plug it in yet 💀"
+    },
+    "artifact": {
+      "run_id": "51865158990",
+      "name": "reel-2026-12-25-test-1739"
+    },
+    "platforms": {}
   }
 ]
