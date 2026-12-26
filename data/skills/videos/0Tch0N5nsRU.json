@@ -1,6 +1,14 @@
 {
- "status": "queued",
+ "status": "learned",
  "tries": 0,
  "error": "",
- "added": "2026-12-26 11:06:39"
+ "added": "2026-12-26 11:06:39",
+ "title": "You’re not behind (yet): How to learn AI in 18 minutes",
+ "channel": "Dan Martell",
+ "published": "2026-03-05",
+ "seconds": 1069,
+ "views": 3788693,
+ "likes": 95091,
+ "learned": "2026-12-26",
+ "announced": false
 }

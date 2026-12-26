@@ -14,5 +14,5 @@ The end of each rule says where it was learned: video id and time. Notes on each
 
 ## Studying a video
 - Write down everything that happens in the first half second: the text on screen, what moves, whose face reacts. The good ones start three or four things at once. [IpREF5mdP3c 8:05; IpREF5mdP3c 8:13]
-- Note anything that stays on screen the whole time, like a numbered list filling up or a day counter. It shows people there's more to come. [V_t51u1tBJc 3:56; V_t51u1tBJc 4:40; v_poyKo4prk 4:14]
-- Say which feeling the best moment gives (shock, anger, jealousy, laughing at bad luck) and at what second it hits. [o_i3MscQJ70 2:33; o_i3MscQJ70 2:45; IpREF5mdP3c 2:57]
+- Note anything that stays on screen the whole time or keeps coming back, like a numbered list filling up, a day counter, or a map of the parts where one more lights up each time. It shows people there's more to come. [V_t51u1tBJc 3:56; V_t51u1tBJc 4:40; v_poyKo4prk 4:14; 0Tch0N5nsRU 1:46]
+- Say which feeling the best moment gives (shock, anger, jealousy, laughing at bad luck, relief) and at what second it hits. If it's relief, say which worry it takes away. [o_i3MscQJ70 2:33; o_i3MscQJ70 2:45; IpREF5mdP3c 2:57; 0Tch0N5nsRU 0:00]

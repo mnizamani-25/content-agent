@@ -10,6 +10,7 @@ The end of each rule says where it was learned: video id and time. Notes on each
 - Start right on the reaction or the wild line, with only as much setup as people need to know something's about to happen. [o_i3MscQJ70 3:31; o_i3MscQJ70 2:59; o_i3MscQJ70 3:03]
 - Never start in the middle of a sentence or a conversation nobody can follow. A good moment with a confusing start gets no views. [IpREF5mdP3c 5:52; IpREF5mdP3c 7:02; IpREF5mdP3c 7:09]
 - Pick the tightest stretch: no long silences, no point made twice, nothing slow between the start and the payoff. [IpREF5mdP3c 6:45; IpREF5mdP3c 6:51; IpREF5mdP3c 6:54]
+- From a calm talk, podcast or tutorial, clip one whole idea: start on the comparison or story that opens it, end on the line that sums it up, and stop before the next topic or an ad. [0Tch0N5nsRU 4:59; 0Tch0N5nsRU 5:39; 0Tch0N5nsRU 6:51]
 
 ## Title and caption
 - Write a title on the clip that names who and what ("The beef between 50 Cent and Floyd Mayweather"), so half a second with the sound off is enough to get it. [IpREF5mdP3c 6:27; IpREF5mdP3c 6:32; IpREF5mdP3c 7:50]

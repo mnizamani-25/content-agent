@@ -5,24 +5,29 @@ The end of each rule says where it was learned: video id and time. Notes on each
 
 ## The first 3 seconds
 - Make the first second clear to someone who knows nothing: who this is and what's going on. Never open in the middle of a conversation nobody understands yet. [IpREF5mdP3c 5:52; IpREF5mdP3c 6:09; IpREF5mdP3c 6:24]
-- Give one strong feeling right away: shock, anger, jealousy or laughing at someone's bad luck. If you'd have to explain why it's interesting, choose another opening. [o_i3MscQJ70 2:38; o_i3MscQJ70 2:45; IpREF5mdP3c 4:08]
+- Give one strong feeling right away: shock, anger, jealousy, laughing at someone's bad luck, or relief about something people secretly worry about ("you're not behind"). If you'd have to explain why it's interesting, choose another opening. [o_i3MscQJ70 2:38; o_i3MscQJ70 2:45; IpREF5mdP3c 4:08; 0Tch0N5nsRU 0:00]
 - Try opening on the reaction or the best moment, cutting away halfway, and then showing what caused it. [o_i3MscQJ70 3:31]
 
 ## The story
-- Build it as tease, context, payoff: hint at what's coming, give just enough to follow it, then deliver exactly what the first line promised. [o_i3MscQJ70 4:12; o_i3MscQJ70 4:14]
+- Build it as tease, context, payoff: hint at what's coming, give just enough to follow it, then deliver exactly what the first line promised. A last line that picks up the words of the first one closes the circle. [o_i3MscQJ70 4:12; o_i3MscQJ70 4:14; 0Tch0N5nsRU 0:00; 0Tch0N5nsRU 17:01]
 - Keep the setup to one line. People need to know something is about to happen, and get bored if they have to wait for it. [o_i3MscQJ70 2:59; o_i3MscQJ70 3:03]
 - Write the whole story as a list of scenes and fix it there first. Only then decide what's on screen. [v_poyKo4prk 7:11; v_poyKo4prk 7:19]
 - Say everything once. Cut repeated points, filler and any line nobody would miss, but keep a silence that's part of the joke. [IpREF5mdP3c 6:45; IpREF5mdP3c 6:51; IpREF5mdP3c 6:54]
 - Keep each skit line to about 8 words (under 3 seconds), said by one person. Give a reply, or the rest of a longer line, its own scene. [Ucnu6MlhHo0 1:56; Ucnu6MlhHo0 4:46]
-- Show a long change in seconds with a day counter: "Day 1", "Day 12", "Day 30", each with one short moment. [v_poyKo4prk 4:11; v_poyKo4prk 4:14; v_poyKo4prk 4:17]
+- Show a long change in seconds with a day counter: "Day 1", "Day 12", "Day 30", each with one short moment. Or without a word: three quick tries, head in hands, then the win. [v_poyKo4prk 4:11; v_poyKo4prk 4:14; v_poyKo4prk 4:17; 0Tch0N5nsRU 5:03; 0Tch0N5nsRU 5:08]
 
 ## Rankings and lists
 - Reveal the ranks in a shuffled order, like 4, 2, 5, 3 and then 1, so nobody can guess what's next. Never count straight down, and keep the best one for last. [V_t51u1tBJc 11:03; V_t51u1tBJc 11:17; V_t51u1tBJc 11:21]
-- Give every moment a funny name of one or two words: "Crying baby", "God mode", "Aura lost". [V_t51u1tBJc 3:56; V_t51u1tBJc 4:11; V_t51u1tBJc 10:25]
+- Give every moment a funny name of one or two words: "Crying baby", "God mode", "Aura lost". A trick you teach gets one too, so people can pass it on: "the detective trick". [V_t51u1tBJc 3:56; V_t51u1tBJc 4:11; V_t51u1tBJc 10:25; 0Tch0N5nsRU 7:38]
 - Give each ranked moment one short reaction, like a friend watching along: "Was bro going against the whole school?" [V_t51u1tBJc 3:56; V_t51u1tBJc 4:11]
 - Tease the last one early ("the last one is insane"), and make sure it really is the best. [V_t51u1tBJc 3:56; V_t51u1tBJc 4:11]
+- In a list of tips, end each one on what it doesn't solve yet, so people need the next: "Now it knows what you want. But it has no idea who you are." [0Tch0N5nsRU 4:40; 0Tch0N5nsRU 9:26; 0Tch0N5nsRU 12:07]
 
 ## Explaining things
 - Explain a hard word by why it's called that: "It's the fast one because it reacts fast." [oQdkFPhqaGk 7:58; oQdkFPhqaGk 8:15]
-- After an explanation, sum it up in one line with a rhythm people can repeat: "Cross up and you're in, cross down and you're out." [oQdkFPhqaGk 8:46]
-- If a trick doesn't always work, say when it fails, in one honest line. [oQdkFPhqaGk 9:09; oQdkFPhqaGk 9:17]
+- Explain an idea as one everyday thing people have held in their hands, and put that thing in the scene: saved instructions are a recipe, a page about yourself is your user manual. One comparison per video. [0Tch0N5nsRU 9:34; 0Tch0N5nsRU 12:19]
+- Let people prove it in their own head before you explain it: start a line everybody finishes without thinking ("Twinkle, twinkle, little...") or name something they can't help picturing. Leave a short `pause`, then say that's exactly how it works. [0Tch0N5nsRU 0:59; 0Tch0N5nsRU 15:54]
+- When you teach a better way to do something, show the wrong way first and make that the funny part, then the right way in one line: a friend reading out endless directions over the phone, then a GPS. [0Tch0N5nsRU 2:19; 0Tch0N5nsRU 7:53; 0Tch0N5nsRU 8:06]
+- When a video teaches an AI trick, give the exact sentence to type, short enough to remember after hearing it once ("Ask me questions before you answer"), and name one small job to try it on today. Never leave people with advice like "write better prompts". [0Tch0N5nsRU 8:35; 0Tch0N5nsRU 10:39; 0Tch0N5nsRU 17:13]
+- After an explanation, sum it up in one line people can repeat, with two opposites in it: "Cross up and you're in, cross down and you're out", "Ten minutes of doing beats ten hours of watching". [oQdkFPhqaGk 8:46; 0Tch0N5nsRU 5:39; 0Tch0N5nsRU 17:18]
+- If a trick doesn't always work, or you know what people will object, say so yourself first, in one honest line. [oQdkFPhqaGk 9:09; oQdkFPhqaGk 9:17; 0Tch0N5nsRU 6:07; 0Tch0N5nsRU 6:30]

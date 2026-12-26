@@ -6,4 +6,5 @@ The end of each rule says where it was learned: video id and time. Notes on each
 - Put a sound effect exactly on the action it belongs to: the clank as the weight lands, the buzzer on "you'll quit". Name it in brackets right before its word: "Sir. [crickets] That's a mug." [v_poyKo4prk 4:11; v_poyKo4prk 4:27]
 - Give every extra sound effect a job: it marks a beat that matters. A couple of well-placed ones are enough. [v_poyKo4prk 1:59; v_poyKo4prk 2:03]
 - Leave no dead air between lines, unless the silence is the joke. [IpREF5mdP3c 6:45; IpREF5mdP3c 6:48; IpREF5mdP3c 8:33]
+- When the narrator quotes somebody, let a character say that line in their own voice (`speaker`: guy, boss or bot, who then also pops into the picture). Put in `how` where they are, like "on a bad phone line, impatient". [0Tch0N5nsRU 8:00]
 - Only use sounds and music we made in code, public-domain recordings (CC0), or things we have written permission for, so nobody can claim our videos. [v_poyKo4prk 4:00]
