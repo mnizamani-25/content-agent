@@ -558,7 +558,7 @@ def home(p, accent):
     picture(p, (.42, 1.94, 1.72), .46, .56)
     picture(p, (1.02, 1.94, 1.62), .46, .56, "HOME|SWEET|WI-FI", "#8a5a3c")
     sofa(p, (.35, 1.25, 0), 0, "#efb04c", 1.9)
-    floor_lamp(p, (-.88, 1.45, 0))
+    floor_lamp(p, (-1.52, 1.45, 0))  # never right behind a head, or it's a hat
     shelf(p, (2.30, 1.70, 0), .95, 1.75, seed=9)
     rug(p, (0, -.05, 0), 2.6, 1.7, ("#f6e4c8", "#d95a4c"))
     side = group("side", (-.78, .30, 0), 0, p)
@@ -592,7 +592,7 @@ def home(p, accent):
     lit, dead = (next(q for q in tree.children if q.name.startswith(n)) for n in ("treelit", "treedead"))
     return Place(
         lights=[("AREA", (-1.8, -2.5, 2.3), (0, 0, 1.0), 1.4, 90, "#ffe6c8"), ("AREA", (2.0, -2.0, 1.7), (0, 0, .9), 1.8, 24, "#d5dcff"),
-                ("AREA", (.2, 1.5, 2.5), (0, -.1, 1.1), .9, 48, "#ffdcae"), ("POINT", (-.88, 1.40, 1.45), None, .12, 14, "#ffc27a")],
+                ("AREA", (.2, 1.5, 2.5), (0, -.1, 1.1), .9, 48, "#ffdcae"), ("POINT", (-1.52, 1.40, 1.45), None, .12, 14, "#ffc27a")],
         air=("#fff3e6", .66),
         marks=MARKS["home"],
         parts=[(day, lambda q: not q & {"night", "christmas"}), (night, lambda q: bool(q & {"night", "christmas"})), (snow, lambda q: "christmas" in q),
@@ -723,7 +723,7 @@ def street(p, accent):
         shopfront(p, evening, x, w, h, wall, col, words, seed=int(w * h * 10))
     car(p, (1.15, 1.72, -.10), 0, "#e23b3b")
     car(p, (-2.45, 3.05, -.10), 180, "#3f83e0")
-    street_lamp(p, (-1.42, .74, 0))
+    street_lamp(p, (-2.15, .98, 0))  # behind the bench, never right behind a head
     street_tree(p, (1.95, .72, 0), 1.05)
     bench = group("bench", (-1.95, .62, 0), 0, p)
     for k in range(3):
@@ -736,7 +736,7 @@ def street(p, accent):
     return Place(
         lights=[("SUN", (-3, -4, 5), (0, 0, 0), .12, 2.6, "#fff1d8"), ("AREA", (-1.8, -2.6, 2.5), (0, 0, 1.0), 1.5, 52, "#ffeed6"),
                 ("AREA", (2.0, -2.2, 1.9), (0, 0, .9), 1.8, 22, "#cfe4ff"), ("AREA", (.8, 1.0, 2.5), (0, -.1, 1.1), .9, 30, "#fff4e0"),
-                ("POINT", (-.98, .70, 2.20), None, .10, 30, "#ffd9a0")],
+                ("POINT", (-1.35, .70, 2.20), None, .10, 38, "#ffd9a0")],
         air=("#d9ecff", .95), marks=MARKS["street"], outdoors=True,
         parts=[(day, lambda q: not q & dark), (night, lambda q: bool(q & dark)), (evening, lambda q: bool(q & dark))])
 
@@ -812,7 +812,7 @@ def store(p, accent):
         block("sign", (1.22, .05, .36), material(c, "plastic"), g, (0, 0, 0), .05, 5)
         text(words, .20, "#ffffff", g, (0, -.035, 0), .02, glow=.35)
         for k in (-.5, .5):
-            rod("wire", (k, 0, .17), (k, 0, .62), .005, material("#8b93a1", "metal"), g, segs=6)
+            rod("wire", (k, 0, .17), (k, 0, .62), .002, material("#c9cdd4", "matte"), g, segs=6)
     cart(p, (1.28, .42, 0), -24)
     for x, y in ((-1.6, .8), (0, .8), (1.6, .8), (-1.6, -1.0), (0, -1.0), (1.6, -1.0)):
         panel_light(p, (x, y, 2.72))

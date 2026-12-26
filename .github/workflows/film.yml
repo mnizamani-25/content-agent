@@ -24,6 +24,10 @@ on:
         description: "Optional: a theme from config.yaml"
         type: string
         default: ""
+      voices:
+        description: "Optional: film it again with the voices of an earlier try (its name on the previews branch)"
+        type: string
+        default: ""
 
 permissions:
   contents: write # only for the previews branch
@@ -72,6 +76,15 @@ jobs:
         with:
           path: models
           key: kokoro-v1.0
+      - name: Take the voices of an earlier try (saves the free requests, there are only a few a day)
+        if: github.event_name == 'workflow_dispatch' && inputs.voices != ''
+        env:
+          VOICES: ${{ inputs.voices }}
+        run: |
+          git fetch -q --depth=1 origin previews
+          mkdir -p job/recordings
+          git ls-tree --name-only FETCH_HEAD "previews/$VOICES/recordings/" | while read -r f; do git show "FETCH_HEAD:$f" > "job/recordings/$(basename "$f")"; done
+          ls job/recordings
       - name: Record the voices, mix the sound, plan every shot
         id: plan
         env:

@@ -117,7 +117,7 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   `headline`: only on the FIRST scene: the title, which says who and what ("He called *tech support* on Christmas").
   `card`: a jump in time, on the first scene after it: "5 minutes later".
   `shots`: leave it empty and we pick the camera. Or 1-3 per scene, in order: "two" (everyone), "medium guy",
-  "closeup customer", "wide", "low boss" (from below, powerful), "over guy", "insert tablet" (a close look at a thing they
+  "closeup customer", "wide", "low boss" (from below, powerful), "over guy" (both of them from the side, looking at guy's face), "insert tablet" (a close look at a thing they
   hold or that's in the room), "insert tree@home" (something in another room). The best use: cut to the listener's face halfway a line.
   `camera`: shake (a big moment) or whip (a fast swing into the scene), at most twice per video. Otherwise leave it.
 - cutaway: a real-looking model of a machine, cut open, on a table in a photo studio. The camera drifts around it, moves in on

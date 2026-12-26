@@ -447,13 +447,19 @@ def plan_shots(takes: list[Take], scenes: list[dict]) -> list[Shot]:
             if size in SIZES:
                 plan.append((size, on.strip() or lead))
         if not plan:
-            cam = v.get("camera", "push_in")
-            first = "low" if cam == "low_angle" else "closeup" if cam in ("closeup", "shake") else "two" if len(who) > 1 else "medium"
+            cam, feels = v.get("camera", "push_in"), {m.who: m.mood in ("shocked", "panicking", "crying", "laughing", "angry") for m in take.members}
+            together = "over" if sum(s.kind in ("two", "over") for s in shots) % 2 else "two"  # everyone from the front, next time from the side
+            if cam in ("low_angle", "closeup", "shake"):
+                first = "low" if cam == "low_angle" else "closeup"
+            elif len(who) > 1 and not any(s.kind in ("two", "over", "wide") for s in shots if s.scene >= take.index - 2):
+                first = together
+            else:  # one face at a time: from the waist up, and closer when it matters or when they've just been in the picture like that
+                first = "closeup" if not take.words or feels.get(lead) or any((s.kind, s.on) == ("medium", lead) for s in shots[-4:]) else "medium"
             if shots and (shots[-1].kind, shots[-1].on) == (first, lead):
                 first = "medium" if first != "medium" else "closeup"
             plan = [(first, lead)]
             if d > 2.5:
-                strong = next((m.who for m in take.members if m.who != lead and m.mood in ("shocked", "panicking", "crying", "laughing", "angry")), "")
+                strong = next((w for w in who if w != lead and feels[w]), "")
                 plan.append(("closeup", strong) if strong else ("closeup", lead) if first != "closeup" else ("medium", other or lead))
             if d > 4.6:
                 plan.append(("medium", lead))

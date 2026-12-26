@@ -107,7 +107,8 @@ def _cut(audio: np.ndarray, rate: int, lines: list[dict]) -> tuple[list[np.ndarr
 
 def perform(lines: list[dict], cfg: Config, deadline: float, keep: Path | None = None) -> list[np.ndarray | None]:
     """lines: [{who, text, how, narrator}]. Returns a recording per line, None where the local voices have to step in.
-    keep: a folder for the uncut recordings, so a cut that went wrong can be looked into without using up requests."""
+    keep: a folder for the uncut recordings, so a cut that went wrong can be looked into without using up requests. A recording
+    of these lines that's already in there is used again."""
     setup, key = cfg.get("acting_voices") or {}, secret("GEMINI_API_KEY")
     out: list[np.ndarray | None] = [None] * len(lines)
     cast = dict(setup.get("cast") or {})
@@ -122,7 +123,15 @@ def perform(lines: list[dict], cfg: Config, deadline: float, keep: Path | None =
         pair = people[i:i + 2]
         idx = [k for k, x in enumerate(lines) if x["who"] in pair]
         part, spare = [lines[k] for k in idx], None
-        for model in list(models) + list(models):
+        for old in sorted(keep.glob(f"{'-'.join(pair)}-gemini*.flac"), key=lambda q: "-odd" in q.name) if keep else []:
+            import soundfile as sf
+
+            got = _cut(*sf.read(old, dtype="float32"), part)
+            if got and (got[1] or "-odd" in old.name):  # the same words as in the script
+                spare = got[0]
+                log.info("Using a recording we already have: %s", old.name)
+                break
+        for model in [] if spare else list(models) + list(models):
             if model in gemini._out or time.time() > deadline:
                 continue
             try:

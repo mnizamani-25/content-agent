@@ -294,6 +294,10 @@ class Studio:
     def _top(self, f):
         return f.legs_h + .04 + 2 * f.torso.c + 2 * f.skull.c + {"mom": .10, "bot": .16, "kid": .08, "boss": .0}.get(f.kind, .05)
 
+    @staticmethod
+    def _other(m, take):
+        return next(x for x in take.members if x.who != m.who)
+
     def _aim(self, shot, take):
         """Camera position, what it looks at, lens."""
         place, by = self.places[shot.place or take.setting], {m.who: m for m in take.members}
@@ -336,18 +340,13 @@ class Studio:
                 target = Vector(((min(xs) + max(xs)) / 2, min(x.at[1] for x in take.members), max(heads) * .7 + min(heads) * .3))
                 wide = max(wide if kind == "wide" else 1.3, max(xs) - min(xs) + (.86 if kind == "wide" else .72))
                 az = 0
-            if kind == "over" and len(take.members) > 1:
-                o = next(x for x in take.members if x.who != m.who)
-                u = Vector((o.at[0] - m.at[0], o.at[1] - m.at[1], 0)).normalized()
-                back = Vector((o.at[0], o.at[1], 0)) + u * .42 + Vector((0, -.92, 0))
-                back.z = max(hz, self._head(self._person(o.who, take.setting))) + .10
-                t2, lens = target + Vector((u.x * (.03 if m.sign else .10), 0, -.10)), 40
-                if m.sign:
-                    g, d = self._sign(f, m.sign), (target - back).length
-                    reach = (self._top(f) + .20) * f.k + g["top"] - hz
-                    half = max(d * 18 / lens, reach / .76, (g["wide"] / 2 + .14) * self.h / self.w)
-                    lens, t2.z = 18 * d / half, hz + reach - .78 * half
-                return back, t2, lens
+            if kind == "over" and len(take.members) > 1:  # from the other one's side: they're big, soft and from the side, we look at this face
+                o = self._other(m, take)
+                dx, dy, side = o.at[0] - m.at[0], o.at[1] - m.at[1], 1 if o.at[0] > m.at[0] else -1
+                apart = lambda a: side * dx * math.cos(math.radians(a)) + dy * math.sin(math.radians(a))
+                az = side * next((a for a in range(46, 2, -4) if apart(a) > .62), 0)  # never so far that one head covers the other
+                target = Vector(((m.at[0] + o.at[0]) / 2, (m.at[1] + o.at[1]) / 2, hz * .7 + self._head(self._person(o.who, take.setting)) * .3))
+                wide = apart(abs(az)) + .72
         high = wide * self.h / self.w
         line = .57 if shot.titled and kind == "insert" else FACE_LINE.get(kind, .4)
         signed = [] if kind == "insert" else [x for x in (take.members if kind in ("two", "wide") else [m]) if x.sign]
@@ -432,6 +431,9 @@ class Studio:
         if shot.kind in ("closeup", "medium", "low", "insert"):  # nobody else's half face at the edge of the picture
             bpy.context.view_layer.update()
             people = [m for m in people if shot.on in (m.who, things.thing(m.holds)[0]) or self._seen(self._person(m.who, take.setting)) > .8]
+        elif shot.kind == "over" and len(people) > 2:
+            on = next((m for m in people if m.who == shot.on), people[0])
+            people = [on, self._other(on, take)]
         here = {id(self._person(m.who, take.setting)) for m in people}
         used = set()
         for m in people:

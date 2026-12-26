@@ -501,6 +501,22 @@ def test_a_line_that_was_misread_is_recorded_again(monkeypatch):
     assert voices.perform(part, cfg, voices.time.time() + 60) == [None] * 6
 
 
+def test_filming_again_uses_the_recordings_we_already_have(tmp_path, monkeypatch):
+    cfg, asked = load_config(), []
+    part = [{"who": "guy", "text": f"Line number {i}.", "how": "", "narrator": ""} for i in range(6)]
+    monkeypatch.setattr(gemini, "_out", set())
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(voices, "_request", lambda model, *a: asked.append(model) or (hum(6, 200), 24000))
+    pieces, right = [(i * 24000, (i + 1) * 24000) for i in range(6)], [True]
+    monkeypatch.setattr(align, "split", lambda *a: (pieces, [.9] * 6 if right[0] else [.1] * 6))
+    assert all(x is not None for x in voices.perform(part, cfg, voices.time.time() + 60, tmp_path)) and len(asked) == 1
+    assert [q.name for q in tmp_path.iterdir()] == [f"guy-{asked[0]}.flac"]
+    assert all(x is not None for x in voices.perform(part, cfg, voices.time.time() + 60, tmp_path)) and len(asked) == 1  # no new request
+    right[0] = False  # the script has changed since: what's recorded are other words
+    voices.perform(part, cfg, voices.time.time() + 60, tmp_path)
+    assert len(asked) > 1
+
+
 @needs_ffmpeg
 def test_slow_lines_get_quicker_at_the_same_pitch():
     gap, text = np.zeros(int(24000 * .6), np.float32), "well that is a mug sir not a phone"
@@ -603,6 +619,15 @@ def test_the_kids_high_voice_is_understood_too():
     assert [(a, b) for a, b, _ in got] == [(.72, 1.12), (1.12, 1.52)], "and the times are those of the real recording"
 
 
+def test_the_automatic_camera_mixes_close_ups_faces_and_side_shots():
+    lines = [scene(i * 1.8, i * 1.8 + 1.8, ("guy", "bot")[i % 2]) for i in range(10)]
+    shots = shots_of(*lines)
+    kinds = [s.kind for s in shots]
+    assert .2 <= kinds.count("closeup") / len(kinds) <= .6 and {"two", "over", "medium"} <= set(kinds), kinds
+    assert all((a.kind, a.on) != (b.kind, b.on) for a, b in zip(shots, shots[1:]))
+    assert all(s.on == lines[s.scene]["speaker"] for s in shots if s.kind in ("closeup", "medium"))
+
+
 # ----- in Blender -----
 LOOK = """
 import json, sys
@@ -627,6 +652,9 @@ for shot in s.shots:
             out.append(dict(shot=[shot.kind, shot.on], who=m.who, sign=m.sign, titled=shot.titled, there=not o.hide_render, box=[round(float(v), 3) for v in box]))
         if holds:
             out.append(dict(shot=[shot.kind, shot.on], holder=any(not o.hide_render for o in sets._all(f.root) if o.type == "MESH")))
+    if shot.kind == "over":
+        faces = sorted([round(float(v) / s.w, 3) for v in (x.min(), x.max())] for x, _ in (s._screen([o for o in s._person(m.who, take.setting).head.children if o.name.startswith("skull")]) for m in take.members))
+        out.append(dict(shot=[shot.kind, shot.on], faces=faces))
 print("LOOK" + json.dumps(out))
 """
 
@@ -649,5 +677,7 @@ def test_signs_fit_the_picture_and_whoever_holds_the_thing_stays_in_it(tmp_path)
     assert len(signs) > 30 and {q["shot"][0] for q in signs} == {"medium", "two", "closeup", "low", "wide", "over"}
     cut = [q for q in signs if not (-.005 <= q["box"][0] and q["box"][1] <= 1.005 and q["box"][2] >= (.205 if q["titled"] else -.005))]
     assert not cut, cut
+    faces = [q["faces"] for q in seen if "faces" in q]
+    assert len(faces) == 6 and all(-.06 < a[0] and b[1] < 1.06 and a[1] - b[0] < .08 for a, b in faces), faces  # both heads, next to each other
     held = [q for q in seen if "holder" in q]
     assert len(held) == 3 and all(q["holder"] for q in held)
