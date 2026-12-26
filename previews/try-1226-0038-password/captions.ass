@@ -1,0 +1,65 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: word,Fredoka Bold,128,&H00FFFFFF,&H00180F14,&H78000000,0,1,11,4,5,60,60,0,1
+Style: title,Fredoka Bold,92,&H00FFFFFF,&H00180F14,&H78000000,0,1,10,4,8,60,60,0,1
+Style: label,Fredoka Bold,44,&H00FFFFFF,&H00180F14,&H78000000,0,1,7,2,8,60,60,0,1
+Style: tag,Fredoka Bold,50,&H00FFFFFF,&H00331F14,&H00000000,0,1,0,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.03,0:00:00.37,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Best
+Dialogue: 1,0:00:00.37,0:00:00.80,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}gift
+Dialogue: 1,0:00:00.80,0:00:01.22,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}ever!
+Dialogue: 1,0:00:01.22,0:00:01.48,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}My new
+Dialogue: 1,0:00:01.48,0:00:01.98,word,,0,0,0,,{\pos(540,1405)\fs156\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}WI-FI{\c}
+Dialogue: 1,0:00:01.98,0:00:02.57,word,,0,0,0,,{\pos(540,1310)\fs156\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}CAMERA!{\c}
+Dialogue: 1,0:00:02.69,0:00:03.25,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Step one
+Dialogue: 1,0:00:03.25,0:00:03.55,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Change
+Dialogue: 1,0:00:03.55,0:00:04.40,word,,0,0,0,,{\pos(540,1310)\fs123\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}the password
+Dialogue: 1,0:00:04.43,0:00:04.91,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Why?
+Dialogue: 1,0:00:04.91,0:00:05.24,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}It already
+Dialogue: 1,0:00:05.24,0:00:05.69,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}has one
+Dialogue: 1,0:00:05.69,0:00:06.06,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}It's
+Dialogue: 1,0:00:06.06,0:00:06.81,word,,0,0,0,,{\pos(540,1310)\fs156\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}admin!{\c}
+Dialogue: 1,0:00:06.99,0:00:07.68,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Sir
+Dialogue: 1,0:00:07.69,0:00:08.14,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Everybody
+Dialogue: 1,0:00:08.14,0:00:08.35,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}on the
+Dialogue: 1,0:00:08.35,0:00:08.67,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}internet
+Dialogue: 1,0:00:08.67,0:00:09.04,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}knows
+Dialogue: 1,0:00:09.04,0:00:09.83,word,,0,0,0,,{\pos(540,1310)\fs156\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}admin{\c}
+Dialogue: 1,0:00:09.91,0:00:10.49,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Fine
+Dialogue: 1,0:00:10.59,0:00:10.82,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Something
+Dialogue: 1,0:00:10.82,0:00:11.17,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}nobody
+Dialogue: 1,0:00:11.17,0:00:11.65,word,,0,0,0,,{\pos(540,1405)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}can guess
+Dialogue: 1,0:00:11.65,0:00:12.87,word,,0,0,0,,{\pos(540,1310)\fs156\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}PASSWORD!{\c}
+Dialogue: 1,0:00:12.91,0:00:13.27,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Top three
+Dialogue: 1,0:00:13.27,0:00:13.85,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}most common
+Dialogue: 1,0:00:13.85,0:00:14.40,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}sir
+Dialogue: 1,0:00:14.45,0:00:14.75,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Okay
+Dialogue: 1,0:00:14.75,0:00:15.02,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}okay
+Dialogue: 1,0:00:15.02,0:00:15.86,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Then…
+Dialogue: 1,0:00:15.86,0:00:16.30,word,,0,0,0,,{\pos(540,1310)\fs156\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}ONE{\c}
+Dialogue: 1,0:00:16.30,0:00:16.62,word,,0,0,0,,{\pos(540,1310)\fs156\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}TWO{\c} {\c&H2FD9FF&}THREE{\c}
+Dialogue: 1,0:00:16.62,0:00:16.91,word,,0,0,0,,{\pos(540,1310)\fs156\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}FOUR{\c} {\c&H2FD9FF&}FIVE{\c}
+Dialogue: 1,0:00:16.91,0:00:17.43,word,,0,0,0,,{\pos(540,1310)\fs156\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}SIX!{\c}
+Dialogue: 1,0:00:17.55,0:00:18.36,word,,0,0,0,,{\pos(540,1310)\fs100\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Congratulations
+Dialogue: 1,0:00:18.36,0:00:18.75,word,,0,0,0,,{\pos(540,1310)\fs123\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}That's number
+Dialogue: 1,0:00:18.75,0:00:19.28,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}one
+Dialogue: 1,0:00:19.47,0:00:19.76,word,,0,0,0,,{\pos(540,1310)\fs156\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}YES!{\c}
+Dialogue: 1,0:00:19.76,0:00:20.48,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}I won!
+Dialogue: 1,0:00:20.99,0:00:21.39,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Number one
+Dialogue: 1,0:00:21.39,0:00:21.60,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}most
+Dialogue: 1,0:00:21.60,0:00:22.31,word,,0,0,0,,{\pos(540,1310)\fs156\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}leaked{\c}
+Dialogue: 1,0:00:22.32,0:00:22.63,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Make it
+Dialogue: 1,0:00:22.63,0:00:23.26,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}long
+Dialogue: 1,0:00:23.26,0:00:23.53,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Make it
+Dialogue: 1,0:00:23.53,0:00:24.30,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}unique
+Dialogue: 1,0:00:24.43,0:00:24.88,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}Done!
+Dialogue: 1,0:00:24.88,0:00:25.08,word,,0,0,0,,{\pos(540,1310)\fs128\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}It's
+Dialogue: 1,0:00:25.08,0:00:26.61,word,,0,0,0,,{\pos(540,1310)\fs94\fscx80\fscy80\t(0,60,\fscx107\fscy107)\t(60,110,\fscx100\fscy100)}{\c&H2FD9FF&}PASSWORDPASSWORD{\c}
+Dialogue: 2,0:00:00.00,0:00:02.55,title,,0,0,0,,{\pos(540,210)\fs92\fscx70\fscy70\t(0,90,\fscx105\fscy105)\t(90,150,\fscx100\fscy100)\fad(0,120)}He only had to\Npick {\c&H2FD9FF&}one password{\c}
