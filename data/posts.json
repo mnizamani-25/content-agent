@@ -3802,7 +3802,17 @@
     },
     "posted_at": "2026-12-23T07:24:43.804935-06:00",
     "post_errors": {},
-    "handled_comment_ids": []
+    "handled_comment_ids": [],
+    "stats": {
+      "youtube": {
+        "views": 141,
+        "likes": 2,
+        "comments": 0
+      }
+    },
+    "stats_total_views": 141,
+    "normal_views": null,
+    "result": "baseline"
   },
   {
     "id": "2026-12-24",
