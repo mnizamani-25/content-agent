@@ -8970,7 +8970,7 @@
   {
     "id": "2026-12-26",
     "date": "2026-12-26",
-    "status": "approved",
+    "status": "posted",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
@@ -9565,6 +9565,14 @@
       "run_id": "51940647895",
       "name": "reel-2026-12-26"
     },
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "id": "LuX3DzmOTSU",
+        "url": "https://youtube.com/shorts/LuX3DzmOTSU"
+      }
+    },
+    "tries": 1,
+    "posted_at": "2026-12-26T12:32:10.976908-06:00",
+    "post_errors": {}
   }
 ]
