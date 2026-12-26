@@ -54,6 +54,10 @@ POSES = {
     "salute": dict(hr=(-.27, -.21, .69), er=(-1, -.1, .1), hrf=(-.3, -.3, 1), hrd=(.75, -.1, .35)),
     "sleep": dict(nod=24, tilt=10, lean=9, bob=-.012),
 }
+HELD_UP = {  # "show" for what fits in one hand: its front to us
+    "card": dict(hr=(-.19, -.34, .43), er=(-1, -.1, -.7), hrf=(0, 1, 0), hrd=(.10, -.10, 1), lean=3),
+    "phone": dict(hl=(.19, -.34, .43), el=(1, -.1, -.7), hlf=(0, 1, 0), hld=(-.10, -.10, 1), lean=3),
+}
 # What someone does while they listen, and while they talk, for every mood (used when the script doesn't say).
 LISTEN = {"neutral": "rest", "happy": "rest", "shocked": "throw", "angry": "hips", "panicking": "cheeks", "crying": "wipe", "sleeping": "sleep", "thinking": "chin",
           "smug": "crossed", "laughing": "belly", "sweating": "collar", "deadpan": "rest", "confused": "scratch", "sad": "rest"}
@@ -245,6 +249,8 @@ class Performance:
     def _target(self, base: dict, mood: str, pose: str, glance: int) -> np.ndarray:
         m = self.m
         p = POSES.get(pose, {})
+        if pose in ("show", "hold"):
+            p = HELD_UP.get(thing(m.holds)[0], p)
         if pose == "phone" and m.speaks:  # the free hand talks too
             p = {**p, "hr": POSES["right"]["hr"], **OPEN_R}
         v = _vec({**p}, base)
@@ -570,7 +576,10 @@ def make_takes(scenes: list[dict], things: dict | None = None, world=()) -> list
                 j = cast.index(take.speaker)
                 others = [(spots[j][0] - x, spots[j][1] - y)]
             look = None if not others else max(-80.0, min(80.0, math.degrees(math.atan2(others[0][0], max(.25, abs(others[0][1]) + .25)))))
-            take.members.append(Member(c, mood, last.get(c, "neutral" if i == 0 else mood), c == take.speaker, pick("actions", k), pick("holds", k), pick("signs", k),
+            does, has = pick("actions", k), pick("holds", k)
+            if thing(has)[0] in ONE_HAND and f"insert {thing(has)[0]}" in (v.get("shots") or []):  # a close look at it: then they hold it up
+                does = "show"
+            take.members.append(Member(c, mood, last.get(c, "neutral" if i == 0 else mood), c == take.speaker, does, has, pick("signs", k),
                                        (x, y, yaw), desk, look, seed=sum(map(ord, c)) % 7 + k))
             last[c] = mood
         takes.append(take)

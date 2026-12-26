@@ -669,7 +669,11 @@ for shot in s.shots:
             box = [.5 + (v / s.w - .5) * z for v in (x.min(), x.max())] + [.43 + (v / s.h - .43) * z for v in (y.min(), y.max())]
             out.append(dict(shot=[shot.kind, shot.on], who=m.who, sign=m.sign, titled=shot.titled, there=not o.hide_render, box=[round(float(v), 3) for v in box], off=round(math.degrees(face.angle(to)))))
         if holds:
-            out.append(dict(shot=[shot.kind, shot.on], holder=any(not o.hide_render for o in sets._all(f.root) if o.type == "MESH")))
+            g = s._thing(f, m.holds)[0]
+            x, y = s._screen([next(o for o in sets._all(g) if o.type == "MESH")])
+            face, to = (g.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized(), (s.cam.matrix_world.translation - g.matrix_world.translation).normalized()
+            out.append(dict(shot=[shot.kind, shot.on], holder=any(not o.hide_render for o in sets._all(f.root) if o.type == "MESH"),
+                            middle=[round(float(x.min() + x.max()) / 2 / s.w, 2), round(float(y.min() + y.max()) / 2 / s.h, 2)], off=round(math.degrees(face.angle(to)))))
     if shot.kind == "over":
         faces = sorted([round(float(v) / s.w, 3) for v in (x.min(), x.max())] for x, _ in (s._screen([o for o in s._person(m.who, take.setting).head.children if o.name.startswith("skull")]) for m in take.members))
         out.append(dict(shot=[shot.kind, shot.on], faces=faces))
@@ -689,8 +693,9 @@ def test_signs_fit_the_picture_and_whoever_holds_the_thing_stays_in_it(tmp_path)
     pairs = [(("guy", "customer"), ("MORTGAGE: 29 YEARS LEFT|blue", "$3|green")), (("bot", "boss"), ("BATTERY 4% LEFT|yellow", "PASSWORDPASSWORD|red")), (("mom", "kid"), ("4%|red", "CREDIT CARD DEBT: $12,482|red"))]
     scenes, t = [], 0.0
     for (a, b), signs in pairs:
-        for k, shots in enumerate(([f"medium {a}", "two"], [f"closeup {a}", f"closeup {b}", f"medium {b}"], [f"low {a}", f"low {b}", "wide"], [f"over {a}", f"over {b}", "insert phone"])):
-            v = SceneVisual(layout="skit3d", headline="Everyone sees your *bill*" if not scenes else "", setting3d="street", cast=[a, b], moods=["happy", "happy"], signs=list(signs), holds=["phone", ""] if k == 3 else [], shots=shots)
+        what = "card" if a == "bot" else "phone"
+        for k, shots in enumerate(([f"medium {a}", "two"], [f"closeup {a}", f"closeup {b}", f"medium {b}"], [f"low {a}", f"low {b}", "wide"], [f"over {a}", f"over {b}", f"insert {what}"])):
+            v = SceneVisual(layout="skit3d", headline="Everyone sees your *bill*" if not scenes else "", setting3d="street", cast=[a, b], moods=["happy", "happy"], signs=list(signs), holds=[what, ""] if k == 3 else [], shots=shots)
             scenes.append({"start": t, "end": t + 3.6, "speaker": a, "words": words("one two three four five"), "visual": v.model_dump()})
             t += 3.6
     (tmp_path / "look.py").write_text(LOOK)
@@ -710,3 +715,4 @@ def test_signs_fit_the_picture_and_whoever_holds_the_thing_stays_in_it(tmp_path)
     assert len(faces) == 6 and all(-.06 < a[0] and b[1] < 1.06 and a[1] - b[0] < .08 for a, b in faces), faces  # both heads, next to each other
     held = [q for q in seen if "holder" in q]
     assert len(held) == 3 and all(q["holder"] for q in held)
+    assert all(.38 < q["middle"][0] < .62 and .25 < q["middle"][1] < .60 and q["off"] < 35 for q in held), held  # held up, in the middle, its front to us

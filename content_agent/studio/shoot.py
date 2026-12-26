@@ -258,7 +258,7 @@ class Studio:
                     g.parent, g.location, g.rotation_euler = f.chest, Vector(p["hr"]) + Vector((0, -.03, .01)), (0, math.radians(-19 + 2 * math.sin(t * 1.9)), 0)
                 elif name in things.ONE_HAND:
                     g.parent = f.arm["l" if name == "phone" else "r"][3]
-                    g.location, g.rotation_euler = (0, .040, .075), (0, 0, math.pi if name == "phone" else 0)
+                    g.location, g.rotation_euler = (0, .040, .075 if name == "phone" else .098), (0, 0, math.pi)  # its front looks away from the palm
                 else:
                     g.parent = f.chest
                     mid = (Vector(p["hr"]) + Vector(p["hl"])) / 2
@@ -308,8 +308,8 @@ class Studio:
         if kind == "insert" and (held or lies or shot.on in place.marks):
             az, el = 8, 8
             if held:
-                g, _ = self._thing(self._person(held.who, take.setting), held.holds)
-                target, wide = g.matrix_world.translation.copy(), .80 if shot.titled else .58
+                g, name = self._thing(self._person(held.who, take.setting), held.holds)
+                target, wide = g.matrix_world.translation.copy(), .80 if shot.titled else .44 if name in things.ONE_HAND else .58
                 if "wide" in g:
                     wide = max(wide, 1.75 * g["wide"] * g.matrix_world.to_scale().x, 1.3 * g["high"] * g.matrix_world.to_scale().x)
                     if held.holds.startswith("balloon"):
@@ -418,7 +418,8 @@ class Studio:
         self.air.inputs[0].default_value = (*shapes.rgb("#aebfff" if off else place.air[0]), 1)
         self.air.inputs[1].default_value = place.air[1] * ((.80 if people else .42) if off else 1)
         self.eye.data.energy = 9 * (.45 if off and not people else 1)
-        self._pose(take, shot.start)
+        raised = shot.kind == "insert" and any(things.thing(m.holds)[0] == shot.on for m in take.members)
+        self._pose(take, (shot.start + shot.end) / 2 if raised else shot.start)  # look at where they're holding it up, not at the hand on its way
         pos, target, lens = self._aim(shot, take)
         self.cam.location, self.cam.data.lens = pos, lens
         self.cam.rotation_euler = (target - pos).to_track_quat("-Z", "Y").to_euler()
@@ -427,7 +428,7 @@ class Studio:
                 g = self._sign(self._person(m.who, take.setting), m.sign)
                 to = pos - g.matrix_world.translation
                 self.turned[id(g)] = .8 * math.atan2(-to.z, math.hypot(to.x, to.y)), .85 * math.atan2(to.x, -to.y)
-        if any(m.sign for m in take.members):
+        if raised or any(m.sign for m in take.members):
             self._pose(take, shot.start)
         if shot.kind in ("closeup", "medium", "low", "insert"):  # nobody else's half face at the edge of the picture
             bpy.context.view_layer.update()
