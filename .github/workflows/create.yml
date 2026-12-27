@@ -167,7 +167,7 @@ jobs:
             6. Write media/${{ env.POST_ID }}.post.json with exactly these fields:
                topic, niche, angle, funny (true/false), hook_pattern, hook_line, style (the theme name), why,
                caption, hashtags (list, no '#'), youtube_title, sources (list of URLs you used for the facts),
-               tactic, first_comment, follow_up_of (the brief's "Our own winners" part explains these three; empty when there's nothing to say).
+               tactic, first_comment, follow_up_of (the brief's "Our own winners" part explains these three; first_comment is never empty).
             7. Run: python -m content_agent hand-over
                It checks both files. Fix what it complains about and run it again until it says they're ready.
             Only write files inside media/. Don't change anything else in the repo.

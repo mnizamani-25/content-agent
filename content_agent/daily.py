@@ -262,6 +262,8 @@ def hand_over(cfg: Config, final: bool = False) -> int:
     details: PostDetails = _read(MEDIA_DIR / f"{post_id}.post.json", PostDetails)
     if not final and (weak := weak_start(script)):
         raise SystemExit(weak)
+    if not final and not details.first_comment.strip():
+        raise SystemExit("Fill in `first_comment` in the .post.json: the friendly question our channel writes under the video. Every video gets one.")
     board = MEDIA_DIR / f"{post_id}-board-1.jpg"
     if not board.exists() or board.stat().st_mtime < (MEDIA_DIR / f"{post_id}.json").stat().st_mtime:
         unseen = "The script changed after its last storyboard. Make a new storyboard, look at every picture, and then hand over."

@@ -110,12 +110,16 @@ def test_hand_over_tells_the_studio_what_to_film(sandbox, tmp_path, monkeypatch)
     (sandbox / f"{post_id}.json").write_text(json.dumps({**json.loads(open("examples/helpdesk_christmas.json").read()), "ask": "Ever done this?"}))
     details = {"topic": "t", "niche": "AI & tech", "angle": "a", "funny": True, "hook_pattern": "h", "hook_line": "l", "style": "Neon", "why": "w",
                "caption": "c", "hashtags": [], "youtube_title": "t", "sources": []}
+    comment = {"first_comment": "Ever done this?"}
     out = tmp_path / "out.txt"
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
     (sandbox / f"{post_id}.post.json").write_text(json.dumps({**details, "hashtags": "not a list"}))
     with pytest.raises(SystemExit, match="isn't valid"):  # Claude sees this and can still fix it
         daily.hand_over(cfg)
     (sandbox / f"{post_id}.post.json").write_text(json.dumps(details))
+    with pytest.raises(SystemExit, match="first_comment"):
+        daily.hand_over(cfg)
+    (sandbox / f"{post_id}.post.json").write_text(json.dumps({**details, **comment}))
     board, script = sandbox / f"{post_id}-board-1.jpg", sandbox / f"{post_id}.json"
     with pytest.raises(SystemExit, match="new storyboard"):  # nobody has seen it yet
         daily.hand_over(cfg)

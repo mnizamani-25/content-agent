@@ -20,7 +20,7 @@ TACTICS = {
              "(with the two people of this story).",
     "battery": "The robot asks. In the last silent look the robot (or a tablet or board, when it isn't in the story) has a sign LIKE = 1% BATTERY. Not a word about it. "
                "first_comment: a line in the robot's own voice about how tired it is.",
-    "none": "No tactic: just the story, so we know what the others add. Leave first_comment empty.",
+    "none": "No tactic: just the story, so we know what the others add. first_comment: an easy question about the story.",
 }
 
 
@@ -89,7 +89,7 @@ def section(posts: list[dict], now: datetime) -> str:
     tactic = next_tactic(posts)
     out.append(f"**Today's tactic is `{tactic}`** (put that word in `tactic`, and use only this one, so we can compare them): {TACTICS[tactic]}\n"
                "It serves the joke. If it would spoil this story, use `none` and say so in `why`. `first_comment` is what the channel writes under the video: "
-               "one short, friendly line with a question that takes two seconds to answer. Never beg, never promise anything, never pretend to be a viewer.")
+               "one short, friendly line with a question that takes two seconds to answer. Every video gets one (the owner likes them). Never beg, never promise anything, never pretend to be a viewer.")
     if lines := by_tactic(posts):
         out.append("The tactics so far (small numbers: a trend, no proof):\n" + "\n".join("- " + x for x in lines))
     return "\n\n".join(out)
