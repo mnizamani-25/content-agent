@@ -20561,5 +20561,1121 @@
       "name": "reel-2026-12-27-test-1551"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-27-3",
+    "date": "2026-12-27",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "MOM ALWAYS WINS #4 (Family) skit: on New Year's Eve mom fakes midnight three times (1, 5, then 40 clocks) and the kid's tablet catches her every time; at the real midnight he thinks she got to his tablet too and goes to bed",
+      "niche": "Family",
+      "angle": "The kid wants to see midnight once. We see three fake midnights, each bigger (one clock in daylight, a cake and five clocks, forty clocks raining down), and his sign counts CAUGHT 1, 2, 3. Then the real one comes and he won't believe it. It works if, with the sound off, you can count the fakes and see that the fourth catch is the wrong one.",
+      "funny": true,
+      "hook_pattern": "Every [person everybody knows] on [day everybody knows]",
+      "hook_line": "HAPPY NEW YEAR! Time for bed!",
+      "style": "Midnight",
+      "why": "Follow-up of the allowance video: same show, same two characters and the same kind of joke (the kid has tech on his side, mom has a plan), in a new situation with a new ending where both of them lose a little. It's the second episode of this show today because the brief asks for this follow-up. It's about this week: early fake countdowns for kids are all over the parenting pages before New Year's Eve, and the boy-who-cried-wolf story still works in a month. The other two ideas were a kid who gets a chore for every 'I'm bored' (too close to the allowance ending) and mom's invoice for nine years of food (too close to the Christmas money). First seconds we didn't film: the kid buried in forty clocks asking 'Which one's real?', and the kid yawning under a sign that says 8 HOURS TO GO. Theme: Midnight, the look of this series. The video states no facts that need a source; the link is background on the trend."
+    },
+    "script": {
+      "title": "He just wanted to stay up until midnight",
+      "scenes": [
+        {
+          "narration": "*HAPPY NEW YEAR!* Time for bed!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Every mom on *New Year's Eve*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "confused",
+              "laughing"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show"
+            ],
+            "holds": [
+              "tablet:4:00 PM",
+              "party_clock"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two mom",
+              "over kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "shouting with party joy, then very quick and innocent",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Mom. The *sun* is still out.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "deadpan",
+              "sweating"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "tablet:4:00 PM",
+              "party_clock"
+            ],
+            "props": [],
+            "signs": [
+              "CAUGHT: 1|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "insert tablet",
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "deadpan, tired, like a tiny detective",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's midnight *somewhere!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "deadpan",
+              "sweating"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "tablet:4:00 PM",
+              "party_clock"
+            ],
+            "props": [],
+            "signs": [
+              "CAUGHT: 1|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "too cheerful, caught, voice going up",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Three! Two! *HAPPY NEW YEAR!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "confused",
+              "laughing"
+            ],
+            "setting3d": "home",
+            "camera": "whip",
+            "actions": [
+              "hold",
+              "show"
+            ],
+            "holds": [
+              "tablet:7:00 PM",
+              "cake:2027"
+            ],
+            "props": [
+              "party_clock*5",
+              "balloon:2027"
+            ],
+            "signs": [
+              "CAUGHT: 1|green",
+              ""
+            ],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "two mom"
+            ],
+            "card": "fake midnight #2",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "wild party countdown, rushing, skipping the one",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's *seven.* We haven't had dinner.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "deadpan",
+              "sweating"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "tablet:7:00 PM",
+              "cake:2027"
+            ],
+            "props": [],
+            "signs": [
+              "CAUGHT: 2|green",
+              ""
+            ],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "medium kid",
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "flat, unimpressed, slightly hungry",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Then ask the *clocks!* All *FORTY* of them!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "panicking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "throw"
+            ],
+            "holds": [
+              "tablet:9:00 PM",
+              ""
+            ],
+            "props": [
+              "party_clock*40",
+              "balloon:2027"
+            ],
+            "signs": [
+              "CAUGHT: 2|green",
+              ""
+            ],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "wide"
+            ],
+            "card": "fake midnight #3",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "desperate saleswoman, almost singing",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "My *tablet* says nine. It never lies.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "facepalm"
+            ],
+            "holds": [
+              "tablet:9:00 PM",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "CAUGHT: 3|green",
+              ""
+            ],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "medium kid",
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "smug, slow, like a lawyer who just won",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[boom] Honey! It's *really* midnight!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "deadpan",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "show"
+            ],
+            "holds": [
+              "tablet:12:00 AM",
+              "cake:2027"
+            ],
+            "props": [],
+            "signs": [
+              "CAUGHT: 3|green",
+              ""
+            ],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "two mom",
+              "insert tablet"
+            ],
+            "card": "actual midnight",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "truly excited now, warm, breathless",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Whoa. You got to my *TABLET!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "tablet:12:00 AM",
+              "cake:2027"
+            ],
+            "props": [],
+            "signs": [
+              "CAUGHT: 3|green",
+              ""
+            ],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "medium kid",
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "quiet shock, then impressed and outraged",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "No! This one's *REAL!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "smug",
+              "panicking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show"
+            ],
+            "holds": [
+              "tablet:12:00 AM",
+              "cake:2027"
+            ],
+            "props": [],
+            "signs": [
+              "CAUGHT: 3|green",
+              ""
+            ],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "over mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "pleading, panicking, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*Nice* try, Mom. Good night!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "tablet:12:00 AM",
+              "cake:2027"
+            ],
+            "props": [],
+            "signs": [
+              "CAUGHT: 4|red",
+              ""
+            ],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "medium kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "smug, sing-song, walking off a winner",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom"
+            ],
+            "moods": [
+              "sad"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold"
+            ],
+            "holds": [
+              "cake:2027"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "wide",
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.9,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "MOM ALWAYS WINS #4",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "party_clock",
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1.0,
+                0.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rot": [
+                90.0,
+                0.0,
+                0.0
+              ],
+              "color": "#e8443c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.84,
+                0.08
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.0,
+                0.26
+              ],
+              "rot": [
+                90.0,
+                0.0,
+                0.0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.09,
+                0.16,
+                0.04
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.7,
+                0.31
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#1d1a26",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.09,
+                0.16,
+                0.04
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.7,
+                0.31
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#1d1a26",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.16,
+                0.09,
+                0.04
+              ],
+              "points": [],
+              "pos": [
+                0.7,
+                0.0,
+                0.31
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#1d1a26",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.16,
+                0.09,
+                0.04
+              ],
+              "points": [],
+              "pos": [
+                -0.7,
+                0.0,
+                0.31
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#1d1a26",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.17,
+                0.42,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.19,
+                0.33
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#1d1a26",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.08,
+                0.62,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.29,
+                0.38
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e8443c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.1
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.0,
+                0.36
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#1d1a26",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.3
+              ],
+              "points": [],
+              "pos": [
+                -0.6,
+                0.98,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffc93d",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.3
+              ],
+              "points": [],
+              "pos": [
+                0.6,
+                0.98,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffc93d",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                -0.6,
+                -0.95,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e8443c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.6,
+                -0.95,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e8443c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.36
+        }
+      ],
+      "chapters": [],
+      "ask": "",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.scarymommy.com/parents-of-children-netflix-new-years-eve"
+    ],
+    "campaign": "",
+    "tactic": "sides",
+    "first_comment": "Team mom or team kid?",
+    "follow_up_of": "2026-12-25-4",
+    "video": {
+      "seconds": 26.4,
+      "theme": "Midnight",
+      "cover_ms": 1400,
+      "caption": "She faked midnight three times. Guess what he did when it was real 😭\nHow late were you allowed to stay up on New Year's Eve?\nFollow for the next round of mom vs kid.\n\n#newyearseve #momlife #funny",
+      "youtube_title": "Mom faked midnight 3 times on New Year's Eve 💀"
+    },
+    "artifact": {
+      "run_id": "52179048249",
+      "name": "reel-2026-12-27-3"
+    },
+    "platforms": {}
   }
 ]
