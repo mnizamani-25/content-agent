@@ -85,6 +85,17 @@ jobs:
       - name: Is there anything to learn?
         id: queue
         run: |
+          # Learning and the daily videos share your Claude plan's 5-hour limit, and the videos come first. They're written from
+          # about 11:30, 17:10 and 22:10 UTC, so nothing is studied in the hours before that. The queue simply waits.
+          now=$((10#$(date -u +%H) * 60 + 10#$(date -u +%M)))
+          for quiet in "390 720" "880 1060" "1180 1360"; do # 6:30-12:00, 14:40-17:40, 19:40-22:40
+            read -r from to <<< "$quiet"
+            if [ "$now" -ge "$from" ] && [ "$now" -lt "$to" ]; then
+              echo "A video is about to be written: the plan is saved for that."
+              echo "yes=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
           if grep -sqE '"status": "queued"|"announced": false' data/skills/videos/*.json; then echo "yes=true"; else echo "yes=false"; fi | tee -a "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: steps.queue.outputs.yes == 'true'

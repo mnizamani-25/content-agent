@@ -107,7 +107,11 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # Claude may edit files in the repo, except the agent's code, memory and workflows
           # (only data/ is ever saved back, and only by the finish step).
+          # The jokes come from here, so this is the job for the strongest model.
           claude_args: >-
+            --model claude-opus-5-6
+            --fallback-model claude-sonnet-5-5
+            --effort high
             --permission-mode acceptEdits
             --max-turns 120
             --allowedTools "Read,Glob,Grep,LS,Write,Edit,MultiEdit,WebSearch,WebFetch,Bash(python -m content_agent storyboard:*),Bash(python -m content_agent hand-over:*),Bash(python -m content_agent render:*),Bash(ffmpeg:*),Bash(ffprobe:*),Bash(ls:*),Bash(mkdir:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(sleep:*)"
@@ -121,9 +125,12 @@ jobs:
                past videos and research). It's long: keep reading in parts until the last section, "3. Packaging".
                Then read .claude/skills/make-reel/SKILL.md (how scripts, the studio and storyboards work) and the example it
                names for the kind of video you're making.
-            2. Research: search the web for what's working this week in these niches, then plan ONE video
-               following the brief's strategy rules.
-            3. Write the script to media/${{ env.POST_ID }}.json. Then go through the brief's "What we learned from YouTube
+            2. Research: search the web for what's working this week in these niches, then write down three
+               different ideas that follow the brief's strategy rules, each in three lines: the first picture, how it gets bigger, the
+               last picture. Be hard on them: would someone send this to a friend? Which one is funny with the sound off? Which one
+               have our own past videos already done? Make the winner. If none wins, think of three more.
+            3. Write the script to media/${{ env.POST_ID }}.json. Read every line out loud in your head and make the weakest two
+               funnier or shorter. Then go through the brief's "What we learned from YouTube
                videos" rules one by one and fix what breaks them.
             4. Fact check: search the web for every item in sources_needed. Rewrite or cut anything you can't source.
             5. Storyboard (about 2 minutes, run it in the foreground and wait):
@@ -133,7 +140,8 @@ jobs:
                is the joke clear with the sound off, do the faces and poses fit the line, does the reaction land, is the
                camera on the right person, does any text cover a face or run off the edge? Write down every problem with its
                picture number and the exact fix, look for the same problem in the other pictures, then fix the script and make a new
-               storyboard (at most 4 in total). Don't render the video yourself: the studio films it after you.
+               storyboard (at most 5 in total). The last storyboard has to be of the finished script: a fix you haven't looked at isn't
+               a fix. Don't render the video yourself: the studio films it after you.
             6. Write media/${{ env.POST_ID }}.post.json with exactly these fields:
                topic, niche, angle, funny (true/false), hook_pattern, hook_line, style (the theme name), why,
                caption, hashtags (list, no '#'), youtube_title, sources (list of URLs you used for the facts).
@@ -161,7 +169,7 @@ jobs:
       - name: Is everything there for the studio?
         id: hand
         if: steps.token.outputs.ready == 'true' && steps.brief.outputs.skip != 'true'
-        run: python -m content_agent hand-over
+        run: python -m content_agent hand-over --final
       - name: Pass it on to the studio
         if: steps.hand.outputs.id != ''
         uses: actions/upload-artifact@v4

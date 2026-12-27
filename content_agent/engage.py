@@ -205,6 +205,39 @@ def run_analytics(cfg: Config) -> list[dict]:
     return done
 
 
+def weekly_report(cfg: Config) -> str:
+    """Sunday evening: how the week went, on Telegram. Returns what it sent ("" when it isn't time, or nobody could be asked)."""
+    from . import approval
+
+    now, sent = cfg.now(), state.load_json("weekly.json", {})
+    if now.weekday() != 6 or now.hour < 17 or sent.get("day") == now.date().isoformat() or not feature_ready("telegram"):
+        return ""
+    week = [p for p in state.posts() if p["status"] == "posted" and now - datetime.fromisoformat(p["posted_at"]) < timedelta(days=7)]
+    seen = []
+    for post in week:
+        stats = collect_stats(post)
+        if stats:
+            seen.append((total_views(stats), sum(int(s.get("likes") or 0) for s in stats.values()), post))
+    if week and not seen:
+        log.warning("No numbers for the weekly report yet: the next run tries again")
+        return ""
+    seen.sort(key=lambda x: -x[0])
+    views, likes = sum(x[0] for x in seen), sum(x[1] for x in seen)
+    name = lambda p: (p.get("video") or {}).get("youtube_title") or p["plan"]["topic"]  # noqa: E731
+    lines = [f"📊 Your week: {len(week)} videos, {views:,} views, {likes:,} likes"]
+    if sent.get("views"):
+        lines.append(f"The week before had {sent['views']:,} views.")
+    lines += ["", "Most watched:", *(f"{i}. {name(p)}: {v:,}" for i, (v, _, p) in enumerate(seen[:3], 1))] if seen else []
+    if len(seen) > 3:
+        lines += ["", f"Least watched: {name(seen[-1][2])}: {seen[-1][0]:,}"]
+    learned = [v for v in skills.videos().values() if v.get("status") == "learned"]
+    lines += ["", f"The agents have learned from {len(learned)} YouTube videos so far."]
+    text = "\n".join(lines)
+    approval.notify(text)
+    state.save_json("weekly.json", {"day": now.date().isoformat(), "views": views, "videos": len(week)})
+    return text
+
+
 def campaign_milestones(cfg: Config) -> None:
     """Campaign videos: tell the owner when one passes 1,000 views (campaigns want a screen recording of that
     video's analytics then) and whether it meets the campaign's 1% like rate."""

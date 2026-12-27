@@ -104,6 +104,21 @@ What we found about Instagram itself (second-hand: single reels can be watched f
     each more honest than the last. The boss asks for "a few views", and now the whole street is at the door.
   - It's an ad for a setup (comment a word, get a link). Never promise viewers easy money or that everything runs by itself.
 
+- **What the other eight had in common** (sent the same evening). Nearly all are about using AI, and the best ones turn it into a
+  story with a little 3D or cartoon character. That's our lane: everyday office and home comedy with the robot, about things people
+  really do with AI.
+- **"Just one more video"**: someone teaches her AI to watch reels; an hour later it has seen 41 and won't work. A machine with a very
+  human weakness is funnier than a perfect one. For us: the boss lets the robot do "five minutes of research", a counter on its
+  sign climbs scene by scene, and it catches the habits of everybody in the building. Find our own weakness and ending.
+- **From plain to amazing, one step at a time**: the same shot gets better with each word, and at the end both versions are next to
+  each other. Good for tips ("your prompt" and what comes out, better with every detail you add): one place, one camera, no cuts away.
+- **Make the invisible a thing you can touch**: full memory is a drawer that won't close, too many requests are cards that bury
+  you, good helpers are small robots on a belt. Never explain software with a screen full of text.
+- **Fact or hype?** Someone tests a big promise and tells the truth, good or bad. Works for AI claims everyone has seen this week.
+  Only with something we really tested or can source, and never about winning trades or fast money.
+- **What we leave alone**: borrowed cartoon voices (Family Guy and the like), game footage behind unrelated text, "$2,000 a day" and
+  "comment to get the link" promises.
+
 # How to build the story (Dec 26, 2026, from open-source video projects)
 - **"But" and "so", never "and then".** Say the scenes to yourself with a word between them. "He asks for two lines, BUT he gets
   three pages, SO he shouts, BUT now it's twenty" is a story. With "and then" in between, it's a list: cut that scene, or make it

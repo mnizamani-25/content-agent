@@ -1,0 +1,27 @@
+name: Send me a Telegram message
+
+# So Claude can tell you something on Telegram from a chat ("message me when it's done"). This page is public: nothing private in the text.
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: "What to say"
+        type: string
+        required: true
+
+permissions: {}
+
+jobs:
+  send:
+    name: Send it
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          TEXT: ${{ inputs.text }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          curl -sSf "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendMessage" -o /dev/null \
+            --data-urlencode "chat_id=$TELEGRAM_CHAT_ID" --data-urlencode "text=$TEXT"
+          echo "Sent."

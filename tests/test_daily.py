@@ -1,5 +1,6 @@
 """The subscription daily run: brief -> (Claude Code writes files) -> finish, with no API calls."""
 import json
+import os
 import shutil
 import subprocess
 
@@ -50,7 +51,7 @@ def test_a_finished_script_goes_straight_to_the_studio(sandbox, tmp_path, monkey
         "topic": "tablet", "niche": "Help Desk", "angle": "a", "funny": True, "hook_pattern": "h", "hook_line": "l", "style": "Paper",
         "why": "w", "caption": "c", "hashtags": ["funny"], "youtube_title": "t", "sources": []}))
     assert daily.brief(cfg, False, None, ready=str(mine)) == 0
-    assert daily.hand_over(cfg) == 0
+    assert daily.hand_over(cfg, final=True) == 0
     post_id = cfg.now().date().isoformat() + "-2"  # today's first video is already up
     assert f"id={post_id}" in out.read_text() and "skip" not in out.read_text() and not (sandbox / "brief.md").exists()
     assert (sandbox / f"{post_id}.json").read_text() == mine.read_text()
@@ -115,6 +116,15 @@ def test_hand_over_tells_the_studio_what_to_film(sandbox, tmp_path, monkeypatch)
     with pytest.raises(SystemExit, match="isn't valid"):  # Claude sees this and can still fix it
         daily.hand_over(cfg)
     (sandbox / f"{post_id}.post.json").write_text(json.dumps(details))
+    board, script = sandbox / f"{post_id}-board-1.jpg", sandbox / f"{post_id}.json"
+    with pytest.raises(SystemExit, match="new storyboard"):  # nobody has seen it yet
+        daily.hand_over(cfg)
+    board.write_bytes(b"x")
+    os.utime(board, (1000, 1000))
+    with pytest.raises(SystemExit, match="new storyboard"):  # seen, but changed since
+        daily.hand_over(cfg)
+    assert not out.exists()
+    os.utime(script, (999, 999))
     assert daily.hand_over(cfg) == 0 and out.read_text() == f"id={post_id}\ntheme=Neon\n"
 
 
@@ -123,3 +133,27 @@ def test_finish_explains_missing_files(sandbox):
     daily.brief(cfg, True, None)
     with pytest.raises(SystemExit, match="didn't write"):
         daily.finish(cfg)
+
+
+def test_the_weekly_report_goes_out_once_on_sunday_evening(sandbox, monkeypatch):
+    from datetime import datetime, timedelta
+
+    from content_agent import approval, engage
+
+    cfg, sent = load_config(), []
+    now = datetime(2026, 12, 27, 18, tzinfo=cfg.now().tzinfo)  # a Sunday
+    monkeypatch.setattr(type(cfg), "now", lambda self: now)
+    monkeypatch.setattr(engage, "feature_ready", lambda f: True)
+    monkeypatch.setattr(approval, "notify", sent.append)
+    stats = {"a": {"views": 1500, "likes": 30}, "b": {"views": 90}}
+    monkeypatch.setattr(engage.youtube, "stats", lambda i: stats[i])
+    state.save_posts([{"id": i, "status": "posted", "posted_at": (now - timedelta(days=d)).isoformat(), "plan": {"topic": f"video {i}"},
+                       "platforms": {"youtube": {"id": i}}} for i, d in (("a", 1), ("b", 2), ("old", 9))])
+    engage.weekly_report(cfg)
+    assert "2 videos, 1,590 views, 30 likes" in sent[0] and "1. video a: 1,500" in sent[0] and "old" not in sent[0]
+    assert engage.weekly_report(cfg) == "" and len(sent) == 1
+    now += timedelta(days=1)  # not on a Monday
+    assert engage.weekly_report(cfg) == ""
+    now, stats = now + timedelta(days=6), {}  # YouTube doesn't answer: no made-up zeros
+    state.save_posts([{**p, "posted_at": now.isoformat()} for p in state.posts()])
+    assert engage.weekly_report(cfg) == "" and len(sent) == 1

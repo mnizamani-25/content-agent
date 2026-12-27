@@ -197,12 +197,21 @@ def _read(path: Path, model: type[BaseModel]):
         raise SystemExit(f"{path} isn't valid: {e}")
 
 
-def hand_over(cfg: Config) -> int:
-    """Checks what Claude wrote, and tells the studio's computers which video to film."""
+def hand_over(cfg: Config, final: bool = False) -> int:
+    """Checks what Claude wrote, and tells the studio's computers which video to film.
+
+    A fix nobody looked at may have broken something else, so Claude has to see the script as it is now on a storyboard.
+    final: the workflow's own check afterwards, when it's too late to ask for that."""
     today = json.loads(TODAY.read_text())
     post_id = today["post_id"]
     _read(MEDIA_DIR / f"{post_id}.json", Script)
     details: PostDetails = _read(MEDIA_DIR / f"{post_id}.post.json", PostDetails)
+    board = MEDIA_DIR / f"{post_id}-board-1.jpg"
+    if not board.exists() or board.stat().st_mtime < (MEDIA_DIR / f"{post_id}.json").stat().st_mtime:
+        unseen = "The script changed after its last storyboard. Make a new storyboard, look at every picture, and then hand over."
+        if not final:
+            raise SystemExit(unseen)
+        log.warning(unseen)
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as f:
             f.write(f"id={post_id}\ntheme={video.theme_for(cfg, details.style)['name']}\n")

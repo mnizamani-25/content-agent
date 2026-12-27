@@ -390,6 +390,7 @@ def cmd_engage(cfg) -> int:
         engage.run_replies(cfg)
         engage.run_analytics(cfg)
     engage.campaign_milestones(cfg)
+    engage.weekly_report(cfg)
     return 0
 
 
@@ -400,6 +401,7 @@ def main(argv=None) -> int:
                                        "learn-add", "learn-find", "learn-watch", "learn-check", "learn-save", "learn-report", "rules"])
     p.add_argument("jobs", nargs="*", help="rules: which rulebooks to print (all of them if you name none)")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--final", action="store_true", help="hand-over: the workflow's own check, after Claude is done")
     p.add_argument("--minutes", type=float, default=200, help="listen: how long to wait on Telegram")
     p.add_argument("--now", action="store_true")
     p.add_argument("--only", default="", help="check: test just this one service (youtube, instagram, tiktok, telegram...)")
@@ -461,7 +463,7 @@ def main(argv=None) -> int:
         from . import daily
         if args.command == "brief":
             return daily.brief(cfg, args.dry_run, args.topic, args.extra, args.script)
-        return daily.hand_over(cfg) if args.command == "hand-over" else daily.finish(cfg)
+        return daily.hand_over(cfg, args.final) if args.command == "hand-over" else daily.finish(cfg)
     if args.command == "create":
         return cmd_create(cfg, args.dry_run, args.topic)
     if args.command == "post":
