@@ -11880,7 +11880,7 @@
   {
     "id": "2026-12-27",
     "date": "2026-12-27",
-    "status": "approved",
+    "status": "posted",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
@@ -13048,7 +13048,19 @@
       "run_id": "52101844248",
       "name": "reel-2026-12-27"
     },
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "id": "k8YsmtTThdc",
+        "url": "https://youtube.com/shorts/k8YsmtTThdc",
+        "commented": "Ugx115iEyyVjtDzR1_94AaABAg"
+      }
+    },
+    "handled_comment_ids": [
+      "Ugx115iEyyVjtDzR1_94AaABAg"
+    ],
+    "tries": 1,
+    "posted_at": "2026-12-27T12:33:20.942600-06:00",
+    "post_errors": {}
   },
   {
     "id": "2026-12-27-2",
