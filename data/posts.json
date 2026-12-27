@@ -3164,7 +3164,7 @@
     ],
     "retention_day": "2026-12-27",
     "numbers": {
-      "views": 138,
+      "views": 137,
       "likes": 1,
       "comments": 1
     },
@@ -4295,20 +4295,39 @@
         "100%": 0.08
       },
       "average_percent_viewed": 39.3,
-      "average_seconds_viewed": 13,
-      "views": 249,
-      "most_left_during": {
-        "from": "10%",
-        "to": "20%",
-        "lost": 0.42,
-        "line": "Christmas Eve. A text says my package is stuck and I owe two dollars. Click here! / Wait. Let me answer this one, boss."
-      }
+      "average_seconds_viewed": 13
     },
     "numbers": {
       "views": 250,
       "likes": 1,
       "comments": 0
-    }
+    },
+    "stats": {
+      "youtube": {
+        "views": 250,
+        "likes": 1,
+        "comments": 0
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.03,
+          "20%": 0.61,
+          "30%": 0.45,
+          "40%": 0.39,
+          "50%": 0.35,
+          "60%": 0.29,
+          "70%": 0.14,
+          "80%": 0.12,
+          "90%": 0.09,
+          "100%": 0.08
+        },
+        "average_percent_viewed": 39.3,
+        "average_seconds_viewed": 13
+      }
+    },
+    "stats_total_views": 250,
+    "normal_views": null,
+    "result": "baseline"
   },
   {
     "id": "2026-12-25-test-0141",
@@ -9141,7 +9160,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 539,
+      "views": 545,
       "likes": 5,
       "comments": 0
     }
@@ -9755,7 +9774,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1134,
+      "views": 1138,
       "likes": 5,
       "comments": 0
     }
