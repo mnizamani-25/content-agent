@@ -10235,7 +10235,7 @@
   {
     "id": "2026-12-26-3",
     "date": "2026-12-26",
-    "status": "approved",
+    "status": "posted",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
@@ -10881,11 +10881,15 @@
       "run_id": "51979978778",
       "name": "reel-2026-12-26-3"
     },
-    "platforms": {},
-    "tries": 1,
-    "post_errors": {
-      "youtube": "Command '['gh', 'run', 'download', '51979978778', '-n', 'reel-2026-12-26-3', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4."
-    }
+    "platforms": {
+      "youtube": {
+        "id": "k6TI6Ipabys",
+        "url": "https://youtube.com/shorts/k6TI6Ipabys"
+      }
+    },
+    "tries": 2,
+    "post_errors": {},
+    "posted_at": "2026-12-26T19:45:34.518946-06:00"
   },
   {
     "id": "2026-12-26-test-1809",
