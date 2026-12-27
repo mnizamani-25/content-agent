@@ -11,6 +11,14 @@ antibiotics work (29 s, 47M), how the faucet evolved (56 s, 22M). They show thin
 4. **The "wait, WHAT?" fact** about two thirds in: the one thing people tell somebody else tonight.
 5. **Back to the skit**: the punchline USES what we just learned. Then one silent look, and a last picture that runs into the first.
 
+**What our first try taught us (Dec 27, 2026)**
+- The skit before the machine took 10 seconds: too long. The headline asks the question in second 1, and the machine is open by second 6 at the latest:
+  two or three short lines before it, no more.
+- The machine was small, with an empty table under it. Build it TALL, like the phone: about 6 high and 3.5 wide, and few thin parts sticking out to
+  the sides. After the first look every picture goes close, on one part.
+- What worked: one funny thing travels through the whole machine (a duck), every sentence causes the next one, and the last joke needs what we just learned
+  ("So where's YOUR pipe?").
+
 **Rules**
 - True first. At least two good sources (a maker, a university, an encyclopedia) for how it works. If experts explain it in different ways, leave
   that part out. No numbers you can't source.

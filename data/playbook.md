@@ -79,6 +79,10 @@ password is "password".
   or the poor one, a school test you can answer yourself, a world with one crazy rule. Asking a question by itself showed no clear effect.
 - So we test it ourselves: the brief names one tactic per video (guess, duck, sides, battery, or none) and shows how they compare.
 
+# A start that works (reel sent by the owner, Dec 27, 2026)
+Second 1: a crying man, and "$11.04 and rent is due tomorrow" on screen. A small exact number plus a deadline tells the whole problem before anybody has spoken,
+and the last scene comes back to that same rent. Do that: one number, one deadline, and the ending answers them.
+
 # Our shows (Dec 27, 2026): most videos are an episode of one of these
 The owner wants videos people like, stay for and come back to. Our own numbers so far: about 1,000 views for the best ones, but fewer
 than 1 in 100 viewers press like and almost nobody subscribes. So people must know who these characters are and want to see them again.
