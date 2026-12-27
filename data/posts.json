@@ -10881,5 +10881,777 @@
       "name": "reel-2026-12-26-3"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-26-test-1809",
+    "date": "2026-12-26",
+    "status": "dry_run",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "Skit: the customer goes to the after-Christmas sale for one $2 battery for his dying robot and 'saves' $1,050 on a toaster, 12 traffic cones, a key and a fridge; at half off, every dollar you save is a dollar you spent",
+      "niche": "Business & money",
+      "angle": "Two signs move in opposite directions: his SAVED sign climbs while the robot's battery drops to 0%, and the one thing they came for isn't on sale",
+      "funny": true,
+      "hook_pattern": "He only had to [one easy thing]",
+      "hook_line": "My robot's dying! One battery, in and out.",
+      "style": "Sunset",
+      "why": "After-Christmas sales start today, and everybody knows someone who goes in for one thing and comes out with ten. The heap and the two signs tell the story with the sound off, and it's easy to send to that friend."
+    },
+    "script": {
+      "title": "His robot needed ONE battery",
+      "scenes": [
+        {
+          "narration": "My robot's *dying!* One battery, in and out.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Robot needs *1 battery*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "sweating"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "throw",
+              "belly"
+            ],
+            "holds": [],
+            "props": [
+              "battery:$2"
+            ],
+            "signs": [
+              "",
+              "9%|red"
+            ],
+            "state": [],
+            "shots": [
+              "two customer",
+              "over bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "rushing in, out of breath, on a rescue mission",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "buzzer"
+          ]
+        },
+        {
+          "narration": "There! Two dollars! I'm *saved!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "point+cheer"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "",
+              "8%|red"
+            ],
+            "state": [],
+            "shots": [
+              "insert battery",
+              "medium bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "weak but overjoyed, like spotting water in the desert",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Wait. That toaster's *HALF OFF!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "confused"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "stop+throw",
+              "rest"
+            ],
+            "holds": [],
+            "props": [
+              "battery:$2",
+              "toaster"
+            ],
+            "signs": [
+              "",
+              "7%|red"
+            ],
+            "state": [],
+            "shots": [
+              "closeup customer",
+              "insert toaster"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "stops dead, hushed, then shouting with joy",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You just *spent* twenty dollars.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hips",
+              "right"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "SAVED $20|green",
+              "5%|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "flat, worried, a little weaker",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I [cash] *saved* twenty! Ooh, traffic *CONES!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "shocked"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "explain+cheer",
+              "stop"
+            ],
+            "holds": [],
+            "props": [
+              "battery:$2",
+              "toaster",
+              "cone*12"
+            ],
+            "signs": [
+              "SAVED $20|green",
+              "4%|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "two customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "proud, then squealing like a kid at a fair",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You don't have a *car.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hips",
+              "rest"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "SAVED $140|green",
+              "3%|red"
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "very dry, slowing down, running out of power",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*Yet.* And this key's *HALF OFF!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "sad"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hips",
+              "shake"
+            ],
+            "holds": [],
+            "props": [
+              "battery:$2",
+              "toaster",
+              "cone*12",
+              "key"
+            ],
+            "signs": [
+              "SAVED $140|green",
+              "3%|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "insert key",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "sly and proud on the first word, then giddy",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "If we leave now, everything's a *hundred* percent off.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "thinking",
+              "sweating"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "chin",
+              "beg"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "SAVED $150|green",
+              "2%|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "tired but clever, a last try, slow",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Huh. Good point. [record_scratch] Is that a *FRIDGE?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "panicking"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "chin+throw",
+              "head"
+            ],
+            "holds": [],
+            "props": [
+              "battery:$2",
+              "toaster",
+              "cone*12",
+              "key",
+              "fridge:HALF OFF"
+            ],
+            "signs": [
+              "SAVED $150|green",
+              "2%|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "insert fridge",
+              "two customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "thoughtful and calm, then a sudden shriek of joy",
+          "pause": 0.7,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And... my... *battery?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "crying"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hips",
+              "beg"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "SAVED $1,050|green",
+              "1%|red"
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "insert battery"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "barely alive, whispering, each word slower",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Buddy. It's not on *sale.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "shrug",
+              "rest"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "SAVED $1,050|green",
+              "1%|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "gentle, patient, as if explaining it to a child",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "sleeping"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "sleep"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "SAVED $1,050|green",
+              "0%|red"
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "two customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 2.0,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "Stores mark things down by half or more in the sales right after Christmas",
+        "A crossed-out higher price can make people buy something they won't use, for the feeling of a good deal"
+      ],
+      "captions": "single",
+      "series": "",
+      "world": [],
+      "machine": [],
+      "things": [],
+      "chapters": [],
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.cbsnews.com/news/after-christmas-sales-amazon-target-lowes-best-buy-ulta-walmart",
+      "https://www.stlouisfed.org/publications/page-one-economics/2021/04/01/the-anchoring-effect"
+    ],
+    "campaign": "",
+    "video": {
+      "seconds": 26.1,
+      "theme": "Sunset",
+      "cover_ms": 1400,
+      "caption": "He saved $1,050 and still walked past the $2 battery 😭\nWhat did you buy only because it was on sale?\nFollow for more of these two.\n\n#funny #shopping #money",
+      "youtube_title": "The robot needed ONE $2 battery 😭"
+    },
+    "artifact": {
+      "run_id": "52029406948",
+      "name": "reel-2026-12-26-test-1809"
+    },
+    "platforms": {}
   }
 ]
