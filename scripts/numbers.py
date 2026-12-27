@@ -40,6 +40,10 @@ def main() -> None:
         items += api.videos().list(part="snippet,statistics,contentDetails,status", id=",".join(ids[i:i + 50])).execute()["items"]
     now = dt.datetime.now(dt.timezone.utc)
     print("\n".join("VIDEO " + line for line in table(items, now)))
+    for v in items:
+        odd = {k: x for k, x in {**v["status"], **{q: v["contentDetails"].get(q) for q in ("regionRestriction", "contentRating")}}.items()
+               if k in ("uploadStatus", "rejectionReason", "failureReason", "madeForKids", "publishAt", "regionRestriction", "contentRating") and x}
+        print("STATE", v["id"], v["snippet"]["publishedAt"], odd)
     try:  # needs the extra permission from scripts/youtube_auth.py
         rows = youtube._service("youtubeAnalytics", "v2", scopes=None).reports().query(
             ids="channel==MINE", startDate="2026-12-01", endDate=now.date().isoformat(), dimensions="video", sort="-views", maxResults=50,
@@ -47,6 +51,13 @@ def main() -> None:
         for r in rows:
             print("WATCHED", *r)
         print(f"WATCHED rows: {len(rows)}")
+        start, end = "2026-12-01", now.date().isoformat()
+        ask = lambda **q: youtube._service("youtubeAnalytics", "v2", scopes=None).reports().query(ids="channel==MINE", startDate=start, endDate=end, **q).execute().get("rows") or []
+        print("SOURCES", ask(dimensions="insightTrafficSourceType", metrics="views,averageViewPercentage", sort="-views"))
+        for r in rows:
+            if r[1] >= 50:
+                curve = ask(dimensions="elapsedVideoTimeRatio", metrics="audienceWatchRatio", filters=f"video=={r[0]}")
+                print("CURVE", r[0], " ".join(f"{round(x[0] * 100)}:{x[1]:.2f}" for x in curve if round(x[0] * 100) % 5 == 0 or x[0] < .06))
     except Exception as e:
         print("WATCHED not available:", str(e)[:300])
 
