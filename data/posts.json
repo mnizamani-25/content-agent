@@ -1473,7 +1473,12 @@
     "posted_at": "2026-12-25T00:10:34.875864-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-26"
+    "retention_day": "2026-12-26",
+    "numbers": {
+      "views": 33,
+      "likes": 0,
+      "comments": 0
+    }
   },
   {
     "id": "2026-12-21-3",
@@ -1832,7 +1837,7 @@
     "stats_total_views": 961,
     "normal_views": null,
     "result": "baseline",
-    "retention_day": "2026-12-26",
+    "retention_day": "2026-12-27",
     "retention": {
       "curve": {
         "10%": 1.31,
@@ -1855,6 +1860,11 @@
         "lost": 0.31,
         "line": "Hold on. Hey AI, burger or salad? / Great question. Burger. Also, drink water."
       }
+    },
+    "numbers": {
+      "views": 968,
+      "likes": 5,
+      "comments": 2
     }
   },
   {
@@ -2864,7 +2874,12 @@
     "posted_at": "2026-12-25T00:10:39.173745-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-26"
+    "retention_day": "2026-12-26",
+    "numbers": {
+      "views": 3,
+      "likes": 0,
+      "comments": 0
+    }
   },
   {
     "id": "2026-12-21-5",
@@ -3147,7 +3162,35 @@
     "handled_comment_ids": [
       "UgxV6lOxnfZAC4mD7RZ4AaABAg"
     ],
-    "retention_day": "2026-12-26"
+    "retention_day": "2026-12-27",
+    "numbers": {
+      "views": 126,
+      "likes": 1,
+      "comments": 1
+    },
+    "retention": {
+      "curve": {
+        "10%": 1.47,
+        "20%": 1.21,
+        "30%": 1.05,
+        "40%": 0.95,
+        "50%": 0.74,
+        "60%": 0.74,
+        "70%": 0.74,
+        "80%": 0.74,
+        "90%": 0.74,
+        "100%": 0.74
+      },
+      "average_percent_viewed": 90.5,
+      "average_seconds_viewed": 15,
+      "views": 126,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.26,
+        "line": "POV: you let AI run your money for one week."
+      }
+    }
   },
   {
     "id": "2026-12-22",
@@ -3491,7 +3534,35 @@
     "posted_at": "2026-12-25T00:07:42.409706-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-26"
+    "retention_day": "2026-12-27",
+    "numbers": {
+      "views": 995,
+      "likes": 2,
+      "comments": 0
+    },
+    "retention": {
+      "curve": {
+        "10%": 1.06,
+        "20%": 0.93,
+        "30%": 0.75,
+        "40%": 0.62,
+        "50%": 0.52,
+        "60%": 0.36,
+        "70%": 0.19,
+        "80%": 0.16,
+        "90%": 0.13,
+        "100%": 0.06
+      },
+      "average_percent_viewed": 51.5,
+      "average_seconds_viewed": 14,
+      "views": 995,
+      "most_left_during": {
+        "from": "20%",
+        "to": "30%",
+        "lost": 0.18,
+        "line": "Ma'am, it cost zero dollars. I can refund you zero dollars. / Then I want my time back. And my data!"
+      }
+    }
   },
   {
     "id": "2026-12-23",
@@ -3841,7 +3912,7 @@
     "stats_total_views": 141,
     "normal_views": null,
     "result": "baseline",
-    "retention_day": "2026-12-26",
+    "retention_day": "2026-12-27",
     "retention": {
       "curve": {
         "10%": 1.02,
@@ -3864,6 +3935,11 @@
         "lost": 0.31,
         "line": "Your AI made up a book! My teacher says it doesn't exist! / Ma'am, it's not lying. It's guessing the next word."
       }
+    },
+    "numbers": {
+      "views": 141,
+      "likes": 2,
+      "comments": 0
     }
   },
   {
@@ -4204,7 +4280,7 @@
     "posted_at": "2026-12-24T08:31:51.301613-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-26",
+    "retention_day": "2026-12-27",
     "retention": {
       "curve": {
         "10%": 1.03,
@@ -4227,6 +4303,11 @@
         "lost": 0.42,
         "line": "Christmas Eve. A text says my package is stuck and I owe two dollars. Click here! / Wait. Let me answer this one, boss."
       }
+    },
+    "numbers": {
+      "views": 249,
+      "likes": 1,
+      "comments": 0
     }
   },
   {
@@ -5238,7 +5319,12 @@
     "posted_at": "2026-12-25T11:47:04.065157-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-26"
+    "retention_day": "2026-12-26",
+    "numbers": {
+      "views": 2,
+      "likes": 0,
+      "comments": 0
+    }
   },
   {
     "id": "2026-12-25-2",
@@ -5704,7 +5790,12 @@
     "posted_at": "2026-12-25T12:39:32.210306-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-26"
+    "retention_day": "2026-12-26",
+    "numbers": {
+      "views": 3,
+      "likes": 0,
+      "comments": 0
+    }
   },
   {
     "id": "2026-12-25-3",
@@ -7632,7 +7723,12 @@
     "tries": 1,
     "posted_at": "2026-12-26T16:59:21.830603+00:00",
     "post_errors": {},
-    "handled_comment_ids": []
+    "handled_comment_ids": [],
+    "numbers": {
+      "views": 1293,
+      "likes": 8,
+      "comments": 0
+    }
   },
   {
     "id": "2026-12-25-test-1739",
@@ -9043,7 +9139,12 @@
     "tries": 1,
     "posted_at": "2026-12-26T00:00:43.851783-06:00",
     "post_errors": {},
-    "handled_comment_ids": []
+    "handled_comment_ids": [],
+    "numbers": {
+      "views": 482,
+      "likes": 5,
+      "comments": 0
+    }
   },
   {
     "id": "2026-12-26",
@@ -9652,7 +9753,12 @@
     "tries": 1,
     "posted_at": "2026-12-26T12:32:10.976908-06:00",
     "post_errors": {},
-    "handled_comment_ids": []
+    "handled_comment_ids": [],
+    "numbers": {
+      "views": 1100,
+      "likes": 5,
+      "comments": 0
+    }
   },
   {
     "id": "2026-12-26-2",
@@ -10308,7 +10414,12 @@
     "tries": 2,
     "post_errors": {},
     "posted_at": "2026-12-26T17:25:39.393991-06:00",
-    "handled_comment_ids": []
+    "handled_comment_ids": [],
+    "numbers": {
+      "views": 2,
+      "likes": 0,
+      "comments": 0
+    }
   },
   {
     "id": "2026-12-26-3",
@@ -10968,7 +11079,12 @@
     "tries": 2,
     "post_errors": {},
     "posted_at": "2026-12-26T19:45:34.518946-06:00",
-    "handled_comment_ids": []
+    "handled_comment_ids": [],
+    "numbers": {
+      "views": 926,
+      "likes": 6,
+      "comments": 0
+    }
   },
   {
     "id": "2026-12-26-test-1809",
