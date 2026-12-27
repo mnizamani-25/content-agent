@@ -14,6 +14,10 @@ on:
         description: "The post to swap for its better version, like 2026-12-25-4"
         type: string
         default: ""
+      comedy:
+        description: "File every posted video under Comedy"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -40,6 +44,7 @@ jobs:
         env:
           REMOVE: ${{ inputs.remove }}
           SWAP: ${{ inputs.swap }}
+          COMEDY: ${{ inputs.comedy && '--comedy' || '' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -51,7 +56,7 @@ jobs:
             git fetch -q --depth=1 origin previews
             git show "FETCH_HEAD:previews/$SWAP/better.mp4" > media/better.mp4
           fi
-          python scripts/channel.py --remove "$REMOVE" --swap "$SWAP" --video media/better.mp4
+          python scripts/channel.py --remove "$REMOVE" --swap "$SWAP" --video media/better.mp4 $COMEDY
       - name: Save the agent's memory
         if: always()
         run: scripts/commit_state.sh "Channel tidied up"

@@ -184,7 +184,7 @@ def test_approve_tap_posts_right_away(monkeypatch, tmp_path):
     sent = []
     monkeypatch.setattr(cli.approval, "notify", sent.append)
     from content_agent.publishers import youtube
-    monkeypatch.setattr(youtube, "publish", lambda *a: {"url": "https://youtu.be/x"})
+    monkeypatch.setattr(youtube, "publish", lambda *a, **k: {"url": "https://youtu.be/x"})
     monkeypatch.setattr(type(cfg), "now", lambda self, base=cfg.now(): base.replace(hour=7, minute=5))  # before any slot
     cli.cmd_post(cfg, now=False)
     assert posts[0]["status"] == "posted" and posts[1]["status"] == "skipped"

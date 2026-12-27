@@ -23,7 +23,7 @@ def publish(name: str, how: str, video, about: dict, cfg) -> dict:
     if how == "buffer":
         return buffer.publish(name, video, about["caption"], about["cover_ms"])
     if name == "youtube":
-        return youtube.publish(video, about["youtube_title"], about["caption"])
+        return youtube.publish(video, about["youtube_title"], about["caption"], category=youtube.COMEDY if about.get("comedy", True) else youtube.TECH)
     if name == "instagram":
         return instagram.publish(video, about["caption"], about["cover_ms"])
     return tiktok.publish(video, about["caption"], about["cover_ms"], cfg.get("tiktok_privacy", "SELF_ONLY"))

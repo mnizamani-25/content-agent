@@ -14,6 +14,7 @@ log = logging.getLogger(__name__)
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]
 
+COMEDY, TECH = "23", "28"  # YouTube's own numbers for "Comedy" and "Science & Technology"
 
 # Optional: re-run scripts/youtube_auth.py once to add this, so analytics can read where viewers swipe away.
 ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
@@ -52,7 +53,7 @@ def find_upload(title: str, days: int = 3) -> dict | None:
     return next(({"id": u["id"], "url": u["url"]} for u in recent_uploads(days) if u["title"] == title.strip()), None)
 
 
-def publish(video: Path, title: str, description: str, replaces: str = "") -> dict:
+def publish(video: Path, title: str, description: str, replaces: str = "", category: str = COMEDY) -> dict:
     """replaces: the id of an older version that comes down after this one is up (scripts/channel.py)."""
     from googleapiclient.http import MediaFileUpload
 
@@ -64,7 +65,7 @@ def publish(video: Path, title: str, description: str, replaces: str = "") -> di
     except Exception as e:
         log.warning("Couldn't look for an earlier upload: %s", str(e)[:200])
     body = {
-        "snippet": {"title": title, "description": description, "categoryId": "28"},
+        "snippet": {"title": title, "description": description, "categoryId": category},
         # AI-generated visuals and voice: YouTube asks creators to disclose synthetic media.
         "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True},
     }

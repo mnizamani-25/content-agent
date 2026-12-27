@@ -147,7 +147,7 @@ def post(monkeypatch, clip):
         monkeypatch.setenv(k, "x")
     monkeypatch.setattr(cli, "_ensure_video", lambda p: clip)
     monkeypatch.setattr(state, "save_posts", lambda p: None)
-    monkeypatch.setattr(youtube, "publish", lambda *a: {"id": "yt", "url": "https://youtu.be/yt"})
+    monkeypatch.setattr(youtube, "publish", lambda *a, **k: {"id": "yt", "url": "https://youtu.be/yt"})
     said = []
     monkeypatch.setattr(cli.approval, "notify", said.append)
     return cfg, {"id": day, "date": day, "status": "approved", "video": {"youtube_title": "Title", "caption": "Words #x", "cover_ms": 0}, "platforms": {}}, said
@@ -201,7 +201,7 @@ def test_when_nothing_works_the_run_fails_and_says_so_once(post, monkeypatch, tm
     cfg, p, said = post
     monkeypatch.delenv("BUFFER_API_KEY", raising=False)
     monkeypatch.setenv("GITHUB_ENV", str(tmp_path / "env"))
-    monkeypatch.setattr(youtube, "publish", lambda *a: (_ for _ in ()).throw(RuntimeError("quota")))
+    monkeypatch.setattr(youtube, "publish", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("quota")))
     assert cli._post_approved(cfg, [p], every=True) == 1
     assert p["status"] == "approved" and "quota" in said[0] and (tmp_path / "env").read_text() == "TOLD=1\n"
 
@@ -276,3 +276,24 @@ def test_a_swap_puts_the_new_one_up_first(channel, tmp_path):
     assert log == [("up", "Desk", "tracked"), ("saved", "new"), ("gone", "tracked")] and "new-url" in said[0] and "9 views" in said[0]
     with pytest.raises(SystemExit, match="isn't on YouTube"):
         tool.swap("p2", tmp_path / "better.mp4")
+
+
+def test_moving_to_comedy_keeps_the_title_and_words(channel, monkeypatch):
+    from types import SimpleNamespace as NS
+
+    tool, _ = channel
+
+    videos = {i: {"id": i, "snippet": {"channelId": "us", "title": "T" + i, "description": "D", "tags": ["x"], "categoryId": c, "thumbnails": {}}} for i, c in (("a", "28"), ("b", "23"))}
+    sent = []
+
+    def update(part, body):
+        sent.append(body)
+        videos[body["id"]]["snippet"].update(body["snippet"])
+        return NS(execute=lambda: {})
+
+    api = NS(channels=lambda: NS(list=lambda **k: NS(execute=lambda: {"items": [{"id": "us"}]})),
+             videos=lambda: NS(list=lambda **k: NS(execute=lambda: {"items": list(videos.values())}), update=update))
+    monkeypatch.setattr(tool.youtube, "_service", lambda *a, **k: api)
+    monkeypatch.setattr(tool.state, "posts", lambda: [{"platforms": {"youtube": {"id": i}}} for i in videos] + [{"platforms": {}}])
+    assert tool.to_comedy() == ["1 videos moved to Comedy. 2 of 2 are there now."]
+    assert sent == [{"id": "a", "snippet": {"title": "Ta", "description": "D", "tags": ["x"], "categoryId": "23"}}]

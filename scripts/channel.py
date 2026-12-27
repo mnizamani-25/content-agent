@@ -43,6 +43,22 @@ def remove(ids: list[str], most_views: int) -> list[str]:
     return done + [f"{i} is already gone." for i in ids if i not in found]
 
 
+def to_comedy() -> list[str]:
+    """Files every video we've posted under Comedy. Title, description and tags stay as they are."""
+    api, done = youtube._service(), []
+    ids = [i for p in state.posts() if (i := ((p.get("platforms") or {}).get("youtube") or {}).get("id"))]
+    look_up(api, ids[:50])  # stops if one isn't ours
+    for v in api.videos().list(part="snippet", id=",".join(ids[:50])).execute()["items"]:
+        s = v["snippet"]
+        if s["categoryId"] == youtube.COMEDY:
+            continue
+        keep = {k: s[k] for k in ("title", "description", "tags", "defaultLanguage", "defaultAudioLanguage") if k in s}
+        api.videos().update(part="snippet", body={"id": v["id"], "snippet": {**keep, "categoryId": youtube.COMEDY}}).execute()
+        done.append(v["id"])
+    now = {v["id"]: v["snippet"]["categoryId"] for v in api.videos().list(part="snippet", id=",".join(ids[:50])).execute()["items"]}
+    return [f"{len(done)} videos moved to Comedy. {sum(c == youtube.COMEDY for c in now.values())} of {len(now)} are there now."]
+
+
 def swap(post_id: str, video: Path) -> list[str]:
     """The better version goes up first; only when it's there, the old one comes down."""
     posts = state.posts()
@@ -66,11 +82,13 @@ if __name__ == "__main__":
     p.add_argument("--remove", default="", help="ids of extra copies, separated by spaces")
     p.add_argument("--most-views", type=int, default=100, help="stop if one of them has more views than this")
     p.add_argument("--swap", default="", help="id of the post to swap")
+    p.add_argument("--comedy", action="store_true", help="file every posted video under Comedy")
     p.add_argument("--video", type=Path, help="the better version")
     a = p.parse_args()
     if a.swap and not (a.video and a.video.stat().st_size > 100_000):
         raise SystemExit("There's no better version to put up. Nothing was changed.")
     said = (remove(a.remove.split(), a.most_views) if a.remove.split() else []) + (swap(a.swap, a.video) if a.swap else [])
+    said += to_comedy() if a.comedy else []
     for line in said:
         log.info(line)
     if said:

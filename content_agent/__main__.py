@@ -207,6 +207,8 @@ def _publish(cfg, post: dict) -> bool:
     """Post to every connected platform it isn't on yet. One that says no never holds up the others. False: it's nowhere."""
     v, results = post["video"], post.setdefault("platforms", {})
     before, new, errors, path = bool(results), {}, {}, None
+    looks = {(s.get("visual") or {}).get("layout") for s in (post.get("script") or {}).get("scenes") or []}
+    comedy = not looks or "skit3d" in looks or bool((post.get("plan") or {}).get("funny"))  # a machine cut open goes under Science & Technology
     for name in publishers.ORDER:
         if not cfg["platforms"].get(name) or name in results:
             continue
@@ -218,7 +220,7 @@ def _publish(cfg, post: dict) -> bool:
                 log.info("%s skipped: not connected", name)
                 continue
             path = path or _ensure_video(post)
-            results[name] = new[name] = publishers.publish(name, how, path, v, cfg)
+            results[name] = new[name] = publishers.publish(name, how, path, {**v, "comedy": comedy}, cfg)
             log.info("Posted to %s: %s", name, results[name].get("url"))
         except Exception as e:
             errors[name] = str(e)[:500]
