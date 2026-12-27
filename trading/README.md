@@ -50,6 +50,13 @@ python3 -m trading.check --today YYYY-MM-DD --portfolio p.json --positions pos.j
 ```
 Here the quotes and daily prices cover SPY and every stock held. With nothing held, leave out `--bars`.
 
+**The price alerts (`alerts.py`)** cover the time between the runs. Robinhood watches the prices and notifies the owner's phone when a stock touches
+one of the bot's sell lines. Alerts never sell; the close still decides. After trading, the morning run creates the alerts the open positions miss and
+pauses its own old ones. It never changes an alert the owner made and never deletes one. On since 2026-12-26, with the owner's yes.
+```
+python3 -m trading.alerts --positions pos.json --orders o.json --alerts a.json
+```
+
 ## Safeguards (`review.py`, `config.json`)
 Rebuilt each run from the account's filled orders since `live_start`.
 - **Automatic stop:** when the strategy's P&L falls 15% (`halt_drawdown`) from its peak, measured against
