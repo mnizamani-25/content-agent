@@ -11857,5 +11857,1178 @@
       "name": "reel-2026-12-26-test-1809"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-27",
+    "date": "2026-12-27",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "MOM ALWAYS WINS #3 (Family) skit: the kid wants eight years of Christmas money back that mom 'kept safe'; he ate it, outgrew it and kicked it through a window, then she hands over all $400 and he asks her to keep it",
+      "niche": "Family",
+      "angle": "The kid wants one thing: his $400 of Christmas money back. We see three things happen, each bigger: a pizza and a burger drop next to him (you ate it, $250 left), a heap of outgrown sneakers comes down ($90 left), his football and the neighbor's broken window land and he suddenly owes $60. Then mom pulls out a bag with the whole $400, he's so moved that he tells her to keep it, and a minute later he's standing in 30 pizzas with $0. It works if you can follow the money on the sign over his head with the sound off, and if people send it to their mom.",
+      "funny": true,
+      "hook_pattern": "Mom kept my [thing] *safe*",
+      "hook_line": "Mom! Where's my Christmas money? All eight years!",
+      "style": "Midnight",
+      "why": "Family is our best niche so far (1,300 views for the allowance skit) and had no new episode since December 25. Two days after Christmas, kids have cash from grandma, and 'I'll keep it safe for you' is a joke people already share (a Threads post calling it 'the first betrayal of my life', an Imgflip meme with 53,822 views). This is literally my mom, so there's a person to send it to. Tactic guess: '$400 or $0?' is on screen from the first frame, the story points to $0, then to $400, and the last scene settles it. The other two ideas: a HELP DESK where returning one Christmas sweater costs more with every form (close to our refund skit), and an EVERYONE CAN SEE IT where a sign shows how many days your New Year's resolution will last (better on January 1). The other two first seconds: the broken window crashes down and the kid screams 'I OWE you money?!' (gives away the best surprise), and mom's hand taking grandma's envelope with 'I'll keep it safe' (nobody is in trouble yet). No factual claims in the script; the sources show where the joke is already popular."
+    },
+    "script": {
+      "title": "He asked mom for his Christmas money back",
+      "scenes": [
+        {
+          "narration": "Mom! Where's my *Christmas money?* All eight years!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Mom kept his money *safe*. $400 or $0?",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "angry",
+              "neutral"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "rest"
+            ],
+            "holds": [
+              "piggy",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "$400 LEFT|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid",
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "outraged, loud, like he just found out he was robbed",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I kept it *safe.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "thinking",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "right"
+            ],
+            "holds": [
+              "piggy",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "$400 LEFT|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "sweet and completely calm, nothing to hide",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You *ate* it.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "shrug"
+            ],
+            "holds": [
+              "piggy",
+              ""
+            ],
+            "props": [
+              "pizza",
+              "burger"
+            ],
+            "signs": [
+              "$250 LEFT|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "matter of fact, almost bored",
+          "pause": 0.6,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I ate *MONEY?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "panicking",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest"
+            ],
+            "holds": [
+              "piggy",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "$250 LEFT|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "horrified, voice cracking on the last word",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Some of it. The rest, you *outgrew.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "right+shrug"
+            ],
+            "holds": [
+              "piggy",
+              ""
+            ],
+            "props": [
+              "pizza",
+              "burger",
+              "shoe*22"
+            ],
+            "signs": [
+              "$90 LEFT|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "patient, counting it off like a cashier",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Feet *GROW,* Mom!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "sweating",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "crossed"
+            ],
+            "holds": [
+              "piggy",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "$90 LEFT|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "defending himself, desperate, squeaky",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Then your football met Mr. Novak's *window.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "panicking",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "crossed"
+            ],
+            "holds": [
+              "piggy",
+              ""
+            ],
+            "props": [
+              "pizza",
+              "burger",
+              "shoe*22",
+              "football",
+              "window"
+            ],
+            "signs": [
+              "$90 LEFT|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid",
+              "insert window"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "slow, dry, enjoying every word",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I *OWE* you money?!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "crying",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "hold",
+              "crossed"
+            ],
+            "holds": [
+              "piggy",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "OWES $60|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "shrieking, completely lost",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Honey, I'm kidding. [ding] It's *all* here.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show"
+            ],
+            "holds": [
+              "piggy",
+              "moneybag:$400"
+            ],
+            "props": [],
+            "signs": [
+              "$400 LEFT|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "laughing softly, warm, then proud",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I'd lose it by lunch. *You* keep it!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "happy",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "piggy",
+              "moneybag:$400"
+            ],
+            "props": [],
+            "signs": [
+              "$400 LEFT|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium kid",
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "so relieved he's nearly crying, full of love",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Hi! Thirty *pizzas,* please. My son's paying.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "phone"
+            ],
+            "holds": [
+              "piggy",
+              "phone"
+            ],
+            "props": [
+              "pizza*30"
+            ],
+            "signs": [
+              "$0 LEFT|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "two kid"
+            ],
+            "card": "one minute later",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "bright, cheerful, ordering on the phone",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "sad",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "piggy",
+              "pizza"
+            ],
+            "props": [],
+            "signs": [
+              "$0 LEFT|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.6,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "MOM ALWAYS WINS #3",
+      "world": [
+        "christmas"
+      ],
+      "machine": [],
+      "things": [
+        {
+          "name": "window",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3.0,
+                3.2,
+                0.08
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.9,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#8fd0f5",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.28,
+                3.2,
+                0.34
+              ],
+              "points": [],
+              "pos": [
+                -1.6,
+                1.9,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.28,
+                3.2,
+                0.34
+              ],
+              "points": [],
+              "pos": [
+                1.6,
+                1.9,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                3.6,
+                0.3,
+                0.4
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                3.65,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                3.9,
+                0.3,
+                0.6
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.15,
+                0.1
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.14,
+                3.2,
+                0.2
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.9,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                3.0,
+                0.14,
+                0.2
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.9,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.5,
+                0.2
+              ],
+              "points": [],
+              "pos": [
+                0.2,
+                2.2,
+                0.1
+              ],
+              "rot": [
+                90.0,
+                0.0,
+                0.0
+              ],
+              "color": "#1f2740",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.2,
+                0.9
+              ],
+              "points": [],
+              "pos": [
+                0.2,
+                2.95,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "color": "#1f2740",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.2,
+                0.6
+              ],
+              "points": [],
+              "pos": [
+                -0.26,
+                2.59,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                50.0
+              ],
+              "color": "#1f2740",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.2,
+                1.0
+              ],
+              "points": [],
+              "pos": [
+                -0.59,
+                2.06,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                100.0
+              ],
+              "color": "#1f2740",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.2,
+                0.7
+              ],
+              "points": [],
+              "pos": [
+                -0.08,
+                1.61,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                155.0
+              ],
+              "color": "#1f2740",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.2,
+                0.9
+              ],
+              "points": [],
+              "pos": [
+                0.52,
+                1.52,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                205.0
+              ],
+              "color": "#1f2740",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.2,
+                0.6
+              ],
+              "points": [],
+              "pos": [
+                0.78,
+                2.05,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                255.0
+              ],
+              "color": "#1f2740",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.2,
+                0.9
+              ],
+              "points": [],
+              "pos": [
+                0.78,
+                2.68,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                310.0
+              ],
+              "color": "#1f2740",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.66
+        }
+      ],
+      "chapters": [],
+      "timer": false,
+      "voice": "friendly",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.threads.com/@chinnggg_/post/DbuRByOAQAt/when-my-aunt-or-uncle-gave-me-money-as-a-kid-my-mom-would-always-say-give-it-to",
+      "https://imgflip.com/i/a2pbxn"
+    ],
+    "campaign": "",
+    "tactic": "guess",
+    "first_comment": "Who guessed $0, and who believed in mom until the pizzas showed up? 😂",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 26.2,
+      "theme": "Midnight",
+      "cover_ms": 1400,
+      "caption": "He got all $400 back and talked himself out of it in one sentence 😭\nWhat did your mom \"keep safe\" for you?\nFollow for the next round of kid vs mom.\n\n#funny #family #relatable #christmasmoney",
+      "youtube_title": "He asked mom for his Christmas money back 💀"
+    },
+    "artifact": {
+      "run_id": "52101844248",
+      "name": "reel-2026-12-27"
+    },
+    "platforms": {}
   }
 ]
