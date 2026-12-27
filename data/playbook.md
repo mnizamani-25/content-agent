@@ -61,6 +61,42 @@ password is "password".
 5. End a cutaway with a question or a "spot the mistake"; end a skit with "Comment the worst caller you've had".
 6. Never weapons, real brands' logos, real people's voices or kids-targeted content.
 
+# Our shows (Dec 27, 2026): most videos are an episode of one of these
+The owner wants videos people like, stay for and come back to. Our own numbers so far: about 1,000 views for the best ones, but fewer
+than 1 in 100 viewers press like and almost nobody subscribes. So people must know who these characters are and want to see them again.
+Put the show's name in `series` with its number (count on from our past videos). Keep each character the same person every time.
+
+**Every episode needs all eight parts. Name each one before you write a line; if one is missing, it isn't an episode yet:**
+1. **Hook, first second**: 3 to 6 words on screen about something everybody has lived through, and it's already going wrong.
+2. **Someone to root for** who wants one small, simple thing (the wifi password, socks, to go home).
+3. **A question we need answered** by second 3: will they get it?
+4. **A count we can see** (sign, board, heap) that changes in every scene. It's the reason to stay.
+5. **Three steps, each clearly bigger than the last**, joined by "but" or "so". A surprise around the middle, not only at the end.
+6. **A payoff that happens**: the thing they wanted turns against them. We see it; nobody explains it.
+7. **One silent look** from whoever has to live with it, and a last picture that runs into the first one.
+8. **A reason to send it**: finish the sentence "this is literally my ___" (mom, boss, brother, bank account).
+Likable means we laugh with them: nobody is cruel, the loser is a little bit us, and now and then someone is kind at the end.
+
+- **MOM ALWAYS WINS** (Family; mom and kid at home). The kid has a brilliant plan, often with AI's help. Mom is calm, says little and is
+  always one step ahead. She loves the kid, and it shows. Example: "NEVER ask mom for the wifi". One chore for the password; the board says
+  1 OF 3, then 9 OF 30, then 46 OF 47, with dishes, laundry and trash piling up and going. The house shines, the kid types it in... mom
+  changed it while the kid was vacuuming. More: bedtime talks with a lawyer's words; "five more minutes"; the kid's invoice for chores
+  and mom's invoice for nine years of food.
+- **HELP DESK** (guy or bot at the desk, customer, boss). A thing that should take one minute. Example: "Cancelling a gym membership". He
+  has never been there: "You're our best customer." One form, ten forms, a heap of a hundred that he has to carry over. The robot looks at his
+  arms: "Great first workout." His sign flips to MEMBERSHIP RENEWED. More: "press 1 for a human"; the password that needs a
+  feeling, a season and a duck; returning a gift from your ex.
+- **BROKE GUY, SMART ROBOT** (guy and bot). He loses money by saving it; the robot does the maths and suffers. They're best friends. Example:
+  "$3 socks, FREE shipping over $50". The sign says SAVED $5 while the heap grows: toaster, washer, fridge. The total passes $1,900.
+  Then the one thing that's sold out: the socks. More: the "free" trial; buying in bulk for one person; driving across town for cheaper gas.
+- **WORST BOSS** (boss, guy, bot). He has read one article about AI. Example: "Boss replaced everyone with AI". The sign EMPLOYEES goes 12, 3, 0.
+  But the robot needs somebody to approve everything, so he runs, prints, carries, until the robot sits in his chair with a coffee and
+  the boss's sign says INTERN. More: a meeting about having fewer meetings; "we're a family here"; casual Friday, by contract.
+- **EVERYONE CAN SEE IT** (anyone, any place). One private number floats over every head. Example: "Your boss's REAL work hours". "I'm swamped," he
+  says, under 4 MINUTES TODAY. With every excuse it drops: 3, 1, then MINUS 2. Everybody looks up. He covers it with a box, and the box
+  gets the number too. More: screen time at dinner; how often you've told this story; what the gift really cost.
+Don't make the same show twice on one day, and use an example only once. New episodes come from things people complain about this week.
+
 # Top 100 reels of the last year (Dec 26, 2026): follow these first
 From data/reels.md: 100 other Shorts with 11M to 600M views in our kind of content; 96 watched. The biggest, and a few more, look like
 ads somebody paid to show around: don't copy those. About two thirds are animated, 36 in 3D like ours.

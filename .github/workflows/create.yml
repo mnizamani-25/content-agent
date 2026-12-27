@@ -129,6 +129,8 @@ jobs:
                different ideas that follow the brief's strategy rules, each in three lines: the first picture, how it gets bigger, the
                last picture. Be hard on them: would someone send this to a friend? Which one is funny with the sound off? Which one
                have our own past videos already done? Make the winner. If none wins, think of three more.
+               At least two of the three are new episodes of "Our shows" in the brief. Before you write the script, write down the winner's
+               eight parts from that section, one line each. A part you can't fill in means the idea isn't ready.
             3. Write the script to media/${{ env.POST_ID }}.json. Read every line out loud in your head and make the weakest two
                funnier or shorter. Then go through the brief's "What we learned from YouTube
                videos" rules one by one and fix what breaks them.
