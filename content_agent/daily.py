@@ -236,6 +236,21 @@ def _read(path: Path, model: type[BaseModel]):
         raise SystemExit(f"{path} isn't valid: {e}")
 
 
+def weak_start(script: Script) -> str:
+    """What's missing for a stranger to stay past the first two seconds, in words for the writer; "" when nothing is."""
+    first = script.scenes[0]
+    if script.soundtrack or first.visual.layout not in ("skit3d", "cutaway"):
+        return ""
+    title, line = first.visual.headline.replace("*", "").split(), first.narration.replace("*", "").split()
+    if not 2 <= len(title) <= 8:
+        return f"The hook: the first scene needs a `headline` of 3 to 6 words that makes a stranger ask \"what happens now?\" (it has {len(title)} words)."
+    if not line or len(line) > 12:
+        return f"The hook: somebody has to say something in the first scene, and it has to be out within two seconds: at most 12 words (it has {len(line)})."
+    if not 2 <= len(script.ask.split()) <= 6:
+        return "Fill in the script's `ask`: a question of 2 to 5 words about this story that people can answer in one word."
+    return ""
+
+
 def hand_over(cfg: Config, final: bool = False) -> int:
     """Checks what Claude wrote, and tells the studio's computers which video to film.
 
@@ -243,8 +258,10 @@ def hand_over(cfg: Config, final: bool = False) -> int:
     final: the workflow's own check afterwards, when it's too late to ask for that."""
     today = json.loads(TODAY.read_text())
     post_id = today["post_id"]
-    _read(MEDIA_DIR / f"{post_id}.json", Script)
+    script: Script = _read(MEDIA_DIR / f"{post_id}.json", Script)
     details: PostDetails = _read(MEDIA_DIR / f"{post_id}.post.json", PostDetails)
+    if not final and (weak := weak_start(script)):
+        raise SystemExit(weak)
     board = MEDIA_DIR / f"{post_id}-board-1.jpg"
     if not board.exists() or board.stat().st_mtime < (MEDIA_DIR / f"{post_id}.json").stat().st_mtime:
         unseen = "The script changed after its last storyboard. Make a new storyboard, look at every picture, and then hand over."

@@ -151,7 +151,8 @@ jobs:
                (If the brief has a section 0, the video is for another channel: that section decides what the ideas are, not our shows.)
                (A spare video, if the brief says so, stays away from this week and from follow-ups.)
             3. Write the script to media/${{ env.POST_ID }}.json. Read every line out loud in your head and make the weakest two
-               funnier or shorter. Then go through the brief's "What we learned from YouTube
+               funnier or shorter. Fill in `ask`: the question people answer in one word.
+               Then go through the brief's "What we learned from YouTube
                videos" rules one by one and fix what breaks them.
             4. Fact check: search the web for every item in sources_needed. Rewrite or cut anything you can't source.
             5. Storyboard (about 2 minutes, run it in the foreground and wait):

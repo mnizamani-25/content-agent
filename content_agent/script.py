@@ -45,6 +45,7 @@ class Script(BaseModel):
     machine: list[Part] = Field(default_factory=list)  # "how it works" videos: the machine, described once. Every cutaway scene shows it.
     things: list[Thing] = Field(default_factory=list)  # skits: props we don't have yet, built from parts. Scenes use them by name.
     chapters: list[str] = Field(default_factory=list)  # 2-5 short chapter names shown as a timeline
+    ask: str = ""  # a question viewers can answer in one word, 2-5 words, shown above LIKE - COMMENT - FOLLOW in the last seconds
     timer: bool = False  # show a running stopwatch, for "speedrun" how-tos ("do X in 30 seconds")
     voice: str = ""  # a voice preset name from config.yaml `voices` ("" = default_voice)
     music_mood: Literal["hype", "chill", "funny", "dramatic", "inspiring"]
@@ -126,8 +127,10 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
   Around {seconds} is normal, more than 35 never. Cut every second that isn't funnier or bigger than the one before; never add any.
 - A skit is one gag that happens three times, bigger each time, in the PICTURE: decide what we see each time (a prop, a heap, a
   sign whose number changes) before you write a word. At most two scenes in a row where people only talk.
-- A skit ends on its punchline and one silent look right after it. No goodbye, no "follow for more": the question for the
-  comments goes in the caption. Other videos end with a payoff, then a one-line call to action (follow for more, or
+- A skit ends on its punchline and one silent look right after it. Nobody says goodbye or "follow for more": in the last two and a half
+  seconds LIKE, COMMENT and FOLLOW pop up by themselves at the top of the picture, with the script's `ask` above them: a question about
+  this story that takes one word to answer, 2 to 5 words ("Team mom or team kid?"). Keep that corner free (no `card` there).
+  The question for the comments also goes in the caption. Other videos end with a payoff, then a one-line call to action (follow for more, or
   comment {keyword} for the guide).
 - Our own studio makes the pictures, for free: skits are filmed in 3D, everything else is animated motion graphics (no
   footage, no AI clips). Design every scene with the layouts below. Outside of skits, the headline should punch up the

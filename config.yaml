@@ -31,7 +31,7 @@ channel:
 channels:
   how:
     name: "Wait, That's How?"
-    active: false
+    active: true
     post_hours: [14]
     personality: >-
       Curious, quick and dry-funny: the friend who took your toaster apart to see what's inside. For teens and adults who use

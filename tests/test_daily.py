@@ -107,7 +107,7 @@ def test_hand_over_tells_the_studio_what_to_film(sandbox, tmp_path, monkeypatch)
     cfg = load_config()
     daily.brief(cfg, True, None)
     post_id = json.loads((sandbox / "today.json").read_text())["post_id"]
-    (sandbox / f"{post_id}.json").write_text(open("examples/helpdesk_christmas.json").read())
+    (sandbox / f"{post_id}.json").write_text(json.dumps({**json.loads(open("examples/helpdesk_christmas.json").read()), "ask": "Ever done this?"}))
     details = {"topic": "t", "niche": "AI & tech", "angle": "a", "funny": True, "hook_pattern": "h", "hook_line": "l", "style": "Neon", "why": "w",
                "caption": "c", "hashtags": [], "youtube_title": "t", "sources": []}
     out = tmp_path / "out.txt"
@@ -187,3 +187,19 @@ def test_a_brief_for_our_second_channel(sandbox, tmp_path, monkeypatch):
     assert daily.post_id_for(cfg, False, channel="how") == f"{day}-how" and daily.post_id_for(cfg, False) is None
     daily.brief(cfg, True, None)
     assert "## 0." not in (sandbox / "brief.md").read_text()
+
+
+def test_a_weak_start_goes_back_to_the_writer():
+    from content_agent.script import Script
+    good = Script.model_validate_json(open("examples/helpdesk_christmas.json").read())
+    good.ask = "Ever done this?"
+    good.scenes[0].visual.headline, good.scenes[0].narration = "Tablet is *DEAD*", "Hello? My new tablet is *dead!*"
+    assert daily.weak_start(good) == ""
+    for what, change in (("headline", {"headline": ""}), ("headline", {"headline": "He called tech support on Christmas because his tablet died"})):
+        bad = good.model_copy(deep=True)
+        bad.scenes[0].visual = bad.scenes[0].visual.model_copy(update=change)
+        assert what in daily.weak_start(bad)
+    bad = good.model_copy(deep=True)
+    bad.scenes[0].narration = ""
+    assert "say something" in daily.weak_start(bad)
+    assert "`ask`" in daily.weak_start(good.model_copy(update={"ask": ""}))

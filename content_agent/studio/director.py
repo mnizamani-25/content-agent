@@ -353,6 +353,36 @@ def _tag(b: dict) -> list[str]:
     return ev
 
 
+HEART = "m 24 44 b 8 32 0 24 0 14 b 0 5 7 0 13 0 b 18 0 22 3 24 7 b 26 3 30 0 35 0 b 41 0 48 5 48 14 b 48 24 40 32 24 44"
+BUBBLE = "m 8 0 l 40 0 b 45 0 48 3 48 8 l 48 24 b 48 29 45 32 40 32 l 22 32 l 10 44 l 12 32 l 8 32 b 3 32 0 29 0 24 l 0 8 b 0 3 3 0 8 0"
+PLUS = "m 17 0 l 29 0 l 29 16 l 46 16 l 46 28 l 29 28 l 29 44 l 17 44 l 17 28 l 0 28 l 0 16 l 17 16"
+
+
+def reminder(script, scenes: list[dict]) -> list[str]:
+    """The last seconds: the question for the comments, and LIKE, COMMENT, FOLLOW popping up one by one. At the top, away from faces,
+    the spoken words and the apps' own buttons, and only for people who watched to the end: a request halfway makes them leave."""
+    last, end = scenes[-1], scenes[-1]["end"]
+    if script.soundtrack or not last["solid"] or end < 8:
+        return []
+    start = end - 2.6
+    for s in scenes:  # not on top of a "5 minutes later" or the title
+        if s["visual"].get("card") or s is scenes[0]:
+            start = max(start, min(s["end"], s["start"] + 1.5) + .05)
+    if end - start < 1:
+        return []
+    ask = script.ask.strip()
+    pop = r"\fscx50\fscy50\t(0,90,\fscx108\fscy108)\t(90,150,\fscx100\fscy100)"
+    ev, y = [], 330 if ask else 250
+    if ask:
+        ev.append(f"Dialogue: 3,{_ts(start)},{_ts(end)},title,,0,0,0,,{{\\an5\\pos(540,244)\\fs{min(76, int(900 / max(1, len(ask)) / .54))}{pop}}}{YELLOW}{ask}")
+    for k, (x, icon, colour, word) in enumerate(((210, HEART, "&H5A4BFF&", "LIKE"), (505, BUBBLE, "&HFFC46F&", "COMMENT"), (840, PLUS, "&H7BE07B&", "FOLLOW"))):
+        at = start + .25 + .22 * k
+        wide = 29 * len(word)
+        ev.append(f"Dialogue: 3,{_ts(at)},{_ts(end)},tag,,0,0,0,,{{\\an5\\pos({x - wide / 2 - 18:.0f},{y})\\bord5\\3c&H180F14&\\c{colour}{pop}\\p1}}{icon}")
+        ev.append(f"Dialogue: 3,{_ts(at)},{_ts(end)},tag,,0,0,0,,{{\\an5\\pos({x + 24},{y})\\bord6\\3c&H180F14&{pop}}}{word}")
+    return ev
+
+
 def captions(script, scenes: list[dict], out: Path, tags: dict | None = None) -> Path:
     ev = []
     for s in scenes:
@@ -384,6 +414,7 @@ def captions(script, scenes: list[dict], out: Path, tags: dict | None = None) ->
         if script.series:
             ev.append(f"Dialogue: 2,{_ts(0)},{_ts(end)},label,,0,0,0,,{{\\pos(540,{y - 62})\\fad(0,120)}}{script.series}")
         ev.append(f"Dialogue: 2,{_ts(0)},{_ts(end)},title,,0,0,0,,{{\\pos(540,{y})\\fs{size}{pop}}}{rich}")
+    ev += reminder(script, scenes)
     out.write_text(HEAD + "\n".join(ev) + "\n")
     return out
 
