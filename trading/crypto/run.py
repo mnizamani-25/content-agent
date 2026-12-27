@@ -25,7 +25,7 @@ def answers(path, now, age=timedelta(minutes=30)):
         except ValueError:
             continue
         for b in (e.get("message") or {}).get("content") or [] if isinstance((e.get("message") or {}).get("content"), list) else []:
-            if b.get("type") == "tool_use" and b["name"].startswith(PAPER):
+            if b.get("type") == "tool_use" and b["name"].replace("-", "_").startswith(PAPER):      # tasks may spell the connector with dashes
                 n = b["name"][len(PAPER):]; calls[b["id"]] = b["input"].get("timeframe", "1Hour") if n == "get_crypto_bars" else n
             elif b.get("type") == "tool_result" and b.get("tool_use_id") in calls:
                 if now - datetime.fromisoformat(e["timestamp"].replace("Z", "+00:00")) > age:

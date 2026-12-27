@@ -88,7 +88,7 @@ def test_answers_come_from_fresh_paper_calls_only(tmp_path):
     def call(i, name, text, ago=1, **inp):
         t = (NOW - timedelta(minutes=ago)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
         L.extend([dict(timestamp=t, message=dict(content=[dict(type="tool_use", id=i, name=name, input=inp)])), dict(timestamp=t, message=dict(content=[dict(type="tool_result", tool_use_id=i, content=text)]))])
-    call("a", run.PAPER + "get_account_info", '{"data": {"cash": "5"}}'); call("b", run.PAPER + "get_crypto_bars", f"Error: too long. Output has been saved to {big}.\nFormat", timeframe="1Day")
+    call("a", "mcp__Alpaca-Paper-Trading__get_account_info", '{"data": {"cash": "5"}}'); call("b", run.PAPER + "get_crypto_bars", f"Error: too long. Output has been saved to {big}.\nFormat", timeframe="1Day")
     call("c", "mcp__Alpaca_Live_MCP__get_orders", '{"data": {"result": []}}'); call("d", run.PAPER + "get_all_positions", '{"data": {"result": []}}', ago=40)
     f = tmp_path / "s.jsonl"; f.write_text("\n".join(map(json.dumps, L)))
     got = run.answers(f, NOW); assert got == {"get_account_info": {"cash": "5"}, "1Day": {"bars": {}, "x": 1}}
