@@ -13,12 +13,13 @@ The end of each rule says where it was learned: video id and time. Notes on each
 - From a calm talk, podcast or tutorial, clip one whole idea: start on the comparison or story that opens it, end on the line that sums it up, and stop before the next topic or an ad. Look first for an opinion some people won't like, or someone admitting what they're afraid of or bad at. [0Tch0N5nsRU 4:59; 0Tch0N5nsRU 5:39; 0Tch0N5nsRU 6:51; A8PxRHQrLJ8 13:36; A8PxRHQrLJ8 14:02]
 
 ## Title and caption
-- Write a title on the clip that names who and what ("The beef between 50 Cent and Floyd Mayweather"), so half a second with the sound off is enough to get it. [IpREF5mdP3c 6:27; IpREF5mdP3c 6:32; IpREF5mdP3c 7:50]
+- Write a title on the clip that names who and what ("The beef between 50 Cent and Floyd Mayweather"), so half a second with the sound off is enough to get it. When somebody calls in or asks for help, the title is their own question, with the exact amount: "A friend lost $600k of my money, what can I do?" [IpREF5mdP3c 6:27; IpREF5mdP3c 6:32; IpREF5mdP3c 7:50; NdBJLcRNqh0 3:07; NdBJLcRNqh0 3:31]
 - Write the caption as one line saying exactly what happens in the clip, with the names of the people in it. [IpREF5mdP3c 10:44; IpREF5mdP3c 11:00; IpREF5mdP3c 11:08]
 
 ## Never
 - Never make the person or brand paying us look bad. Campaigns ask for clips that show them in a good light. [o_i3MscQJ70 5:25; o_i3MscQJ70 5:38]
 - Leave out kids, anything that looks violent near a child, and reckless stunts people could copy. [o_i3MscQJ70 4:38; o_i3MscQJ70 4:50; o_i3MscQJ70 4:57]
+- Don't clip for trading courses, trading signals, betting or a "mentor" who shows off his money, however well it pays. Those clips sell a promise we can't check, and the people who believe it lose real money. [NdBJLcRNqh0 1:18; NdBJLcRNqh0 7:31; NdBJLcRNqh0 10:49; NdBJLcRNqh0 13:48]
 - No swearing in the first few seconds. [o_i3MscQJ70 5:12; o_i3MscQJ70 5:20]
 
 ## Paid campaigns
