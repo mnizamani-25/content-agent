@@ -1,6 +1,14 @@
 {
- "status": "queued",
+ "status": "learned",
  "tries": 0,
  "error": "",
- "added": "2026-12-26 11:06:39"
+ "added": "2026-12-26 11:06:39",
+ "title": "You’re Not Behind (Yet): Learn AI Agents in 13 Minutes",
+ "channel": "Sandeep Swadia",
+ "published": "2026-05-14",
+ "seconds": 790,
+ "views": 3984849,
+ "likes": 53420,
+ "learned": "2026-12-26",
+ "announced": false
 }

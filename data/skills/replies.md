@@ -4,6 +4,9 @@ What we learned from YouTube videos about answering comments.
 The end of each rule says where it was learned: video id and time. Notes on each video are in `videos/`.
 
 - When someone says they're behind on AI or scared of it, be kind first: they're not the only one. Then give one small thing to try today, never a list. [0Tch0N5nsRU 17:01; 0Tch0N5nsRU 17:13]
+- When someone's afraid AI will take their job, don't promise it won't and don't guess whose job goes. Say kindly what it still needs a person for: knowing what good work looks like, noticing when something's off, and deciding when not to trust it. [P5sKKnWCvzk 11:22; P5sKKnWCvzk 12:23; P5sKKnWCvzk 12:49; P5sKKnWCvzk 12:55]
+- When someone asks what to use AI for first, don't send a list. Say how to pick: a small job that comes back every week, where they can see at a glance if it's right. If they've told us about their day, name one from it. [P5sKKnWCvzk 0:50; P5sKKnWCvzk 4:31; P5sKKnWCvzk 10:36]
+- When someone complains that AI got something badly wrong, be on their side first: it goes wrong faster than we do, and it's just as sure of itself. Then the one thing that helps: tell it what a good answer looks like before it starts. Never say they asked it wrong. [P5sKKnWCvzk 7:05; P5sKKnWCvzk 8:21; P5sKKnWCvzk 8:38]
 - When someone asks which AI app is best, don't rank them. The best one is the one they'll really use, and what they learn there works in the others too, so they can start with the one they already have. [0Tch0N5nsRU 5:24; 0Tch0N5nsRU 5:29; 0Tch0N5nsRU 6:07]
 - When someone tells us what they'll try, reply about exactly that, with a first step that takes ten minutes. [0Tch0N5nsRU 17:18; 0Tch0N5nsRU 17:24]
 - When someone says we left something out, agree, and say who the video was for: people who are just starting. [0Tch0N5nsRU 6:30; 0Tch0N5nsRU 6:43]
