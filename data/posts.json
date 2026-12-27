@@ -1472,7 +1472,8 @@
     },
     "posted_at": "2026-12-25T00:10:34.875864-06:00",
     "post_errors": {},
-    "handled_comment_ids": []
+    "handled_comment_ids": [],
+    "retention_day": "2026-12-26"
   },
   {
     "id": "2026-12-21-3",
@@ -1830,7 +1831,31 @@
     },
     "stats_total_views": 961,
     "normal_views": null,
-    "result": "baseline"
+    "result": "baseline",
+    "retention_day": "2026-12-26",
+    "retention": {
+      "curve": {
+        "10%": 1.31,
+        "20%": 1.27,
+        "30%": 0.96,
+        "40%": 0.77,
+        "50%": 0.58,
+        "60%": 0.5,
+        "70%": 0.44,
+        "80%": 0.41,
+        "90%": 0.39,
+        "100%": 0.34
+      },
+      "average_percent_viewed": 71.7,
+      "average_seconds_viewed": 15,
+      "views": 968,
+      "most_left_during": {
+        "from": "20%",
+        "to": "30%",
+        "lost": 0.31,
+        "line": "Hold on. Hey AI, burger or salad? / Great question. Burger. Also, drink water."
+      }
+    }
   },
   {
     "id": "2026-12-21-4",
@@ -2838,7 +2863,8 @@
     },
     "posted_at": "2026-12-25T00:10:39.173745-06:00",
     "post_errors": {},
-    "handled_comment_ids": []
+    "handled_comment_ids": [],
+    "retention_day": "2026-12-26"
   },
   {
     "id": "2026-12-21-5",
@@ -3120,7 +3146,8 @@
     "post_errors": {},
     "handled_comment_ids": [
       "UgxV6lOxnfZAC4mD7RZ4AaABAg"
-    ]
+    ],
+    "retention_day": "2026-12-26"
   },
   {
     "id": "2026-12-22",
@@ -3463,7 +3490,8 @@
     },
     "posted_at": "2026-12-25T00:07:42.409706-06:00",
     "post_errors": {},
-    "handled_comment_ids": []
+    "handled_comment_ids": [],
+    "retention_day": "2026-12-26"
   },
   {
     "id": "2026-12-23",
@@ -3812,7 +3840,31 @@
     },
     "stats_total_views": 141,
     "normal_views": null,
-    "result": "baseline"
+    "result": "baseline",
+    "retention_day": "2026-12-26",
+    "retention": {
+      "curve": {
+        "10%": 1.02,
+        "20%": 0.71,
+        "30%": 0.5,
+        "40%": 0.33,
+        "50%": 0.26,
+        "60%": 0.21,
+        "70%": 0.19,
+        "80%": 0.19,
+        "90%": 0.12,
+        "100%": 0.1
+      },
+      "average_percent_viewed": 40.2,
+      "average_seconds_viewed": 12,
+      "views": 141,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.31,
+        "line": "Your AI made up a book! My teacher says it doesn't exist! / Ma'am, it's not lying. It's guessing the next word."
+      }
+    }
   },
   {
     "id": "2026-12-24",
@@ -4151,7 +4203,31 @@
     },
     "posted_at": "2026-12-24T08:31:51.301613-06:00",
     "post_errors": {},
-    "handled_comment_ids": []
+    "handled_comment_ids": [],
+    "retention_day": "2026-12-26",
+    "retention": {
+      "curve": {
+        "10%": 1.03,
+        "20%": 0.61,
+        "30%": 0.45,
+        "40%": 0.39,
+        "50%": 0.35,
+        "60%": 0.29,
+        "70%": 0.14,
+        "80%": 0.12,
+        "90%": 0.09,
+        "100%": 0.08
+      },
+      "average_percent_viewed": 39.3,
+      "average_seconds_viewed": 13,
+      "views": 249,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.42,
+        "line": "Christmas Eve. A text says my package is stuck and I owe two dollars. Click here! / Wait. Let me answer this one, boss."
+      }
+    }
   },
   {
     "id": "2026-12-25-test-0141",
@@ -5161,7 +5237,8 @@
     },
     "posted_at": "2026-12-25T11:47:04.065157-06:00",
     "post_errors": {},
-    "handled_comment_ids": []
+    "handled_comment_ids": [],
+    "retention_day": "2026-12-26"
   },
   {
     "id": "2026-12-25-2",
@@ -5626,7 +5703,8 @@
     },
     "posted_at": "2026-12-25T12:39:32.210306-06:00",
     "post_errors": {},
-    "handled_comment_ids": []
+    "handled_comment_ids": [],
+    "retention_day": "2026-12-26"
   },
   {
     "id": "2026-12-25-3",
@@ -10889,7 +10967,8 @@
     },
     "tries": 2,
     "post_errors": {},
-    "posted_at": "2026-12-26T19:45:34.518946-06:00"
+    "posted_at": "2026-12-26T19:45:34.518946-06:00",
+    "handled_comment_ids": []
   },
   {
     "id": "2026-12-26-test-1809",
