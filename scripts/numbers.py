@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from content_agent.config import load_config
 from content_agent.publishers import youtube
 
 
@@ -23,10 +24,17 @@ def table(items: list[dict], now: dt.datetime) -> list[str]:
 
 
 def main() -> None:
+    for key in ["", *(load_config().get("channels") or {})]:
+        if youtube.signed_in(key):
+            youtube.use(key)
+            show()
+
+
+def show() -> None:
     api = youtube._service()
     channel = api.channels().list(part="contentDetails,statistics,snippet,brandingSettings", mine=True).execute()["items"][0]
     s = channel["statistics"]
-    print(f"CHANNEL {s.get('subscriberCount')} subscribers, {s.get('viewCount')} views, {s.get('videoCount')} videos")
+    print(f"CHANNEL {channel['snippet']['title']}: {s.get('subscriberCount')} subscribers, {s.get('viewCount')} views, {s.get('videoCount')} videos")
     about = channel["snippet"]
     print("PAGE", about["title"], "|", about.get("description", "").replace("\n", " / ")[:300], "| banner:", "yes" if channel["brandingSettings"].get("image", {}).get("bannerExternalUrl") else "no",
           "| picture:", about["thumbnails"]["high"]["url"])

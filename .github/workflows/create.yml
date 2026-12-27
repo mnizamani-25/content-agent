@@ -9,6 +9,7 @@ on:
     - cron: "40 16 * * *" # 10:40am Central: the day's second video
     - cron: "40 21 * * *" # 3:40pm Central: the day's third video
     - cron: "20 5 * * *" # 11:20pm Central, while the Claude plan is idle: a spare video, until there are enough (spare_videos)
+    - cron: "10 14 * * *" # 8:10am Central: the day's video for Wait, That's How? (only once it's active in config.yaml)
   workflow_dispatch:
     inputs:
       dry_run:
@@ -31,6 +32,10 @@ on:
         description: "Extra video: make another real video even if today's already exists"
         type: boolean
         default: false
+      channel:
+        description: "Optional: the channel it's for (how = Wait, That's How?). Empty = funbruh"
+        type: string
+        default: ""
       spare:
         description: "Make a spare video for a day when something fails"
         type: boolean
@@ -97,10 +102,12 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_REFRESH_TOKEN_HOW: ${{ secrets.YT_REFRESH_TOKEN_HOW }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TOPIC: ${{ inputs.topic }}
           SCRIPT: ${{ inputs.script }}
-        run: python -m content_agent brief ${{ inputs.script != '' && '--script "$SCRIPT"' || '' }} ${{ inputs.dry_run && '--dry-run' || '' }} ${{ (inputs.extra || (github.event_name == 'schedule' && github.event.schedule != '0 11 * * *')) && '--extra' || '' }} ${{ (inputs.spare || github.event.schedule == '20 5 * * *') && '--spare' || '' }} ${{ inputs.topic != '' && '--topic "$TOPIC"' || '' }}
+          CHANNEL: ${{ inputs.channel || (github.event.schedule == '10 14 * * *' && 'how') || '' }}
+        run: python -m content_agent brief --channel "$CHANNEL" ${{ inputs.script != '' && '--script "$SCRIPT"' || '' }} ${{ inputs.dry_run && '--dry-run' || '' }} ${{ (inputs.extra || (github.event_name == 'schedule' && github.event.schedule != '0 11 * * *')) && '--extra' || '' }} ${{ (inputs.spare || github.event.schedule == '20 5 * * *') && '--spare' || '' }} ${{ inputs.topic != '' && '--topic "$TOPIC"' || '' }}
 
       # Claude Code on your subscription does the research, plan, script, fact check and frame check.
       # It only gets the files and tools below: no other secrets are in this step.
@@ -141,6 +148,7 @@ jobs:
                No tragedies, no politics, and it still has to be funny in a month.
                Then plan three different first seconds for the winner: what we see, what the words say (3 to 6), who's in trouble. Film the one that makes a
                stranger ask "what happens now?", and name the other two in `why`.
+               (If the brief has a section 0, the video is for another channel: that section decides what the ideas are, not our shows.)
                (A spare video, if the brief says so, stays away from this week and from follow-ups.)
             3. Write the script to media/${{ env.POST_ID }}.json. Read every line out loud in your head and make the weakest two
                funnier or shorter. Then go through the brief's "What we learned from YouTube

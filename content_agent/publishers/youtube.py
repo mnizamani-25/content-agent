@@ -20,13 +20,33 @@ COMEDY, TECH = "23", "28"  # YouTube's own numbers for "Comedy" and "Science & T
 ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
 
 
+_channel = ""  # which of our channels we're signed in to: "" is the main one, "how" the one in config.yaml's `channels`
+
+
+def use(channel: str | None) -> None:
+    """Everything after this happens on that channel. Set it for every post, so nothing ever lands on the wrong one."""
+    global _channel
+    _channel = channel or ""
+
+
+def token_name(channel: str | None = None) -> str:
+    channel = _channel if channel is None else channel
+    return "YT_REFRESH_TOKEN" + (f"_{channel.upper()}" if channel else "")
+
+
+def signed_in(channel: str = "") -> bool:
+    return bool(secret("YT_CLIENT_ID") and secret("YT_CLIENT_SECRET") and secret(token_name(channel)))
+
+
 def _service(api: str = "youtube", version: str = "v3", scopes: list[str] | None = SCOPES):
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
 
+    if _channel and not secret(token_name()):  # never fall back to another channel
+        raise RuntimeError(f"the login for the channel \"{_channel}\" isn't saved yet ({token_name()})")
     creds = Credentials(
         token=None,
-        refresh_token=secret("YT_REFRESH_TOKEN"),
+        refresh_token=secret(token_name()),
         client_id=secret("YT_CLIENT_ID"),
         client_secret=secret("YT_CLIENT_SECRET"),
         token_uri="https://oauth2.googleapis.com/token",

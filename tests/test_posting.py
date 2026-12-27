@@ -341,3 +341,41 @@ def test_an_older_video_tiktok_wont_take_is_left_after_three_days(buf, post, mon
         monkeypatch.setattr(type(cfg), "now", lambda self, d=day: dt.datetime(2026, 12, 28 + d if d < 4 else 28, 15, tzinfo=dt.timezone.utc) if d < 4 else dt.datetime(2027, 1, 2, 15, tzinfo=dt.timezone.utc))
         cli._post_again(cfg, [a])
     assert a["again"]["tries"] == 3 and len(said) == 3
+
+
+# ----- a second YouTube channel -----
+def test_a_second_channel_has_its_own_login_and_hours(buf, post, monkeypatch):
+    cfg, p, said = post
+    b, base, went = buf(TT), cfg.now(), []
+    monkeypatch.setattr(youtube, "publish", lambda *a, **k: (went.append((youtube.token_name(), k["category"])), {"id": "yt", "url": "u"})[1])
+    cfg.raw = {**cfg.raw, "again_from": None}
+    main = {**p, "id": "m", "approval": "auto", "platforms": {}}
+    how = {**p, "id": "h", "approval": "auto", "platforms": {}, "channel": "how"}
+
+    def at(hour):
+        monkeypatch.setattr(type(cfg), "now", lambda self: base.replace(hour=hour, minute=5))
+        cli._post_approved(cfg, [main, how], every=False)
+        return main["status"], how["status"]
+
+    monkeypatch.delenv("YT_REFRESH_TOKEN_HOW", raising=False)
+    assert at(12) == ("posted", "approved") and at(14) == ("posted", "approved")  # nobody is signed in there yet
+    monkeypatch.setenv("YT_REFRESH_TOKEN_HOW", "y")
+    assert at(13) == ("posted", "approved") and at(14) == ("posted", "posted")
+    assert went == [("YT_REFRESH_TOKEN", youtube.COMEDY), ("YT_REFRESH_TOKEN_HOW", youtube.TECH)]
+    assert set(main["platforms"]) == {"youtube", "tiktok"} and set(how["platforms"]) == {"youtube"} and len(b.posts) == 1
+
+
+def test_never_the_wrong_channel(monkeypatch):
+    from content_agent import check
+    for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
+        monkeypatch.setenv(k, "x")
+    monkeypatch.delenv("YT_REFRESH_TOKEN_HOW", raising=False)
+    youtube.use("how")
+    with pytest.raises(RuntimeError, match="isn't saved yet"):
+        youtube._service()
+    monkeypatch.setattr(check, "_one_channel", lambda y: (f"channel {y.token_name()}", "same"))
+    assert "Wait, That's How?: login not saved yet" in check._youtube(load_config())
+    monkeypatch.setenv("YT_REFRESH_TOKEN_HOW", "y")
+    with pytest.raises(RuntimeError, match="login for the same channel"):
+        check._youtube(load_config())
+    youtube.use("")

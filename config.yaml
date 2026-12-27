@@ -26,6 +26,17 @@ channel:
     Talks to a broad audience (teens to 40s), never to engineers. Relatable everyday situations,
     surprising "wait, what?" facts and useful tricks people can try today. Jokes are friendly, never mean.
 
+# Our other YouTube channels. Each has its own login (secret YT_REFRESH_TOKEN_<KEY>), its own videos and its own playbook in
+# data/channels/<key>.md. They're on YouTube only. `active: false` = no videos are made for it by themselves yet.
+channels:
+  how:
+    name: "Wait, That's How?"
+    active: false
+    post_hours: [14]
+    personality: >-
+      Curious, quick and dry-funny: the friend who took your toaster apart to see what's inside. For teens and adults who use
+      something every day and suddenly realize they have no idea how it works. True first, funny second, never a lecture.
+
 # What the channel is about. weight = how often the strategy agent picks it.
 niches:
   - name: AI & tech

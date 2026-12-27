@@ -128,25 +128,35 @@ def _slots(cfg) -> list[int]:
 
 def _due(cfg, all_posts: list[dict]) -> list[dict]:
     """What may go out now. A reel you tapped on goes right away (post_on_approval); the ones nobody has to approve
-    go one at a time, at each hour in post_hours, so they never land all at once or in the middle of the night."""
+    go one at a time, at each hour in post_hours, so they never land all at once or in the middle of the night.
+    Every channel has its own hours."""
+    at_once = cfg.get("post_on_approval", True)
+    tapped = [p for p in _approved(cfg, all_posts) if at_once and p.get("approval") != "auto"]
+    out = tapped + _next(cfg, [p for p in all_posts if not p.get("channel")], _slots(cfg), spares=True)
+    for key, about in (cfg.get("channels") or {}).items():
+        if publishers.youtube.signed_in(key):
+            out += _next(cfg, [p for p in all_posts if p.get("channel") == key], sorted(about["post_hours"]), spares=False)
+    return out
+
+
+def _next(cfg, posts: list[dict], hours: list[int], spares: bool) -> list[dict]:
+    """The one video of this channel whose turn it is, if any."""
     import datetime as dt
 
     local, at_once = cfg.now(), cfg.get("post_on_approval", True)
-    ready = _approved(cfg, all_posts)
-    tapped = [p for p in ready if at_once and p.get("approval") != "auto"]
-    waiting = [p for p in ready if p not in tapped]
-    slot = max((h for h in _slots(cfg) if h <= local.hour), default=None)
-    if slot is None or not waiting and local.hour < slot + 2:
-        return tapped
+    waiting = [p for p in _approved(cfg, posts) if not (at_once and p.get("approval") != "auto")]
+    slot = max((h for h in hours if h <= local.hour), default=None)
+    if slot is None or not waiting and (not spares or local.hour < slot + 2):
+        return []
     since = local.replace(hour=slot, minute=0, second=0, microsecond=0)
-    if any(p.get("posted_at") and dt.datetime.fromisoformat(p["posted_at"]) >= since and (p.get("approval") == "auto" or not at_once) for p in all_posts):
+    if any(p.get("posted_at") and dt.datetime.fromisoformat(p["posted_at"]) >= since and (p.get("approval") == "auto" or not at_once) for p in posts):
         log.info("Already posted in the %s:00 slot.", slot)
-        return tapped
-    if not waiting and (kept := daily.spares(all_posts, local)):
+        return []
+    if not waiting and (kept := daily.spares(posts, local)):
         log.info("No new video for the %s:00 slot after two hours: a spare one goes out", slot)
         kept[0].update(status="approved", approval="auto", was_spare=True, date=local.date().isoformat())
         waiting = kept[:1]
-    return tapped + waiting[:1]
+    return waiting[:1]
 
 
 def cmd_post(cfg, now: bool) -> int:
@@ -258,11 +268,12 @@ def _publish(cfg, post: dict) -> bool:
     v, results = post["video"], post.setdefault("platforms", {})
     before, new, errors, path = bool(results), {}, {}, None
     looks = {(s.get("visual") or {}).get("layout") for s in (post.get("script") or {}).get("scenes") or []}
-    comedy = not looks or "skit3d" in looks or bool((post.get("plan") or {}).get("funny"))  # a machine cut open goes under Science & Technology
+    publishers.youtube.use(post.get("channel"))
+    comedy = not post.get("channel") and (not looks or "skit3d" in looks or bool((post.get("plan") or {}).get("funny")))  # a machine cut open goes under Science & Technology
     for name in publishers.ORDER:
         if not cfg["platforms"].get(name) or name in results:
             continue
-        if post.get("campaign") and name != "youtube":  # campaigns don't allow the same clip on two accounts
+        if (post.get("campaign") or post.get("channel")) and name != "youtube":  # campaigns don't allow the same clip on two accounts; our other channels are on YouTube only
             continue
         try:
             how = publishers.way(name)
@@ -461,6 +472,7 @@ def main(argv=None) -> int:
     p.add_argument("--minutes", type=float, default=200, help="listen: how long to wait on Telegram")
     p.add_argument("--now", action="store_true")
     p.add_argument("--only", default="", help="check: test just this one service (youtube, instagram, tiktok, telegram...)")
+    p.add_argument("--channel", default="", help="brief: for which of our other channels (config.yaml: channels)")
     p.add_argument("--spare", action="store_true", help="brief: a spare video for a day when something fails")
     p.add_argument("--extra", action="store_true", help="brief: make another real video even if today's exists")
     p.add_argument("--topic", help="make a video about this instead of letting the strategy agent pick")
@@ -518,7 +530,7 @@ def main(argv=None) -> int:
         return check.run(cfg, args.only)
     if args.command in ("brief", "hand-over", "finish"):
         if args.command == "brief":
-            return daily.brief(cfg, args.dry_run, args.topic, args.extra, args.script, args.spare)
+            return daily.brief(cfg, args.dry_run, args.topic, args.extra, args.script, args.spare, args.channel)
         return daily.hand_over(cfg, args.final) if args.command == "hand-over" else daily.finish(cfg)
     if args.command == "create":
         return cmd_create(cfg, args.dry_run, args.topic)

@@ -171,3 +171,19 @@ def test_spare_videos_are_made_until_there_are_enough(sandbox, tmp_path, monkeyp
     assert daily.post_id_for(cfg, False) == day  # a spare never takes a real video's number
     state.save_posts(kept)
     assert daily.brief(cfg, False, None, spare=True) == 0 and "skip=true" in out.read_text()
+
+
+def test_a_brief_for_our_second_channel(sandbox, tmp_path, monkeypatch):
+    cfg, out = load_config(), tmp_path / "out.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    monkeypatch.setattr(daily, "_research", lambda cfg: [])
+    day = cfg.now().date().isoformat()
+    shutil.copytree("data/channels", state.DATA_DIR / "channels")
+    state.save_posts([{"id": day, "date": day, "status": "posted", "posted_at": cfg.now().isoformat(), "plan": {"topic": "mom and the wifi"}}])
+    assert daily.brief(cfg, False, None, channel="how") == 0 and "skip=true" in out.read_text()  # not switched on, or nobody signed in
+    assert daily.brief(cfg, True, None, channel="how") == 0  # a test video is always fine
+    text = (sandbox / "brief.md").read_text()
+    assert "## 0. This video is for our channel Wait, That's How?" in text and "mom and the wifi" not in text and "Curious, quick" in text
+    assert daily.post_id_for(cfg, False, channel="how") == f"{day}-how" and daily.post_id_for(cfg, False) is None
+    daily.brief(cfg, True, None)
+    assert "## 0." not in (sandbox / "brief.md").read_text()

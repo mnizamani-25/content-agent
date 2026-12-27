@@ -58,16 +58,36 @@ def _instagram(cfg: Config) -> str:
 
 
 def _youtube(cfg: Config) -> str:
+    """Every channel we're signed in to. Two logins for one channel is a mistake: the videos would land in the wrong place."""
     from .publishers import youtube
 
+    others = cfg.get("channels") or {}
+    out, ids = [], {}
+    for key in ["", *others]:
+        if key and not youtube.signed_in(key):
+            out.append(f"{others[key]['name']}: login not saved yet ({youtube.token_name(key)})")
+            continue
+        youtube.use(key)
+        try:
+            text, channel = _one_channel(youtube)
+        finally:
+            youtube.use("")
+        if channel and channel in ids:
+            raise RuntimeError(f"{youtube.token_name(key)} is a login for the same channel as {youtube.token_name(ids[channel])}: sign in again and pick {others[key]['name']}")
+        ids[channel] = key
+        out.append(text)
+    return "; ".join(out)
+
+
+def _one_channel(youtube) -> tuple[str, str]:
     ch = youtube._service().channels().list(part="snippet", mine=True).execute()
     items = ch.get("items", [])
     if not items:
-        return "signed in, but no channel on this Google account"
+        return "signed in, but no channel on this Google account", ""
     ups = youtube.recent_uploads(days=14)
     twice = [u for u in ups if [x["title"] for x in ups].count(u["title"]) > 1]
     note = "; ".join(f"{u['title']} {u['url']} ({youtube.stats(u['id']).get('views', '?')} views)" for u in twice)
-    return f"channel: {items[0]['snippet']['title']}, {len(ups)} uploads in 14 days" + (f". TWICE ON THE CHANNEL: {note}" if twice else "")
+    return f"channel: {items[0]['snippet']['title']}, {len(ups)} uploads in 14 days" + (f". TWICE ON THE CHANNEL: {note}" if twice else ""), items[0]["id"]
 
 
 def _tiktok(cfg: Config) -> str:

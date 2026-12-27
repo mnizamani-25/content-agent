@@ -52,6 +52,7 @@ def run_replies(cfg: Config) -> int:
     budget = int(rc.get("max_per_run", 20))
     sent = 0
     for post in all_posts:
+        youtube.use(post.get("channel"))
         if post["status"] != "posted" or datetime.fromisoformat(post["posted_at"]) < cutoff:
             continue
         handled = set(post.setdefault("handled_comment_ids", []))
@@ -148,6 +149,7 @@ def run_analytics(cfg: Config) -> list[dict]:
     now = cfg.now()
     done = []
     for post in all_posts:
+        youtube.use(post.get("channel"))
         if post["status"] != "posted" or post.get("result"):
             continue
         if now - datetime.fromisoformat(post["posted_at"]) < timedelta(days=cfg["analytics_after_days"]):
@@ -156,7 +158,7 @@ def run_analytics(cfg: Config) -> list[dict]:
         if not stats:
             continue
         views = total_views(stats)
-        earlier = [p["stats_total_views"] for p in all_posts if p.get("result") and p["id"] != post["id"]][-10:]
+        earlier = [p["stats_total_views"] for p in all_posts if p.get("result") and p["id"] != post["id"] and p.get("channel") == post.get("channel")][-10:]
         normal = statistics.median(earlier) if len(earlier) >= 3 else None
         post["stats"] = stats
         post["stats_total_views"] = views
@@ -228,6 +230,7 @@ def refresh_numbers(cfg: Config) -> int:
     ours = {p["platforms"]["youtube"]["id"]: p for p in all_posts if p["status"] == "posted" and ((p.get("platforms") or {}).get("youtube") or {}).get("id")}
     if not ours or not feature_ready("youtube"):
         return 0
+    youtube.use("")  # these numbers are public: any login can read them
     try:
         got = youtube.stats_many(list(ours)[-50:])
     except Exception as e:
@@ -246,6 +249,7 @@ def refresh_retention(cfg: Config) -> int:
         return 0
     all_posts, today, n = state.posts(), cfg.now().date(), 0
     for post in all_posts:
+        youtube.use(post.get("channel"))
         yt = (post.get("platforms") or {}).get("youtube") or {}
         if post["status"] != "posted" or not yt.get("id"):
             continue
@@ -287,12 +291,16 @@ def weekly_report(cfg: Config) -> str:
     views, likes = sum(x[0] for x in seen), sum(x[1] for x in seen)
     name = lambda p: (p.get("video") or {}).get("youtube_title") or p["plan"]["topic"]  # noqa: E731
     lines = [f"📊 Your week: {len(week)} videos, {views:,} views, {likes:,} likes"]
+    for key, about in (cfg.get("channels") or {}).items():
+        there = [x for x in seen if x[2].get("channel") == key]
+        if there:
+            lines.append(f"Of those, {about['name']}: {len(there)} videos, {sum(x[0] for x in there):,} views.")
     if sent.get("views"):
         lines.append(f"The week before had {sent['views']:,} views.")
     lines += ["", "Most watched:", *(f"{i}. {name(p)}: {v:,}" for i, (v, _, p) in enumerate(seen[:3], 1))] if seen else []
     if len(seen) > 3:
         lines += ["", f"Least watched: {name(seen[-1][2])}: {seen[-1][0]:,}"]
-    if tactics := growth.by_tactic(state.posts()):
+    if tactics := growth.by_tactic([p for p in state.posts() if not p.get("channel")]):
         lines += ["", "What gets likes and comments so far:", *tactics]
     learned = [v for v in skills.videos().values() if v.get("status") == "learned"]
     lines += ["", f"The agents have learned from {len(learned)} YouTube videos so far."]

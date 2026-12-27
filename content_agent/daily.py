@@ -26,6 +26,7 @@ from .config import MEDIA_DIR, Config, feature_ready
 from .script import Script, instructions
 from .strategy import SYSTEM as STRATEGY_RULES
 from .strategy import Plan
+from .publishers import youtube
 from .studio import director
 
 log = logging.getLogger(__name__)
@@ -60,12 +61,13 @@ def spares(posts: list[dict], now) -> list[dict]:
     return [p for p in posts if p["status"] == "spare" and p["date"] >= (now - timedelta(days=27)).date().isoformat()]
 
 
-def post_id_for(cfg: Config, dry_run: bool, extra: bool = False) -> str | None:
+def post_id_for(cfg: Config, dry_run: bool, extra: bool = False, channel: str = "") -> str | None:
     """Today's post id, or None if today's real reel already exists (unless extra: then today-2, today-3...)."""
-    today = cfg.now().date().isoformat()
+    day = cfg.now().date().isoformat()
+    today = day + (f"-{channel}" if channel else "")
     if dry_run:
         return f"{today}-test-{cfg.now():%H%M}"
-    taken = {p["id"] for p in state.posts() if p["date"] == today and p["status"] not in ("failed", "dry_run", "spare") and not p.get("was_spare")}
+    taken = {p["id"] for p in state.posts() if p["date"] == day and (p.get("channel") or "") == channel and p["status"] not in ("failed", "dry_run", "spare") and not p.get("was_spare")}
     if not taken:
         return today
     if not extra:
@@ -106,19 +108,37 @@ def _inspiration() -> str:
     return out or "(not made yet: run the 'Study popular Shorts' workflow)"
 
 
-def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False, ready: str | None = None, spare: bool = False) -> int:
+def _own_rules(channel: str, about: dict) -> str:
+    """What's different when the video isn't for the main channel."""
+    if not channel:
+        return ""
+    return f"""
+## 0. This video is for our channel {about["name"]}, not for the main one
+These rules beat everything below that says something else: our usual shows, niches, funny days and the mix of formats don't count here.
+{(state.DATA_DIR / "channels" / f"{channel}.md").read_text()}
+"""
+
+
+def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False, ready: str | None = None, spare: bool = False, channel: str = "") -> int:
     """Writes today's brief for Claude. With `ready` (a finished script, its .post.json beside it) there's nothing left to write."""
+    other = (cfg.get("channels") or {}).get(channel) or {}
+    if channel and not other:
+        raise SystemExit(f"config.yaml has no channel called {channel}")
+    if other and not dry_run and not (other.get("active") and youtube.signed_in(channel)):
+        log.info("%s isn't switched on yet: nothing to make.", other["name"])
+        _env("SKIP", "true")
+        return 0
     if spare and len(spares(state.posts(), cfg.now())) >= cfg.get("spare_videos", 0):
         log.info("There are enough spare videos.")
         _env("SKIP", "true")
         return 0
-    post_id = f"{cfg.now():%Y-%m-%d}-spare-{cfg.now():%H%M}" if spare else post_id_for(cfg, dry_run, extra or bool(ready))
+    post_id = f"{cfg.now():%Y-%m-%d}-spare-{cfg.now():%H%M}" if spare else post_id_for(cfg, dry_run, extra or bool(ready), channel)
     if not post_id:
         log.info("Today's reel already exists; nothing to do.")
         _env("SKIP", "true")
         return 0
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
-    TODAY.write_text(json.dumps({"post_id": post_id, "dry_run": dry_run, "topic": topic or "", "spare": spare}))
+    TODAY.write_text(json.dumps({"post_id": post_id, "dry_run": dry_run, "topic": topic or "", "spare": spare, "channel": channel}))
     _env("POST_ID", post_id)
     if ready:
         for ending in (".json", ".post.json"):
@@ -132,13 +152,14 @@ def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False, re
     now = cfg.now()
     funny = now.strftime("%a").lower() in [d.lower()[:3] for d in cfg.get("funny_days", [])]
     keyword, guide = cfg["replies"]["keyword"], bool(cfg["replies"].get("guide_url"))
+    ours = [p for p in state.posts() if (p.get("channel") or "") == channel]
     recent = [
         {"date": p.get("date"), "topic": p.get("plan", {}).get("topic"), "niche": p.get("plan", {}).get("niche"),
          "style": p.get("plan", {}).get("style"), "hook": p.get("plan", {}).get("hook_pattern"), "result": p.get("result")}
         | ({"test_video": True} if p.get("status") == "dry_run" else {})
         | ({"retention": p["retention"]} if p.get("retention") else {})
         | ({"numbers": p["numbers"]} if p.get("numbers") else {})
-        for p in state.posts()[-14:]
+        for p in ours[-14:]
     ]
     outliers = _research(cfg)
     watched = research.watch_outliers(cfg, outliers)
@@ -153,8 +174,8 @@ Today: {now:%A %B %d, %Y}. Funny day: {"YES: make it a comedic skit" if funny el
 {f"The owner picked today's topic: **{topic}**. Plan the video around it." if topic else "Pick today's topic yourself."}
 {"**This is a SPARE video**: it goes out some day in the next weeks, when a daily one fails. Nothing in it may get old: no season, holiday, date, news or episode number, and it isn't a follow-up. This beats what other parts of the brief say about this week." if spare else ""}
 
-Channel: **{cfg.get("channel", {}).get("name", "")}**. Personality: {cfg.get("channel", {}).get("personality", "")}
-
+Channel: **{(other or cfg.get("channel", {})).get("name", "")}**. Personality: {(other or cfg.get("channel", {})).get("personality", "")}
+{_own_rules(channel, other)}
 ## 1. Plan (strategy)
 {STRATEGY_RULES}{skills.section("strategy", "research", "business", "trading")}
 Niches (name, weight, description):
@@ -163,7 +184,7 @@ Niches (name, weight, description):
 Themes to choose from (the `style` field): {", ".join(t["name"] for t in cfg["themes"])}
 
 Our own winners, and today's tactic for likes, comments and watch time:
-{growth.section(state.posts(), now)}
+{growth.section(ours, now)}
 
 Our last 14 videos (don't repeat a topic; balance niches; rotate themes):
 {j(recent) if recent else "(none yet)"}
@@ -265,7 +286,7 @@ def finish(cfg: Config) -> int:
         log.info("%s was saved the first time this ran; not saving it twice.", post_id)
         return 0
     if same:  # this video was held up, and a later one took its number
-        post_id = _renumber(post_id, cfg.now().date().isoformat(), {p["id"] for p in all_posts})
+        post_id = _renumber(post_id, cfg.now().date().isoformat() + (f"-{today['channel']}" if today.get("channel") else ""), {p["id"] for p in all_posts})
 
     out = MEDIA_DIR / f"{post_id}.mp4"
     work = MEDIA_DIR / f"work-{post_id}"
@@ -305,6 +326,8 @@ def finish(cfg: Config) -> int:
         "artifact": {"run_id": os.environ.get("GITHUB_RUN_ID"), "name": f"reel-{post_id}"},
         "platforms": {},
     }
+    if today.get("channel"):
+        post["channel"] = today["channel"]
     all_posts.append(post)
     state.save_posts(all_posts)
 
