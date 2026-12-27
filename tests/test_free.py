@@ -79,6 +79,7 @@ def test_only_tiktok_and_instagram_links_are_opened():
 
 def test_a_post_with_pictures_and_videos_is_watched_slide_by_slide(tmp_path, monkeypatch):
     import importlib.util
+    import json
     import subprocess
     from types import SimpleNamespace
 
@@ -93,14 +94,18 @@ def test_a_post_with_pictures_and_videos_is_watched_slide_by_slide(tmp_path, mon
     def run(cmd, **k):
         if cmd[0] != "yt-dlp":
             return real(cmd, **k)
-        if "--write-thumbnail" in cmd:  # every slide has a picture, the video too
-            for i, size in enumerate(("1080x1350", "720x720", "640x801"), 1):
-                make(f"00{i}.jpg", "-f", "lavfi", "-i", f"color=red:s={size}:d=1", "-frames:v", "1")
-            return SimpleNamespace(returncode=0, stderr="")
+        if "-J" in cmd:
+            pic = [{"url": "https://scontent.cdninstagram.com/x.jpg", "width": 1080}]
+            entries = [{"thumbnails": pic}, {"formats": [{}], "thumbnails": pic}, {"thumbnails": pic}, {"thumbnails": [{"url": "https://evil.example/x"}]}]
+            return SimpleNamespace(stdout=json.dumps({"description": "Try owner/tool", "entries": entries}))
         make("002.mp4", "-f", "lavfi", "-i", "testsrc=s=720x1280:d=3", "-f", "lavfi", "-i", "sine=d=3")
         return SimpleNamespace(returncode=1, stderr="ERROR: [Instagram] x: No video formats found!")
 
+    make("red.png", "-f", "lavfi", "-i", "color=red:s=640x801:d=1", "-frames:v", "1")
+    monkeypatch.setattr(m.requests, "get", lambda *a, **k: SimpleNamespace(ok=True, content=(tmp_path / "red.png").read_bytes()))
     monkeypatch.setattr(m.subprocess, "run", run)
-    out, slides = m.fetch("https://www.instagram.com/p/x/", tmp_path)
+    caption, pics = m.about("https://www.instagram.com/p/x/")
+    assert caption == "Try owner/tool" and list(pics) == ["001", "003"]
+    out, slides = m.fetch("https://www.instagram.com/p/x/", tmp_path, pics)
     secs = float(real(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout)
     assert slides and 10.5 < secs < 11.6  # 4 + 3 + 4
