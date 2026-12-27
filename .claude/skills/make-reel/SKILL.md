@@ -37,7 +37,7 @@ room tone and music are mixed in. All free: no AI or paid calls, so you (Claude)
    It takes about two minutes, says how long the video will be, and puts a picture of every shot (with its captions) on
    `media/<slug>-board-1.jpg`, `-board-2.jpg`... Look at all of them, like an editor: would someone get the joke with the
    sound off? Do faces and poses fit the line? Does any text cover a face or run off the edge? Does anyone change sides?
-   Fix the script and run it again. Skits: 15-30 seconds.
+   Fix the script and run it again. Skits: 20-35 seconds, or 12-18 for one single gag.
 5. **Film it.** On GitHub: commit the script (as `ready/<slug>.json`: `media/` isn't kept) and run the **Film a video** workflow
    on it (`gh workflow run film.yml -f script=ready/<slug>.json`); five computers film it in about 10 minutes and the video lands on the `previews` branch. On this
    computer: `python -m content_agent render --script media/<slug>.json --theme ...` (3D skits only get the new look when

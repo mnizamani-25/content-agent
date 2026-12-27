@@ -131,6 +131,11 @@ jobs:
                have our own past videos already done? Make the winner. If none wins, think of three more.
                At least two of the three are new episodes of "Our shows" in the brief. Before you write the script, write down the winner's
                eight parts from that section, one line each. A part you can't fill in means the idea isn't ready.
+               If the brief says "Make a follow-up today", all three are follow-ups of that video. Otherwise at least one of the three is about something
+               people are talking about this week (the season, a holiday, a new phone, prices, back to work), found in your search.
+               No tragedies, no politics, and it still has to be funny in a month.
+               Then plan three different first seconds for the winner: what we see, what the words say (3 to 6), who's in trouble. Film the one that makes a
+               stranger ask "what happens now?", and name the other two in `why`.
             3. Write the script to media/${{ env.POST_ID }}.json. Read every line out loud in your head and make the weakest two
                funnier or shorter. Then go through the brief's "What we learned from YouTube
                videos" rules one by one and fix what breaks them.
@@ -146,7 +151,8 @@ jobs:
                a fix. Don't render the video yourself: the studio films it after you.
             6. Write media/${{ env.POST_ID }}.post.json with exactly these fields:
                topic, niche, angle, funny (true/false), hook_pattern, hook_line, style (the theme name), why,
-               caption, hashtags (list, no '#'), youtube_title, sources (list of URLs you used for the facts).
+               caption, hashtags (list, no '#'), youtube_title, sources (list of URLs you used for the facts),
+               tactic, first_comment, follow_up_of (the brief's "Our own winners" part explains these three; empty when there's nothing to say).
             7. Run: python -m content_agent hand-over
                It checks both files. Fix what it complains about and run it again until it says they're ready.
             Only write files inside media/. Don't change anything else in the repo.

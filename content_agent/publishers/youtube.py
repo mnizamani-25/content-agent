@@ -94,6 +94,19 @@ def reply(comment_id: str, text: str) -> None:
     _service().comments().insert(part="snippet", body={"snippet": {"parentId": comment_id, "textOriginal": text}}).execute()
 
 
+def comment(video_id: str, text: str) -> str:
+    """The channel's own comment under a video. Returns its id."""
+    got = _service().commentThreads().insert(part="snippet", body={"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": text}}}}).execute()
+    return got["snippet"]["topLevelComment"]["id"]
+
+
+def stats_many(video_ids: list[str]) -> dict[str, dict]:
+    """{id: {views, likes, comments}} for up to 50 videos in one request."""
+    items = _service().videos().list(part="statistics", id=",".join(video_ids[:50])).execute().get("items", [])
+    names = {"views": "viewCount", "likes": "likeCount", "comments": "commentCount"}
+    return {v["id"]: {k: int(v["statistics"].get(n, 0)) for k, n in names.items()} for v in items}
+
+
 def stats(video_id: str) -> dict:
     data = _service().videos().list(part="statistics", id=video_id).execute()
     s = data["items"][0]["statistics"] if data.get("items") else {}

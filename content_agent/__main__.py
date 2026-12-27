@@ -203,6 +203,18 @@ def _save_now(all_posts: list[dict], message: str) -> None:
             log.warning("Not saved to GitHub yet, trying again at the end of the run: %s", r.stderr[-300:])
 
 
+def _first_comment(post: dict) -> None:
+    """The question under a new video. The video counts as posted, whether this works or not."""
+    text, there = (post.get("first_comment") or "").strip(), post["platforms"]["youtube"]
+    if not text or not there.get("id") or there.get("commented"):
+        return
+    try:
+        there["commented"] = publishers.youtube.comment(there["id"], text[:300])
+        post.setdefault("handled_comment_ids", []).append(there["commented"])  # we don't answer ourselves
+    except Exception as e:
+        log.warning("The first comment didn't work: %s", str(e)[:200])
+
+
 def _publish(cfg, post: dict) -> bool:
     """Post to every connected platform it isn't on yet. One that says no never holds up the others. False: it's nowhere."""
     v, results = post["video"], post.setdefault("platforms", {})
@@ -222,6 +234,8 @@ def _publish(cfg, post: dict) -> bool:
             path = path or _ensure_video(post)
             results[name] = new[name] = publishers.publish(name, how, path, {**v, "comedy": comedy}, cfg)
             log.info("Posted to %s: %s", name, results[name].get("url"))
+            if name == "youtube":
+                _first_comment(post)
         except Exception as e:
             errors[name] = str(e)[:500]
             log.error("Posting to %s failed: %s", name, e)
@@ -388,6 +402,7 @@ def cmd_engage(cfg) -> int:
     _confirm(changed)
     if _due(cfg, all_posts) or _unfinished(cfg, all_posts):
         _post_approved(cfg, all_posts, every=False)
+    engage.refresh_numbers(cfg)
     engage.refresh_retention(cfg)
     if llm.ready():
         engage.run_replies(cfg)

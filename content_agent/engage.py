@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 
 from pydantic import BaseModel
 
-from . import llm, skills, state
+from . import growth, llm, skills, state
 from .config import Config, feature_ready
 from .publishers import buffer, instagram, tiktok, youtube
 
@@ -222,6 +222,24 @@ def left_during(script: dict, curve: dict) -> dict | None:
     return {"from": f"{start}%", "to": f"{end}%", "lost": round(lost, 2), "line": " / ".join(said)}
 
 
+def refresh_numbers(cfg: Config) -> int:
+    """Every run: views, likes and comments of our newest 50 videos, so the next script knows which one is taking off."""
+    all_posts = state.posts()
+    ours = {p["platforms"]["youtube"]["id"]: p for p in all_posts if p["status"] == "posted" and ((p.get("platforms") or {}).get("youtube") or {}).get("id")}
+    if not ours or not feature_ready("youtube"):
+        return 0
+    try:
+        got = youtube.stats_many(list(ours)[-50:])
+    except Exception as e:
+        log.warning("No numbers this time: %s", str(e)[:200])
+        return 0
+    for i, numbers in got.items():
+        if i in ours:
+            ours[i]["numbers"] = numbers
+    state.save_posts(all_posts)
+    return len(got)
+
+
 def refresh_retention(cfg: Config) -> int:
     """Once a day: how long people watch our videos of the last two weeks and where they leave, for the daily writer."""
     if not feature_ready("youtube"):
@@ -274,6 +292,8 @@ def weekly_report(cfg: Config) -> str:
     lines += ["", "Most watched:", *(f"{i}. {name(p)}: {v:,}" for i, (v, _, p) in enumerate(seen[:3], 1))] if seen else []
     if len(seen) > 3:
         lines += ["", f"Least watched: {name(seen[-1][2])}: {seen[-1][0]:,}"]
+    if tactics := growth.by_tactic(state.posts()):
+        lines += ["", "What gets likes and comments so far:", *tactics]
     learned = [v for v in skills.videos().values() if v.get("status") == "learned"]
     lines += ["", f"The agents have learned from {len(learned)} YouTube videos so far."]
     text = "\n".join(lines)

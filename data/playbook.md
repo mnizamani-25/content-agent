@@ -55,7 +55,7 @@ password is "password".
 
 ## Rules that apply to all three
 1. Start mid-action. The first frame shows the situation, never an intro.
-2. 15-30 seconds, a new shot every 1.5-2.5 seconds.
+2. 15-35 seconds, a new shot every 1.5-2.5 seconds.
 3. Escalate each beat; end on a twist or loop back to the first shot.
 4. Short titles with one emoji (💀 😭 🤣 🤯).
 5. End a cutaway with a question or a "spot the mistake"; a skit ends on its punchline (questions for the comments go in the caption).
@@ -71,6 +71,13 @@ password is "password".
   one line. A tip belongs in the caption.
 - **The second scene has to be better than the first.** The package scammer lost a third of its viewers around second 6, when the robot said it would
   take the call: get to the funny part at once instead of announcing it.
+
+# Likes and comments (from the same 200 top Shorts, Dec 27, 2026)
+- Even videos with tens of millions of views get about 1 like for every 80 views and only 1 comment for every 20,000. So no comments under a video with
+  1,000 views is normal. Views come first; a tactic never gets to spoil the story.
+- Among those with the most comments for their size, several gave people a job: choose one of three paths before the animal runs (20 s), who will you help, the rich
+  or the poor one, a school test you can answer yourself, a world with one crazy rule. Asking a question by itself showed no clear effect.
+- So we test it ourselves: the brief names one tactic per video (guess, duck, sides, battery, or none) and shows how they compare.
 
 # Our shows (Dec 27, 2026): most videos are an episode of one of these
 The owner wants videos people like, stay for and come back to. Our own numbers so far: about 1,000 views for the best ones, but fewer
@@ -122,7 +129,9 @@ ads somebody paid to show around: don't copy those. About two thirds are animate
   a head, a tablet or a board whose number or word changes in every scene.
 - **The payoff is something that happens**: it bursts, lands, runs out, was on her own wrist all along (13M). Then one silent look
   from whoever has to live with it. Not one more clever line, and no advice at the end.
-- **Length**: the 3D ones are 30 seconds in the middle, and 11 to 20 is plenty for one gag. A new shot about every 2 seconds.
+- **Length doesn't decide it** (checked Dec 27, 2026, both studies, 200 Shorts): the middle one lasts 33 to 36 seconds, and those under 18 seconds got
+  about as many views as those of 26 to 35. Nobody leaves because a video is long; they leave when it stops getting better. One single gag: 12 to 18
+  seconds. A story in three steps: 20 to 35. A new shot about every 2 seconds.
 - **Everybody's life beats tech talk**: parents, kids, bosses, food, sleep, driving, money. Put the AI or money idea inside one of
   those. Work and money ones that made it: the corporate translator who says what the boss really means (19M), the new Gen Z
   employee (13M), scammers who are too advanced (40M), a smart trade that ends in tears (27M), why the rich get richer (17M), a
@@ -179,7 +188,7 @@ What we found about Instagram itself (second-hand: single reels can be watched f
 # Top 100 Shorts of the last 30 days (Dec 2026): what changes for us
 From data/trending.md (100 most-viewed Shorts in comedy, animation, AI/tech, money, how-it-works; 80 watched by Gemini).
 - 70% of the watched ones are skits (43 live-action, 13 animated). Explainers are only 2. Teach inside a joke, not a lecture.
-- Length: 24 are 15s or less, 27 are 16-30s. Default to 12-25 seconds; one joke, one payoff.
+- Length: 24 are 15s or less, 27 are 16-30s, half are longer than 33s. One joke, one payoff.
 - 61 of 80 use sound effects and 50 use music or a trending sound.
 - Hooks that repeat: a text label naming a type of person ("That one friend who...", "When your dad is..."),
   "X vs Y" (summer vs winter, pink vs black, live action vs cartoon), "POV:", "Did you know...", "What if...",

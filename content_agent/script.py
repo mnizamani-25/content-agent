@@ -122,7 +122,8 @@ SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/
   thing", "Here's the crazy part", "Let's dive in"), "It's not X, it's Y", three things in a row only because three sounds nice,
   a last line that explains the joke or the lesson, long dashes, and words like "game-changer", "unlock", "effortless",
   "seamless". Say the odd, exact thing a real person would ("the lawyer above my dentist"), and never explain a joke.
-- The whole video lasts around {seconds} seconds, never more than 35.
+- The story decides the length: one single gag is over in 12 to 18 seconds, a story that gets bigger three times takes 20 to 35.
+  Around {seconds} is normal, more than 35 never. Cut every second that isn't funnier or bigger than the one before; never add any.
 - A skit is one gag that happens three times, bigger each time, in the PICTURE: decide what we see each time (a prop, a heap, a
   sign whose number changes) before you write a word. At most two scenes in a row where people only talk.
 - A skit ends on its punchline and one silent look right after it. No goodbye, no "follow for more": the question for the

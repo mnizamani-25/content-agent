@@ -20,7 +20,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ValidationError
 
-from . import approval, research, skills, state, video
+from . import approval, growth, research, skills, state, video
 from .config import MEDIA_DIR, Config, feature_ready
 from .script import Script, instructions
 from .strategy import SYSTEM as STRATEGY_RULES
@@ -41,6 +41,9 @@ class PostDetails(Plan):
     hashtags: list[str]  # 3-6, without '#'
     youtube_title: str  # under 90 characters
     sources: list[str]  # a URL for every factual claim
+    tactic: str = ""  # the one from the brief this video tries (growth.py)
+    first_comment: str = ""  # what the channel writes under the video
+    follow_up_of: str = ""  # the id of our own video this is a new episode of
     campaign: str = ""  # the campaign's name if this video is for one (from the brief's campaigns list)
 
 
@@ -124,6 +127,7 @@ def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False, re
          "style": p.get("plan", {}).get("style"), "hook": p.get("plan", {}).get("hook_pattern"), "result": p.get("result")}
         | ({"test_video": True} if p.get("status") == "dry_run" else {})
         | ({"retention": p["retention"]} if p.get("retention") else {})
+        | ({"numbers": p["numbers"]} if p.get("numbers") else {})
         for p in state.posts()[-14:]
     ]
     outliers = _research(cfg)
@@ -146,6 +150,9 @@ Niches (name, weight, description):
 {j(cfg["niches"])}
 
 Themes to choose from (the `style` field): {", ".join(t["name"] for t in cfg["themes"])}
+
+Our own winners, and today's tactic for likes, comments and watch time:
+{growth.section(state.posts(), now)}
 
 Our last 14 videos (don't repeat a topic; balance niches; rotate themes):
 {j(recent) if recent else "(none yet)"}
@@ -274,6 +281,9 @@ def finish(cfg: Config) -> int:
         "script": script.model_dump(),
         "sources": details.sources,
         "campaign": details.campaign,
+        "tactic": details.tactic,
+        "first_comment": details.first_comment,
+        "follow_up_of": details.follow_up_of,
         "video": {
             "seconds": round(video.duration_of(out), 1),
             "theme": video.theme_for(cfg, details.style)["name"],
