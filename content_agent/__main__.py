@@ -38,7 +38,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import approval, engage, llm, publishers, research, script as script_agent, state, strategy, video
+from . import approval, daily, engage, llm, publishers, research, script as script_agent, state, strategy, video
 from .config import MEDIA_DIR, REQUIRED, feature_ready, load_config, missing, secret
 
 log = logging.getLogger("content_agent")
@@ -136,12 +136,16 @@ def _due(cfg, all_posts: list[dict]) -> list[dict]:
     tapped = [p for p in ready if at_once and p.get("approval") != "auto"]
     waiting = [p for p in ready if p not in tapped]
     slot = max((h for h in _slots(cfg) if h <= local.hour), default=None)
-    if not waiting or slot is None:
+    if slot is None or not waiting and local.hour < slot + 2:
         return tapped
     since = local.replace(hour=slot, minute=0, second=0, microsecond=0)
     if any(p.get("posted_at") and dt.datetime.fromisoformat(p["posted_at"]) >= since and (p.get("approval") == "auto" or not at_once) for p in all_posts):
         log.info("Already posted in the %s:00 slot.", slot)
         return tapped
+    if not waiting and (kept := daily.spares(all_posts, local)):
+        log.info("No new video for the %s:00 slot after two hours: a spare one goes out", slot)
+        kept[0].update(status="approved", approval="auto", was_spare=True, date=local.date().isoformat())
+        waiting = kept[:1]
     return tapped + waiting[:1]
 
 
@@ -156,7 +160,41 @@ def cmd_post(cfg, now: bool) -> int:
     for p in all_posts:
         if p["status"] == "awaiting_approval" and dt.date.fromisoformat(p["date"]) < today - dt.timedelta(days=2):
             p["status"] = "expired"
-    return _post_approved(cfg, all_posts, every=now)
+    code = _post_approved(cfg, all_posts, every=now)
+    _post_again(cfg, all_posts)
+    return code
+
+
+def _post_again(cfg, all_posts: list[dict]) -> None:
+    """One older video a day for the platforms that haven't seen it yet. Trouble here never stops the new videos."""
+    now, start = cfg.now(), cfg.get("again_from")
+    today = now.date().isoformat()
+    if not start or today < str(start) or now.hour < cfg.get("again_hour", 14) or not feature_ready("buffer"):
+        return
+    if any((p.get("again") or {}).get("day") == today for p in all_posts):
+        return
+    ours = {p["id"]: p for p in all_posts if p["status"] == "posted"}
+    for post in (ours[str(i)] for i in cfg.get("again") or [] if str(i) in ours):
+        tried = (post.get("again") or {}).get("tries", 0)
+        try:
+            missing = [n for n in ("tiktok", "instagram") if cfg["platforms"].get(n) and n not in post["platforms"] and publishers.way(n) == "buffer"]
+        except Exception as e:
+            log.warning("Buffer didn't answer, no older video this time: %s", str(e)[:200])
+            return
+        if not missing or tried >= 3 or post.get("campaign"):
+            continue
+        said, title = [], post["video"].get("youtube_title") or post["id"]
+        for name in missing:
+            try:
+                post["platforms"][name] = publishers.publish(name, "buffer", _ensure_video(post), post["video"], cfg)
+                said.append(f"{name}: {post['platforms'][name].get('url') or 'on its way'}")
+            except Exception as e:
+                log.error("Posting the older video to %s failed: %s", name, e)
+                said.append(f"{name} said no: {str(e)[:200]}")
+        post["again"] = {"day": today, "tries": tried + 1}
+        _save_now(all_posts, f"Older video {post['id']}")
+        approval.notify(f"An older one, new for these: {title}\n" + "\n".join(said))
+        return
 
 
 def _approved(cfg, all_posts: list[dict]) -> list[dict]:
@@ -423,6 +461,7 @@ def main(argv=None) -> int:
     p.add_argument("--minutes", type=float, default=200, help="listen: how long to wait on Telegram")
     p.add_argument("--now", action="store_true")
     p.add_argument("--only", default="", help="check: test just this one service (youtube, instagram, tiktok, telegram...)")
+    p.add_argument("--spare", action="store_true", help="brief: a spare video for a day when something fails")
     p.add_argument("--extra", action="store_true", help="brief: make another real video even if today's exists")
     p.add_argument("--topic", help="make a video about this instead of letting the strategy agent pick")
     p.add_argument("--script", help="render, storyboard, film-plan: path to a script JSON file. brief: a finished script to film instead of writing one")
@@ -478,9 +517,8 @@ def main(argv=None) -> int:
         from . import check
         return check.run(cfg, args.only)
     if args.command in ("brief", "hand-over", "finish"):
-        from . import daily
         if args.command == "brief":
-            return daily.brief(cfg, args.dry_run, args.topic, args.extra, args.script)
+            return daily.brief(cfg, args.dry_run, args.topic, args.extra, args.script, args.spare)
         return daily.hand_over(cfg, args.final) if args.command == "hand-over" else daily.finish(cfg)
     if args.command == "create":
         return cmd_create(cfg, args.dry_run, args.topic)

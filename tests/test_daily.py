@@ -157,3 +157,17 @@ def test_the_weekly_report_goes_out_once_on_sunday_evening(sandbox, monkeypatch)
     now, stats = now + timedelta(days=6), {}  # YouTube doesn't answer: no made-up zeros
     state.save_posts([{**p, "posted_at": now.isoformat()} for p in state.posts()])
     assert engage.weekly_report(cfg) == "" and len(sent) == 1
+
+
+def test_spare_videos_are_made_until_there_are_enough(sandbox, tmp_path, monkeypatch):
+    cfg, out = load_config(), tmp_path / "out.txt"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    monkeypatch.setattr(daily, "_research", lambda cfg: [])
+    day = cfg.now().date().isoformat()
+    kept = [{"id": f"s{i}", "date": day, "status": "spare"} for i in range(cfg["spare_videos"])]
+    state.save_posts(kept[1:])
+    assert daily.brief(cfg, False, None, spare=True) == 0
+    assert "This is a SPARE video" in (sandbox / "brief.md").read_text() and "-spare-" in json.loads((sandbox / "today.json").read_text())["post_id"]
+    assert daily.post_id_for(cfg, False) == day  # a spare never takes a real video's number
+    state.save_posts(kept)
+    assert daily.brief(cfg, False, None, spare=True) == 0 and "skip=true" in out.read_text()

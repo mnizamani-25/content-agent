@@ -16,6 +16,7 @@ import json
 import logging
 import os
 import shutil
+from datetime import timedelta
 from pathlib import Path
 
 from pydantic import BaseModel, ValidationError
@@ -54,12 +55,17 @@ def _env(name: str, value: str) -> None:
                 f.write(f"{name}={value}\n" if var == "GITHUB_ENV" else f"{name.lower()}={value}\n")
 
 
+def spares(posts: list[dict], now) -> list[dict]:
+    """The spare videos we can still use, oldest first. GitHub keeps the files for 30 days."""
+    return [p for p in posts if p["status"] == "spare" and p["date"] >= (now - timedelta(days=27)).date().isoformat()]
+
+
 def post_id_for(cfg: Config, dry_run: bool, extra: bool = False) -> str | None:
     """Today's post id, or None if today's real reel already exists (unless extra: then today-2, today-3...)."""
     today = cfg.now().date().isoformat()
     if dry_run:
         return f"{today}-test-{cfg.now():%H%M}"
-    taken = {p["id"] for p in state.posts() if p["date"] == today and p["status"] not in ("failed", "dry_run")}
+    taken = {p["id"] for p in state.posts() if p["date"] == today and p["status"] not in ("failed", "dry_run", "spare") and not p.get("was_spare")}
     if not taken:
         return today
     if not extra:
@@ -100,15 +106,19 @@ def _inspiration() -> str:
     return out or "(not made yet: run the 'Study popular Shorts' workflow)"
 
 
-def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False, ready: str | None = None) -> int:
+def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False, ready: str | None = None, spare: bool = False) -> int:
     """Writes today's brief for Claude. With `ready` (a finished script, its .post.json beside it) there's nothing left to write."""
-    post_id = post_id_for(cfg, dry_run, extra or bool(ready))
+    if spare and len(spares(state.posts(), cfg.now())) >= cfg.get("spare_videos", 0):
+        log.info("There are enough spare videos.")
+        _env("SKIP", "true")
+        return 0
+    post_id = f"{cfg.now():%Y-%m-%d}-spare-{cfg.now():%H%M}" if spare else post_id_for(cfg, dry_run, extra or bool(ready))
     if not post_id:
         log.info("Today's reel already exists; nothing to do.")
         _env("SKIP", "true")
         return 0
     MEDIA_DIR.mkdir(parents=True, exist_ok=True)
-    TODAY.write_text(json.dumps({"post_id": post_id, "dry_run": dry_run, "topic": topic or ""}))
+    TODAY.write_text(json.dumps({"post_id": post_id, "dry_run": dry_run, "topic": topic or "", "spare": spare}))
     _env("POST_ID", post_id)
     if ready:
         for ending in (".json", ".post.json"):
@@ -141,6 +151,7 @@ def brief(cfg: Config, dry_run: bool, topic: str | None, extra: bool = False, re
 Post id: **{post_id}**{"  (test run)" if dry_run else ""}
 Today: {now:%A %B %d, %Y}. Funny day: {"YES: make it a comedic skit" if funny else "no"}.
 {f"The owner picked today's topic: **{topic}**. Plan the video around it." if topic else "Pick today's topic yourself."}
+{"**This is a SPARE video**: it goes out some day in the next weeks, when a daily one fails. Nothing in it may get old: no season, holiday, date, news or episode number, and it isn't a follow-up. This beats what other parts of the brief say about this week." if spare else ""}
 
 Channel: **{cfg.get("channel", {}).get("name", "")}**. Personality: {cfg.get("channel", {}).get("personality", "")}
 
@@ -274,7 +285,7 @@ def finish(cfg: Config) -> int:
     post = {
         "id": post_id,
         "date": cfg.now().date().isoformat(),
-        "status": "dry_run" if dry_run else ("awaiting_approval" if needs_ok else "approved"),
+        "status": "dry_run" if dry_run else "spare" if today.get("spare") else ("awaiting_approval" if needs_ok else "approved"),
         "approval": None if needs_ok else "auto",
         "made_with": "claude-subscription",
         "plan": plan.model_dump(),
@@ -303,6 +314,8 @@ def finish(cfg: Config) -> int:
             approval.send_video(out, f"🧪 Test video (made on your Claude subscription, won't be posted)\n\n"
                                      f"{plan.topic} · {details.style} · {post['video']['seconds']}s\n\n"
                                      f"Caption:\n{post['video']['caption']}")
+    elif post["status"] == "spare":
+        log.info("Kept as a spare video: %s", plan.topic)
     elif needs_ok:
         if feature_ready("telegram"):
             approval.send_for_approval(post, out, all_posts)

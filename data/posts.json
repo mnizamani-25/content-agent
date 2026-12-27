@@ -11132,7 +11132,7 @@
   {
     "id": "2026-12-26-test-1809",
     "date": "2026-12-26",
-    "status": "dry_run",
+    "status": "spare",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {

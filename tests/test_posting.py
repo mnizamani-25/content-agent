@@ -1,5 +1,6 @@
 """Posting to several platforms, and Buffer's side of it, without the internet."""
 import base64
+import datetime as dt
 import json
 
 import pytest
@@ -297,3 +298,46 @@ def test_moving_to_comedy_keeps_the_title_and_words(channel, monkeypatch):
     monkeypatch.setattr(tool.state, "posts", lambda: [{"platforms": {"youtube": {"id": i}}} for i in videos] + [{"platforms": {}}])
     assert tool.to_comedy() == ["1 videos moved to Comedy. 2 of 2 are there now."]
     assert sent == [{"id": "a", "snippet": {"title": "Ta", "description": "D", "tags": ["x"], "categoryId": "23"}}]
+
+
+def test_a_spare_video_fills_a_slot_that_stayed_empty_for_two_hours(post, monkeypatch):
+    cfg, p, said = post
+    base = cfg.now()
+    old = (base - dt.timedelta(days=5)).date().isoformat()
+    gone = {**p, "id": "gone", "status": "spare", "date": (base - dt.timedelta(days=29)).date().isoformat(), "platforms": {}}  # its file is deleted by now
+    kept = [{**p, "id": f"{old}-spare-{i}", "status": "spare", "date": old, "platforms": {}} for i in (1, 2)]
+    out = []
+    for hour in (11, 12, 13, 14, 15, 16, 17):
+        monkeypatch.setattr(type(cfg), "now", lambda self, h=hour: base.replace(hour=h, minute=5))
+        cli._post_approved(cfg, [gone, *kept], every=False)
+        out.append([x["status"] for x in kept].count("posted"))
+    assert out == [0, 0, 0, 1, 1, 1, 1] and gone["status"] == "spare" and kept[0]["was_spare"]
+
+
+def test_older_videos_go_to_tiktok_one_a_day_and_never_to_youtube_again(buf, post, monkeypatch):
+    cfg, p, said = post
+    b = buf(TT)
+    monkeypatch.setattr(cli, "_save_now", lambda *a: None)
+    monkeypatch.setattr(youtube, "publish", lambda *a, **k: pytest.fail("it's on YouTube already"))
+    a, c = ({**p, "id": i, "status": "posted", "platforms": {"youtube": {"id": i}}, "video": {**p["video"], "caption": f"Words of {i}"}} for i in "ac")
+    cfg.raw = {**cfg.raw, "again": ["a", "c"], "again_from": "2026-12-28", "again_hour": 14}
+    start = dt.datetime(2026, 12, 27, 14, 5, tzinfo=cfg.now().tzinfo)
+    seen = []
+    for hours in (0, 23, 24, 25, 48, 72):
+        monkeypatch.setattr(type(cfg), "now", lambda self, h=hours: start + dt.timedelta(hours=h))
+        cli._post_again(cfg, [a, c])
+        seen.append(["tiktok" in x["platforms"] for x in (a, c)])
+    assert seen == [[False] * 2, [False] * 2, [True, False], [True, False], [True, True], [True, True]]
+    assert [q["text"] for q in b.posts] == ["Words of a", "Words of c"] and len(said) == 2
+
+
+def test_an_older_video_tiktok_wont_take_is_left_after_three_days(buf, post, monkeypatch):
+    cfg, p, said = post
+    buf(TT).fail["c-tiktok"] = "No thanks"
+    monkeypatch.setattr(cli, "_save_now", lambda *a: None)
+    a = {**p, "id": "a", "status": "posted", "platforms": {"youtube": {"id": "a"}}}
+    cfg.raw = {**cfg.raw, "again": ["a"], "again_from": "2026-12-28", "again_hour": 14}
+    for day in range(5):
+        monkeypatch.setattr(type(cfg), "now", lambda self, d=day: dt.datetime(2026, 12, 28 + d if d < 4 else 28, 15, tzinfo=dt.timezone.utc) if d < 4 else dt.datetime(2027, 1, 2, 15, tzinfo=dt.timezone.utc))
+        cli._post_again(cfg, [a])
+    assert a["again"]["tries"] == 3 and len(said) == 3

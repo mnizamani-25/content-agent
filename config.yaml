@@ -8,6 +8,12 @@ timezone: America/Chicago
 post_hour: 19
 # Reels that don't need your approval go out one at each of these hours (Central), oldest first.
 post_hours: [12, 16, 19]
+# Spare videos, made at night while the Claude plan is idle. One goes out when a slot has had no video for two hours.
+spare_videos: 3
+# Older videos TikTok and Instagram haven't seen: one a day at this hour, in this order, never on YouTube again.
+again_hour: 14
+again_from: 2026-12-28
+again: [2026-12-25-4, 2026-12-26, 2026-12-22, 2026-12-21-3, 2026-12-26-3]
 # Post an approved reel the moment you tap Approve (the Telegram listener starts the upload).
 # Set to false to hold approved reels for the post_hours slots instead.
 post_on_approval: true
