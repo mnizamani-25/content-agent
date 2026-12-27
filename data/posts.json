@@ -7744,7 +7744,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1340,
+      "views": 1393,
       "likes": 8,
       "comments": 0
     }
@@ -9798,7 +9798,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1150,
+      "views": 1174,
       "likes": 6,
       "comments": 0
     }
@@ -10459,7 +10459,7 @@
     "posted_at": "2026-12-26T17:25:39.393991-06:00",
     "handled_comment_ids": [],
     "numbers": {
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 0
     }
@@ -13086,8 +13086,8 @@
     "posted_at": "2026-12-27T12:33:20.942600-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 576,
-      "likes": 13,
+      "views": 969,
+      "likes": 16,
       "comments": 1
     }
   },
@@ -14304,7 +14304,12 @@
     ],
     "tries": 1,
     "posted_at": "2026-12-27T16:09:06.547446-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "numbers": {
+      "views": 257,
+      "likes": 0,
+      "comments": 1
+    }
   },
   {
     "id": "2026-12-27-test-1551",
