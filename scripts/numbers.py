@@ -24,9 +24,12 @@ def table(items: list[dict], now: dt.datetime) -> list[str]:
 
 def main() -> None:
     api = youtube._service()
-    channel = api.channels().list(part="contentDetails,statistics", mine=True).execute()["items"][0]
+    channel = api.channels().list(part="contentDetails,statistics,snippet,brandingSettings", mine=True).execute()["items"][0]
     s = channel["statistics"]
     print(f"CHANNEL {s.get('subscriberCount')} subscribers, {s.get('viewCount')} views, {s.get('videoCount')} videos")
+    about = channel["snippet"]
+    print("PAGE", about["title"], "|", about.get("description", "").replace("\n", " / ")[:300], "| banner:", "yes" if channel["brandingSettings"].get("image", {}).get("bannerExternalUrl") else "no",
+          "| picture:", about["thumbnails"]["high"]["url"])
     ids, page = [], None
     while True:
         got = api.playlistItems().list(part="contentDetails", maxResults=50, pageToken=page,
