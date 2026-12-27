@@ -13049,5 +13049,1203 @@
       "name": "reel-2026-12-27"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-27-2",
+    "date": "2026-12-27",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "WORST BOSS #2 skit: the boss answers everything with 'after the holidays' (even a burning printer) until the one form he never signed turns out to be his own paycheck",
+      "niche": "Business & money",
+      "angle": "The guy wants one thing: a signature that takes one second. We see three things happen, each bigger: every request becomes a box marked LATER (1, 12, 40), on January 4 the boss switches to 'after Easter' and 80 boxes bury him, and on payday his card is declined because the form was his own paycheck. The robot answers him with his own words. It works if you can follow the boxes and the LATER sign with the sound off, and if people send it to a colleague.",
+      "funny": true,
+      "hook_pattern": "Every boss: [the thing they always say]",
+      "hook_line": "Sir? May I put out the printer?",
+      "style": "Neon",
+      "why": "'Let's circle back after the holidays' is the office joke of this week (an article from December 25, 2026 calls it 'circle back season'), and everybody knows somebody who says it: this is literally my boss. It's all joke and no tip, because our viewers leave when a skit starts to explain. Our last boss skit got 935 views, right at our usual number, and the boss hasn't had an episode since December 26. Numbered #2 because OFFICE #1 was the boss's first episode. Tactic duck: a small duck stands at the left edge of the supermarket scene, about 15 seconds in, between the groceries, and nobody mentions it. The other two ideas: a HELP DESK where returning one cactus only brings more of them (too close to our forty ducks), and a BROKE GUY who buys $2,900 of gear for one New Year's run (too close to our after-Christmas sale skit). The other two first seconds: the guy holds out a form and says 'one second' (nothing is going wrong yet), and the boss's card is declined in the store (gives away the ending). No factual claims in the script; the sources show where the joke is already popular."
+    },
+    "script": {
+      "title": "Every boss: after the holidays",
+      "scenes": [
+        {
+          "narration": "Sir? May I put out the *printer?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Every boss: *after the holidays*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "smug",
+              "neutral"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "board:SIGN",
+              "mug",
+              "extinguisher"
+            ],
+            "props": [
+              "burning_printer"
+            ],
+            "signs": [
+              "",
+              "",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two bot",
+              "insert burning_printer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "extremely polite and calm, like asking to borrow a pen",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "After the *holidays.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "board:SIGN",
+              "mug",
+              "extinguisher"
+            ],
+            "props": [
+              "burning_printer",
+              "box:LATER"
+            ],
+            "signs": [
+              "",
+              "LATER: 1|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "relaxed, waving it away, mouth nearly in his coffee",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Just one signature? It takes *one second.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "thinking",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "board:SIGN",
+              "mug",
+              "extinguisher"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "LATER: 1|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "hopeful, quick, a little nervous",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "After the *holidays!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "happy",
+              "confused"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "board:SIGN",
+              "mug",
+              "extinguisher"
+            ],
+            "props": [
+              "burning_printer",
+              "box:LATER*12"
+            ],
+            "signs": [
+              "",
+              "LATER: 12|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "cheerful, sing-song, enjoying himself",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "But sir, it's for *your*...",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "board:SIGN",
+              "mug",
+              "extinguisher"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "LATER: 12|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "urgent, trying to warn him, cut off at the end",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "After! The! *HOLIDAYS!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "laughing",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "board:SIGN",
+              "mug",
+              "extinguisher"
+            ],
+            "props": [
+              "burning_printer",
+              "box:LATER*40"
+            ],
+            "signs": [
+              "",
+              "LATER: 40|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "belting it out like the end of a Christmas song",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Sir. The holidays are *over.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "deadpan",
+              "thinking",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "board:SIGN",
+              "mug",
+              "extinguisher"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "LATER: 40|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "closeup boss"
+            ],
+            "card": "January 4",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "exhausted, flat, he hasn't slept",
+          "pause": 0.25,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Perfect! After *EASTER!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "crying",
+              "laughing",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "hold",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "board:SIGN",
+              "mug",
+              "extinguisher"
+            ],
+            "props": [
+              "burning_printer",
+              "box:LATER*80"
+            ],
+            "signs": [
+              "",
+              "LATER: 80|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "delighted, like he just had a brilliant idea",
+          "pause": 0.6,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[buzzer] Declined? Where's my *PAYCHECK?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "customer"
+            ],
+            "moods": [
+              "panicking",
+              "deadpan"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "card",
+              "popcorn"
+            ],
+            "props": [
+              "banana",
+              "duck",
+              "broccoli"
+            ],
+            "signs": [
+              "$0|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two boss"
+            ],
+            "card": "payday",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "confused, then outraged, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It needed one *signature,* sir.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "cheeks",
+              "hold"
+            ],
+            "holds": [
+              "board:BOSS'S PAYCHECK",
+              "",
+              "extinguisher"
+            ],
+            "props": [
+              "burning_printer",
+              "box:LATER*38"
+            ],
+            "signs": [
+              "PAID|green",
+              "$0|red",
+              "PAID|green"
+            ],
+            "state": [],
+            "shots": [
+              "insert board",
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "gentle, almost sorry for him",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Give it! It takes *ONE SECOND!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "deadpan",
+              "panicking",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "beg",
+              "hold"
+            ],
+            "holds": [
+              "board:BOSS'S PAYCHECK",
+              "",
+              "extinguisher"
+            ],
+            "props": [],
+            "signs": [
+              "PAID|green",
+              "$0|red",
+              "PAID|green"
+            ],
+            "state": [],
+            "shots": [
+              "medium boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "begging, frantic, out of breath",
+          "pause": 0.35,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "After *Easter.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest",
+              "hold"
+            ],
+            "holds": [
+              "board:BOSS'S PAYCHECK",
+              "",
+              "extinguisher"
+            ],
+            "props": [],
+            "signs": [
+              "PAID|green",
+              "$0|red",
+              "PAID|green"
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "the same extremely polite, calm voice as at the start",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "sad",
+              "neutral"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest",
+              "hold"
+            ],
+            "holds": [
+              "board:BOSS'S PAYCHECK",
+              "",
+              "extinguisher"
+            ],
+            "props": [],
+            "signs": [
+              "PAID|green",
+              "$0|red",
+              "PAID|green"
+            ],
+            "state": [],
+            "shots": [
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.7,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "WORST BOSS #2",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "burning_printer",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                2.6,
+                0.9,
+                1.7
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.45,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e9edf2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                2.3,
+                0.35,
+                1.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.05,
+                -0.05
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#3a4150",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.7,
+                0.14,
+                0.7
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.3,
+                1.05
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#3a4150",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.3,
+                0.05,
+                0.8
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.42,
+                1.15
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.5,
+                0.2,
+                0.06
+              ],
+              "points": [],
+              "pos": [
+                0.9,
+                0.68,
+                0.87
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e0322b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.55,
+                1.9
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                2.1,
+                -0.1
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff6a1a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.42,
+                1.3
+              ],
+              "points": [],
+              "pos": [
+                -0.7,
+                1.8,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                8.0
+              ],
+              "color": "#ff6a1a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.42,
+                1.45
+              ],
+              "points": [],
+              "pos": [
+                0.7,
+                1.85,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                -8.0
+              ],
+              "color": "#ff6a1a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.32,
+                1.1
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.75,
+                0.35
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffd02e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.24,
+                0.8
+              ],
+              "points": [],
+              "pos": [
+                -0.62,
+                1.6,
+                0.3
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffd02e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.24,
+                0.85
+              ],
+              "points": [],
+              "pos": [
+                0.62,
+                1.62,
+                0.3
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffd02e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.74
+        }
+      ],
+      "chapters": [],
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://bivashvlog.com/circle-back-after-holidays-workplace-ritual/",
+      "https://www.tiktok.com/discover/well-circle-back-in-the-new-year-meme?lang=en"
+    ],
+    "campaign": "",
+    "tactic": "duck",
+    "first_comment": "There's a duck in this video 🦆 At which second?",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 25.5,
+      "theme": "Neon",
+      "cover_ms": 1400,
+      "caption": "The printer is on fire and he still said \"after the holidays\" 💀\nWhat did your boss push to January?\nFollow for the next thing he won't sign.\n\n#funny #worklife #boss",
+      "youtube_title": "The printer's on fire. My boss: \"after the holidays\" 💀"
+    },
+    "artifact": {
+      "run_id": "52142399921",
+      "name": "reel-2026-12-27-2"
+    },
+    "platforms": {}
   }
 ]
