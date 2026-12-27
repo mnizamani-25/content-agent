@@ -5,8 +5,7 @@ The end of each rule says where it was learned: video id and time. Notes on each
 
 ## The first scene
 - Have three things happen in the first half second: the title is there, the first caption pops in, and a character reacts. [IpREF5mdP3c 8:01; IpREF5mdP3c 8:05; IpREF5mdP3c 8:13]
-- Let the first headline say who and what, so it works with the sound off: "Max and Huda singing Never Say Never". [IpREF5mdP3c 6:27; IpREF5mdP3c 6:32; IpREF5mdP3c 7:50]
-- Keep the title to two lines and highlight only the words that name the topic (*parkour fails*), in one bright colour. Leave words like "best" and "ever" plain. [V_t51u1tBJc 8:32; V_t51u1tBJc 8:48; V_t51u1tBJc 8:55]
+- Let the first headline say who and what in two lines at most, so it works with the sound off: "Max and Huda singing Never Say Never". Highlight only the words that name the topic (*parkour fails*), in one bright colour, and leave words like "best" and "ever" plain. [IpREF5mdP3c 6:27; IpREF5mdP3c 6:32; IpREF5mdP3c 7:50; V_t51u1tBJc 8:32; V_t51u1tBJc 8:48; V_t51u1tBJc 8:55]
 - Put one thing in the first shot that clearly doesn't belong there (`holds`: the boss stands in the office with a toaster), and let nobody mention it at first. Later on it's useful, or it causes a problem. People keep watching to find out what it's for. Everything else in that shot stays clear. [A8PxRHQrLJ8 0:00; A8PxRHQrLJ8 4:13; A8PxRHQrLJ8 6:00]
 
 ## Keeping people watching
@@ -21,6 +20,7 @@ The end of each rule says where it was learned: video id and time. Notes on each
 - Build up right before the big moment: a calm, slowly closing shot of someone who doesn't know yet, or who's sure it'll work this time ("This could be the one"), then a hard cut to a close-up (or `shake`) when it lands. People should feel something's coming, and the surer he is, the funnier the fall. [o_i3MscQJ70 3:36; o_i3MscQJ70 3:42; QXfugR3ZIAs 11:04; QXfugR3ZIAs 11:18; QXfugR3ZIAs 15:20]
 - Show a thing the moment it's named: the object itself in someone's hands (`holds`, or an "insert" shot), its emoji, or the key word popping up. Film a saying word for word too: he's "drowning in mail", and `letter*60` rains down around him. Outside skits, a real number gets a picture of its own (`big_number`), with who counted it and when in the `subtext`. [IpREF5mdP3c 8:29; oQdkFPhqaGk 0:41; 0Tch0N5nsRU 0:43; A8PxRHQrLJ8 2:57; A8PxRHQrLJ8 3:03; P5sKKnWCvzk 7:58; P5sKKnWCvzk 8:08]
 - When a character shouts, write the shouted word in the narration as *CAPITALS* between stars: it pops up alone, the biggest thing on screen. [IpREF5mdP3c 8:18]
+- Ask of every scene if its picture would fit under any other line too. Somebody at a laptop, a meeting, two people standing in an office: those go with anything, so they say nothing. Show the one thing this line is about: "He never goes home" is his `laundry` next to the `printer`, not him yawning at a screen. Only a face that reacts can do without. [W4E5JAD5U7A 1:06; W4E5JAD5U7A 1:19; W4E5JAD5U7A 1:54; W4E5JAD5U7A 3:39]
 
 ## Keeping it clear
 - Compare two ways side by side (`compare`), the bad one on the left and the good one on the right, so people see the difference before they've read a word. Make each line the exact opposite of the one beside it ("whenever" next to "every day", "5 minutes" next to "30 years"). In a skit, show the two results one right after the other: the pile of mush, then the cake. [oQdkFPhqaGk 1:14; 0Tch0N5nsRU 12:27; 0Tch0N5nsRU 12:30; A8PxRHQrLJ8 0:42; A8PxRHQrLJ8 0:49; NdBJLcRNqh0 14:53]
