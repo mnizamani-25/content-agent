@@ -612,7 +612,7 @@ def cactus(g, say, c):
 
 def roll(g, say, c):
     """Toilet paper, seen from the side so the hole shows."""
-    paper, side = material(c or WHITE, "cloth"), empty("side", g)
+    paper, side = material(c or WHITE, "matte"), empty("side", g)
     side.rotation_euler = (0, 0, math.radians(-52))
     turned("roll", [(.030, -.080), (.088, -.080), (.092, -.075), (.092, .075), (.088, .080), (.030, .080), (.030, -.080)], paper, side, (0, 0, .092)).rotation_euler = (0, math.pi / 2, 0)
     turned("core", [(.024, -.082), (.032, -.082), (.032, .082), (.024, .082), (.024, -.082)], material("#b9834f", "matte"), side, (0, 0, .092)).rotation_euler = (0, math.pi / 2, 0)

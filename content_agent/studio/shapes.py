@@ -41,6 +41,24 @@ KINDS = {  # how each stuff reflects light (extra coat layers look the same here
 }
 
 
+def _weave(tree, b):
+    """Threads both ways and a little fuzz, so clothes look woven and not like plastic. It's a formula, not a picture, and it
+    sticks to the thing when that moves. Finer or deeper than this, and it shimmers on a phone."""
+    n, link = tree.nodes, tree.links.new
+    at, both, bump = n.new("ShaderNodeTexCoord"), n.new("ShaderNodeMath"), n.new("ShaderNodeBump")
+    both.operation = "MAXIMUM"
+    for i, way in enumerate("XZ"):
+        thread = n.new("ShaderNodeTexWave")
+        thread.bands_direction = way
+        thread.inputs["Scale"].default_value, thread.inputs["Distortion"].default_value = 38, .5
+        link(at.outputs["Object"], thread.inputs["Vector"])
+        link(thread.outputs[1], both.inputs[i])
+    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = .32, .005
+    link(both.outputs[0], bump.inputs["Height"])
+    link(bump.outputs[0], b.inputs["Normal"])
+    b.inputs["Sheen Weight"].default_value, b.inputs["Sheen Roughness"].default_value = .14, .5
+
+
 def material(color, kind: str = "matte", glow: float = 0.0, **over):
     """A material, shared by everything that uses the same colour and stuff."""
     key = (color if isinstance(color, str) else tuple(color), kind, glow, tuple(sorted(over.items())))
@@ -55,6 +73,8 @@ def material(color, kind: str = "matte", glow: float = 0.0, **over):
     if glow:
         b.inputs["Emission Color"].default_value = (*rgb(color), 1)
         b.inputs["Emission Strength"].default_value = glow
+    elif kind == "cloth":
+        _weave(m.node_tree, b)
     _mats[key] = m
     return m
 
