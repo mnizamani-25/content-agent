@@ -1,0 +1,204 @@
+{
+ "title": "His robot needed ONE battery",
+ "music_mood": "funny",
+ "voice": "casual",
+ "sources_needed": [
+  "Stores mark things down by half or more in the sales right after Christmas",
+  "A crossed-out higher price can make people buy something they won't use, for the feeling of a good deal"
+ ],
+ "captions": "single",
+ "scenes": [
+  {
+   "narration": "My robot's *dying!* One battery, in and out.",
+   "speaker": "customer",
+   "how": "rushing in, out of breath, on a rescue mission",
+   "sfx": ["buzzer"],
+   "visual": {
+    "layout": "skit3d",
+    "headline": "Robot needs *1 battery*",
+    "setting3d": "store",
+    "cast": ["customer", "bot"],
+    "moods": ["panicking", "sweating"],
+    "actions": ["throw", "belly"],
+    "signs": ["", "9%|red"],
+    "props": ["battery:$2"],
+    "shots": ["two customer", "over bot"]
+   }
+  },
+  {
+   "narration": "There! Two dollars! I'm *saved!*",
+   "speaker": "bot",
+   "how": "weak but overjoyed, like spotting water in the desert",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "store",
+    "cast": ["customer", "bot"],
+    "moods": ["happy", "happy"],
+    "actions": ["rest", "point+cheer"],
+    "signs": ["", "8%|red"],
+    "shots": ["insert battery", "medium bot"]
+   }
+  },
+  {
+   "narration": "Wait. That toaster's *HALF OFF!*",
+   "speaker": "customer",
+   "how": "stops dead, hushed, then shouting with joy",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "store",
+    "cast": ["customer", "bot"],
+    "moods": ["shocked", "confused"],
+    "actions": ["stop+throw", "rest"],
+    "signs": ["", "7%|red"],
+    "props": ["battery:$2", "toaster"],
+    "shots": ["closeup customer", "insert toaster"]
+   }
+  },
+  {
+   "narration": "You just *spent* twenty dollars.",
+   "speaker": "bot",
+   "how": "flat, worried, a little weaker",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "store",
+    "cast": ["customer", "bot"],
+    "moods": ["smug", "deadpan"],
+    "actions": ["hips", "right"],
+    "signs": ["SAVED $20|green", "5%|red"],
+    "shots": ["medium bot"]
+   }
+  },
+  {
+   "narration": "I [cash] *saved* twenty! Ooh, traffic *CONES!*",
+   "speaker": "customer",
+   "how": "proud, then squealing like a kid at a fair",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "store",
+    "cast": ["customer", "bot"],
+    "moods": ["happy", "shocked"],
+    "actions": ["explain+cheer", "stop"],
+    "signs": ["SAVED $20|green", "4%|red"],
+    "props": ["battery:$2", "toaster", "cone*12"],
+    "shots": ["medium customer", "two customer"]
+   }
+  },
+  {
+   "narration": "You don't have a *car.*",
+   "speaker": "bot",
+   "how": "very dry, slowing down, running out of power",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "store",
+    "cast": ["customer", "bot"],
+    "moods": ["happy", "deadpan"],
+    "actions": ["hips", "rest"],
+    "signs": ["SAVED $140|green", "3%|red"],
+    "shots": ["closeup bot"]
+   }
+  },
+  {
+   "narration": "*Yet.* And this key's *HALF OFF!*",
+   "speaker": "customer",
+   "how": "sly and proud on the first word, then giddy",
+   "pause": 0.5,
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "store",
+    "cast": ["customer", "bot"],
+    "moods": ["laughing", "sad"],
+    "actions": ["hips", "shake"],
+    "signs": ["SAVED $140|green", "3%|red"],
+    "props": ["battery:$2", "toaster", "cone*12", "key"],
+    "shots": ["medium customer", "insert key", "closeup bot"]
+   }
+  },
+  {
+   "narration": "If we leave now, everything's a *hundred* percent off.",
+   "speaker": "bot",
+   "how": "tired but clever, a last try, slow",
+   "pause": 0.2,
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "store",
+    "cast": ["customer", "bot"],
+    "moods": ["thinking", "sweating"],
+    "actions": ["chin", "beg"],
+    "signs": ["SAVED $150|green", "2%|red"],
+    "shots": ["medium bot", "closeup customer"]
+   }
+  },
+  {
+   "narration": "Huh. Good point. [record_scratch] Is that a *FRIDGE?*",
+   "speaker": "customer",
+   "how": "thoughtful and calm, then a sudden shriek of joy",
+   "pause": 0.7,
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "store",
+    "cast": ["customer", "bot"],
+    "moods": ["shocked", "panicking"],
+    "actions": ["chin+throw", "head"],
+    "signs": ["SAVED $150|green", "2%|red"],
+    "props": ["battery:$2", "toaster", "cone*12", "key", "fridge:HALF OFF"],
+    "shots": ["medium customer", "insert fridge", "two customer"]
+   }
+  },
+  {
+   "narration": "And... my... *battery?*",
+   "speaker": "bot",
+   "how": "barely alive, whispering, each word slower",
+   "pause": 0.2,
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "store",
+    "cast": ["customer", "bot"],
+    "moods": ["happy", "crying"],
+    "actions": ["hips", "beg"],
+    "signs": ["SAVED $1,050|green", "1%|red"],
+    "shots": ["closeup bot", "insert battery"]
+   }
+  },
+  {
+   "narration": "Buddy. It's not on *sale.*",
+   "speaker": "customer",
+   "how": "gentle, patient, as if explaining it to a child",
+   "pause": 0.3,
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "store",
+    "cast": ["customer", "bot"],
+    "moods": ["smug", "deadpan"],
+    "actions": ["shrug", "rest"],
+    "signs": ["SAVED $1,050|green", "1%|red"],
+    "shots": ["medium customer"]
+   }
+  },
+  {
+   "narration": "",
+   "speaker": "customer",
+   "how": "",
+   "seconds": 2.0,
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "store",
+    "cast": ["customer", "bot"],
+    "moods": ["shocked", "sleeping"],
+    "actions": ["cheeks", "sleep"],
+    "signs": ["SAVED $1,050|green", "0%|red"],
+    "shots": ["closeup bot", "two customer"]
+   }
+  }
+ ]
+}
