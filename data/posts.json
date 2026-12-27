@@ -10880,7 +10880,11 @@
       "run_id": "51979978778",
       "name": "reel-2026-12-26-3"
     },
-    "platforms": {}
+    "platforms": {},
+    "tries": 1,
+    "post_errors": {
+      "youtube": "Command '['gh', 'run', 'download', '51979978778', '-n', 'reel-2026-12-26-3', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4."
+    }
   },
   {
     "id": "2026-12-26-test-1809",
