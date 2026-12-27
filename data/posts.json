@@ -3536,7 +3536,7 @@
     "handled_comment_ids": [],
     "retention_day": "2026-12-27",
     "numbers": {
-      "views": 997,
+      "views": 998,
       "likes": 2,
       "comments": 0
     },
@@ -7744,7 +7744,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1359,
+      "views": 1340,
       "likes": 8,
       "comments": 0
     }
@@ -9160,9 +9160,33 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 558,
+      "views": 561,
       "likes": 5,
       "comments": 0
+    },
+    "retention_day": "2026-12-27",
+    "retention": {
+      "curve": {
+        "10%": 1.33,
+        "20%": 1.08,
+        "30%": 0.97,
+        "40%": 0.89,
+        "50%": 0.81,
+        "60%": 0.77,
+        "70%": 0.73,
+        "80%": 0.71,
+        "90%": 0.67,
+        "100%": 0.65
+      },
+      "average_percent_viewed": 87.8,
+      "average_seconds_viewed": 25,
+      "views": 559,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.25,
+        "line": "Best gift ever! My new *WI-FI CAMERA!* / Step one. Change the password. / Why? It already has one. It's *admin!*"
+      }
     }
   },
   {
@@ -11100,7 +11124,7 @@
     "posted_at": "2026-12-26T19:45:34.518946-06:00",
     "handled_comment_ids": [],
     "numbers": {
-      "views": 931,
+      "views": 937,
       "likes": 6,
       "comments": 0
     }
@@ -13062,8 +13086,8 @@
     "posted_at": "2026-12-27T12:33:20.942600-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 222,
-      "likes": 3,
+      "views": 576,
+      "likes": 13,
       "comments": 1
     }
   },
