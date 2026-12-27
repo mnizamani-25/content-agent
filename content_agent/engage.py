@@ -234,8 +234,8 @@ def refresh_retention(cfg: Config) -> int:
         age = (cfg.now() - datetime.fromisoformat(post["posted_at"])).days
         if not 1 <= age <= 14 or post.get("retention_day") == today.isoformat():
             continue
-        post["retention_day"] = today.isoformat()
         if ret := youtube.retention(yt["id"], post["posted_at"][:10], today.isoformat()):
+            post["retention_day"] = today.isoformat()
             try:
                 ret["views"] = youtube.stats(yt["id"])["views"]
             except Exception as e:

@@ -105,6 +105,9 @@ def retention(video_id: str, published: str, today: str) -> dict | None:
 
     curve: share of viewers still watching at 0%, 10%, ... 100% of the video (1.0 = everyone).
     """
+    import datetime as dt
+
+    published = (dt.date.fromisoformat(published) - dt.timedelta(days=1)).isoformat()  # YouTube's days are Pacific: ours can start a day late
     try:
         api = _service("youtubeAnalytics", "v2", scopes=None).reports()
         common = dict(ids="channel==MINE", startDate=published, endDate=today, filters=f"video=={video_id}")
