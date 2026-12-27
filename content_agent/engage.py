@@ -205,6 +205,50 @@ def run_analytics(cfg: Config) -> list[dict]:
     return done
 
 
+def left_during(script: dict, curve: dict) -> dict | None:
+    """The tenth of the video where we lost the most viewers, and roughly what was being said (by counting words)."""
+    points = sorted((int(k.rstrip("%")), v) for k, v in curve.items())
+    drops = [(a[1] - b[1], a[0], b[0]) for a, b in zip(points, points[1:])]
+    lines = [w for s in (script or {}).get("scenes") or [] for w in [s.get("narration") or ""] if w.strip()]
+    if not drops or not lines or max(drops)[0] <= 0:
+        return None
+    lost, start, end = max(drops)
+    total, at, said = sum(len(w.split()) for w in lines), 0, []
+    for w in lines:
+        n = len(w.split())
+        if at / total * 100 < end and (at + n) / total * 100 > start:
+            said.append(w)
+        at += n
+    return {"from": f"{start}%", "to": f"{end}%", "lost": round(lost, 2), "line": " / ".join(said)}
+
+
+def refresh_retention(cfg: Config) -> int:
+    """Once a day: how long people watch our videos of the last two weeks and where they leave, for the daily writer."""
+    if not feature_ready("youtube"):
+        return 0
+    all_posts, today, n = state.posts(), cfg.now().date(), 0
+    for post in all_posts:
+        yt = (post.get("platforms") or {}).get("youtube") or {}
+        if post["status"] != "posted" or not yt.get("id"):
+            continue
+        age = (cfg.now() - datetime.fromisoformat(post["posted_at"])).days
+        if not 1 <= age <= 14 or post.get("retention_day") == today.isoformat():
+            continue
+        post["retention_day"] = today.isoformat()
+        if ret := youtube.retention(yt["id"], post["posted_at"][:10], today.isoformat()):
+            try:
+                ret["views"] = youtube.stats(yt["id"])["views"]
+            except Exception as e:
+                log.warning("No view count for %s: %s", yt["id"], str(e)[:120])
+            if left := left_during(post.get("script"), ret["curve"]):
+                ret["most_left_during"] = left
+            post["retention"] = ret
+            n += 1
+    state.save_posts(all_posts)
+    log.info("Watch time: %d videos updated", n)
+    return n
+
+
 def weekly_report(cfg: Config) -> str:
     """Sunday evening: how the week went, on Telegram. Returns what it sent ("" when it isn't time, or nobody could be asked)."""
     from . import approval

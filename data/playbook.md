@@ -58,8 +58,19 @@ password is "password".
 2. 15-30 seconds, a new shot every 1.5-2.5 seconds.
 3. Escalate each beat; end on a twist or loop back to the first shot.
 4. Short titles with one emoji (💀 😭 🤣 🤯).
-5. End a cutaway with a question or a "spot the mistake"; end a skit with "Comment the worst caller you've had".
+5. End a cutaway with a question or a "spot the mistake"; a skit ends on its punchline (questions for the comments go in the caption).
 6. Never weapons, real brands' logos, real people's voices or kids-targeted content.
+
+# What our own viewers do (YouTube's numbers, Dec 27, 2026: still few, so check them against newer ones in "Our last 14 videos")
+- **The joke stops, they leave.** Our three help desk skits that turned into a lesson lost most people there. "Refund on a FREE app": about half
+  were still there, then came "Tip: check which permissions..." and about four seconds later it was a fifth. The AI that made up a book: down
+  to a third during two scenes of explaining. People watched 39 to 52% of these.
+- **All joke, they stay.** "That one friend who asks AI everything" never explains anything: 72% watched, and a third saw the last second.
+  "You let AI run your money for one week" (five short steps, each bigger) reached 90% on its first 84 views.
+- So in a skit: **no tip, no fact scene, no narrator who sums up, no "follow for part 4".** If a fact matters, somebody says it as the joke, in
+  one line. A tip belongs in the caption.
+- **The second scene has to be better than the first.** The package scammer lost a third of its viewers around second 6, when the robot said it would
+  take the call: get to the funny part at once instead of announcing it.
 
 # Our shows (Dec 27, 2026): most videos are an episode of one of these
 The owner wants videos people like, stay for and come back to. Our own numbers so far: about 1,000 views for the best ones, but fewer

@@ -119,6 +119,23 @@ def test_reply_and_analytics_agents(taught, asked, monkeypatch):
     assert [jobs_in(p) for p in asked] == [{"replies"}, {"script"}, {"analytics"}]
 
 
+def test_the_writer_sees_what_was_said_when_viewers_left(home, monkeypatch):
+    cfg = load_config()
+    now, asked_for = cfg.now(), []
+    script = {"scenes": [{"narration": "I want a refund on my free app now please"}, {"narration": "Tip: check which permissions your free apps really have today"}]}
+    post = lambda n, days: {"id": f"p{n}", "status": "posted", "posted_at": (now - timedelta(days=days)).isoformat(), "script": script,  # noqa: E731
+                            "platforms": {"youtube": {"id": str(n)}}}
+    state.save_posts([post(1, 0), post(2, 3), post(3, 30)])
+    monkeypatch.setattr(engage, "feature_ready", lambda f: f == "youtube")
+    monkeypatch.setattr(engage.youtube, "stats", lambda i: {"views": 90})
+    monkeypatch.setattr(engage.youtube, "retention", lambda i, *a: (asked_for.append(i), {"curve": {"100%": .1, "50%": .9, "60%": .3, "0%": 1.0}})[1])
+    assert engage.refresh_retention(cfg) == 1 and engage.refresh_retention(cfg) == 0  # once a day, and only videos of the last two weeks
+    assert asked_for == ["2"]
+    got = next(p for p in state.posts() if p["id"] == "p2")["retention"]
+    assert got["views"] == 90 and got["most_left_during"] == {"from": "50%", "to": "60%", "lost": .6, "line": script["scenes"][1]["narration"]}
+    assert engage.left_during({}, got["curve"]) is None and engage.left_during(script, {}) is None
+
+
 def test_research_agents(taught, asked, monkeypatch):
     cfg = load_config()
     research.extract_hook({"account": "a", "views": 1, "ratio": 1, "caption": "", "url": "u"}, cfg)

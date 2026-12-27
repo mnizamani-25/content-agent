@@ -386,6 +386,7 @@ def cmd_engage(cfg) -> int:
     _confirm(changed)
     if _due(cfg, all_posts) or _unfinished(cfg, all_posts):
         _post_approved(cfg, all_posts, every=False)
+    engage.refresh_retention(cfg)
     if llm.ready():
         engage.run_replies(cfg)
         engage.run_analytics(cfg)
