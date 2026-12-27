@@ -3,9 +3,12 @@
 What we learned from YouTube videos about reading a video's numbers.
 The end of each rule says where it was learned: video id and time. Notes on each video are in `videos/`.
 
+- Before you look for a reason, see how far the video got. Fewer than 50 views: it was hardly shown to anybody, so say that and draw no lesson from it. Around 1,000 and then flat looks like a first round where too many people swiped it away: look at the first seconds (our curve at 20%). One creator's two Shorts that stopped there had kept about 60% of people, the one that went on 80%. [QXfugR3ZIAs 6:47; QXfugR3ZIAs 6:53; QXfugR3ZIAs 9:51; QXfugR3ZIAs 11:18; QXfugR3ZIAs 11:23]
 - If viewers leave in the first seconds, blame the hook: say what the first scene should have shown instead, and keep the topic. [IpREF5mdP3c 11:33; IpREF5mdP3c 11:40]
 - If they leave in the middle, that part is boring, repeats itself or sits on one shot too long (in a skit, that's a line over about 9 words): name the scene that was on screen and what to cut from it. [IpREF5mdP3c 11:37; IpREF5mdP3c 11:45; Ucnu6MlhHo0 1:56]
+- If they stay to the end but hardly anybody likes it or comments, look at the last scene: what people were waiting for never came. In a skit it was only talked about, in an explainer the question stayed open. Say what should have happened there instead. [QXfugR3ZIAs 8:06; QXfugR3ZIAs 8:09]
 - Before blaming the topic, check the small things: music, font, how it was edited, and the format. [IpREF5mdP3c 11:50; IpREF5mdP3c 11:57]
+- Test your explanation on our hits before you write it down: if a hit had the same weakness, that isn't the reason. One creator blamed a flop on its pictures, but the hit just before it had simpler ones. Go through topic, first line, pictures and ending, name the part where the two really differ, and call it a guess until a second video shows the same. [QXfugR3ZIAs 9:51; QXfugR3ZIAs 10:46; QXfugR3ZIAs 11:18; QXfugR3ZIAs 11:36; QXfugR3ZIAs 11:49]
 - Don't judge a Short by its views alone: one with 16.8M views had only 7.9M engaged ones, and only those earn money. Look at how much of it people watched. [V_t51u1tBJc 2:08; V_t51u1tBJc 2:15]
 - Read every video's numbers for two things: one to do more of, and one to stop doing. [IpREF5mdP3c 9:49]
 - Learn the most from the first few videos of a new format. Their own numbers tell more than any advice, because advice about what works goes out of date. [IpREF5mdP3c 14:16; A8PxRHQrLJ8 2:24; A8PxRHQrLJ8 2:29]
