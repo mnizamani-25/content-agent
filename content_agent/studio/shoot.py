@@ -468,6 +468,7 @@ class Studio:
             self.moving += objs
             for o in objs:
                 o.hide_render = True
+        self._pose(take, (shot.start + shot.end) / 2)  # shadows as they are for most of the shot: at its start people may still be on their way in
         for o in self.moving:  # the empty set, with the characters' shadows but not the characters
             o.visible_camera = False
         self.plate = self._render(None)

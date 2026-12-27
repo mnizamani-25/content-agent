@@ -719,3 +719,33 @@ def test_signs_fit_the_picture_and_whoever_holds_the_thing_stays_in_it(tmp_path)
     held = [q for q in seen if "holder" in q]
     assert len(held) == 3 and all(q["holder"] for q in held)
     assert all(.38 < q["middle"][0] < .62 and .25 < q["middle"][1] < .60 and q["off"] < 35 for q in held), held  # held up, in the middle, its front to us
+
+
+EDGE = """
+import json, sys
+sys.path.insert(0, sys.argv[1])
+from content_agent.studio.shoot import Studio
+s, worst = Studio(json.load(open(sys.argv[2]))), 0
+for shot in s.shots:
+    s.start_shot(shot)
+    s._pose(s.takes[shot.scene], shot.start + (shot.end - shot.start) * .75)
+    x0, y0, x1, y1 = s._box()
+    new, old = s._render((x0, y0, x1, y1)).astype(float), s.plate[y0:y1, x0:x1].astype(float)
+    if y0:
+        worst = max(worst, abs((new[:4] - old[:4]).mean(-1).mean(0)).mean())
+    if x0:
+        worst = max(worst, abs((new[:, :4] - old[:, :4]).mean(-1).mean(1)).mean())
+print("EDGE" + str(float(worst)))
+"""
+
+
+@needs_blender
+def test_no_edge_shows_around_the_part_thats_drawn_again(tmp_path):
+    """The background is drawn once per shot, with everyone's shadow: it has to be the shadow they have for most of it."""
+    v = SceneVisual(layout="skit3d", headline="", setting3d="home", cast=["boss", "bot"], moods=["happy", "happy"], shots=["closeup bot", "medium boss"])
+    scenes = [{"start": 0.0, "end": 3.0, "speaker": "bot", "words": words("one two three"), "visual": v.model_dump()}]
+    (tmp_path / "edge.py").write_text(EDGE)
+    (tmp_path / "job.json").write_text(json.dumps({"scenes": scenes, "size": [180, 320]}))
+    run = subprocess.run([director.blender(), str(tmp_path / "edge.py"), str(Path(__file__).resolve().parents[1]), str(tmp_path / "job.json")], capture_output=True, text=True)
+    assert "EDGE" in run.stdout, run.stderr[-1500:]
+    assert float(run.stdout.split("EDGE")[1].split()[0]) < 7
