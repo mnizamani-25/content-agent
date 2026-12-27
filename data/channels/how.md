@@ -15,7 +15,8 @@ antibiotics work (29 s, 47M), how the faucet evolved (56 s, 22M). They show thin
 - True first. At least two good sources (a maker, a university, an encyclopedia) for how it works. If experts explain it in different ways, leave
   that part out. No numbers you can't source.
 - Simple words. A part gets its real name once ("the flapper") and right after it what it does. No lists of parts.
-- Machines and everyday things: toilet, fridge, microwave, zipper, lock and key, elevator, vending machine, soap, touch screen, escalator, traffic light,
+- No toilets or bathroom topics (the owner doesn't want them here).
+- Machines and everyday things: fridge, microwave, zipper, lock and key, elevator, vending machine, soap, touch screen, escalator, traffic light,
   gas pump that stops by itself, airplane window hole, noise-cancelling headphones, car horn, barcode, automatic door, pressure cooker.
 - Never weapons, drugs, or how to break into, fake or hurt anything. Locks: how a lock knows its key, not how to open one without it.
 - Nothing medical that sounds like advice. Funny for teens and adults; not made for kids.
