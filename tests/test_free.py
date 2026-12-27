@@ -75,3 +75,32 @@ def test_only_tiktok_and_instagram_links_are_opened():
     spec.loader.exec_module(m)
     good = ["https://www.tiktok.com/t/abc/", "https://www.instagram.com/reel/xyz/"]
     assert m.links(" ".join([*good, good[0], "https://tiktok.com.evil.example/x", "http://www.tiktok.com/x", "file:///etc/passwd", "https://notinstagram.com/x"])) == good
+
+
+def test_a_post_with_pictures_and_videos_is_watched_slide_by_slide(tmp_path, monkeypatch):
+    import importlib.util
+    import subprocess
+    from types import SimpleNamespace
+
+    spec = importlib.util.spec_from_file_location("watch_link", ROOT / "scripts" / "watch_link.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    real = subprocess.run
+
+    def make(name, *inputs):
+        real(["ffmpeg", "-v", "error", "-y", *inputs, str(tmp_path / name)], check=True)
+
+    def run(cmd, **k):
+        if cmd[0] != "yt-dlp":
+            return real(cmd, **k)
+        if "--write-thumbnail" in cmd:  # every slide has a picture, the video too
+            for i, size in enumerate(("1080x1350", "720x720", "640x801"), 1):
+                make(f"00{i}.jpg", "-f", "lavfi", "-i", f"color=red:s={size}:d=1", "-frames:v", "1")
+            return SimpleNamespace(returncode=0, stderr="")
+        make("002.mp4", "-f", "lavfi", "-i", "testsrc=s=720x1280:d=3", "-f", "lavfi", "-i", "sine=d=3")
+        return SimpleNamespace(returncode=1, stderr="ERROR: [Instagram] x: No video formats found!")
+
+    monkeypatch.setattr(m.subprocess, "run", run)
+    out, slides = m.fetch("https://www.instagram.com/p/x/", tmp_path)
+    secs = float(real(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout)
+    assert slides and 10.5 < secs < 11.6  # 4 + 3 + 4
