@@ -379,7 +379,7 @@ def test_every_sentence_about_a_machine_gets_its_own_framing():
     assert [x.view.about for x in shots] == ["", "Air and fuel", "Piston", "Spark plug", "", "Crankshaft", "Exhaust", ""]  # all of it only where we need to find our way
     assert abs(shots[5].start - scenes[4]["start"] - next(w["s"] for w in scenes[4]["words"] if w["w"].startswith("crankshaft"))) < .06  # cut on its word
     for a, b in zip(shots, shots[1:]):  # never the same picture twice in a row
-        (p, q, _), (r, s, _) = a.view.camera(a.end - .01), b.view.camera(b.start + .01)
+        (p, _, _), (r, s, _) = a.view.camera(a.end - .01), b.view.camera(b.start + .01)
         assert np.linalg.norm(p - r) > .5, (a.view.about, b.view.about)
     for x in shots:
         s = scenes[x.scene]

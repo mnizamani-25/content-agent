@@ -87,17 +87,9 @@ gemini_backup_models: [gemini-3.6-flash, gemini-3-flash-preview, gemini-3.1-flas
 # Only count Shorts with at least this many views (filters out tiny channels with odd topics).
 research_min_views: 200000
 
-# Research, optional and paid: Instagram accounts studied through Apify (needs APIFY_TOKEN).
-# Use usernames without the @. Pick accounts in your niche that post reels often.
-research_accounts:
-  - replace_me_1
-  - replace_me_2
-
-# How many recent reels to read per account, and what counts as an outlier:
-# a reel with at least `outlier_multiplier` times that account's median views.
-reels_per_account: 30
+# What counts as an outlier in the research: a Short with at least `outlier_multiplier` times its channel's average views.
 outlier_multiplier: 10
-# If nothing hits 10x, still learn from reels at least this many times the median.
+# If nothing hits 10x, still learn from reels at least this many times the average.
 outlier_fallback_multiplier: 3
 
 # Looks the video agent rotates through. Videos are animated with code, so they cost nothing to make.

@@ -15,10 +15,10 @@ needs to be running on your computer.
 
 **The agents**
 1. **Research** (free) searches YouTube Shorts for your `research_queries` and compares each Short's views with
-   its channel's average. Optional: Instagram reels from `research_accounts` through Apify (paid).
+   its channel's average.
 2. **Outlier finder** keeps videos with 10x their account's usual views (3x if nothing hits 10x).
-3. **Hook agent** looks at how each outlier opens and saves it to `data/hook_bank.json`, which starts with
-   15 proven hook formulas so it works from day one.
+3. **Gemini** watches the biggest outliers and notes how they open, look and end. Hooks that worked for us are kept in
+   `data/hook_bank.json`, which starts with 15 proven formulas.
 4. **Strategy agent** picks a topic that won for others and that you haven't made, using the content map, hook bank and lessons.
 5. **Script agent** writes about 10 quick scenes for a skit (one line each), or 5–8 for the other videos, around a proven hook.
 6. **Fact checker** searches the web for every claim. Anything without a source goes back to be rewritten.
@@ -54,7 +54,6 @@ Add secrets in GitHub: **Settings → Secrets and variables → Actions → New 
 | – | Instead of Buffer: your own TikTok developer app (TikTok hides posts from apps it hasn't checked) | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN` | posting and analytics on TikTok |
 | 5 | Gemini key from [aistudio.google.com/apikey](https://aistudio.google.com/apikey), free as long as you don't set up billing for it | `GEMINI_API_KEY` | voices that act, and Gemini watches the 3 biggest Shorts each morning (hook, pacing, captions, voice) so Claude learns the format |
 | – | Optional, free: re-run `scripts/youtube_auth.py` (adds read-only YouTube Analytics) and replace `YT_REFRESH_TOKEN` | – | analytics sees the second viewers swipe away and turns it into a lesson |
-| – | Optional: Apify ([apify.com](https://apify.com)), paid | `APIFY_TOKEN` | studying specific Instagram accounts |
 
 Video making needs no secrets at all.
 
@@ -74,7 +73,7 @@ bot any message, open `https://api.telegram.org/bot<TOKEN>/getUpdates` in a brow
 From then on every video goes to YouTube, TikTok and Instagram. One that refuses a video doesn't hold up the
 others: it's tried again within two hours, and nothing is ever posted twice.
 
-**Then edit `config.yaml`:** your time zone, the 10 accounts to study, your niches, and the guide link
+**Then edit `config.yaml`:** your time zone, your niches and research searches, and the guide link
 for keyword DMs.
 
 ## Running it by hand
@@ -88,7 +87,7 @@ In GitHub → **Actions**, pick a workflow → **Run workflow**:
 - **Swap or remove a video on the channel**: takes extra copies down, or puts a better version of a posted video up and then takes the old one down
 
 Locally: `pip install -r requirements.txt`, set the secrets as environment variables, then
-`python -m content_agent status` / `create --dry-run` / `post --now` / `engage`.
+`python -m content_agent status` / `post --now` / `engage`.
 Tests: `pip install pytest && pytest`.
 
 ## Making or fixing a video by chatting with Claude
@@ -105,14 +104,12 @@ Nothing here can send a bill, and a test (`tests/test_free.py`) fails if a chang
 
 - GitHub Actions: standard machines are free without limit for public repos. We only use those (`ubuntu-latest`), never the
   paid "larger runners". If you ever make the repo private, minutes start to count.
-- Claude: everything runs on your Claude subscription (it counts toward your plan's limits, no API credits). No workflow gets
-  an `ANTHROPIC_API_KEY`: if you saved one as a secret, you can delete it. Only `python -m content_agent create`, the older
-  version of the daily run for your own computer, uses paid API credits.
+- Claude: everything runs on your Claude subscription (it counts toward your plan's limits, no API credits). Nothing here
+  uses an `ANTHROPIC_API_KEY`: if you saved one as a secret, you can delete it.
 - Google (voices, watching Shorts): the free tier. When it's used up for the day, Google just says no and our own voices take
   over. It stays free as long as you never set up billing for that key in Google AI Studio.
 - YouTube: free, within YouTube's daily quota. Buffer: free plan.
 - Video, music and sounds: made with free, open-source tools and public-domain recordings.
-- Apify (optional) is the only paid service in here. It's off unless you add its key.
 
 ## Clipping (separate from the daily videos)
 

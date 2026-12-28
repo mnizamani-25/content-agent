@@ -1,12 +1,7 @@
-"""Strategy agent: picks today's topic, hook and style."""
+"""Strategy agent: how it picks today's topic, hook and style. The daily brief (daily.py) hands these rules to Claude."""
 from __future__ import annotations
 
-import json
-
 from pydantic import BaseModel
-
-from . import llm, skills, state
-from .config import Config
 
 
 class Plan(BaseModel):
@@ -59,42 +54,3 @@ Rules:
   appear in other videos, and the guy, boss, robot and customer never appear in Family videos.
 - No medical, legal or investment advice framed as instructions; no claims about real people you can't back up.
 """
-
-
-def plan_today(cfg: Config, topic: str | None = None) -> Plan:
-    today = cfg.now()
-    weekday = today.strftime("%a").lower()
-    funny = weekday in [d.lower()[:3] for d in cfg.get("funny_days", [])]
-    recent = state.posts()[-14:]
-    recent_summary = [
-        {"date": p.get("date"), "topic": p.get("plan", {}).get("topic"), "niche": p.get("plan", {}).get("niche"),
-         "style": p.get("plan", {}).get("style"), "result": p.get("result")}
-        for p in recent
-    ]
-    hooks = state.hook_bank()[-60:]
-    topics = state.content_map()["topics"][-80:]
-
-    prompt = f"""Today is {today:%A %B %d, %Y}. Funny day: {"YES" if funny else "no"}.
-
-Niches (name, weight, description):
-{json.dumps(cfg["niches"], indent=1)}
-
-Themes (color looks): {json.dumps([t["name"] for t in cfg["themes"]])}
-
-Content map (topics that won elsewhere, and ours):
-{json.dumps(topics, indent=1, ensure_ascii=False)}
-
-Hook bank:
-{json.dumps(hooks, indent=1, ensure_ascii=False)}
-
-Our last 14 videos:
-{json.dumps(recent_summary, indent=1, ensure_ascii=False)}
-
-Lessons from our flops:
-{state.lessons() or "(none yet)"}
-"""
-    if topic:
-        prompt += f"\nThe owner picked today's topic: {topic}\nPlan the video around it.\n"
-    plan = llm.ask(Plan, SYSTEM + skills.section("strategy", "research", "business", "trading"), prompt, model=cfg.model, effort="high")
-    plan.funny = funny or plan.funny
-    return plan

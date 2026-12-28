@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from content_agent import approval, clipper, daily, engage, gemini, learn, llm, research, script, skills, state, strategy, video
+from content_agent import approval, clipper, daily, engage, gemini, learn, llm, research, script, skills, state, strategy
 from content_agent.config import load_config
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,25 +81,13 @@ def asked(monkeypatch):
     def ask(schema, system, content, **kw):
         calls.append(system)
         return {
-            "Plan": lambda: PLAN.model_copy(),
-            "Script": lambda: script.Script(title="t", scenes=[], sources_needed=[], music_mood="funny"),
-            "Packaging": lambda: video.Packaging(caption="c", hashtags=["x"], youtube_title="y"),
             "ReplyBatch": lambda: engage.ReplyBatch(decisions=[]),
             "NewHooks": lambda: engage.NewHooks(hooks=["a"]),
             "Lesson": lambda: engage.Lesson(lesson="l", evidence="e"),
-            "Hook": lambda: None,
         }[schema.__name__]()
 
     monkeypatch.setattr(llm, "ask", ask)
     return calls
-
-
-def test_strategy_script_and_packaging_agents(taught, asked):
-    cfg = load_config()
-    strategy.plan_today(cfg)
-    script.write(PLAN, cfg)
-    video.package(script.Script(title="t", scenes=[], sources_needed=[], music_mood="funny"), cfg)
-    assert [jobs_in(p) for p in asked] == [{"strategy", "research", "business", "trading"}, {"script", "visuals", "sound"}, {"packaging"}]
 
 
 def test_reply_and_analytics_agents(taught, asked, monkeypatch):
@@ -136,13 +124,12 @@ def test_the_writer_sees_what_was_said_when_viewers_left(home, monkeypatch):
     assert engage.left_during({}, got["curve"]) is None and engage.left_during(script, {}) is None
 
 
-def test_research_agents(taught, asked, monkeypatch):
+def test_research_agent(taught, monkeypatch):
     cfg = load_config()
-    research.extract_hook({"account": "a", "views": 1, "ratio": 1, "caption": "", "url": "u"}, cfg)
     prompts = []
     monkeypatch.setattr(gemini, "ask", lambda url, prompt, *a, **k: (prompts.append(prompt), ('{"hook": "x"}', "m"))[1])
     assert research.watch("https://youtube.com/shorts/x", cfg) == {"hook": "x"}
-    assert [jobs_in(p) for p in asked + prompts] == [{"research"}, {"research"}]
+    assert [jobs_in(p) for p in prompts] == [{"research"}]
 
 
 @pytest.fixture

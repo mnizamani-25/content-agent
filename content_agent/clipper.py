@@ -194,7 +194,7 @@ def _ass_color(hex_rgb: str) -> str:
 def captions_ass(words: list[dict], clip: Clip, out: Path, accent: str = "#FFD23F", per: int = 2) -> Path:
     """Word-by-word captions (current word highlighted) + the hook title for the first 3 seconds."""
     hi = _ass_color(accent)
-    head = f"""[Script Info]
+    head = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920

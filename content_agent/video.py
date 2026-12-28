@@ -15,12 +15,10 @@ import subprocess
 from pathlib import Path
 
 import numpy as np
-from pydantic import BaseModel
 
-from . import llm, render, scenes, sfx, skills, tts
+from . import render, scenes, sfx, tts
 from .config import ROOT, Config
 from .script import Script
-from .strategy import Plan
 
 log = logging.getLogger(__name__)
 
@@ -153,27 +151,6 @@ def _soundtrack_file(src: str, work: Path) -> Path:
     return got[0]
 
 
-class Packaging(BaseModel):
-    caption: str  # post caption, 1-3 short lines, ends with the CTA
-    hashtags: list[str]  # 3-6, without '#'
-    youtube_title: str  # under 90 characters
-
-
-def package(script: Script, cfg: Config) -> dict:
-    keyword = cfg["replies"]["keyword"]
-    guide = bool(cfg["replies"].get("guide_url"))
-    narration = "\n".join(s.narration for s in script.scenes)
-    p = llm.ask(
-        Packaging, "You package short videos for Instagram, TikTok and YouTube Shorts." + skills.section("packaging"),
-        f"Title: {script.title}\nNarration:\n{narration}\n\nWrite the caption"
-        + (f", ending with: Comment \"{keyword}\" and I'll DM you the guide." if guide else ".")
-        + " No hashtag spam, at most 2 emojis.",
-        model=cfg.model, effort="low", max_tokens=3000,
-    )
-    tags = " ".join("#" + h.lstrip("#") for h in p.hashtags)
-    return {"caption": f"{p.caption}\n\n{tags}", "youtube_title": p.youtube_title}
-
-
 def stills(path: Path, timeline: list[dict]) -> list[Path]:
     """Pictures with a still of every scene (number and time in the corner), 8 to a picture, so a frame check sees them all."""
     sheets = []
@@ -196,9 +173,3 @@ def cover_ms(timeline: list[dict]) -> int:
     """The cover frame: the hook scene, once its words are in."""
     first = timeline[0]
     return int(min(first["end"] - 0.1, first["start"] + 1.4) * 1000)
-
-
-def make_video(plan: Plan, script: Script, cfg: Config, work: Path, out: Path) -> dict:
-    theme = theme_for(cfg, plan.style)
-    timeline = build(script, theme, cfg, work, out)
-    return {"seconds": round(duration_of(out), 1), "theme": theme["name"], "cover_ms": cover_ms(timeline), **package(script, cfg)}

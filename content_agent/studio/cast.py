@@ -173,7 +173,6 @@ class Figure:
             s.mesh("skull", skin, h)
             glass = Soft(.245, .215, .180, 5.0)
             glass.mesh("visor", material("#10151f", "gloss"), h, (0, -.012, -.004), keep=lambda x, y, z: y < -.05)
-            self.visor = glass
             holder = empty("facebase", h, (0, -.012, -.004))
             self.face = Face(glass, holder, L, screen=True, scale=1.08)
             for sd in (-1, 1):

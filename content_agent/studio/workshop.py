@@ -12,7 +12,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 from . import machines, sets, shapes
-from .shapes import block, empty, material
+from .shapes import empty, material
 
 WALLS = ("#23445f", "#33406e", "#1f4f52", "#4b3a63")  # one per video
 

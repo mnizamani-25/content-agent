@@ -55,9 +55,7 @@ def has_secrets(*names: str) -> bool:
 # Secrets each feature needs. A feature is skipped (with a log line) until its secrets exist.
 REQUIRED = {
     "subscription": ["CLAUDE_CODE_OAUTH_TOKEN"],  # your Claude plan: writes the daily video
-    "claude": ["ANTHROPIC_API_KEY"],  # paid API credits: only for `create`, the all-API version. No workflow passes this key on.
     "video": [],  # animated locally with free tools: nothing to sign up for
-    "research": ["APIFY_TOKEN"],  # optional, paid: Instagram reels. YouTube research uses the YouTube secrets.
     "gemini": ["GEMINI_API_KEY"],  # free: voices that act, and watching the top Shorts so Claude can learn from them
     "telegram": ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"],
     "youtube": ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"],

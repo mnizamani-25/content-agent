@@ -384,13 +384,6 @@ def floor_lamp(p, at, color="#ffe3b0", h=1.5):
     return g
 
 
-def tv(p, at, w=1.15, on="#5aa9ff"):
-    g = group("tv", at, 0, p)
-    block("case", (w, .045, w * .57), material("#1b1e26", "gloss"), g, (0, 0, 0), .014)
-    block("screen", (w - .05, .004, w * .57 - .05), material(on, "matte", glow=.7), g, (0, -.024, 0), 0)
-    return g
-
-
 def rug(p, at, w=2.2, d=1.4, colors=("#ff9c7a", "#fff1dc")):
     g = group("rug", at, 0, p)
     block("rug", (w, d, .02), material(colors[0], "cloth"), g, (0, 0, .010), .009, 2)
@@ -399,10 +392,9 @@ def rug(p, at, w=2.2, d=1.4, colors=("#ff9c7a", "#fff1dc")):
     return g
 
 
-def xmas_tree(p, at, size=1.0, seed=2):
+def xmas_tree(p, at, size=1.0):
     """The lights are a separate piece ("lit"), so a scene can switch them off."""
     g = group("tree", at, 0, p)
-    rng = np.random.default_rng(seed)
     body, lit, dead = group("treebody", (0, 0, 0), 0, g), group("treelit", (0, 0, 0), 0, g), group("treedead", (0, 0, 0), 0, g)
     rod("trunk", (0, 0, 0), (0, 0, .3), .06, material("#7a4a2c", "matte"), body)
     for k, (z, r) in enumerate(((.28, .56), (.62, .47), (.94, .37), (1.22, .26))):

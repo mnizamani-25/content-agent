@@ -3,7 +3,6 @@
     python -m content_agent brief     # daily run on your Claude subscription: write today's brief
     python -m content_agent hand-over #   ...then, after Claude Code wrote the script: check it for the studio
     python -m content_agent finish    #   ...and when it's filmed: save it, send it for approval
-    python -m content_agent create    # same daily run on a paid API key instead: research -> strategy -> script -> fact check -> video -> approval
     python -m content_agent post      # at post time: publish today's approved reel
     python -m content_agent engage    # read approvals, reply to comments, run analytics
     python -m content_agent status    # show which features are set up
@@ -23,8 +22,8 @@
     python -m content_agent learn-watch | learn-check | learn-save | learn-report   # the steps after that: see learn.py
     python -m content_agent rules script visuals   # print what we learned from YouTube for these jobs
 
-Add --dry-run to create or brief for a test video that is never posted.
-Add --topic "..." to create or brief to pick the topic yourself.
+Add --dry-run to brief for a test video that is never posted.
+Add --topic "..." to brief to pick the topic yourself.
 Add --now to post to skip the post-time check.
 """
 from __future__ import annotations
@@ -38,7 +37,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import approval, daily, engage, llm, publishers, research, script as script_agent, state, strategy, video
+from . import approval, daily, engage, llm, publishers, state, video
 from .config import MEDIA_DIR, REQUIRED, feature_ready, load_config, missing, secret
 
 log = logging.getLogger("content_agent")
@@ -49,66 +48,6 @@ def cmd_status(cfg) -> None:
         ok = feature_ready(feature)
         print(f"{'✅' if ok else '❌'} {feature:12s}" + ("" if ok else f"  missing: {', '.join(missing(feature))}"))
     print(f"\nApproval required for next post: {approval.approval_required(state.posts(), cfg)}")
-
-
-def cmd_create(cfg, dry_run: bool, topic: str | None = None) -> int:
-    for f in ("claude",):
-        if not feature_ready(f):
-            # Not an error: the daily schedule stays quiet until setup is done.
-            log.warning("Can't make a video yet: missing %s. Add it under Settings -> Secrets.", ", ".join(missing(f)))
-            return 0
-    today = cfg.now().date().isoformat()
-    all_posts = state.posts()
-    if not dry_run and any(p["date"] == today and p["status"] not in ("failed", "dry_run") for p in all_posts):
-        log.info("Today's reel already exists; nothing to do.")
-        return 0
-
-    try:
-        research.run(cfg)
-    except Exception as e:  # research failing shouldn't stop today's video
-        log.warning("Research failed: %s", e)
-
-    plan = strategy.plan_today(cfg, topic)
-    log.info("Plan: %s (%s, %s)", plan.topic, plan.niche, plan.style)
-    script, check = script_agent.write_checked(plan, cfg)
-
-    post_id = today if not dry_run else f"{today}-test-{cfg.now():%H%M}"
-    out = MEDIA_DIR / f"{post_id}.mp4"
-    MEDIA_DIR.mkdir(parents=True, exist_ok=True)
-    work = MEDIA_DIR / f"work-{post_id}"
-    work.mkdir(parents=True, exist_ok=True)
-    (work / "script.json").write_text(script.model_dump_json(indent=2))
-    vid = video.make_video(plan, script, cfg, work, out)
-
-    needs_ok = approval.approval_required(all_posts, cfg)
-    post = {
-        "id": post_id,
-        "date": today,
-        "status": "dry_run" if dry_run else ("awaiting_approval" if needs_ok else "approved"),
-        "approval": None if needs_ok else "auto",
-        "plan": plan.model_dump(),
-        "script": script.model_dump(),
-        "sources": [c.source for c in check.claims if c.source],
-        "video": vid,
-        "artifact": {"run_id": os.environ.get("GITHUB_RUN_ID"), "name": f"reel-{post_id}"},
-        "platforms": {},
-    }
-    all_posts.append(post)
-    state.save_posts(all_posts)
-    if os.environ.get("GITHUB_ENV"):  # tells the workflow which video file to keep
-        with open(os.environ["GITHUB_ENV"], "a") as f:
-            f.write(f"POST_ID={post_id}\n")
-
-    if dry_run:
-        log.info("Dry run: video at %s", out)
-    elif needs_ok:
-        if feature_ready("telegram"):
-            approval.send_for_approval(post, out, all_posts)
-        else:
-            log.warning("Approval is required but Telegram isn't set up; the reel won't post until you approve it.")
-    else:
-        approval.notify(approval.goes_out_by_itself(post, cfg))
-    return 0
 
 
 def _ensure_video(post: dict) -> Path:
@@ -464,7 +403,7 @@ def cmd_engage(cfg) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="content_agent")
-    p.add_argument("command", choices=["brief", "hand-over", "finish", "create", "post", "engage", "status", "check", "render", "storyboard", "film-plan", "film-part", "film-join", "clip-prep", "clip-render", "clip-auto", "clip-done", "listen",
+    p.add_argument("command", choices=["brief", "hand-over", "finish", "post", "engage", "status", "check", "render", "storyboard", "film-plan", "film-part", "film-join", "clip-prep", "clip-render", "clip-auto", "clip-done", "listen",
                                        "learn-add", "learn-find", "learn-watch", "learn-check", "learn-save", "learn-report", "rules"])
     p.add_argument("jobs", nargs="*", help="rules: which rulebooks to print (all of them if you name none)")
     p.add_argument("--dry-run", action="store_true")
@@ -532,8 +471,6 @@ def main(argv=None) -> int:
         if args.command == "brief":
             return daily.brief(cfg, args.dry_run, args.topic, args.extra, args.script, args.spare, args.channel)
         return daily.hand_over(cfg, args.final) if args.command == "hand-over" else daily.finish(cfg)
-    if args.command == "create":
-        return cmd_create(cfg, args.dry_run, args.topic)
     if args.command == "post":
         return cmd_post(cfg, args.now)
     if args.command == "listen":

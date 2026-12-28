@@ -11,17 +11,6 @@ from . import llm
 from .config import REQUIRED, Config, feature_ready, missing, secret
 
 
-def _claude(cfg: Config) -> str:
-    import anthropic
-
-    resp = anthropic.Anthropic().messages.create(
-        model=cfg.model, max_tokens=2000, output_config={"effort": "low"},
-        messages=[{"role": "user", "content": "Reply with just the word: ready"}],
-    )
-    text = "".join(b.text for b in resp.content if b.type == "text").strip()
-    return f"model {resp.model} answered '{text[:20]}'"
-
-
 def _video(cfg: Config) -> str:
     import tempfile
     from pathlib import Path
@@ -35,12 +24,6 @@ def _video(cfg: Config) -> str:
         page = scenes.scene_html(SceneVisual(layout="title", headline="Setup *works*", icon="✅"), cfg["themes"][0], [], 1.0, 0, 1)
         render.render([(page, 0.5)], Path(d) / "t.mp4")
     return f"free voice + animation renderer working ({len(samples) / tts.SAMPLE_RATE:.1f}s test line), no credits needed"
-
-
-def _research(cfg: Config) -> str:
-    r = requests.get("https://api.apify.com/v2/users/me", headers={"Authorization": f"Bearer {secret('APIFY_TOKEN')}"}, timeout=30)
-    r.raise_for_status()
-    return f"signed in as {r.json()['data'].get('username')}"
 
 
 def _telegram(cfg: Config) -> str:
@@ -106,8 +89,6 @@ def _subscription(cfg: Config) -> str:
 
 
 def _gemini(cfg: Config) -> str:
-    import requests
-
     r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
                      headers={"x-goog-api-key": secret("GEMINI_API_KEY")}, timeout=30)
     r.raise_for_status()
@@ -125,7 +106,7 @@ def _buffer(cfg: Config) -> str:
     return "; ".join(out)
 
 
-CHECKS = {"subscription": _subscription, "gemini": _gemini, "claude": _claude, "video": _video, "research": _research, "telegram": _telegram,
+CHECKS = {"subscription": _subscription, "gemini": _gemini, "video": _video, "telegram": _telegram,
           "youtube": _youtube, "buffer": _buffer, "instagram": _instagram, "tiktok": _tiktok}
 
 
@@ -133,8 +114,6 @@ def run(cfg: Config, only: str = "") -> int:
     failures = 0
     for feature in [only] if only else REQUIRED:
         if not feature_ready(feature):
-            if feature in ("claude", "research") and not only:
-                continue  # paid extras that nothing here needs
             note = {"gemini": "  (free at aistudio.google.com)", "buffer": "  (free, posts to Instagram and TikTok)",
                     "instagram": "  (only without Buffer)", "tiktok": "  (only without Buffer)"}.get(feature, "")
             print(f"⬜ {feature:12s} not set up yet (needs {', '.join(missing(feature))}){note}")
@@ -145,7 +124,6 @@ def run(cfg: Config, only: str = "") -> int:
             failures += 1
             msg = str(e).replace("\n", " ")[:300]
             print(f"❌ {feature:12s} secret is set but the check failed: {type(e).__name__}: {msg}")
-    accounts = [a for a in cfg["research_accounts"] if not a.startswith("replace_me")]
-    print(f"\nYouTube research queries: {len(cfg.get('research_queries', []))}, Instagram research accounts: {len(accounts)}")
+    print(f"\nYouTube research queries: {len(cfg.get('research_queries', []))}")
     print(f"Time zone: {cfg['timezone']}, posting at {cfg['post_hour']}:00")
     return 1 if failures else 0

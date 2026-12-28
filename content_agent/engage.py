@@ -88,7 +88,7 @@ def run_replies(cfg: Config) -> int:
                 script = "\n".join(s["narration"] for s in post.get("script", {}).get("scenes", []))
                 prompt = f"Video script:\n{script}\n\nSources:\n{post.get('sources', [])}\n\nComments:\n" + "\n".join(
                     f"[{c['id']}] @{c['author']}: {c['text']}" for c in rest)
-                batch = llm.ask(ReplyBatch, REPLY_SYSTEM + skills.section("replies"), prompt, model=cfg.model, effort="low", max_tokens=6000)
+                batch = llm.ask(ReplyBatch, REPLY_SYSTEM + skills.section("replies"), prompt, model=cfg.model, effort="low")
                 for d in batch.decisions:
                     if d.action == "reply" and d.reply.strip():
                         try:
@@ -183,7 +183,7 @@ def run_analytics(cfg: Config) -> list[dict]:
             new = llm.ask(NewHooks, "You write short-video hooks." + skills.section("script"),
                           f"This hook pattern won for us: {plan['hook_pattern']}\nExample: {plan['hook_line']}\n"
                           f"Write 3 new hook lines with the same pattern for different topics in: "
-                          f"{', '.join(n['name'] for n in cfg['niches'])}.", model=cfg.model, effort="low", max_tokens=3000)
+                          f"{', '.join(n['name'] for n in cfg['niches'])}.", model=cfg.model, effort="low")
             for h in new.hooks:
                 hooks.append({"hook_text": h, "pattern": plan["hook_pattern"], "topic": "", "niche": "",
                               "why_it_works": "variant of an own hit", "source": "variant", "status": "testing"})
@@ -196,7 +196,7 @@ def run_analytics(cfg: Config) -> list[dict]:
                                      "Write one rule to follow next time." + skills.section("analytics"),
                              f"Flop ({ratio:.1f}x normal): {plan}\nScript: {post.get('script')}\nStats: {stats}\n\n"
                              f"Recent hits: {[p['plan'] for p in all_posts if p.get('result') == 'hit'][-5:]}",
-                             model=cfg.model, effort="medium", max_tokens=3000)
+                             model=cfg.model, effort="medium")
             state.add_lesson(f"- **{post['date']}** ({ratio:.1f}x normal) {lesson.lesson} _Evidence: {lesson.evidence}_")
 
         cm = state.content_map()

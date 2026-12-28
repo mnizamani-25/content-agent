@@ -138,7 +138,6 @@ def test_clip_captions(tmp_path):
 
 
 def test_several_reels_a_day(monkeypatch):
-    import datetime as dt
     from content_agent import __main__ as cli, daily, state
     from content_agent.config import load_config
 

@@ -10,12 +10,11 @@ from typing import Literal
 
 from pydantic import BaseModel, model_validator, Field
 
-from . import llm, skills
+from . import skills
 from .config import Config
 from .scenes import LAYOUT_GUIDE, SceneVisual
 from .scenes3d import Part, Thing
 from .studio.machines import mentioned
-from .strategy import Plan
 
 log = logging.getLogger(__name__)
 
@@ -103,18 +102,6 @@ class Script(BaseModel):
         return self
 
 
-class ClaimCheck(BaseModel):
-    claim: str
-    supported: bool
-    source: str  # URL, or "" if none found
-    note: str
-
-
-class FactCheck(BaseModel):
-    claims: list[ClaimCheck]
-    passes: bool
-
-
 SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/Shorts).
 - Open with the given hook line (you may tighten it). The first scene must hook in under 2 seconds.
 - Skits and dialogue: about {n_shots} scenes. One scene is one line of about 8 words, said by one person, or a silent look.
@@ -169,52 +156,3 @@ def instructions(cfg: Config) -> str:
         n_scenes=max(5, round(seconds / 5)), n_shots=round(seconds / 2.5), seconds=seconds, keyword=cfg["replies"]["keyword"],
         layouts=LAYOUT_GUIDE,
     ) + skills.section("script", "visuals", "sound")
-
-
-def write(plan: Plan, cfg: Config, feedback: str = "") -> Script:
-    system = instructions(cfg)
-    prompt = (
-        f"Topic: {plan.topic}\nNiche: {plan.niche}\nAngle: {plan.angle}\nFunny: {plan.funny}\n"
-        f"Hook pattern: {plan.hook_pattern}\nHook line: {plan.hook_line}\n"
-    )
-    if feedback:
-        prompt += f"\nThe fact checker rejected the last draft. Fix or remove these claims:\n{feedback}\n"
-    return llm.ask(Script, system, prompt, model=cfg.model, effort="high")
-
-
-FACT_SYSTEM = """You are a strict fact checker for short videos. For each claim, search the web and
-find a reliable source (official docs, reputable news, primary data). A claim passes only with a source
-that actually says it. Jokes and obvious hypotheticals in a skit don't need sources, but anything a viewer
-could take as a real fact does. Report each claim, the URL, and whether it's supported."""
-
-
-def fact_check(script: Script, cfg: Config) -> FactCheck:
-    narration = "\n".join(s.narration for s in script.scenes)
-    claims = "\n".join(f"- {c}" for c in script.sources_needed) or "(none listed; find any in the narration)"
-    findings = llm.research(
-        FACT_SYSTEM,
-        f"Narration:\n{narration}\n\nClaims to check:\n{claims}",
-        model=cfg.model,
-    )
-    return llm.ask(
-        FactCheck,
-        "Turn the fact checker's findings into structured results. passes = every claim is supported.",
-        findings,
-        model=cfg.model,
-        effort="low",
-        max_tokens=8000,
-    )
-
-
-def write_checked(plan: Plan, cfg: Config, max_rounds: int = 3) -> tuple[Script, FactCheck]:
-    feedback = ""
-    for round_no in range(1, max_rounds + 1):
-        script = write(plan, cfg, feedback)
-        check = fact_check(script, cfg)
-        if check.passes:
-            log.info("Script passed fact check on round %d", round_no)
-            return script, check
-        bad = [c for c in check.claims if not c.supported]
-        feedback = "\n".join(f"- {c.claim} ({c.note})" for c in bad)
-        log.info("Fact check sent back %d claims (round %d)", len(bad), round_no)
-    raise RuntimeError(f"Script still had unsourced claims after {max_rounds} rounds:\n{feedback}")

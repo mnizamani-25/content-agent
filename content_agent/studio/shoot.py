@@ -24,7 +24,7 @@ from pathlib import Path
 import bpy
 import cv2
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from content_agent.studio import act, cast, machines, props, sets, shapes, things, workshop  # noqa: E402
