@@ -17,6 +17,7 @@ from .act import MARKS
 from .shapes import ball, block, channels, clay, empty, fade, material, rgb, ring, rod, turned
 
 FONT = Path(__file__).resolve().parents[2] / "assets" / "fonts" / "Anton-Regular.ttf"
+MODELS = Path(__file__).resolve().parents[2] / "assets" / "models"  # furniture other people gave away (LICENSES.md)
 WOOD, DARKWOOD, INK, PAPER = "#dca06a", "#8a5a3c", "#262a35", "#fbf8f1"
 
 
@@ -93,6 +94,43 @@ def fuse(g):
         if o.type == "EMPTY" and not o.children:
             bpy.data.objects.remove(o)
     return g
+
+
+_loaded: dict = {}
+
+
+def model(p, name, at=(0, 0, 0), size=1.0, yaw=0.0):
+    """A ready-made piece of furniture from assets/models ("kitchen/fridge_A"). `size`: one number, or one per direction. Its loose
+    parts (a door) stay loose, on their hinges: `piece(g, "door_top")`."""
+    g = group(name.rpartition("/")[2], at, yaw, p)
+    g.scale = (size,) * 3 if isinstance(size, (int, float)) else size
+    if name not in _loaded or not all(_alive(o) for o in _loaded[name]):
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=str(MODELS / f"{name}.gltf"))
+        new = [o for o in bpy.data.objects if o not in before]
+        for o in new:
+            o.rotation_mode = "XYZ"
+            for slot in o.material_slots:  # they all share one little picture with colours
+                slot.material = _loaded.setdefault("material " + slot.material.name.partition(".")[0], slot.material)
+            for c in list(o.users_collection):  # the first one is only there to copy from
+                c.objects.unlink(o)
+        _loaded[name] = new
+    copies = {o: o.copy() for o in _loaded[name]}
+    for o, c in copies.items():
+        bpy.context.scene.collection.objects.link(c)
+        c.parent = copies.get(o.parent, g)
+    return g
+
+
+def _alive(o) -> bool:
+    try:
+        return bool(o.name)
+    except ReferenceError:  # someone emptied the whole scene
+        return False
+
+
+def piece(g, name):
+    return next(o for o in _all(g) if name in o.name)
 
 
 # ----- furniture -----
@@ -236,7 +274,7 @@ def window(p, at, w=1.7, h=1.25, sky=("#8fd0ff", "#e8f6ff"), glow=2.2, blinds=0.
             x += bw
     for s in (-1, 1):
         block("post", (.06, .12, h + .12), fr, g, (s * (w / 2 + .02), -.01, 0), .014)
-        block("rail", (w + .10, .12, .06), fr, g, (0, -.01, s * (h / 2 + .02)), .014)
+        block("rail", (w + .10, .13, .06), fr, g, (0, -.01, s * (h / 2 + .02)), .014)
     block("mid", (.035, .06, h), fr, g, (0, -.01, 0), .008)
     block("sill", (w + .22, .20, .045), fr, g, (0, -.03, -h / 2 - .06), .014)
     if blinds:
@@ -608,6 +646,65 @@ def home(p, accent):
                (lit, lambda q: "christmas" in q and "lights off" not in q), (dead, lambda q: "christmas" in q and "lights off" in q)])
 
 
+def kitchen(p, accent):
+    """The family's kitchen. States: night, christmas (snow, lights on the wall), lights off, fridge open (full of food), fridge empty (open, and nothing in it)."""
+    room(p, "#f7d9a0", "#e9dfcf", band=None, back=2.0)
+    for k in range(-5, 6):  # floor tiles, two colours
+        for j in range(-6, 4):
+            if (k + j) % 2:
+                block("tile", (.70, .70, .004), material("#9fcfc4", "plastic"), p, (k * .70, j * .70 - .10, .001), 0)
+    day, night, snow = group("day", parent=p), group("night", parent=p), group("snow", parent=p)
+    window(day, (-.16, 1.95, 1.62), 1.02, .92, sky=("#7ec8ff", "#e4f6ff"), glow=2.0, city=False)
+    for x, r, c in ((-.52, .20, "#5fb87e"), (-.20, .15, "#4ea46d"), (.14, .22, "#66c088")):
+        ball("tree", (r, .02, r), material(c, "matte", glow=.7), day, (x, 1.972, 1.10 + r))
+    window(night, (-.16, 1.95, 1.62), 1.02, .92, sky=("#20356b", "#5a6fb5"), glow=.9, city=False)
+    for k in range(14):
+        rng = np.random.default_rng(k)
+        ball("flake", .013, material("#ffffff", "matte", glow=2), snow, (-.16 + rng.uniform(-.46, .46), 1.965, 1.62 + rng.uniform(-.40, .40)), 8)
+    # along the wall, from left to right: fridge, sink under the window, stove with its hood, and a counter with a cupboard
+    unit, y = (.52, .42, .66), 1.57
+    fridges = []
+    for name in ("closed", "open"):
+        g = group(name, parent=p)
+        f = model(g, "kitchen/fridge_A", (-1.25, y, 0), (.54, .42, .70))
+        fridges.append(g)
+    inside = group("food", (-1.25, y, 0), 0, p)
+    block("light", (.60, .30, .015), material("#f4fbff", "matte", glow=6), fridges[1], (-1.25, y - .02, 1.535), 0)
+    for name, x, z, size, yaw in (("food_ingredient_cheese", -.16, 1.087, .44, 12), ("ketchup", .14, 1.087, .42, 0), ("mustard", .26, 1.087, .42, 0),
+                                  ("food_ingredient_ham", -.14, .860, .36, -15), ("jar_A_medium", .20, .702, .42, 0),
+                                  ("food_ingredient_lettuce", -.17, .182, .40, 0), ("food_ingredient_carrot", .17, .398, .36, 60)):
+        model(inside, f"kitchen/{name}", (x, -.06, z), size, yaw)
+    piece(f, "door_top").rotation_euler.z += math.radians(112)
+    piece(f, "door_bottom").rotation_euler.z += math.radians(104)
+    model(p, "kitchen/kitchencounter_sink_backsplash", (-.16, y, 0), unit)
+    model(p, "kitchen/stove_multi", (.90, y, 0), (.52, .42, .55))
+    model(p, "kitchen/extractorhood", (.90, 1.99, .52), (.50, .34, .52))
+    model(p, "kitchen/kitchencounter_straight_A_backsplash", (1.95, y, 0), unit)
+    model(p, "kitchen/kitchencabinet", (1.95, 1.99, .46), (.52, .34, .52))
+    model(p, "kitchen/kitchencounter_straight_B_backsplash", (-2.34, y, 0), unit)
+    model(p, "kitchen/kitchencabinet", (-2.34, 1.99, .46), (.52, .34, .52))
+    for name, x, dy, z, size, yaw in (("pan_A", .68, .10, .67, .36, 200), ("pot_A", 1.12, .10, .67, .36, 0), ("dishrack_plates", -.50, .06, .66, .30, 0), ("papertowel", .24, .16, .66, .36, 0),
+                                      ("cuttingboard", 1.78, -.12, .66, .40, 8), ("food_ingredient_tomato", 1.70, -.12, .72, .34, 0), ("food_ingredient_lettuce", 1.98, -.08, .72, .30, 0),
+                                      ("jar_A_medium", 2.22, .14, .66, .42, 0), ("jar_B_medium", 2.02, .16, .66, .42, 0), ("jar_C_small", -2.10, .12, .66, .42, 0)):
+        model(p, f"kitchen/{name}", (x, y + dy, z), size, yaw)
+    # where they eat
+    model(p, "kitchen/table_round_A_small", (1.56, .42, 0), (.62, .62, .58))
+    model(p, "kitchen/chair_A", (2.14, .56, 0), .62, 70)
+    model(p, "kitchen/chair_A", (1.66, 1.02, 0), .62, 6)
+    for name, x, yy, size in (("food_dinner", 1.44, .26, .30), ("ketchup", 1.76, .50, .30), ("mustard", 1.66, .62, .30), ("bowl", 1.40, .64, .22)):
+        model(p, f"kitchen/{name}", (x, yy, .58), size)
+    clock(p, (-1.25, 1.94, 2.30), .15)
+    lights = garland(group("lights", parent=p), (-2.6, 1.90, 2.42), (2.6, 1.90, 2.42), 34, .12)
+    return Place(
+        lights=[("AREA", (-1.8, -2.5, 2.3), (0, 0, 1.0), 1.4, 90, "#ffeeda"), ("AREA", (2.0, -2.0, 1.7), (0, 0, .9), 1.8, 26, "#d5e4ff"),
+                ("AREA", (.2, 1.2, 2.55), (0, -.1, 1.0), .9, 48, "#fff0d4"), ("POINT", (.90, 1.35, 1.40), None, .10, 6, "#ffd9a0")],
+        air=("#fffaf0", .66),
+        marks=MARKS["kitchen"],
+        parts=[(day, lambda q: not q & {"night", "christmas"}), (night, lambda q: bool(q & {"night", "christmas"})), (snow, lambda q: "christmas" in q),
+               (lights, lambda q: "christmas" in q), (fridges[0], lambda q: not q & {"fridge open", "fridge empty"}), (fridges[1], lambda q: bool(q & {"fridge open", "fridge empty"})),
+               (inside, lambda q: "fridge open" in q and "fridge empty" not in q)])
+
+
 def office(p, accent):
     room(p, "#e9e3d6", "#b98a5e", band=None, planks=True)
     parts = windows(p, (-.75, 2.25, 1.55), 2.5, 1.45)
@@ -866,4 +963,4 @@ def stage(p, accent):
         air=("#eef0ff", .50), marks=MARKS["stage"])
 
 
-SETS = {"callcenter": callcenter, "home": home, "office": office, "street": street, "store": store, "stage": stage}
+SETS = {"callcenter": callcenter, "home": home, "kitchen": kitchen, "office": office, "street": street, "store": store, "stage": stage}

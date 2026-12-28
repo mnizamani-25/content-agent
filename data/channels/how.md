@@ -19,12 +19,22 @@ antibiotics work (29 s, 47M), how the faucet evolved (56 s, 22M). They show thin
 - What worked: one funny thing travels through the whole machine (a duck), every sentence causes the next one, and the last joke needs what we just learned
   ("So where's YOUR pipe?").
 
+**What is taking off on small channels right now (vidIQ, Dec 28, 2026: 25 Shorts from channels under 100,000 subscribers)**
+- **Small things you hold in your hand win**: a pencil sharpener (2.1M; and 36,900 in two days for a channel with 110 subscribers), a drill (367,000, 95,000 and 39,000 on
+  three channels), a hair clipper (234,000), a stapler (110,000), a razor blade (53,000 with 434 subscribers), what's inside a golf ball (145,000 in two days),
+  how a zipper's teeth fit through a smaller gap (28,000), the string in a charging cable (31,000). Everybody owns one and never looked inside. Pick these first.
+- **Open with a claim that sounds wrong**, not with "Have you ever wondered": "Your dishwasher uses less water than your sink" (116,000 views, 27 times what
+  that channel normally gets). Then prove it with the machine open: "Open it halfway through and it's NOT full of water."
+- **Explain what they noticed at home**: "Ever notice the soap door pops open a few minutes in? That's on purpose." "The plastic is always wet" and why. One of
+  those per video makes people say "ohh, THAT's why", and tell somebody.
+- End on the person to send it to: "Send this to the friend who rinses every plate." That can be our reminder's question.
+
 **Rules**
 - True first. At least two good sources (a maker, a university, an encyclopedia) for how it works. If experts explain it in different ways, leave
   that part out. No numbers you can't source.
 - Simple words. A part gets its real name once ("the flapper") and right after it what it does. No lists of parts.
 - No toilets or bathroom topics (the owner doesn't want them here).
-- Machines and everyday things: fridge, microwave, zipper, lock and key, elevator, vending machine, soap, touch screen, escalator, traffic light,
+- Machines and everyday things: pencil sharpener, stapler, zipper, dishwasher, click pen, tape measure, hair clipper, fridge, microwave, lock and key, elevator, vending machine, soap, touch screen, escalator, traffic light,
   gas pump that stops by itself, airplane window hole, noise-cancelling headphones, car horn, barcode, automatic door, pressure cooker.
 - Never weapons, drugs, or how to break into, fake or hurt anything. Locks: how a lock knows its key, not how to open one without it.
 - Nothing medical that sounds like advice. Funny for teens and adults; not made for kids.

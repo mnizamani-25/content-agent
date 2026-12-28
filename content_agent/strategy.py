@@ -36,7 +36,7 @@ Rules:
   endpoints, MCP, models, benchmarks) unless you can explain it like a funny story.
 - Prefer research items with big views AND a big ratio; skip ones that only did well on a tiny niche channel.
 - Make most videos 3D comedy skits (the skit3d layout): the guy, his boss, the robot and the customer acting
-  out a relatable moment at the call center, at home, in an office, on a street, in a store or on a stage, filmed like a
+  out a relatable moment at the call center, at home, in the kitchen, in an office, on a street, in a store or on a stage, filmed like a
   sitcom. Pick a situation with two people who react very differently (the panicking caller and the bored expert):
   people laugh at the face of the one who listens. Something you can SEE should go wrong. Call-center skits are a running
   series ("the AI called the help desk", "the customer is the AI"). Escalate every scene; end on a twist. Use plain
@@ -55,7 +55,7 @@ Rules:
   Help Desk skits are role reversals (the robot scams the scammer, support "built different") or the
   impossible customer. Cutaways show the inside of everyday things, journeys or "spot the mistake".
   Comedy is one relatable struggle with one physical gag.
-- Family is its own category with its own cast: only mom and the kid, at home, series label "FAMILY". They never
+- Family is its own category with its own cast: only mom and the kid, at home or in the kitchen, series label "FAMILY". They never
   appear in other videos, and the guy, boss, robot and customer never appear in Family videos.
 - No medical, legal or investment advice framed as instructions; no claims about real people you can't back up.
 """

@@ -69,11 +69,13 @@ BODY = {"happy": dict(lean=-1), "shocked": dict(lean=-6, nod=-3), "angry": dict(
 LOW = {"rest", "hips", "fists", "belly"}  # hands that would go through a desk
 
 SIZES = ("wide", "two", "medium", "closeup", "low", "over", "insert")
-STATES = ("lights off", "plugged", "night", "christmas")  # what can be different about a place
+STATES = ("lights off", "plugged", "fridge open", "fridge empty", "night", "christmas")  # what can be different about a place
 # Where people stand in each set: (x, y, yaw); things to look at closely: (x, y, z, how wide the picture is).
 MARKS = {
     "callcenter": {"desk": (0, .02, 0), "left": (-.62, .30, 20), "right": (.61, .28, -20)},
     "home": {"centre": (-.05, -.05, 0), "left": (-.44, 0, 16), "right": (.40, .02, -16), "far left": (-.66, .02, 18), "middle": (-.03, .36, 0), "far right": (.58, .04, -18), "tree": (1.02, .50, .92, 1.45), "plug": (1.10, -.10, .50, .84)},
+    "kitchen": {"centre": (-.05, -.05, 0), "left": (-.44, 0, 16), "right": (.40, .02, -16), "far left": (-.66, .02, 18), "middle": (-.03, .36, 0), "far right": (.58, .04, -18), "fridge": (-1.25, 1.15, .95, 1.6),
+                "stove": (.84, 1.3, .84, .80), "sink": (-.16, 1.3, .85, 1.1), "table": (1.56, .42, .68, .95)},
     "office": {"centre": (0, 0, 0), "left": (-.42, 0, 18), "right": (.42, .02, -18), "far left": (-.62, .02, 20), "middle": (0, .38, 0), "far right": (.62, .04, -20)},
     "street": {"centre": (0, 0, 0), "left": (-.42, 0, 18), "right": (.42, .02, -18), "far left": (-.62, .02, 20), "middle": (0, .38, 0), "far right": (.62, .04, -20)},
     "store": {"centre": (0, 0, 0), "left": (-.42, 0, 18), "right": (.42, .02, -18), "far left": (-.62, .02, 20), "middle": (0, .38, 0), "far right": (.62, .04, -20)},

@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 from pathlib import Path
+from typing import get_args
 
 import numpy as np
 import pytest
@@ -13,6 +14,7 @@ from pydantic import ValidationError
 from content_agent import align, gemini, scenes3d, sound, tts, voices
 from content_agent.config import load_config
 from content_agent.scenes import SceneVisual
+from content_agent.scenes3d import Set3D
 from content_agent.script import Scene, Script
 from content_agent.studio import act, director, machines, moods, things
 
@@ -219,6 +221,44 @@ def test_a_script_can_only_use_things_that_exist_and_look_at_things_that_are_the
     script({"props": ["duck*3"], "setting3d": "home"}, {"setting3d": "office", "shots": ["insert duck@home", "insert tree@home"]}, {"holds": ["tablet:4%"], "shots": ["insert tablet"]})
     own = {"name": "unicorn", "parts": [{"shape": "sphere", "size": [1]}], "size": .8}
     assert script({"props": ["unicorn*3"], "holds": ["unicorn"], "shots": ["insert unicorn"]}, things=[own]).things[0].size == .8
+
+
+def test_the_fridge_is_in_the_kitchen():
+    def script(**v):
+        return Script(title="x", music_mood="funny", sources_needed=[], scenes=[Scene(narration="Hi", speaker="mom", visual=SceneVisual(layout="skit3d", headline="", cast=["mom"], **v))])
+
+    script(setting3d="kitchen", state=["fridge open"], shots=["insert fridge", "insert stove", "insert sink", "insert table"])
+    script(setting3d="home", state=["fridge empty@kitchen"], shots=["insert fridge@kitchen"])
+    with pytest.raises(ValidationError, match="needs setting3d kitchen"):
+        script(setting3d="home", state=["fridge open"])
+    with pytest.raises(ValidationError, match="can't be filmed"):
+        script(setting3d="home", shots=["insert stove"])
+
+
+def test_every_room_is_known_everywhere():
+    """A room needs a place for people to stand, its own echo, and its furniture's files with a licence."""
+    root = Path(__file__).resolve().parents[1]
+    rooms = set(get_args(Set3D))
+    assert rooms == set(act.MARKS)
+    sets = (root / "content_agent/studio/sets.py").read_text()
+    assert rooms == set(re.findall(r'"(\w+)": \w+', sets.split("\nSETS = ")[1].splitlines()[0]))
+    used = set(re.findall(r'"kitchen/(\w+)"', sets)) | set(re.findall(r'"((?:food|pan|pot|jar|dish|paper|cutting|ketchup|mustard|bowl)\w*)", -?[.\d]', sets))
+    folder = root / "assets/models/kitchen"
+    assert used >= {"fridge_A", "stove_multi", "food_dinner"}
+    for name in used:
+        assert (folder / f"{name}.gltf").exists() and (folder / f"{name}.bin").exists(), name
+    assert {f.stem for f in folder.glob("*.gltf")} == used, "a model nobody uses"
+    assert "CC0" in (root / "assets/models/LICENSES.md").read_text()
+
+
+@needs_blender
+def test_the_kitchen_can_be_filmed(tmp_path):
+    scenes = [{"start": 0.0, "end": 2.0, "speaker": "mom", "words": words("one two three"), "visual": SceneVisual(layout="skit3d", headline="", setting3d="kitchen", cast=["mom", "kid"], moods=["happy", "sad"],
+                                                                                                                   state=["fridge open"], shots=["insert fridge"]).model_dump()}]
+    (tmp_path / "job.json").write_text(json.dumps({"scenes": scenes, "size": [90, 160], "out": [90, 160], "samples": 1}))
+    shoot = str(Path(__file__).resolve().parents[1] / "content_agent/studio/shoot.py")
+    run = subprocess.run([director.blender(), shoot, str(tmp_path / "job.json"), str(tmp_path / "shot.jpg"), "--stills", "shots"], capture_output=True, text=True)
+    assert list(tmp_path.glob("shot*.jpg")), run.stderr[-1500:]
 
 
 def test_the_mouth_closes_when_the_line_is_over():

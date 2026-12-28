@@ -71,6 +71,23 @@ to 94% and still stopped at 115 views. So a great story behind a weak start is w
   a narrator who reads the title out loud; a show's name and number as the headline ("Help Desk #2"), which means nothing to a stranger.
 - Test yours: cover everything but the first line and the headline. Does a stranger know who's fighting about what, and is it already ridiculous? If not, start one scene later.
 
+# What is taking off on SMALL channels right now (vidIQ, Dec 28, 2026: 65 Shorts from channels under 100,000 subscribers)
+These are channels our size, so it's what YouTube shows people without a big name behind it. We read what five of them say; the rest is titles and numbers.
+Take the idea and the way it opens, never their words or characters.
+- **AI that tells on you is the biggest AI joke** ("ChatGPT is a snitch", 3.6M; "When ChatGPT becomes your biggest problem", 7.8M from 16,800
+  subscribers). It opens on the confession: "I ate my sister's entire birthday cake." "It was a small cake." How many was it for? "24." The AI swears it
+  won't tell, then mom asks ONE question and it tells everything, with details nobody asked for. Made for our robot: he confesses, it promises, the boss or
+  the customer walks in. The promise and the one question it takes to break it are the whole video.
+- **People who can't do anything without AI** (654,000 views, and 8.5% liked or commented: the most of all 65). The laugh is the tiny thing they ask it.
+- **The unfair boss and the employee who stays calm** ("when your boss mistakes your loyalty for weakness", 470,000 from 12,600 subscribers; "I got fired,
+  but my boss still forced me to come to work", 148,000 from 3,100; "the boss fires the most important employee"). It opens in the middle: "Why am I being called into your manager's office about your attitude?" He
+  asks only fair questions ("Have I missed any deadlines?"), every answer makes the boss look worse, and it stops right before the boss gets what he deserves: part 2.
+  They run over 2 minutes; ours keeps the calm questions and the boss who digs his own hole, in 30 seconds, WITH the payoff. If one does well, make part 2 the next day.
+- **Things every mom says, faster and faster** ("Being a boy mom be like", 816,000 from 28,000 subscribers: one minute, one mom, one sentence after the other, and
+  the last one is "I still love you, though"). Also "Mom's 'clean your room' got 2x worse every time" and "First daughter and anger issues" (44,500 with 515
+  subscribers, and 1.1M on Instagram with the same title). The title names one person everybody knows, and the video is a list that speeds up and ends warm.
+- **It works in the feed because you get it in the first line.** None of them explains who the people are.
+
 # From other people's open-source video skills (Dec 28, 2026; their experience, not our numbers)
 - **No vague teasing** ("you won't believe this"). Say what kind of thing is coming, but not the answer itself.
 - **If you can't write three sharp first seconds for an idea, drop the idea**, not only the first second.
@@ -117,11 +134,12 @@ Put the show's name in `series` with its number (count on from our past videos).
 8. **A reason to send it**: finish the sentence "this is literally my ___" (mom, boss, brother, bank account).
 Likable means we laugh with them: nobody is cruel, the loser is a little bit us, and now and then someone is kind at the end.
 
-- **MOM ALWAYS WINS** (Family; mom and kid at home). The kid has a brilliant plan, often with AI's help. Mom is calm, says little and is
+- **MOM ALWAYS WINS** (Family; mom and kid, in the living room or, new since Dec 28, 2026, in the kitchen). The kid has a brilliant plan, often with AI's help. Mom is calm, says little and is
   always one step ahead. She loves the kid, and it shows. Example: "NEVER ask mom for the wifi". One chore for the password; the board says
   1 OF 3, then 9 OF 30, then 46 OF 47, with dishes, laundry and trash piling up and going. The house shines, the kid types it in... mom
   changed it while the kid was vacuuming. More: bedtime talks with a lawyer's words; "five more minutes"; the kid's invoice for chores
-  and mom's invoice for nine years of food.
+  and mom's invoice for nine years of food. In the kitchen: "There's NOTHING to eat" in front of a full fridge (he comes back every scene
+  with lower standards); one dirty plate that becomes twenty (`dishes`); who ate the last slice; the smart fridge that tells on him.
 - **HELP DESK** (guy or bot at the desk, customer, boss). A thing that should take one minute. Example: "Cancelling a gym membership". He
   has never been there: "You're our best customer." One form, ten forms, a heap of a hundred that he has to carry over. The robot looks at his
   arms: "Great first workout." His sign flips to MEMBERSHIP RENEWED. More: "press 1 for a human"; the password that needs a

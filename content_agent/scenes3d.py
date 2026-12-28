@@ -20,7 +20,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 Character = Literal["guy", "boss", "bot", "customer", "mom", "kid"]
-Set3D = Literal["office", "callcenter", "home", "stage", "street", "store"]
+Set3D = Literal["office", "callcenter", "home", "kitchen", "stage", "street", "store"]
 Camera = Literal["push_in", "orbit", "whip", "shake", "low_angle", "closeup"]
 
 
@@ -85,11 +85,12 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   [ding] = right, [crickets] = awkward, [record_scratch] = a twist, [drumroll] = a reveal, [cash] = money, [tada] = a win,
   and [phone], [door], [typing], [boom], [bonk], [boing], [squeak], [rewind], [power_up], [alarm], [crow].
   In the `visual`:
-  `setting3d`: callcenter (desk, headsets, coworkers), home (living room), office, street (shops, cars), store
-  (supermarket), stage (theatre). For a phone call, cut between the two sides: the guy in callcenter, the caller at home.
+  `setting3d`: callcenter (desk, headsets, coworkers), home (living room), kitchen (fridge, stove, sink, table), office,
+  street (shops, cars), store (supermarket), stage (theatre). For a phone call, cut between the two
+  sides: the guy in callcenter, the caller at home.
   `cast`: 1-3 of guy (help desk, curly brown hair, round glasses, blue polo), customer (curly orange hair, purple hoodie),
   boss (bald, white moustache, suit, red tie), bot (the channel's little robot), from left to right, in the same order
-  every time. FAMILY SERIES ONLY: mom (bun, pink sweater) and kid (about 8, spiky hair), at home, never with the others.
+  every time. FAMILY SERIES ONLY: mom (bun, pink sweater) and kid (about 8, spiky hair), at home or in the kitchen, never with the others.
   `moods`: one per cast member, and they may change every scene: happy, shocked, angry, panicking, crying, sleeping,
   thinking, smug, laughing, sweating, deadpan, confused, sad, neutral. People laugh at the face of the one who LISTENS.
   `actions`: one per cast member, what the hands do; "" = we pick something that fits the mood; "a+b" = first a, then b:
@@ -112,13 +113,15 @@ GUIDE = """3D layouts (filmed for free in our own little studio):
   and use its name in `holds` or `props`.
   `signs`: one per cast member, a tag floating above the head, 1-3 words as "text|colour": "4%|red", "$12|green". For an
   "In this world..." skit: keep it there in every scene and let the number change. Also good for what someone picks, scores or owes.
-  `state`: what just changed in the room: "lights off", "plugged" (home at Christmas: a tablet hangs on the tree lights).
+  `state`: what just changed in the room: "lights off", "plugged" (home at Christmas: a tablet hangs on the tree lights),
+  "fridge open" (kitchen: full of food) or "fridge empty" (kitchen: open, with nothing in it but the light). Cut to it: "insert fridge".
   What's true in the whole video goes in the script's `world`: night, christmas.
   `headline`: only on the FIRST scene: the title, which says who and what ("He called *tech support* on Christmas").
   `card`: a jump in time, on the first scene after it: "5 minutes later".
   `shots`: leave it empty and we pick the camera. Or 1-3 per scene, in order: "two" (everyone), "medium guy",
   "closeup customer", "wide", "low boss" (from below, powerful), "over guy" (both of them from the side, looking at guy's face), "insert tablet" (a close look at a thing they
-  hold or that's in the room), "insert tree@home" (something in another room). The best use: cut to the listener's face halfway a line.
+  hold or that's in the room), "insert tree@home" (something in another room). The kitchen
+  always has "insert fridge", "insert stove", "insert sink" and "insert table" (dinner is on it). The best use: cut to the listener's face halfway a line.
   `camera`: shake (a big moment) or whip (a fast swing into the scene), at most twice per video. Otherwise leave it.
 - cutaway: a real-looking model of a machine, cut open, on a table in a photo studio. The camera drifts around it, moves in on
   the part you're talking about, and shows a part's label on the word that names it. ONE SCENE = ONE SENTENCE about ONE thing
@@ -347,7 +350,7 @@ function buildSet(s){
       scene.add(mesh(new THREE.PlaneGeometry(.4,.26),basic(k%2?'#7fd6ff':'#a5ffcf'),x,1.25,row+.06));
       scene.add(mesh(new THREE.BoxGeometry(.44,.3,.04),toon('#22252e'),x,1.25,row+.02))}
     for(const x of[-2.2,2.2]){const l=mesh(new THREE.PlaneGeometry(1.4,.12),basic('#fff6c9'),x,5.2,-2.96);scene.add(l)}}
-  if(s==='home'){scene.background=col('#f3d9c4');room('#f2c9a8','#a7754f');
+  if(s==='home'||s==='kitchen'){scene.background=col('#f3d9c4');room('#f2c9a8','#a7754f');
     const rug=mesh(new THREE.CircleGeometry(2.2,48),toon('#e9e2d0'),0,.01,.2);rug.rotation.x=-Math.PI/2;scene.add(rug);
     const couch=new THREE.Group();couch.position.set(0,0,-1.9);
     couch.add(mesh(new THREE.BoxGeometry(3.2,.5,.9),toon('#4f7cac'),0,.35,0,.02));

@@ -83,6 +83,9 @@ class Script(BaseModel):
                 raise ValueError(f"scene {k}: we have no prop {bad!r}. Pick from: {', '.join((*things.HANDS, *known) if bad in held else known)}. Or build it in the script's `things`.")
             if v.props:
                 around[v.setting3d] = new
+            for what in v.state:
+                if what.startswith("fridge") and (what.partition("@")[2] or v.setting3d) != "kitchen":
+                    raise ValueError(f"scene {k}: state {what!r} needs setting3d kitchen: that's where the fridge is.")
             for shot in v.shots:
                 size, _, on = shot.partition(" ")
                 on, _, place = on.partition("@")

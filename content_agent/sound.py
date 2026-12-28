@@ -289,7 +289,7 @@ MADE = {"slap": _slap, "clank": _clank, "plip": _plip, "zap": _zap, "bang": _ban
 @lru_cache(maxsize=4)
 def _room(kind: str) -> np.ndarray:
     """How a place answers: a few early echoes and a short tail, different left and right."""
-    length, tail, high = {"callcenter": (.42, .11, 4200), "office": (.45, .12, 4500), "home": (.30, .075, 3400), "store": (.8, .20, 4200), "street": (.25, .05, 5000)}.get(kind, (.4, .1, 4200))
+    length, tail, high = {"callcenter": (.42, .11, 4200), "office": (.45, .12, 4500), "home": (.30, .075, 3400), "kitchen": (.40, .10, 4800), "store": (.8, .20, 4200), "street": (.25, .05, 5000)}.get(kind, (.4, .1, 4200))
     rng, t = np.random.default_rng(11), _t(length)
     ir = rng.standard_normal((2, len(t))) * np.exp(-t / tail) * np.clip((t - .004) * 200, 0, 1) * .16
     for at, g in ((.007, .5), (.0113, .38), (.0171, .30), (.0236, .22)):
@@ -333,7 +333,7 @@ def air(kind: str, seconds: float, seed: int = 1) -> np.ndarray:
     rng, n = np.random.default_rng(seed), int(seconds * SR)
     m = Mix(seconds)
     hum = _filter(rng.standard_normal((2, n)).astype(np.float32), 60, 420 if kind != "street" else 900)
-    m.add(hum / np.std(hum) * 10 ** ((-49 if kind == "home" else -46) / 20), 0)
+    m.add(hum / np.std(hum) * 10 ** ((-49 if kind in ("home", "kitchen") else -46) / 20), 0)
     hiss = _filter(rng.standard_normal((2, n)).astype(np.float32), 900, 3500)
     m.add(hiss / np.std(hiss) * 10 ** (-60 / 20), 0)
     if kind == "machine":  # it runs: a soft purr, far below the voice
@@ -347,6 +347,10 @@ def air(kind: str, seconds: float, seed: int = 1) -> np.ndarray:
         x = {"typing": lambda: _typing(rng.uniform(.6, 1.6), int(rng.integers(1000))), "put": lambda: pick("put_*", rng), "ring": lambda: load("ring") * .7, "step": lambda: pick("step_hard_*", rng)}[what]()
         m.add(_filter(x, 200, 2100), t, -35 if what != "ring" else -41, rng.uniform(-.8, .8), 2.2)
         t += rng.uniform(.9, 2.4)
+    if kind == "kitchen":  # the fridge, low and far away
+        x = _t(seconds)[:n]
+        purr = sum(np.sin(2 * np.pi * 60 * k * x + k) / k for k in range(1, 7)) * (1 + .12 * np.sin(2 * np.pi * .7 * x))
+        m.add((purr / np.std(purr)).astype(np.float32) * 10 ** (-47 / 20), 0, 0, -.4, .4)
     while kind == "home" and t < seconds:  # a fire and a clock
         c = np.exp(-_t(.02) / rng.uniform(.001, .004)) * rng.standard_normal(int(.02 * SR))
         m.add(_filter(c.astype(np.float32), 700, 6000), t, -36 + rng.uniform(-8, 3), -.5 + rng.uniform(-.2, .2), .8)
