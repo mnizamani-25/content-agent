@@ -1,6 +1,12 @@
 {
  "status": "queued",
- "tries": 0,
- "error": "",
- "added": "2026-12-26 11:06:39"
+ "tries": 1,
+ "error": "Claude didn't finish studying it (You've hit your 5-hour limit · resets 3:10am (UTC))",
+ "added": "2026-12-26 11:06:39",
+ "title": "I Tried Day Trading With Only $50",
+ "channel": "Scarface Trades",
+ "published": "2026-05-19",
+ "seconds": 855,
+ "views": 845526,
+ "likes": 21212
 }
