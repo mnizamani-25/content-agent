@@ -208,6 +208,11 @@ What we found about Instagram itself (second-hand: single reels can be watched f
   sign climbs scene by scene, and it catches the habits of everybody in the building. Find our own weakness and ending.
 - **From plain to amazing, one step at a time**: the same shot gets better with each word, and at the end both versions are next to
   each other. Good for tips ("your prompt" and what comes out, better with every detail you add): one place, one camera, no cuts away.
+- **The robot that offers to swap out its own brain** (3D clay look, 68 seconds, a cut every 2 to 5 seconds, sent Dec 27, 2026). A man with zero budget asks
+  his floating robot for help, and it calmly explains how to run on free AI models. It's a tutorial told as a talk between two friends, and that's why
+  people stay. What to take from it: the first line is the problem and has a zero in it, and every step is one short exchange. The joke it leaves lying there is ours: the boss
+  puts the robot on the FREE plan to save $20. A sign over its head counts its IQ, and every hour it gets a little dumber (true: free plans run out during the day).
+  By 5pm it answers every customer with "banana", the boss likes it better that way, and it still does his job. Don't teach the setup and don't name the tools.
 - **Make the invisible a thing you can touch**: full memory is a drawer that won't close, too many requests are cards that bury
   you, good helpers are small robots on a belt. Never explain software with a screen full of text.
 - **Fact or hype?** Someone tests a big promise and tells the truth, good or bad. Works for AI claims everyone has seen this week.
