@@ -14,7 +14,7 @@ spare_videos: 3
 again_hour: 14
 again_from: 2026-12-28
 again: [2026-12-25-4, 2026-12-26, 2026-12-22, 2026-12-21-3, 2026-12-26-3]
-# Post an approved reel the moment you tap Approve (the Telegram listener starts the upload).
+# Post an approved reel as soon as your tap is read, without waiting for the next slot (within two hours; see listen.yml for faster).
 # Set to false to hold approved reels for the post_hours slots instead.
 post_on_approval: true
 

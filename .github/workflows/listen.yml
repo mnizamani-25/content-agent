@@ -1,10 +1,11 @@
 name: Telegram listener
 
-# Waits on Telegram all day so an Approve tap is answered within seconds and the upload starts at once.
+# Off: videos post without asking (config.yaml: approval mode never). If you turn approval on, taps still count without
+# this: they're read within two hours. To have them answered within seconds, put this back under "on:":
+#   schedule:
+#     - cron: "40 */3 * * *"
 # Each run listens for 3h20m; a new one starts every 3 hours and waits its turn, so there's no gap.
 on:
-  schedule:
-    - cron: "40 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -43,4 +44,4 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          git show ${{ github.ref_name }}:scripts/alert.sh | bash -s -- "I stopped listening for your taps. A new listener starts within 3 hours, and taps still count: the hourly run picks them up."
+          git show ${{ github.ref_name }}:scripts/alert.sh | bash -s -- "I stopped listening for your taps. They still count: they're read within two hours."
