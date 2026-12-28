@@ -1478,7 +1478,17 @@
       "views": 33,
       "likes": 0,
       "comments": 0
-    }
+    },
+    "stats": {
+      "youtube": {
+        "views": 33,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "stats_total_views": 33,
+    "normal_views": 250,
+    "result": "flop"
   },
   {
     "id": "2026-12-21-3",
@@ -1837,7 +1847,7 @@
     "stats_total_views": 961,
     "normal_views": null,
     "result": "baseline",
-    "retention_day": "2026-12-27",
+    "retention_day": "2026-12-28",
     "retention": {
       "curve": {
         "10%": 1.31,
@@ -1853,6 +1863,7 @@
       },
       "average_percent_viewed": 71.7,
       "average_seconds_viewed": 15,
+      "stayed_past_the_start": "50%",
       "views": 968,
       "most_left_during": {
         "from": "20%",
@@ -2879,7 +2890,17 @@
       "views": 3,
       "likes": 0,
       "comments": 0
-    }
+    },
+    "stats": {
+      "youtube": {
+        "views": 3,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "stats_total_views": 3,
+    "normal_views": 195.5,
+    "result": "flop"
   },
   {
     "id": "2026-12-21-5",
@@ -3162,7 +3183,7 @@
     "handled_comment_ids": [
       "UgxV6lOxnfZAC4mD7RZ4AaABAg"
     ],
-    "retention_day": "2026-12-27",
+    "retention_day": "2026-12-28",
     "numbers": {
       "views": 137,
       "likes": 1,
@@ -3170,27 +3191,48 @@
     },
     "retention": {
       "curve": {
-        "10%": 1.47,
-        "20%": 1.21,
-        "30%": 1.05,
-        "40%": 0.95,
-        "50%": 0.74,
-        "60%": 0.74,
-        "70%": 0.74,
-        "80%": 0.74,
+        "10%": 1.44,
+        "20%": 1.26,
+        "30%": 1.11,
+        "40%": 1.04,
+        "50%": 0.85,
+        "60%": 0.81,
+        "70%": 0.78,
+        "80%": 0.78,
         "90%": 0.74,
         "100%": 0.74
       },
-      "average_percent_viewed": 90.5,
-      "average_seconds_viewed": 15,
-      "views": 126,
-      "most_left_during": {
-        "from": "10%",
-        "to": "20%",
-        "lost": 0.26,
-        "line": "POV: you let AI run your money for one week."
+      "average_percent_viewed": 94.2,
+      "average_seconds_viewed": 16,
+      "stayed_past_the_start": "23%"
+    },
+    "stats": {
+      "youtube": {
+        "views": 137,
+        "likes": 1,
+        "comments": 1
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.44,
+          "20%": 1.26,
+          "30%": 1.11,
+          "40%": 1.04,
+          "50%": 0.85,
+          "60%": 0.81,
+          "70%": 0.78,
+          "80%": 0.78,
+          "90%": 0.74,
+          "100%": 0.74
+        },
+        "average_percent_viewed": 94.2,
+        "average_seconds_viewed": 16,
+        "stayed_past_the_start": "23%"
       }
-    }
+    },
+    "stats_total_views": 137,
+    "normal_views": 141,
+    "result": "normal"
   },
   {
     "id": "2026-12-22",
@@ -3534,35 +3576,56 @@
     "posted_at": "2026-12-25T00:07:42.409706-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-27",
+    "retention_day": "2026-12-28",
     "numbers": {
-      "views": 998,
+      "views": 1003,
       "likes": 2,
       "comments": 0
     },
     "retention": {
       "curve": {
         "10%": 1.06,
-        "20%": 0.93,
-        "30%": 0.75,
-        "40%": 0.62,
-        "50%": 0.52,
-        "60%": 0.36,
-        "70%": 0.19,
-        "80%": 0.16,
+        "20%": 0.94,
+        "30%": 0.77,
+        "40%": 0.61,
+        "50%": 0.51,
+        "60%": 0.33,
+        "70%": 0.18,
+        "80%": 0.15,
         "90%": 0.13,
-        "100%": 0.06
+        "100%": 0.07
       },
-      "average_percent_viewed": 51.5,
+      "average_percent_viewed": 50.9,
       "average_seconds_viewed": 14,
-      "views": 995,
-      "most_left_during": {
-        "from": "20%",
-        "to": "30%",
-        "lost": 0.18,
-        "line": "Ma'am, it cost zero dollars. I can refund you zero dollars. / Then I want my time back. And my data!"
+      "stayed_past_the_start": "55%"
+    },
+    "stats": {
+      "youtube": {
+        "views": 999,
+        "likes": 2,
+        "comments": 0
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.06,
+          "20%": 0.94,
+          "30%": 0.77,
+          "40%": 0.61,
+          "50%": 0.51,
+          "60%": 0.33,
+          "70%": 0.18,
+          "80%": 0.15,
+          "90%": 0.13,
+          "100%": 0.07
+        },
+        "average_percent_viewed": 50.9,
+        "average_seconds_viewed": 14,
+        "stayed_past_the_start": "55%"
       }
-    }
+    },
+    "stats_total_views": 999,
+    "normal_views": 139.0,
+    "result": "hit"
   },
   {
     "id": "2026-12-23",
@@ -3912,27 +3975,28 @@
     "stats_total_views": 141,
     "normal_views": null,
     "result": "baseline",
-    "retention_day": "2026-12-27",
+    "retention_day": "2026-12-28",
     "retention": {
       "curve": {
         "10%": 1.02,
-        "20%": 0.71,
-        "30%": 0.5,
-        "40%": 0.33,
-        "50%": 0.26,
-        "60%": 0.21,
+        "20%": 0.72,
+        "30%": 0.51,
+        "40%": 0.35,
+        "50%": 0.28,
+        "60%": 0.23,
         "70%": 0.19,
         "80%": 0.19,
         "90%": 0.12,
-        "100%": 0.1
+        "100%": 0.09
       },
-      "average_percent_viewed": 40.2,
+      "average_percent_viewed": 40.8,
       "average_seconds_viewed": 12,
+      "stayed_past_the_start": "30%",
       "views": 141,
       "most_left_during": {
         "from": "10%",
         "to": "20%",
-        "lost": 0.31,
+        "lost": 0.3,
         "line": "Your AI made up a book! My teacher says it doesn't exist! / Ma'am, it's not lying. It's guessing the next word."
       }
     },
@@ -4280,22 +4344,30 @@
     "posted_at": "2026-12-24T08:31:51.301613-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-27",
+    "retention_day": "2026-12-28",
     "retention": {
       "curve": {
         "10%": 1.03,
-        "20%": 0.61,
-        "30%": 0.45,
-        "40%": 0.39,
-        "50%": 0.35,
-        "60%": 0.29,
-        "70%": 0.14,
+        "20%": 0.62,
+        "30%": 0.47,
+        "40%": 0.42,
+        "50%": 0.36,
+        "60%": 0.31,
+        "70%": 0.16,
         "80%": 0.12,
         "90%": 0.09,
-        "100%": 0.08
+        "100%": 0.07
       },
-      "average_percent_viewed": 39.3,
-      "average_seconds_viewed": 13
+      "average_percent_viewed": 40.7,
+      "average_seconds_viewed": 13,
+      "stayed_past_the_start": "34%",
+      "views": 250,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.41,
+        "line": "Christmas Eve. A text says my package is stuck and I owe two dollars. Click here! / Wait. Let me answer this one, boss."
+      }
     },
     "numbers": {
       "views": 250,
@@ -7744,7 +7816,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1393,
+      "views": 1421,
       "likes": 8,
       "comments": 0
     }
@@ -9160,11 +9232,11 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 561,
+      "views": 595,
       "likes": 5,
       "comments": 0
     },
-    "retention_day": "2026-12-27",
+    "retention_day": "2026-12-28",
     "retention": {
       "curve": {
         "10%": 1.33,
@@ -9180,7 +9252,8 @@
       },
       "average_percent_viewed": 87.8,
       "average_seconds_viewed": 25,
-      "views": 559,
+      "stayed_past_the_start": "36%",
+      "views": 592,
       "most_left_during": {
         "from": "10%",
         "to": "20%",
@@ -9798,8 +9871,8 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1174,
-      "likes": 6,
+      "views": 1316,
+      "likes": 7,
       "comments": 0
     }
   },
@@ -10459,8 +10532,8 @@
     "posted_at": "2026-12-26T17:25:39.393991-06:00",
     "handled_comment_ids": [],
     "numbers": {
-      "views": 3,
-      "likes": 0,
+      "views": 710,
+      "likes": 2,
       "comments": 0
     }
   },
@@ -11124,8 +11197,8 @@
     "posted_at": "2026-12-26T19:45:34.518946-06:00",
     "handled_comment_ids": [],
     "numbers": {
-      "views": 937,
-      "likes": 6,
+      "views": 1379,
+      "likes": 9,
       "comments": 0
     }
   },
@@ -13086,7 +13159,7 @@
     "posted_at": "2026-12-27T12:33:20.942600-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 969,
+      "views": 1288,
       "likes": 16,
       "comments": 1
     }
@@ -14306,8 +14379,8 @@
     "posted_at": "2026-12-27T16:09:06.547446-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 257,
-      "likes": 0,
+      "views": 1135,
+      "likes": 9,
       "comments": 1
     }
   },
@@ -20565,7 +20638,7 @@
   {
     "id": "2026-12-27-3",
     "date": "2026-12-27",
-    "status": "approved",
+    "status": "posted",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
@@ -21676,7 +21749,29 @@
       "run_id": "52179048249",
       "name": "reel-2026-12-27-3"
     },
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "id": "uvnD68M0Bsc",
+        "url": "https://youtube.com/shorts/uvnD68M0Bsc",
+        "commented": "UgwjasXQPdc-aGiSQ754AaABAg"
+      },
+      "tiktok": {
+        "id": "6b31c290cd21efd262d7902d",
+        "url": "https://tiktok.com/@funbruh2/video/7724168693541915917",
+        "via": "buffer"
+      }
+    },
+    "tries": 2,
+    "post_errors": {},
+    "handled_comment_ids": [
+      "UgwjasXQPdc-aGiSQ754AaABAg"
+    ],
+    "posted_at": "2026-12-27T20:01:05.424091-06:00",
+    "numbers": {
+      "views": 1187,
+      "likes": 11,
+      "comments": 1
+    }
   },
   {
     "id": "2026-12-27-how",
@@ -30837,6 +30932,1148 @@
     ],
     "tries": 1,
     "posted_at": "2026-12-27T18:46:43.469941-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "numbers": {
+      "views": 1022,
+      "likes": 4,
+      "comments": 1
+    }
+  },
+  {
+    "id": "2026-12-28",
+    "date": "2026-12-28",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "WORST BOSS #3 skit: the guy tells the robot 3 secrets (he ate the boss's cake, naps with a teddy, took all the toilet paper) and it spills them unasked; then he asks what the boss told it, and the hidden Christmas bonus comes down",
+      "niche": "AI & tech",
+      "angle": "The guy wants one thing: the robot has to keep quiet. We see a teddy land, then forty toilet rolls, then a heap of hidden bonus money, while the signs count the secrets down: his 3, 2, 1, 0, then the boss's 1, 0. It works if, with the sound off, you can count the secrets and notice the boss had one all along.",
+      "funny": true,
+      "hook_pattern": "He told AI [number] [private things]",
+      "hook_line": "Don't tell the boss. I ate his CAKE!",
+      "style": "Sunset",
+      "why": "AI that tells on you is the biggest AI joke on small channels right now (3.6M and 7.8M views), and our boss-and-chatbot video is one of our best (1,374). Ours adds a countdown of secrets and a turn: the boss has one too. Missing Christmas bonuses are a real gripe this week, and the joke still works next month. Other first seconds we planned: (2) the boss storms in with an empty cake box and the robot slowly points at the guy; (3) the robot is already reading the guy's secrets out to the boss. We filmed the whispered confession because it makes a stranger ask if the robot will keep quiet. Other ideas that lost: returning one gift and getting paid in cactuses (another heap of forty), and everybody's real work minutes over their head (mostly talk). Tactic battery: the sign is over the robot in the last silent look."
+    },
+    "script": {
+      "title": "He told AI 3 secrets",
+      "scenes": [
+        {
+          "narration": "Don't tell the boss. I ate his *CAKE!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "He told AI *3 secrets*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "cheeks"
+            ],
+            "holds": [
+              "cake_plate",
+              ""
+            ],
+            "props": [
+              "box:BOSS'S CAKE"
+            ],
+            "signs": [
+              "",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "over guy",
+              "medium bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "loud panicked whisper, mouth still half full, fast",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "My lips are sealed. I don't *have* lips.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest"
+            ],
+            "holds": [
+              "cake_plate",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "3 SECRETS|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "warm and solemn like an oath, then matter-of-fact",
+          "pause": 0.15,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[door] Good morning!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "sweating",
+              "happy",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest",
+              "hips"
+            ],
+            "holds": [
+              "cake_plate",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "3 SECRETS|green",
+              "",
+              "1 SECRET|green"
+            ],
+            "state": [],
+            "shots": [
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "jolly, singing it, not a care in the world",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "HE ATE YOUR *CAKE!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "shocked",
+              "happy",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "hold",
+              "point",
+              "throw"
+            ],
+            "holds": [
+              "cake_plate",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "2 SECRETS|yellow",
+              "",
+              "1 SECRET|green"
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "blurting it out instantly, shouting, delighted to help",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You *promised!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "angry",
+              "confused",
+              "angry"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest",
+              "hips"
+            ],
+            "holds": [
+              "cake_plate",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "2 SECRETS|yellow",
+              "",
+              "1 SECRET|green"
+            ],
+            "state": [],
+            "shots": [
+              "over guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "hissing through his teeth, betrayed",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And I'd never mention your naps with *Teddy.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "panicking",
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "explain",
+              "crossed"
+            ],
+            "holds": [
+              "cake_plate",
+              "",
+              ""
+            ],
+            "props": [
+              "box:BOSS'S CAKE",
+              "teddy"
+            ],
+            "signs": [
+              "1 SECRET|yellow",
+              "",
+              "1 SECRET|green"
+            ],
+            "state": [],
+            "shots": [
+              "two bot",
+              "insert teddy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "sweet, sincere, completely unaware of the damage",
+          "pause": 0.35,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Or who took all the *toilet paper.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "crying",
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "explain",
+              "crossed"
+            ],
+            "holds": [
+              "cake_plate",
+              "",
+              ""
+            ],
+            "props": [
+              "box:BOSS'S CAKE",
+              "teddy",
+              "roll*40"
+            ],
+            "signs": [
+              "0 SECRETS|red",
+              "",
+              "1 SECRET|green"
+            ],
+            "state": [],
+            "shots": [
+              "closeup boss",
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "cheerful, just remembering one more thing",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "That was you? I've been using *RECEIPTS!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "sweating",
+              "shocked",
+              "crying"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "cheeks",
+              "fists+throw"
+            ],
+            "holds": [
+              "cake_plate",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "0 SECRETS|red",
+              "",
+              "1 SECRET|green"
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "quiet and dangerous, then a wounded howl on the last word",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I *love* this robot! It tells me everything!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "thinking",
+              "happy",
+              "laughing"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest",
+              "belly"
+            ],
+            "holds": [
+              "cake_plate",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "0 SECRETS|red",
+              "",
+              "1 SECRET|green"
+            ],
+            "state": [],
+            "shots": [
+              "low boss",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "suddenly thrilled, big belly laugh, very proud of his purchase",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "So what did *HE* tell you?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "smug",
+              "thinking",
+              "sweating"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "chin",
+              "collar"
+            ],
+            "holds": [
+              "cake_plate",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "0 SECRETS|red",
+              "",
+              "1 SECRET|green"
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "slow, calm, a smile creeping in",
+          "pause": 0.45,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "There IS a Christmas bonus. He *hid* the money.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "shocked",
+              "happy",
+              "panicking"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "hold",
+              "explain",
+              "stop+head"
+            ],
+            "holds": [
+              "cake_plate",
+              "",
+              ""
+            ],
+            "props": [
+              "box:BOSS'S CAKE",
+              "teddy",
+              "roll*40",
+              "cash*60"
+            ],
+            "signs": [
+              "0 SECRETS|red",
+              "",
+              "0 SECRETS|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "bright and helpful, like reading out the weather",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Fine! Just don't tell my *wife.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "happy",
+              "happy",
+              "panicking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "salute",
+              "beg"
+            ],
+            "holds": [
+              "moneybag",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "",
+              "1 SECRET|green"
+            ],
+            "state": [],
+            "shots": [
+              "medium boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "loud panicked whisper, exactly like the guy at the start",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[phone]",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "laughing",
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show",
+              "cheeks"
+            ],
+            "holds": [
+              "moneybag",
+              "tablet:CALL: WIFE",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "LIKE = 1% BATTERY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "insert tablet",
+              "closeup boss",
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 3.2,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "Caption only: in a June 2026 DuckDuckGo survey, 32% of AI users in the US said they've told a chatbot something they kept from people close to them"
+      ],
+      "captions": "single",
+      "series": "WORST BOSS #3",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "cake_plate",
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                1.6,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.06,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f4f6fa",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                1.15,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.14,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff8fb8",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.75,
+                0.6,
+                0.6
+              ],
+              "points": [],
+              "pos": [
+                0.45,
+                0.46,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "color": "#7a4526",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.79,
+                0.18,
+                0.64
+              ],
+              "points": [],
+              "pos": [
+                0.45,
+                0.84,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                20.0,
+                0.0
+              ],
+              "color": "#ff8fb8",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.2
+              ],
+              "points": [],
+              "pos": [
+                0.45,
+                1.08,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e0322b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.13
+              ],
+              "points": [],
+              "pos": [
+                -0.35,
+                0.24,
+                0.55
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#7a4526",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.1
+              ],
+              "points": [],
+              "pos": [
+                -0.75,
+                0.22,
+                0.2
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#7a4526",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                -0.5,
+                0.23,
+                -0.4
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#7a4526",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.09
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.22,
+                0.85
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#7a4526",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.42
+        }
+      ],
+      "chapters": [],
+      "ask": "Who's the worst here?",
+      "timer": false,
+      "voice": "extra_hype",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://spreadprivacy.com/ai-privacy-survey-aug26/",
+      "https://cyberinsider.com/duckduckgo-finds-one-third-of-ai-users-share-secrets-they-hide-from-people/"
+    ],
+    "campaign": "",
+    "tactic": "battery",
+    "first_comment": "1% battery. Keeping three secrets is exhausting, so I stopped. 🤖🪫 Would you still tell me one?",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 30.3,
+      "theme": "Sunset",
+      "cover_ms": 1400,
+      "caption": "He told the robot 3 secrets. It kept zero. 💀\nIn a 2026 US survey, about 1 in 3 AI users had told a chatbot something they kept from people close to them. What would you never tell yours?\nFollow to see who the robot tells on next.\n\n#funny #worklife #ai #boss",
+      "youtube_title": "He told AI 3 secrets. Then the boss walked in 💀"
+    },
+    "artifact": {
+      "run_id": "52287313566",
+      "name": "reel-2026-12-28"
+    },
+    "platforms": {}
   }
 ]

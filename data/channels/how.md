@@ -19,6 +19,11 @@ antibiotics work (29 s, 47M), how the faucet evolved (56 s, 22M). They show thin
 - What worked: one funny thing travels through the whole machine (a duck), every sentence causes the next one, and the last joke needs what we just learned
   ("So where's YOUR pipe?").
 
+**Our first real video (gas pump, Dec 27, 2026: 545 views and 4 likes in its first 2 hours, on a channel with no videos before it): do it like this again**
+- Two short lines and the machine was open at second 4. The boss is sure it's a computer; the robot: "I would have met him."
+- Seven machine scenes, each the cause of the next: air, gas covers the hole, the disc, the pin, the spring, the valve.
+- The last joke uses the machine: "My mouth's had twelve donuts. Still going!" And the question on screen came out of it: "Full after how many donuts?"
+
 **What is taking off on small channels right now (vidIQ, Dec 28, 2026: 25 Shorts from channels under 100,000 subscribers)**
 - **Small things you hold in your hand win**: a pencil sharpener (2.1M; and 36,900 in two days for a channel with 110 subscribers), a drill (367,000, 95,000 and 39,000 on
   three channels), a hair clipper (234,000), a stapler (110,000), a razor blade (53,000 with 434 subscribers), what's inside a golf ball (145,000 in two days),

@@ -133,5 +133,42 @@
     "niche": "",
     "source": "seed",
     "status": "testing"
+  },
+  {
+    "hook_text": "POV: refund on a free app",
+    "pattern": "POV: you finally [relatable money/tech moment].",
+    "topic": "Help Desk #1 skit: customer demands a refund on a free app; free apps make money from ads, in-app purchases and data",
+    "niche": "Business & money",
+    "why_it_works": "Our hit: 999 views vs normal 139",
+    "source": "own_hit",
+    "source_url": null,
+    "status": "proven"
+  },
+  {
+    "hook_text": "POV: the chatbot finally admits it doesn't know",
+    "pattern": "POV: you finally [relatable money/tech moment].",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "POV: you finally invoice the client who said \"quick favor\"",
+    "pattern": "POV: you finally [relatable money/tech moment].",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "POV: Dad finally unmutes himself on the family call",
+    "pattern": "POV: you finally [relatable money/tech moment].",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
   }
 ]

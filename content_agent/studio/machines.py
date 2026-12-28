@@ -164,6 +164,7 @@ class Machine:
         x, y, z = (hi - lo) / 2
         self.k, self.mid = 1 / max(.2, .95 * x + .45 * y, 1.02 * z), (lo + hi) / 2
         self.high = z * self.k  # half its height
+        self.room = min(1.0, max(.84, (.95 * x + .45 * y) * self.k, .86 * self.high))  # a tall, narrow one can fill more of the picture
         for p in self.parts:
             p.at, p.half, p.move = (p.at - self.mid) * self.k, p.half * self.k, p.move * self.k
             p.size = [q * self.k if i < 2 or p.shape == "box" else q for i, q in enumerate(p.size)]
@@ -257,6 +258,7 @@ def views(m: Machine, scene: dict, cuts, whole: bool = True) -> list[View]:
             turn = {"orbit": (-38, 30), "whip": (-20, 0), "low_angle": (-24, -4)}.get(cam, (-30, -8))
             up = {"low_angle": (-1, 3), "orbit": (15, 10)}.get(cam, (14, 10))
             wide = {"push_in": (2.42, 2.12), "low_angle": (2.35, 2.2)}.get(cam, (2.3, 2.2))
+            wide = tuple(q * m.room for q in wide)
             if title and k == 0:  # room for the title above it
                 wide = (max(wide[0] * 1.06, 2.75 * m.high),) * 2
             out.append(View(a, b, (side * turn[0], side * turn[1]), up, (wide[0], wide[1] * (.97 if title and k == 0 else 1)), (zero, zero), cam == "whip" and k == 0,

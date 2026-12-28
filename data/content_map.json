@@ -23,6 +23,38 @@
       "date": "2026-12-24",
       "result": "baseline",
       "views": 250
+    },
+    {
+      "topic": "FAMILY skit: Mom vs the big open-world game (kid 'doing homework' for 9 hours, mom confiscates the controller and gets obsessed herself)",
+      "niche": "Family",
+      "made_by_us": true,
+      "date": "2026-12-21",
+      "result": "flop",
+      "views": 33
+    },
+    {
+      "topic": "What happens inside a contactless card payment: no-battery chip, one-time code, payment network, bank approval",
+      "niche": "Business & money",
+      "made_by_us": true,
+      "date": "2026-12-21",
+      "result": "flop",
+      "views": 3
+    },
+    {
+      "topic": "CHAT COMEDY: POV you let AI run your money for one week (cancels subscriptions, snack budget into index funds, negotiates with landlord, gives you an allowance)",
+      "niche": "Business & money",
+      "made_by_us": true,
+      "date": "2026-12-21",
+      "result": "normal",
+      "views": 137
+    },
+    {
+      "topic": "Help Desk #1 skit: customer demands a refund on a free app; free apps make money from ads, in-app purchases and data",
+      "niche": "Business & money",
+      "made_by_us": true,
+      "date": "2026-12-22",
+      "result": "hit",
+      "views": 999
     }
   ]
 }
