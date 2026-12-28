@@ -3185,7 +3185,7 @@
     ],
     "retention_day": "2026-12-28",
     "numbers": {
-      "views": 137,
+      "views": 138,
       "likes": 1,
       "comments": 1
     },
@@ -7841,7 +7841,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1422,
+      "views": 1423,
       "likes": 8,
       "comments": 0
     },
@@ -9286,7 +9286,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 593,
+      "views": 595,
       "likes": 5,
       "comments": 0
     },
@@ -10611,7 +10611,7 @@
     "posted_at": "2026-12-26T17:25:39.393991-06:00",
     "handled_comment_ids": [],
     "numbers": {
-      "views": 732,
+      "views": 736,
       "likes": 2,
       "comments": 0
     }
@@ -13263,7 +13263,7 @@
     "posted_at": "2026-12-27T12:33:20.942600-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1279,
+      "views": 1280,
       "likes": 16,
       "comments": 1
     }
@@ -14483,7 +14483,7 @@
     "posted_at": "2026-12-27T16:09:06.547446-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1131,
+      "views": 1132,
       "likes": 9,
       "comments": 1
     }
@@ -21872,7 +21872,7 @@
     ],
     "posted_at": "2026-12-27T20:01:05.424091-06:00",
     "numbers": {
-      "views": 1202,
+      "views": 1231,
       "likes": 11,
       "comments": 1
     }
@@ -32197,8 +32197,8 @@
     "posted_at": "2026-12-28T12:43:44.796306-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 889,
-      "likes": 11,
+      "views": 1192,
+      "likes": 19,
       "comments": 1
     }
   },
@@ -41576,8 +41576,8 @@
     "posted_at": "2026-12-28T14:33:33.839196-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 161,
-      "likes": 4,
+      "views": 586,
+      "likes": 6,
       "comments": 1
     }
   },
@@ -42697,7 +42697,12 @@
     ],
     "tries": 1,
     "posted_at": "2026-12-28T16:35:57.267467-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "numbers": {
+      "views": 156,
+      "likes": 1,
+      "comments": 1
+    }
   },
   {
     "id": "2026-12-28-test-1302",
