@@ -41437,5 +41437,1106 @@
     },
     "platforms": {},
     "channel": "how"
+  },
+  {
+    "id": "2026-12-28-2",
+    "date": "2026-12-28",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "EVERYONE CAN SEE IT #1 skit: everyone's real gift spending floats over their head; the friend brags about one shoe ($2), a banana (25 cents) and a washer ($0) that turns out to be the guy's own, taken in October",
+      "niche": "Business & money",
+      "angle": "The guy, basket of laundry in his arms, wants one thing: a washer. We see (1) one shoe under SPENT $2, (2) a banana sold as modern art under SPENT 25¢, (3) a real washer under SPENT $0, until the sign flips to TOOK YOURS. The boasts go up while the price goes down. It works if, with the sound off, you can follow the price down and see whose washer it is.",
+      "funny": true,
+      "hook_pattern": "POV: you finally [relatable money/tech moment].",
+      "hook_line": "I spent a FORTUNE on this!",
+      "style": "Mint",
+      "why": "First episode of EVERYONE CAN SEE IT, days after Christmas, while the news is full of unwanted gifts and return fees. The POV headline and the open argument follow our best start (refund on a free app, 55% stayed): the lie and the $2 sign are on screen together in the first second. Eight parts: hook = $2 'fortune'; root for the guy with the laundry; question = does he get his washer; count = the price sign; steps = shoe, banana, washer; payoff = it was his own washer; silent look = the guy after 'So I got you a washer!'; send it to the friend who borrows everything. The ending repeats the first line, so it loops. Other first seconds we planned: the guy pulling one single shoe out of the box, and the washer crashing down behind him. Ideas that lost: HELP DESK 'returning a gift' (fees eat the refund, close to our free trial skit) and EVERYONE CAN SEE IT with how long your New Year's resolution will last (more a list than a story). Tactic none, as the brief asks."
+    },
+    "script": {
+      "title": "Everyone can see what your gift cost",
+      "scenes": [
+        {
+          "narration": "I spent a *FORTUNE* on this!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "POV: everyone sees what you *spent*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "gift",
+              "laundry"
+            ],
+            "props": [],
+            "signs": [
+              "SPENT $2|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two customer",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "bragging loudly, very pleased with himself",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*Two dollars?* I asked for a washer!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "sweating",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show"
+            ],
+            "holds": [
+              "gift",
+              "laundry"
+            ],
+            "props": [],
+            "signs": [
+              "SPENT $2|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "reading it off slowly, then hurt and whiny",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Two dollars *before tax.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "crossed"
+            ],
+            "holds": [
+              "gift",
+              ""
+            ],
+            "props": [
+              "laundry"
+            ],
+            "signs": [
+              "SPENT $2|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "dignified, correcting him",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's... *one* shoe.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "happy",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hips",
+              "show"
+            ],
+            "holds": [
+              "",
+              "shoe"
+            ],
+            "props": [],
+            "signs": [
+              "SPENT $2|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "insert shoe",
+              "medium guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "baffled, very quiet",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "The other one's for your *birthday!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "laughing",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "explain",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "shoe"
+            ],
+            "props": [],
+            "signs": [
+              "SPENT $2|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "warm and generous, spoiling a surprise",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And this one's *modern art!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "smug",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "shoe"
+            ],
+            "props": [],
+            "signs": [
+              "SPENT 25¢|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "insert banana"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "whispering in awe, like in a museum",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "That's your *lunch.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "sweating",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "shoe"
+            ],
+            "props": [],
+            "signs": [
+              "SPENT 25¢|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "flat, completely done with him",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Fine. The *expensive* one is behind you.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "shoe"
+            ],
+            "props": [],
+            "signs": [
+              "SPENT $0|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "low customer",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "sighs, then low and mysterious",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You got me a *WASHER?!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "happy",
+              "laughing"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "shoe"
+            ],
+            "props": [
+              "laundry",
+              "washer"
+            ],
+            "signs": [
+              "SPENT $0|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two guy",
+              "insert washer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "screaming with joy, close to tears",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Wait. *Zero dollars?* How?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "sweating",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "shoe"
+            ],
+            "props": [],
+            "signs": [
+              "SPENT $0|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy",
+              "medium customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "joy draining away, suspicious",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I know a *guy.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "shoe"
+            ],
+            "props": [],
+            "signs": [
+              "SPENT $0|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "cool, like a mobster doing a favour",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "shoe"
+            ],
+            "props": [],
+            "signs": [
+              "TOOK YOURS|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.1,
+          "sfx": [
+            "record_scratch"
+          ]
+        },
+        {
+          "narration": "*I'm* the guy.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "sweating",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "shoe"
+            ],
+            "props": [],
+            "signs": [
+              "TOOK YOURS|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "horrified whisper, it just hit him",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I've washed my shirts in the sink since *OCTOBER!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "sad",
+              "angry"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "shoe"
+            ],
+            "props": [],
+            "signs": [
+              "TOOK YOURS|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "insert laundry"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "exploding, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I know! So I got you a *washer!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "shoe"
+            ],
+            "props": [],
+            "signs": [
+              "TOOK YOURS|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "tender, sincerely moved by his own kindness",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Here. I spent a *fortune* on this.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "shocked",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "show"
+            ],
+            "holds": [
+              "",
+              "shoe"
+            ],
+            "props": [
+              "laundry",
+              "washer",
+              "banana"
+            ],
+            "signs": [
+              "",
+              "SPENT $0|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "dry, dead inside, copying his bragging",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "guy"
+            ],
+            "moods": [
+              "laughing",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "crossed"
+            ],
+            "holds": [
+              "shoe",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.8,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "EVERYONE CAN SEE IT #1",
+      "world": [
+        "christmas"
+      ],
+      "machine": [],
+      "things": [],
+      "chapters": [],
+      "ask": "Shoe or banana?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://fortune.com/2026/12/28/holiday-returns-fraud-abuse-100-billion-retailers-shoppers/",
+      "https://www.comparethemarket.com.au/news/regifting-statistics-australia-christmas-2026/"
+    ],
+    "campaign": "",
+    "tactic": "none",
+    "first_comment": "One shoe, a banana or your own washer back: which gift are you keeping? 😂",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 34.0,
+      "theme": "Mint",
+      "cover_ms": 1400,
+      "caption": "He swears he spent a fortune. The sign over his head says $2 💀\nWho in your life still has something of yours?\nFollow for the next thing everyone can see.\n\n#comedy #christmasgifts #relatable",
+      "youtube_title": "In this world everyone can see what your gift cost 💀"
+    },
+    "artifact": {
+      "run_id": "52346477588",
+      "name": "reel-2026-12-28-2"
+    },
+    "platforms": {}
   }
 ]
