@@ -103,7 +103,12 @@ class Script(BaseModel):
 
 
 SCRIPT_SYSTEM = """You write scripts for faceless vertical videos (Reels/TikTok/Shorts).
-- Open with the given hook line (you may tighten it). The first scene must hook in under 2 seconds.
+- Open with the given hook line, tightened to at most 8 words. It's the problem or the demand itself, said by somebody in the
+  story ("I want a refund on my free app!"), and the first picture shows what's wrong. No narrator or title card setting the
+  scene, no date, no backstory: a stranger must get it at once. (On our own numbers, a title-card opening kept 23% of viewers
+  past the start, that refund line 55%.)
+- Right after it, something happens. No line in the first third only explains: an explanation comes later, in pieces of at most
+  8 words, each with something new to see. (In two of our videos 30 to 40% left at the first long explanation.)
 - Skits and dialogue: about {n_shots} scenes. One scene is one line of about 8 words, said by one person, or a silent look.
   Everything else: {n_scenes} scenes, each with narration of at most 20 words.
 - Write for the ear, like a funny friend talking fast: contractions, short punchy sentences mixed with a

@@ -242,13 +242,13 @@ def weak_start(script: Script) -> str:
     first = script.scenes[0]
     if script.soundtrack or first.visual.layout not in ("skit3d", "cutaway"):
         return ""
-    title, line = first.visual.headline.replace("*", "").split(), first.narration.replace("*", "").split()
+    title, line = first.visual.headline.replace("*", "").split(), re.sub(r"\[[^\]]*\]", "", first.narration).replace("*", "").split()
     if not 2 <= len(title) <= 8:
         return f"The hook: the first scene needs a `headline` of 3 to 6 words that makes a stranger ask \"what happens now?\" (it has {len(title)} words)."
     if re.search(r"#\s*\d", first.visual.headline):
         return "The hook: a show's number says nothing to a stranger. Put it in `series`, and in the `headline` what's going wrong."
-    if not line or len(line) > 12:
-        return f"The hook: somebody has to say something in the first scene, and it has to be out within two seconds: at most 12 words (it has {len(line)})."
+    if not line or len(line) > 8:
+        return f"The hook: somebody has to say something in the first scene, and it has to be out within two seconds: at most 8 words (it has {len(line)})."
     if not 2 <= len(script.ask.split()) <= 6:
         return "Fill in the script's `ask`: a question of 2 to 5 words about this story that people can answer in one word."
     return ""

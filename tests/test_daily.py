@@ -206,4 +206,8 @@ def test_a_weak_start_goes_back_to_the_writer():
     bad = good.model_copy(deep=True)
     bad.scenes[0].narration = ""
     assert "say something" in daily.weak_start(bad)
+    bad.scenes[0].narration = "It's Christmas and my brand new tablet is dead."  # 9 words: over two seconds
+    assert "at most 8 words" in daily.weak_start(bad)
+    bad.scenes[0].narration = "[crickets] It's Christmas and my new tablet is dead."  # a sound isn't a word
+    assert daily.weak_start(bad) == ""
     assert "`ask`" in daily.weak_start(good.model_copy(update={"ask": ""}))
