@@ -1478,7 +1478,17 @@
       "views": 33,
       "likes": 0,
       "comments": 0
-    }
+    },
+    "stats": {
+      "youtube": {
+        "views": 33,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "stats_total_views": 33,
+    "normal_views": 250,
+    "result": "flop"
   },
   {
     "id": "2026-12-21-3",
@@ -2880,7 +2890,17 @@
       "views": 3,
       "likes": 0,
       "comments": 0
-    }
+    },
+    "stats": {
+      "youtube": {
+        "views": 3,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "stats_total_views": 3,
+    "normal_views": 195.5,
+    "result": "flop"
   },
   {
     "id": "2026-12-21-5",
@@ -3184,15 +3204,35 @@
       },
       "average_percent_viewed": 94.2,
       "average_seconds_viewed": 16,
-      "stayed_past_the_start": "23%",
-      "views": 137,
-      "most_left_during": {
-        "from": "40%",
-        "to": "50%",
-        "lost": 0.19,
-        "line": "Day one. It cancels every subscription you forgot. Honestly? Great. / Day three. It puts your snack budget into index funds."
+      "stayed_past_the_start": "23%"
+    },
+    "stats": {
+      "youtube": {
+        "views": 137,
+        "likes": 1,
+        "comments": 1
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.44,
+          "20%": 1.26,
+          "30%": 1.11,
+          "40%": 1.04,
+          "50%": 0.85,
+          "60%": 0.81,
+          "70%": 0.78,
+          "80%": 0.78,
+          "90%": 0.74,
+          "100%": 0.74
+        },
+        "average_percent_viewed": 94.2,
+        "average_seconds_viewed": 16,
+        "stayed_past_the_start": "23%"
       }
-    }
+    },
+    "stats_total_views": 137,
+    "normal_views": 141,
+    "result": "normal"
   },
   {
     "id": "2026-12-22",
@@ -3557,15 +3597,35 @@
       },
       "average_percent_viewed": 50.9,
       "average_seconds_viewed": 14,
-      "stayed_past_the_start": "55%",
-      "views": 999,
-      "most_left_during": {
-        "from": "50%",
-        "to": "60%",
-        "lost": 0.18,
-        "line": "So you're not the customer. You're the product? / Tip: check which permissions your free apps have. Location, contacts, microphone. Turn off what they don't need."
+      "stayed_past_the_start": "55%"
+    },
+    "stats": {
+      "youtube": {
+        "views": 999,
+        "likes": 2,
+        "comments": 0
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.06,
+          "20%": 0.94,
+          "30%": 0.77,
+          "40%": 0.61,
+          "50%": 0.51,
+          "60%": 0.33,
+          "70%": 0.18,
+          "80%": 0.15,
+          "90%": 0.13,
+          "100%": 0.07
+        },
+        "average_percent_viewed": 50.9,
+        "average_seconds_viewed": 14,
+        "stayed_past_the_start": "55%"
       }
-    }
+    },
+    "stats_total_views": 999,
+    "normal_views": 139.0,
+    "result": "hit"
   },
   {
     "id": "2026-12-23",
@@ -7756,7 +7816,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1417,
+      "views": 1414,
       "likes": 8,
       "comments": 0
     }
@@ -9172,7 +9232,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 590,
+      "views": 592,
       "likes": 5,
       "comments": 0
     },
@@ -9811,7 +9871,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1307,
+      "views": 1312,
       "likes": 7,
       "comments": 0
     }
@@ -10472,7 +10532,7 @@
     "posted_at": "2026-12-26T17:25:39.393991-06:00",
     "handled_comment_ids": [],
     "numbers": {
-      "views": 653,
+      "views": 693,
       "likes": 2,
       "comments": 0
     }
@@ -13099,7 +13159,7 @@
     "posted_at": "2026-12-27T12:33:20.942600-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1268,
+      "views": 1281,
       "likes": 16,
       "comments": 1
     }
@@ -14319,7 +14379,7 @@
     "posted_at": "2026-12-27T16:09:06.547446-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1126,
+      "views": 1125,
       "likes": 9,
       "comments": 1
     }
@@ -21708,8 +21768,8 @@
     ],
     "posted_at": "2026-12-27T20:01:05.424091-06:00",
     "numbers": {
-      "views": 1159,
-      "likes": 12,
+      "views": 1168,
+      "likes": 11,
       "comments": 1
     }
   },
@@ -30874,7 +30934,7 @@
     "posted_at": "2026-12-27T18:46:43.469941-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 987,
+      "views": 1020,
       "likes": 4,
       "comments": 1
     }
