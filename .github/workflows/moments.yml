@@ -39,7 +39,7 @@ jobs:
             --model claude-opus-5-6
             --fallback-model claude-sonnet-5-5
             --permission-mode acceptEdits
-            --max-turns 60
+            --max-turns 150
             --allowedTools "Read,Glob,Grep,LS,Write,Edit,WebSearch,WebFetch"
             --disallowedTools "Edit(content_agent/**),Edit(data/**),Edit(.github/**),Edit(scripts/**),Edit(config.yaml),Write(content_agent/**),Write(data/**),Write(.github/**),Write(scripts/**)"
           prompt: |
