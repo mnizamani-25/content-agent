@@ -1,0 +1,264 @@
+{
+ "title": "AI wrote Grandma's thank-you card",
+ "music_mood": "funny",
+ "voice": "casual",
+ "sources_needed": [
+  "AI chatbots sometimes leave fill-in-the-blank placeholders like [Name] in the letters they write"
+ ],
+ "captions": "single",
+ "series": "MOM ALWAYS WINS #5",
+ "ask": "Would your grandma notice?",
+ "world": [
+  "christmas"
+ ],
+ "things": [
+  {
+   "name": "socks",
+   "size": 0.42,
+   "parts": [
+    {"shape": "cylinder", "size": [0.17, 0.62], "pos": [-0.24, 0.3, 0], "color": "#2fa35a", "solid": true},
+    {"shape": "cylinder", "size": [0.2, 0.14], "pos": [-0.24, 0.64, 0], "color": "#e0322b", "solid": true},
+    {"shape": "cylinder", "size": [0.178, 0.09], "pos": [-0.24, 0.36, 0], "color": "#ffd24a", "solid": true},
+    {"shape": "sphere", "size": [0.185], "pos": [-0.24, -0.02, 0], "color": "#e0322b", "solid": true},
+    {"shape": "cylinder", "size": [0.17, 0.32], "pos": [-0.42, -0.04, 0], "rot": [0, 0, 90], "color": "#2fa35a", "solid": true},
+    {"shape": "sphere", "size": [0.178], "pos": [-0.6, -0.04, 0], "color": "#e0322b", "solid": true},
+    {"shape": "cylinder", "size": [0.17, 0.62], "pos": [0.24, 0.3, 0], "color": "#2fa35a", "solid": true},
+    {"shape": "cylinder", "size": [0.2, 0.14], "pos": [0.24, 0.64, 0], "color": "#e0322b", "solid": true},
+    {"shape": "cylinder", "size": [0.178, 0.09], "pos": [0.24, 0.36, 0], "color": "#ffd24a", "solid": true},
+    {"shape": "sphere", "size": [0.185], "pos": [0.24, -0.02, 0], "color": "#e0322b", "solid": true},
+    {"shape": "cylinder", "size": [0.17, 0.32], "pos": [0.42, -0.04, 0], "rot": [0, 0, 90], "color": "#2fa35a", "solid": true},
+    {"shape": "sphere", "size": [0.178], "pos": [0.6, -0.04, 0], "color": "#e0322b", "solid": true}
+   ]
+  },
+  {
+   "name": "pencil",
+   "size": 0.5,
+   "parts": [
+    {"shape": "cylinder", "size": [0.13, 1.3], "pos": [0, 0, 0], "color": "#ffc21f", "solid": true},
+    {"shape": "cylinder", "size": [0.138, 0.16], "pos": [0, -0.7, 0], "color": "#c3c9d4", "solid": true},
+    {"shape": "cylinder", "size": [0.13, 0.2], "pos": [0, -0.86, 0], "color": "#ff7f9f", "solid": true},
+    {"shape": "cone", "size": [0.13, 0.32], "pos": [0, 0.81, 0], "color": "#f0cf9a", "solid": true},
+    {"shape": "cone", "size": [0.052, 0.13], "pos": [0, 0.915, 0], "color": "#22252f", "solid": true}
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "I'm not thanking Grandma for *SOCKS!*",
+   "speaker": "kid",
+   "how": "outraged, loud, like it's a crime",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "Will Grandma spot the AI? *YES* or *NO*",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["angry", "deadpan"],
+    "actions": ["show", "hold"],
+    "holds": ["socks", "pencil"],
+    "shots": ["two kid", "medium kid"]
+   }
+  },
+  {
+   "narration": "One card. *Three* sentences.",
+   "speaker": "mom",
+   "how": "calm, dry, not negotiable",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["angry", "deadpan"],
+    "actions": ["hold", "show"],
+    "holds": ["socks", "pencil"],
+    "shots": ["medium mom"]
+   }
+  },
+  {
+   "narration": "My AI wrote it in *ONE* second!",
+   "speaker": "kid",
+   "how": "bragging, very fast, delighted with himself",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["smug", "confused"],
+    "actions": ["show", "hold"],
+    "holds": ["tablet:DONE!", "pencil"],
+    "signs": ["1 CARD|green", ""],
+    "props": ["letter"],
+    "shots": ["medium kid", "two kid"]
+   }
+  },
+  {
+   "narration": "Did you *read* it?",
+   "speaker": "mom",
+   "how": "sweet and suspicious, slowly",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["smug", "thinking"],
+    "actions": ["hold", "hold"],
+    "holds": ["tablet:DONE!", "pencil"],
+    "signs": ["1 CARD|green", ""],
+    "shots": ["closeup mom"]
+   }
+  },
+  {
+   "narration": "Nope! It's doing the whole *FAMILY!*",
+   "speaker": "kid",
+   "how": "cheerful, unstoppable, speeding up",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["laughing", "shocked"],
+    "actions": ["show", "hold"],
+    "holds": ["tablet:12", "pencil"],
+    "signs": ["12 CARDS|green", ""],
+    "props": ["letter*12"],
+    "shots": ["two kid"]
+   }
+  },
+  {
+   "narration": "My dentist! The bus driver! The *DOG!*",
+   "speaker": "kid",
+   "how": "power-mad, shouting names like a game show host",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["laughing", "shocked"],
+    "actions": ["show", "hold"],
+    "holds": ["tablet:60", "pencil"],
+    "signs": ["60 CARDS|green", ""],
+    "props": ["letter*60", "dog"],
+    "shots": ["wide", "two kid"],
+    "camera": "shake"
+   }
+  },
+  {
+   "narration": "Dear... [record_scratch] *insert name here.*",
+   "speaker": "mom",
+   "how": "reading out loud, puzzled, then completely flat",
+   "pause": 0.3,
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["confused", "deadpan"],
+    "actions": ["hold", "show"],
+    "holds": ["tablet:60", "letter:DEAR [NAME]"],
+    "signs": ["60 CARDS|green", ""],
+    "shots": ["medium mom", "insert letter"]
+   }
+  },
+  {
+   "narration": "Uh-oh. I already *mailed* Grandma's.",
+   "speaker": "kid",
+   "how": "tiny guilty voice, almost a whisper",
+   "pause": 0.2,
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["sweating", "deadpan"],
+    "actions": ["hold", "hold"],
+    "holds": ["tablet:SENT", "letter:DEAR [NAME]"],
+    "signs": ["60 CARDS|green", ""],
+    "shots": ["medium kid", "closeup mom"]
+   }
+  },
+  {
+   "narration": "[door] Grandma sent a *PRESENT!* She didn't notice!",
+   "speaker": "kid",
+   "how": "screaming with joy, out of breath",
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "card": "three days later",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["happy", "smug"],
+    "actions": ["show", "hold"],
+    "holds": ["gift", "mug"],
+    "signs": ["60 CARDS|green", ""],
+    "shots": ["two kid", "medium kid"]
+   }
+  },
+  {
+   "narration": "Dear... *insert grandson here.*",
+   "speaker": "kid",
+   "how": "reading out loud, happy at first, then slower and slower",
+   "pause": 0.3,
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["confused", "smug"],
+    "actions": ["show", "hold"],
+    "holds": ["letter:DEAR [GRANDSON]", "mug"],
+    "signs": ["60 CARDS|green", ""],
+    "shots": ["medium kid", "insert letter"]
+   }
+  },
+  {
+   "narration": "Enjoy your... *insert present.*",
+   "speaker": "kid",
+   "how": "reading, voice shrinking to nothing",
+   "pause": 0.5,
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["shocked", "smug"],
+    "actions": ["show", "hold"],
+    "holds": ["box:[PRESENT]", "mug"],
+    "signs": ["60 CARDS|green", ""],
+    "shots": ["insert box", "closeup kid"]
+   }
+  },
+  {
+   "narration": "Three sentences. *Each.*",
+   "speaker": "mom",
+   "how": "sweet as sugar, a tiny pause before the last word",
+   "pause": 0.5,
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["shocked", "smug"],
+    "actions": ["rest", "show"],
+    "holds": ["", "pencil"],
+    "signs": ["0 OF 60|red", ""],
+    "shots": ["medium mom", "closeup kid"]
+   }
+  },
+  {
+   "narration": "",
+   "speaker": "kid",
+   "how": "",
+   "seconds": 1.9,
+   "visual": {
+    "layout": "skit3d",
+    "headline": "",
+    "setting3d": "home",
+    "cast": ["kid", "mom"],
+    "moods": ["deadpan", "smug"],
+    "actions": ["hold", "thumbs_up"],
+    "holds": ["pencil", ""],
+    "signs": ["0 OF 60|red", ""],
+    "shots": ["wide"]
+   }
+  }
+ ]
+}
