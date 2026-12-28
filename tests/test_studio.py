@@ -223,6 +223,19 @@ def test_a_script_can_only_use_things_that_exist_and_look_at_things_that_are_the
     assert script({"props": ["unicorn*3"], "holds": ["unicorn"], "shots": ["insert unicorn"]}, things=[own]).things[0].size == .8
 
 
+def test_a_tall_machine_fills_the_picture_and_still_fits():
+    def shown(wide, high):
+        m = machines.Machine({"parts": [{"shape": "box", "at": [0, 0, 0], "size": [wide, high, 1], "label": "body"}]})
+        view = machines.views(m, {"index": 1, "start": 0.0, "end": 2.0, "visual": {"camera": "push_in"}, "words": []}, lambda n, on=None: [0.0, 2.0], whole=True)[0]
+        seen = np.array([view.seen(c, 1.9) for c in m.parts[0].corners()])
+        return seen.min(0), seen.max(0)
+
+    (left, top), (right, bottom) = shown(3, 6)
+    assert bottom - top > 1000 and top > 150 and bottom < 1500 and left > 100 and right < 980
+    (left, _), (right, _) = shown(6, 2.5)  # a wide one has no room to come closer
+    assert right - left > 850 and left > 0 and right < 1080
+
+
 def test_the_fridge_is_in_the_kitchen():
     def script(**v):
         return Script(title="x", music_mood="funny", sources_needed=[], scenes=[Scene(narration="Hi", speaker="mom", visual=SceneVisual(layout="skit3d", headline="", cast=["mom"], **v))])
