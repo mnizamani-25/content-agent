@@ -1,12 +1,14 @@
 {
- "status": "queued",
+ "status": "learned",
  "tries": 1,
- "error": "Claude didn't finish studying it",
+ "error": "",
  "added": "2026-12-26 11:06:39",
  "title": "Trading Explained For Complete Beginners - In 17 Minutes",
  "channel": "Jason Graystone",
  "published": "2026-03-16",
  "seconds": 1022,
- "views": 2112334,
- "likes": 36833
+ "views": 2133598,
+ "likes": 37100,
+ "learned": "2026-12-28",
+ "announced": false
 }

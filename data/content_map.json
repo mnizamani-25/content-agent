@@ -55,6 +55,22 @@
       "date": "2026-12-22",
       "result": "hit",
       "views": 999
+    },
+    {
+      "topic": "Help Desk #4 skit: Christmas morning, the customer's new tablet is 'dead' because it's plugged into the tree lights; charge with the box charger and cable, then run updates",
+      "niche": "AI & tech",
+      "made_by_us": true,
+      "date": "2026-12-25",
+      "result": "flop",
+      "views": 2
+    },
+    {
+      "topic": "'In this world' skit: everyone can see your credit card bill after Christmas shopping; pay in full to avoid roughly 20% interest",
+      "niche": "Business & money",
+      "made_by_us": true,
+      "date": "2026-12-25",
+      "result": "flop",
+      "views": 4
     }
   ]
 }

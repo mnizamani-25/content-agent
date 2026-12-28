@@ -5415,7 +5415,17 @@
       "views": 2,
       "likes": 0,
       "comments": 0
-    }
+    },
+    "stats": {
+      "youtube": {
+        "views": 2,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "stats_total_views": 2,
+    "normal_views": 141,
+    "result": "flop"
   },
   {
     "id": "2026-12-25-2",
@@ -5886,7 +5896,17 @@
       "views": 4,
       "likes": 0,
       "comments": 0
-    }
+    },
+    "stats": {
+      "youtube": {
+        "views": 4,
+        "likes": 0,
+        "comments": 0
+      }
+    },
+    "stats_total_views": 4,
+    "normal_views": 139.0,
+    "result": "flop"
   },
   {
     "id": "2026-12-25-3",
@@ -9232,7 +9252,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 595,
+      "views": 592,
       "likes": 5,
       "comments": 0
     },
@@ -10532,7 +10552,7 @@
     "posted_at": "2026-12-26T17:25:39.393991-06:00",
     "handled_comment_ids": [],
     "numbers": {
-      "views": 723,
+      "views": 721,
       "likes": 2,
       "comments": 0
     }
@@ -13159,7 +13179,7 @@
     "posted_at": "2026-12-27T12:33:20.942600-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1291,
+      "views": 1277,
       "likes": 16,
       "comments": 1
     }
@@ -14379,7 +14399,7 @@
     "posted_at": "2026-12-27T16:09:06.547446-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1136,
+      "views": 1129,
       "likes": 9,
       "comments": 1
     }
@@ -21768,7 +21788,7 @@
     ],
     "posted_at": "2026-12-27T20:01:05.424091-06:00",
     "numbers": {
-      "views": 1191,
+      "views": 1200,
       "likes": 11,
       "comments": 1
     }
@@ -30934,7 +30954,7 @@
     "posted_at": "2026-12-27T18:46:43.469941-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1024,
+      "views": 1013,
       "likes": 4,
       "comments": 1
     }
@@ -32091,7 +32111,12 @@
     ],
     "tries": 1,
     "posted_at": "2026-12-28T12:43:44.796306-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "numbers": {
+      "views": 218,
+      "likes": 4,
+      "comments": 1
+    }
   },
   {
     "id": "2026-12-28-how",
