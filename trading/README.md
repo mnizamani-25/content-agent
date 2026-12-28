@@ -1,5 +1,6 @@
 # Stock trend-dip trading bot
 
+Backup copy of the live code, used only when the private stock-trading-bot repository cannot be opened. The research files (`research/`) are kept there only.
 Separate from the video pipeline. Trades a small ($75) Robinhood account once every weekday.
 It replaced the ETF dip-buy bot (`engine.py`, retired) on 2026-12-23, before that bot had placed any order.
 
