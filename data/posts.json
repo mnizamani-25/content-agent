@@ -43969,5 +43969,1058 @@
       "name": "reel-2026-12-28-test-1302"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-28-3",
+    "date": "2026-12-28",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "HELP DESK #6 skit: the customer tries to return one cactus without a receipt; the robot swaps it for a cactus, then gives him a second and ten more for free, the manager takes them all back, and his apology gift is 45 cacti",
+      "niche": "Business & money",
+      "angle": "The customer wants one small thing: to give back a bad gift. We see three things happen, each bigger: the robot swaps his cactus for the same cactus and drops a second one (buy one, get one free), Gold Member status brings ten more (12), and the manager takes them all back (0) before his little something for the trouble rains down (45). It works if you can follow the number on the sign over his head with the sound off, and if people send it to whoever is standing at a returns desk this week.",
+      "funny": true,
+      "hook_pattern": "I want to return my [bad gift]!",
+      "hook_line": "I want to return this cactus! OW!",
+      "style": "Neon",
+      "why": "Gift returns are this week's news (Fortune, KEYT and the BBB all wrote about fees and stricter rules between December 26 and 28), and a customer who demands something at the counter is our best kind of start: 'I want a refund on my free app!' kept 55%, the free trial 60%. Help Desk hasn't had an episode since December 26. Tactic guess: 'Leaves with 45?' is on screen from the first frame, so people guess yes or no; the manager takes all twelve back, which makes 'no' look right, and the end settles it. The other two ideas: a HELP DESK where a caller wants a human and ends up as the only one in the building (mostly talk), and a BROKE GUY, SMART ROBOT who spends $900 on things for saving money (too close to our half-off sale skit). The other two first seconds: 'It won't let GO of me!' with the cactus stuck to his hoodie (the customer is in trouble, but nobody knows it's about a return), and 'I came to return ONE!' in the middle of twelve cacti (gives away the count). It's worth another returns episode if at least 55% stay past the start. No factual claims in the script; the sources show that the topic is current and that both plurals are correct."
+    },
+    "script": {
+      "title": "He tried to return ONE cactus",
+      "scenes": [
+        {
+          "narration": "I want to return this *cactus!* *OW!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Returns *1 cactus*. Leaves with *45?*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "wave"
+            ],
+            "holds": [
+              "cactus",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "RETURNS|blue"
+            ],
+            "state": [],
+            "shots": [
+              "two customer",
+              "medium customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "fed up and loud, then a sudden yelp of pain on the last word",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "No receipt? You can swap it for...",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "neutral",
+              "thinking"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "chin"
+            ],
+            "holds": [
+              "cactus",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "1 CACTUS|yellow",
+              "RETURNS|blue"
+            ],
+            "state": [],
+            "shots": [
+              "medium bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "chirpy shop assistant, looking it up, trailing off",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[crickets] A *cactus.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "confused",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show"
+            ],
+            "holds": [
+              "cactus",
+              "cactus"
+            ],
+            "props": [],
+            "signs": [
+              "1 CACTUS|yellow",
+              "RETURNS|blue"
+            ],
+            "state": [],
+            "shots": [
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "very proud of the offer",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "That's the *SAME* cactus!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "cactus",
+              "cactus"
+            ],
+            "props": [],
+            "signs": [
+              "1 CACTUS|yellow",
+              "RETURNS|blue"
+            ],
+            "state": [],
+            "shots": [
+              "medium customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "outraged, voice cracking on the shouted word",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "But today it's buy one, get one *FREE!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "cheer"
+            ],
+            "holds": [
+              "cactus",
+              ""
+            ],
+            "props": [
+              "cactus"
+            ],
+            "signs": [
+              "2 CACTUSES|orange",
+              "RETURNS|blue"
+            ],
+            "state": [],
+            "shots": [
+              "two bot",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "thrilled, like a TV ad",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "No! I'm returning *BOTH!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "thinking"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "chin"
+            ],
+            "holds": [
+              "cactus",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "2 CACTUSES|orange",
+              "RETURNS|blue"
+            ],
+            "state": [],
+            "shots": [
+              "two customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "losing patience, fast",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[tada] Gold Member! You get ten *FREE!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "laughing"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "cheer"
+            ],
+            "holds": [
+              "cactus",
+              ""
+            ],
+            "props": [
+              "cactus",
+              "cactus*10"
+            ],
+            "signs": [
+              "12 CACTUSES|red",
+              "RETURNS|blue"
+            ],
+            "state": [],
+            "shots": [
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "ecstatic game show host",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*TWELVE* cactuses?!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest"
+            ],
+            "holds": [
+              "cactus",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "12 CACTUSES|red",
+              "RETURNS|blue"
+            ],
+            "state": [],
+            "shots": [
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "shrieking in disbelief",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Cacti.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "deadpan"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "point_up"
+            ],
+            "holds": [
+              "cactus",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "12 CACTUSES|red",
+              "RETURNS|blue"
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "deadpan, flat, one dry little correction",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Get me the *MANAGER!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "shocked"
+            ],
+            "setting3d": "store",
+            "camera": "shake",
+            "actions": [
+              "hold",
+              "rest"
+            ],
+            "holds": [
+              "cactus",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "12 CACTUSES|red",
+              "RETURNS|blue"
+            ],
+            "state": [],
+            "shots": [
+              "low customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "screaming at the ceiling",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "So sorry, sir. We'll take them *all.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "shocked",
+              "neutral",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "rest",
+              "explain"
+            ],
+            "holds": [
+              "",
+              "",
+              ""
+            ],
+            "props": [
+              "none"
+            ],
+            "signs": [
+              "0 CACTUSES|green",
+              "RETURNS|blue",
+              "MANAGER|purple"
+            ],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "warm, smooth, deeply apologetic",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Zero *CACTI!* I love this store!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "laughing",
+              "happy",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "cheer",
+              "nod",
+              "rest"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "0 CACTI|green",
+              "RETURNS|blue",
+              "MANAGER|purple"
+            ],
+            "state": [],
+            "shots": [
+              "medium customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "sobbing with joy, laughing",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And a little something for your *trouble.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "happy",
+              "happy",
+              "smug"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "rest",
+              "point_up"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "0 CACTI|green",
+              "RETURNS|blue",
+              "MANAGER|purple"
+            ],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "kind, generous, a wink in the voice",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "shocked",
+              "happy",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "shake",
+            "actions": [
+              "hold",
+              "cheer",
+              "rest"
+            ],
+            "holds": [
+              "cactus",
+              "",
+              ""
+            ],
+            "props": [
+              "cactus*44"
+            ],
+            "signs": [
+              "45 CACTI|red",
+              "",
+              "MANAGER|purple"
+            ],
+            "state": [],
+            "shots": [
+              "wide"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 2.2,
+          "sfx": []
+        },
+        {
+          "narration": "Want a gift *receipt?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "deadpan",
+              "happy",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "lean_in",
+              "rest"
+            ],
+            "holds": [
+              "cactus",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "45 CACTI|red",
+              "",
+              "MANAGER|purple"
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "sweet, helpful, completely innocent",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "boss"
+            ],
+            "moods": [
+              "deadpan",
+              "happy",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest",
+              "rest"
+            ],
+            "holds": [
+              "cactus",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "45 CACTI|red",
+              "",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.5,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "HELP DESK #6",
+      "world": [],
+      "machine": [],
+      "things": [],
+      "chapters": [],
+      "ask": "Cacti or cactuses?",
+      "timer": false,
+      "voice": "extra_hype",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://fortune.com/2026/12/28/holiday-returns-fraud-abuse-100-billion-retailers-shoppers/",
+      "https://shopping.yahoo.com/gift-ideas/articles/returning-christmas-gifts-wary-return-194831559.html",
+      "https://keyt.com/news/santa-barbara-s-county/2026/12/28/returns-and-gift-card-purchases-get-shoppers-back-to-stores-but-some-get-restocking-fees/",
+      "https://www.merriam-webster.com/dictionary/cactus"
+    ],
+    "campaign": "",
+    "tactic": "guess",
+    "first_comment": "Who guessed 45, and who believed the manager? 🌵",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 27.9,
+      "theme": "Neon",
+      "cover_ms": 1400,
+      "caption": "He walked in with one cactus and no receipt 🌵\nWhat's the worst gift you ever tried to give back?\nFollow for the next call at the Help Desk.\n\n#funny #giftreturns #customerservice #relatable",
+      "youtube_title": "He tried to return ONE cactus 💀"
+    },
+    "artifact": {
+      "run_id": "52397450896",
+      "name": "reel-2026-12-28-3"
+    },
+    "platforms": {}
   }
 ]
