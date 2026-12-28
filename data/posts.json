@@ -21681,7 +21681,7 @@
   {
     "id": "2026-12-27-how",
     "date": "2026-12-27",
-    "status": "approved",
+    "status": "posted",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
@@ -30824,7 +30824,19 @@
       "run_id": "52182328143",
       "name": "reel-2026-12-27-how"
     },
-    "platforms": {},
-    "channel": "how"
+    "platforms": {
+      "youtube": {
+        "id": "iys6bKJmCLI",
+        "url": "https://youtube.com/shorts/iys6bKJmCLI",
+        "commented": "UgwsHbY8VlzsBbJWftN4AaABAg"
+      }
+    },
+    "channel": "how",
+    "handled_comment_ids": [
+      "UgwsHbY8VlzsBbJWftN4AaABAg"
+    ],
+    "tries": 1,
+    "posted_at": "2026-12-27T18:46:43.469941-06:00",
+    "post_errors": {}
   }
 ]
