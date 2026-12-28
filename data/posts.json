@@ -30942,7 +30942,7 @@
   {
     "id": "2026-12-28",
     "date": "2026-12-28",
-    "status": "approved",
+    "status": "posted",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
@@ -32074,7 +32074,24 @@
       "run_id": "52287313566",
       "name": "reel-2026-12-28"
     },
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "id": "66n1-TJMJo0",
+        "url": "https://youtube.com/shorts/66n1-TJMJo0",
+        "commented": "UgxUJ0Vj83lZGXC03Gh4AaABAg"
+      },
+      "tiktok": {
+        "id": "6b32ad9926472f34b875f64d",
+        "url": "https://tiktok.com/@funbruh2/video/7724427114119728398",
+        "via": "buffer"
+      }
+    },
+    "handled_comment_ids": [
+      "UgxUJ0Vj83lZGXC03Gh4AaABAg"
+    ],
+    "tries": 1,
+    "posted_at": "2026-12-28T12:43:44.796306-06:00",
+    "post_errors": {}
   },
   {
     "id": "2026-12-28-how",
