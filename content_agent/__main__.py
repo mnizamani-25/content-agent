@@ -403,7 +403,7 @@ def cmd_engage(cfg) -> int:
 def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     p = argparse.ArgumentParser(prog="content_agent")
-    p.add_argument("command", choices=["brief", "hand-over", "finish", "post", "engage", "status", "check", "render", "storyboard", "film-plan", "film-part", "film-join", "clip-prep", "clip-render", "clip-auto", "clip-done", "listen",
+    p.add_argument("command", choices=["brief", "hand-over", "finish", "post", "engage", "status", "check", "render", "storyboard", "film-plan", "film-part", "film-join", "clip-prep", "clip-render", "clip-auto", "clip-done", "listen", "moments-save",
                                        "learn-add", "learn-find", "learn-watch", "learn-check", "learn-save", "learn-report", "rules"])
     p.add_argument("jobs", nargs="*", help="rules: which rulebooks to print (all of them if you name none)")
     p.add_argument("--dry-run", action="store_true")
@@ -464,6 +464,10 @@ def main(argv=None) -> int:
         if args.command == "learn-check":
             return learn.check()
         return {"learn-watch": learn.watch_next, "learn-save": learn.save, "learn-report": learn.report}[args.command](cfg)
+    if args.command == "moments-save":
+        from . import moments
+
+        return moments.save()
     if args.command == "check":
         from . import check
         return check.run(cfg, args.only)

@@ -1,0 +1,19 @@
+[
+ {
+  "title": "The corner taken quickly",
+  "match": "Liverpool 4-0 Barcelona, Champions League semi-final, 7 May 2019",
+  "hook": "Barcelona turned their backs.",
+  "beats": [
+   "3-3 on aggregate in the 79th minute, Liverpool win a corner",
+   "A ball boy rolls a spare ball to Alexander-Arnold",
+   "He starts to walk away as if Shaqiri will take it",
+   "He turns back and plays it to the unmarked Origi",
+   "Origi scores; Liverpool go through 4-3"
+  ],
+  "sources": [
+   "https://www.euronews.com/2019/05/08/quick-corner-was-instinct-says-liverpools-alexander-arnold",
+   "https://www.skysports.com/football/news/11713953/liverpool-4-0-barcelona-agg-4-3-liverpool-complete-stunning-comeback-to-reach-champions-league-final"
+  ],
+  "status": "made"
+ }
+]

@@ -1,0 +1,68 @@
+name: Find moments to rebuild
+
+# Once a week Claude, on your subscription, looks for football moments worth rebuilding in toy 3D. New ones are added to
+# data/moments.json and listed on Telegram. Nothing is made or posted from here: you pick.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 1 * * 1" # Sunday 7:20pm Central, when no video is being written
+
+permissions:
+  contents: write
+  id-token: write # lets the Claude Code action sign in to GitHub as the Claude app
+
+concurrency:
+  group: find-moments
+  cancel-in-progress: false
+
+jobs:
+  find:
+    name: Find moments
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt && mkdir -p media
+
+      # Claude only gets search and the media folder: no other secrets are in this step.
+      - name: Claude looks for them (your subscription)
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: >-
+            --model claude-opus-5-6
+            --fallback-model claude-sonnet-5-5
+            --permission-mode acceptEdits
+            --max-turns 60
+            --allowedTools "Read,Glob,Grep,LS,Write,Edit,WebSearch,WebFetch"
+            --disallowedTools "Edit(content_agent/**),Edit(data/**),Edit(.github/**),Edit(scripts/**),Edit(config.yaml),Write(content_agent/**),Write(data/**),Write(.github/**),Write(scripts/**)"
+          prompt: |
+            Find 5 football moments worth rebuilding as a 25-35 second 3D video for TikTok and Shorts.
+            First read data/skills/research.md, and data/moments.json: don't repeat anything in it.
+            A good one can be told in a few seconds of play, hinges on something most fans missed (who wasn't looking, who
+            ran where, a rule, a trick), can be drawn with simple figures and lines on a pitch, and people still argue
+            about it or love it. Include at least two from the last 30 days, if real ones exist, and search for them.
+            No injuries, deaths, crowd trouble or abuse.
+            Every beat must come from a source you opened; leave out what no source says. Never invent times or distances.
+            Write media/moments.json: a JSON list of objects with exactly title, match (teams, competition, date), hook (the
+            first spoken line, at most 8 words, the problem itself), beats (list of short sentences, in order) and sources
+            (URLs from at least two different sites). Only write inside media/.
+      - name: Check them, save them and send the list
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python -m content_agent moments-save
+          scripts/commit_state.sh "New moments to rebuild"
+      - name: Tell the owner if it broke
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: scripts/alert.sh "I couldn't look for new moments this week."
