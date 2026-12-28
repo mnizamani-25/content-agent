@@ -38,11 +38,17 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           cd "$RUNNER_TEMP/job"
-          agy models || true
-          code=0
-          time timeout 900 agy -p "$(cat gemini_research_test.md)" --output-format stream-json > out.jsonl 2> err.txt < /dev/null || code=$?
-          echo "exit code: $code"
-          echo "--- messages"; tail -c 4000 err.txt
-          echo "--- kinds of events"; jq -r '[.type, .subtype, .status, .tool_name] | map(select(. != null) | tostring) | join(" ")' out.jsonl | sort | uniq -c || true
-          echo "--- last event"; tail -n 1 out.jsonl
+          # Its own default (Gemini 4 Neon) has no free allowance at all: take the first one that answers.
+          for model in gemini-4-hydrogen-high gemini-4-carbon-high gemini-3.8-flash-high gemini-3.7-flash-high; do
+            code=0
+            echo "=== $model"
+            time timeout 420 agy -p "$(cat gemini_research_test.md)" --model "$model" --output-format stream-json > out.jsonl 2> err.txt < /dev/null || code=$?
+            echo "exit code: $code"
+            grep -o "limit: [0-9]*, model: [a-z0-9.-]*, description: [A-Za-z ]*" err.txt | sort -u || true
+            [ "$code" != 0 ] || break
+          done
+          echo "--- messages"; tail -c 1500 err.txt
+          echo "--- steps"; jq -c 'select(.event != "result")' out.jsonl | cut -c1-500 | head -120 || true
+          echo "--- result"; jq 'select(.event == "result") | .result | del(.response)' out.jsonl
+          jq -r 'select(.event == "result") | .result.response' out.jsonl | tee -a "$GITHUB_STEP_SUMMARY"
           exit $code
