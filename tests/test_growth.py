@@ -44,6 +44,14 @@ def test_every_tactic_gets_its_turn():
     assert lines == ["duck: 1 videos, 10.0 likes and 1.0 comments per 1,000 views, 80% watched"]
 
 
+def test_openings_are_ranked_by_who_stayed():
+    first = lambda s: {"scenes": [{"narration": s, "visual": {"headline": s.upper()}}]}  # noqa: E731
+    posts = [post(n, 500, retention={"stayed_past_the_start": n + "%"}, script=first(f"line {n}")) for n in ("23", "55", "9")] + [post("no", 500)]
+    assert [x.split()[0] for x in growth.openings(posts)] == ["55%", "23%", "9%"]
+    text = growth.section(posts, NOW)
+    assert "swiping away" in text and "LINE 55" in text and "swiping away" not in growth.section(posts[:2], NOW)
+
+
 def test_numbers_are_read_in_one_request(monkeypatch):
     saved, asked = [], []
     posts = [post("a", 0), post("b", 0), post("c", 0, status="approved", platforms={})]

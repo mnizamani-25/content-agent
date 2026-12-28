@@ -199,7 +199,7 @@ def test_a_weak_start_goes_back_to_the_writer():
     good.ask = "Ever done this?"
     good.scenes[0].visual.headline, good.scenes[0].narration = "Tablet is *DEAD*", "Hello? My new tablet is *dead!*"
     assert daily.weak_start(good) == ""
-    for what, change in (("headline", {"headline": ""}), ("headline", {"headline": "He called tech support on Christmas because his tablet died"})):
+    for what, change in (("headline", {"headline": ""}), ("series", {"headline": "Help Desk *#2*"}), ("headline", {"headline": "He called tech support on Christmas because his tablet died"})):
         bad = good.model_copy(deep=True)
         bad.scenes[0].visual = bad.scenes[0].visual.model_copy(update=change)
         assert what in daily.weak_start(bad)

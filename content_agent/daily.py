@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import shutil
 from datetime import timedelta
 from pathlib import Path
@@ -244,6 +245,8 @@ def weak_start(script: Script) -> str:
     title, line = first.visual.headline.replace("*", "").split(), first.narration.replace("*", "").split()
     if not 2 <= len(title) <= 8:
         return f"The hook: the first scene needs a `headline` of 3 to 6 words that makes a stranger ask \"what happens now?\" (it has {len(title)} words)."
+    if re.search(r"#\s*\d", first.visual.headline):
+        return "The hook: a show's number says nothing to a stranger. Put it in `series`, and in the `headline` what's going wrong."
     if not line or len(line) > 12:
         return f"The hook: somebody has to say something in the first scene, and it has to be out within two seconds: at most 12 words (it has {len(line)})."
     if not 2 <= len(script.ask.split()) <= 6:

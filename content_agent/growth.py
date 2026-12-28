@@ -71,6 +71,17 @@ def by_tactic(posts: list[dict]) -> list[str]:
     return lines
 
 
+def openings(posts: list[dict]) -> list[str]:
+    """Our first scenes, from the one most people stayed for to the one most people swiped away."""
+    seen = []
+    for p in posts:
+        stayed, scenes = (p.get("retention") or {}).get("stayed_past_the_start"), (p.get("script") or {}).get("scenes") or []
+        if stayed and scenes:
+            head = (scenes[0].get("visual") or {}).get("headline", "")
+            seen.append((int(stayed.rstrip("%")), f'{stayed} stayed, {_views(p):,} views: on screen "{head}", said "{scenes[0].get("narration", "")}"'))
+    return [line for _, line in sorted(seen, reverse=True)]
+
+
 def section(posts: list[dict], now: datetime) -> str:
     """The part of the daily brief about our own winners and today's tactic."""
     out, normal = [], usual(posts)
@@ -86,6 +97,10 @@ def section(posts: list[dict], now: datetime) -> str:
                        + "; ".join(f"\"{_title(p)}\" ({_views(p):,} views, {(p.get('video') or {}).get('seconds')} s)" for p in best))
     if normal:
         out.append(f"Our usual video gets {normal:,.0f} views.")
+    if len(lines := openings(posts)) >= 3:
+        lines = lines if len(lines) <= 8 else [*lines[:5], *lines[-3:]]
+        out.append("**The first two seconds decide how many people YouTube shows it to.** How many stayed instead of swiping away, best first. Write yours like the ones at the top:\n"
+                   + "\n".join("- " + x for x in lines))
     tactic = next_tactic(posts)
     out.append(f"**Today's tactic is `{tactic}`** (put that word in `tactic`, and use only this one, so we can compare them): {TACTICS[tactic]}\n"
                "It serves the joke. If it would spoil this story, use `none` and say so in `why`. `first_comment` is what the channel writes under the video: "

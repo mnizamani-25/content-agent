@@ -61,6 +61,24 @@ password is "password".
 5. End a cutaway with a question or a "spot the mistake"; a skit ends on its punchline (questions for the comments go in the caption).
 6. Never weapons, real brands' logos, real people's voices or kids-targeted content.
 
+# The first two seconds decide everything (our own numbers, Dec 27, 2026: 6 videos, so check them against the newer list in the brief)
+YouTube counts a view when a Short starts, and separately how many people were still there after the first seconds. For our videos both put them in the same order:
+55% stayed: 993 views. 50%: 968. 36%: 313. 34%: 217. 30%: 141. 23%: 115. How much of the video people watched after that did NOT: the one with 23% was watched
+to 94% and still stopped at 115 views. So a great story behind a weak start is wasted. Spend your time on scene 1.
+- **Both good ones start in the middle of an argument between two people, and the absurd thing is already on screen AND in the first line**: "POV: refund on a FREE app" +
+  "I want a refund on my free app!"; "That one friend who asks AI everything" + "Dude. Just order the burger." You get the whole joke in one second.
+- **What the weak ones did**: explain first ("Christmas Eve. A text says my package is stuck and I owe two dollars"); everybody happy, nothing wrong yet ("Best gift ever!");
+  a narrator who reads the title out loud; a show's name and number as the headline ("Help Desk #2"), which means nothing to a stranger.
+- Test yours: cover everything but the first line and the headline. Does a stranger know who's fighting about what, and is it already ridiculous? If not, start one scene later.
+
+# From other people's open-source video skills (Dec 28, 2026; their experience, not our numbers)
+- **No vague teasing** ("you won't believe this"). Say what kind of thing is coming, but not the answer itself.
+- **If you can't write three sharp first seconds for an idea, drop the idea**, not only the first second.
+- A pun that needs a moment to understand belongs at the end. In second 1, clear beats clever.
+- Machines: every sentence answers one small question and opens the next one ("...so where does the water go?"). A new picture every 2 to 4 seconds: first the whole thing, then
+  close on the part.
+- Start with the odd thing as a plain fact, let somebody doubt it out loud, and let it go wrong for the one who doubted.
+
 # What our own viewers do (YouTube's numbers, Dec 27, 2026: still few, so check them against newer ones in "Our last 14 videos")
 - **The joke stops, they leave.** Our three help desk skits that turned into a lesson lost most people there. "Refund on a FREE app": about half
   were still there, then came "Tip: check which permissions..." and about four seconds later it was a fifth. The AI that made up a book: down
