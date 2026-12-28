@@ -1837,7 +1837,7 @@
     "stats_total_views": 961,
     "normal_views": null,
     "result": "baseline",
-    "retention_day": "2026-12-27",
+    "retention_day": "2026-12-28",
     "retention": {
       "curve": {
         "10%": 1.31,
@@ -1853,6 +1853,7 @@
       },
       "average_percent_viewed": 71.7,
       "average_seconds_viewed": 15,
+      "stayed_past_the_start": "50%",
       "views": 968,
       "most_left_during": {
         "from": "20%",
@@ -3162,7 +3163,7 @@
     "handled_comment_ids": [
       "UgxV6lOxnfZAC4mD7RZ4AaABAg"
     ],
-    "retention_day": "2026-12-27",
+    "retention_day": "2026-12-28",
     "numbers": {
       "views": 137,
       "likes": 1,
@@ -3170,25 +3171,26 @@
     },
     "retention": {
       "curve": {
-        "10%": 1.47,
-        "20%": 1.21,
-        "30%": 1.05,
-        "40%": 0.95,
-        "50%": 0.74,
-        "60%": 0.74,
-        "70%": 0.74,
-        "80%": 0.74,
+        "10%": 1.44,
+        "20%": 1.26,
+        "30%": 1.11,
+        "40%": 1.04,
+        "50%": 0.85,
+        "60%": 0.81,
+        "70%": 0.78,
+        "80%": 0.78,
         "90%": 0.74,
         "100%": 0.74
       },
-      "average_percent_viewed": 90.5,
-      "average_seconds_viewed": 15,
-      "views": 126,
+      "average_percent_viewed": 94.2,
+      "average_seconds_viewed": 16,
+      "stayed_past_the_start": "23%",
+      "views": 137,
       "most_left_during": {
-        "from": "10%",
-        "to": "20%",
-        "lost": 0.26,
-        "line": "POV: you let AI run your money for one week."
+        "from": "40%",
+        "to": "50%",
+        "lost": 0.19,
+        "line": "Day one. It cancels every subscription you forgot. Honestly? Great. / Day three. It puts your snack budget into index funds."
       }
     }
   },
@@ -3534,33 +3536,34 @@
     "posted_at": "2026-12-25T00:07:42.409706-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-27",
+    "retention_day": "2026-12-28",
     "numbers": {
-      "views": 999,
+      "views": 1001,
       "likes": 2,
       "comments": 0
     },
     "retention": {
       "curve": {
         "10%": 1.06,
-        "20%": 0.93,
-        "30%": 0.75,
-        "40%": 0.62,
-        "50%": 0.52,
-        "60%": 0.36,
-        "70%": 0.19,
-        "80%": 0.16,
+        "20%": 0.94,
+        "30%": 0.77,
+        "40%": 0.61,
+        "50%": 0.51,
+        "60%": 0.33,
+        "70%": 0.18,
+        "80%": 0.15,
         "90%": 0.13,
-        "100%": 0.06
+        "100%": 0.07
       },
-      "average_percent_viewed": 51.5,
+      "average_percent_viewed": 50.9,
       "average_seconds_viewed": 14,
-      "views": 995,
+      "stayed_past_the_start": "55%",
+      "views": 999,
       "most_left_during": {
-        "from": "20%",
-        "to": "30%",
+        "from": "50%",
+        "to": "60%",
         "lost": 0.18,
-        "line": "Ma'am, it cost zero dollars. I can refund you zero dollars. / Then I want my time back. And my data!"
+        "line": "So you're not the customer. You're the product? / Tip: check which permissions your free apps have. Location, contacts, microphone. Turn off what they don't need."
       }
     }
   },
@@ -3912,27 +3915,28 @@
     "stats_total_views": 141,
     "normal_views": null,
     "result": "baseline",
-    "retention_day": "2026-12-27",
+    "retention_day": "2026-12-28",
     "retention": {
       "curve": {
         "10%": 1.02,
-        "20%": 0.71,
-        "30%": 0.5,
-        "40%": 0.33,
-        "50%": 0.26,
-        "60%": 0.21,
+        "20%": 0.72,
+        "30%": 0.51,
+        "40%": 0.35,
+        "50%": 0.28,
+        "60%": 0.23,
         "70%": 0.19,
         "80%": 0.19,
         "90%": 0.12,
-        "100%": 0.1
+        "100%": 0.09
       },
-      "average_percent_viewed": 40.2,
+      "average_percent_viewed": 40.8,
       "average_seconds_viewed": 12,
+      "stayed_past_the_start": "30%",
       "views": 141,
       "most_left_during": {
         "from": "10%",
         "to": "20%",
-        "lost": 0.31,
+        "lost": 0.3,
         "line": "Your AI made up a book! My teacher says it doesn't exist! / Ma'am, it's not lying. It's guessing the next word."
       }
     },
@@ -4280,22 +4284,30 @@
     "posted_at": "2026-12-24T08:31:51.301613-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-27",
+    "retention_day": "2026-12-28",
     "retention": {
       "curve": {
         "10%": 1.03,
-        "20%": 0.61,
-        "30%": 0.45,
-        "40%": 0.39,
-        "50%": 0.35,
-        "60%": 0.29,
-        "70%": 0.14,
+        "20%": 0.62,
+        "30%": 0.47,
+        "40%": 0.42,
+        "50%": 0.36,
+        "60%": 0.31,
+        "70%": 0.16,
         "80%": 0.12,
         "90%": 0.09,
-        "100%": 0.08
+        "100%": 0.07
       },
-      "average_percent_viewed": 39.3,
-      "average_seconds_viewed": 13
+      "average_percent_viewed": 40.7,
+      "average_seconds_viewed": 13,
+      "stayed_past_the_start": "34%",
+      "views": 250,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.41,
+        "line": "Christmas Eve. A text says my package is stuck and I owe two dollars. Click here! / Wait. Let me answer this one, boss."
+      }
     },
     "numbers": {
       "views": 250,
@@ -7744,7 +7756,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1414,
+      "views": 1417,
       "likes": 8,
       "comments": 0
     }
@@ -9164,7 +9176,7 @@
       "likes": 5,
       "comments": 0
     },
-    "retention_day": "2026-12-27",
+    "retention_day": "2026-12-28",
     "retention": {
       "curve": {
         "10%": 1.33,
@@ -9180,7 +9192,8 @@
       },
       "average_percent_viewed": 87.8,
       "average_seconds_viewed": 25,
-      "views": 559,
+      "stayed_past_the_start": "36%",
+      "views": 592,
       "most_left_during": {
         "from": "10%",
         "to": "20%",
@@ -9798,8 +9811,8 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1178,
-      "likes": 6,
+      "views": 1307,
+      "likes": 7,
       "comments": 0
     }
   },
@@ -10459,7 +10472,7 @@
     "posted_at": "2026-12-26T17:25:39.393991-06:00",
     "handled_comment_ids": [],
     "numbers": {
-      "views": 648,
+      "views": 653,
       "likes": 2,
       "comments": 0
     }
@@ -11124,7 +11137,7 @@
     "posted_at": "2026-12-26T19:45:34.518946-06:00",
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1358,
+      "views": 1374,
       "likes": 9,
       "comments": 0
     }
@@ -13086,7 +13099,7 @@
     "posted_at": "2026-12-27T12:33:20.942600-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1266,
+      "views": 1268,
       "likes": 16,
       "comments": 1
     }
@@ -14306,7 +14319,7 @@
     "posted_at": "2026-12-27T16:09:06.547446-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1104,
+      "views": 1126,
       "likes": 9,
       "comments": 1
     }
@@ -21695,7 +21708,7 @@
     ],
     "posted_at": "2026-12-27T20:01:05.424091-06:00",
     "numbers": {
-      "views": 1128,
+      "views": 1159,
       "likes": 12,
       "comments": 1
     }
@@ -30861,7 +30874,7 @@
     "posted_at": "2026-12-27T18:46:43.469941-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 800,
+      "views": 987,
       "likes": 4,
       "comments": 1
     }
