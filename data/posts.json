@@ -42555,5 +42555,1271 @@
       "name": "reel-2026-12-28-2"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-28-test-1302",
+    "date": "2026-12-28",
+    "status": "dry_run",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "MOM ALWAYS WINS #5 (Family) skit: the kid lets AI write his thank-you card for Grandma's socks, then 60 more; they all say 'Dear [NAME]', Grandma answers with 'Dear [GRANDSON]' and a box labelled [PRESENT], and he has to write all 60 by hand",
+      "niche": "Family",
+      "angle": "The kid wants out of one three-sentence thank-you card. We see 1, then 12, then 60 AI cards pile up, mom reads 'Dear [NAME]' on one, and Grandma sends the same blanks back. It works if, with the sound off, you can follow the sign over his head from 1 CARD to 60 CARDS to 0 OF 60 and get why the box says [PRESENT].",
+      "funny": true,
+      "hook_pattern": "I'm not [small polite thing] for [bad gift]!",
+      "hook_line": "I'm not thanking Grandma for SOCKS!",
+      "style": "Paper",
+      "why": "Thank-you cards are this week's chore in every family, and MOM ALWAYS WINS is one of our steadiest shows (1,191 to 1,422 views for the Family videos with numbers). It opens in the middle of an argument with the socks and the pencil already in the picture, like our two best openings. Tactic guess: the headline asks YES or NO, Grandma's present makes NO look right, and her letter flips it near the end. Two other first seconds we planned: the kid showing a tablet that says DONE! ('My AI thanked Grandma in ONE second!'), and starting on the blank box ('Grandma sent me NOTHING?!'). Ideas that lost: Help Desk, returning a $20 sweater until the fees eat the refund (too close to our recent sale and gift price videos), and 'there's nothing to eat' in front of a full fridge (nothing to do with this week)."
+    },
+    "script": {
+      "title": "AI wrote Grandma's thank-you card",
+      "scenes": [
+        {
+          "narration": "I'm not thanking Grandma for *SOCKS!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Will Grandma spot the AI? *YES* or *NO*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "angry",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "socks",
+              "pencil"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two kid",
+              "medium kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "outraged, loud, like it's a crime",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "One card. *Three* sentences.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "angry",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show"
+            ],
+            "holds": [
+              "socks",
+              "pencil"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "calm, dry, not negotiable",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "My AI wrote it in *ONE* second!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "smug",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "tablet:DONE!",
+              "pencil"
+            ],
+            "props": [
+              "letter"
+            ],
+            "signs": [
+              "1 CARD|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium kid",
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "bragging, very fast, delighted with himself",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Did you *read* it?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "tablet:DONE!",
+              "pencil"
+            ],
+            "props": [],
+            "signs": [
+              "1 CARD|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "sweet and suspicious, slowly",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Nope! It's doing the whole *FAMILY!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "laughing",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "tablet:12",
+              "pencil"
+            ],
+            "props": [
+              "letter*12"
+            ],
+            "signs": [
+              "12 CARDS|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "cheerful, unstoppable, speeding up",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "My dentist! The bus driver! The *DOG!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "laughing",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "tablet:60",
+              "pencil"
+            ],
+            "props": [
+              "letter*60",
+              "dog"
+            ],
+            "signs": [
+              "60 CARDS|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "wide",
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "power-mad, shouting names like a game show host",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Dear... [record_scratch] *insert name here.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "confused",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show"
+            ],
+            "holds": [
+              "tablet:60",
+              "letter:DEAR [NAME]"
+            ],
+            "props": [],
+            "signs": [
+              "60 CARDS|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "insert letter"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "reading out loud, puzzled, then completely flat",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Uh-oh. I already *mailed* Grandma's.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "sweating",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "tablet:SENT",
+              "letter:DEAR [NAME]"
+            ],
+            "props": [],
+            "signs": [
+              "60 CARDS|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium kid",
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "tiny guilty voice, almost a whisper",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[door] Grandma sent a *PRESENT!* She didn't notice!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "happy",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "gift",
+              "mug"
+            ],
+            "props": [],
+            "signs": [
+              "60 CARDS|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid",
+              "medium kid"
+            ],
+            "card": "three days later",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "screaming with joy, out of breath",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Dear... *insert grandson here.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "confused",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "letter:DEAR [GRANDSON]",
+              "mug"
+            ],
+            "props": [],
+            "signs": [
+              "60 CARDS|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium kid",
+              "insert letter"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "reading out loud, happy at first, then slower and slower",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Enjoy your... *insert present.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "box:[PRESENT]",
+              "mug"
+            ],
+            "props": [],
+            "signs": [
+              "60 CARDS|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "insert box",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "reading, voice shrinking to nothing",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Three sentences. *Each.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "show"
+            ],
+            "holds": [
+              "",
+              "pencil"
+            ],
+            "props": [],
+            "signs": [
+              "0 OF 60|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "sweet as sugar, a tiny pause before the last word",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "deadpan",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "thumbs_up"
+            ],
+            "holds": [
+              "pencil",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "0 OF 60|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "wide"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.9,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "AI chatbots sometimes leave fill-in-the-blank placeholders like [Name] in the letters they write"
+      ],
+      "captions": "single",
+      "series": "MOM ALWAYS WINS #5",
+      "world": [
+        "christmas"
+      ],
+      "machine": [],
+      "things": [
+        {
+          "name": "socks",
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.17,
+                0.62
+              ],
+              "points": [],
+              "pos": [
+                -0.24,
+                0.3,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#2fa35a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.2,
+                0.14
+              ],
+              "points": [],
+              "pos": [
+                -0.24,
+                0.64,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e0322b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.178,
+                0.09
+              ],
+              "points": [],
+              "pos": [
+                -0.24,
+                0.36,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffd24a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.185
+              ],
+              "points": [],
+              "pos": [
+                -0.24,
+                -0.02,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e0322b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.17,
+                0.32
+              ],
+              "points": [],
+              "pos": [
+                -0.42,
+                -0.04,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                90.0
+              ],
+              "color": "#2fa35a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.178
+              ],
+              "points": [],
+              "pos": [
+                -0.6,
+                -0.04,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e0322b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.17,
+                0.62
+              ],
+              "points": [],
+              "pos": [
+                0.24,
+                0.3,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#2fa35a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.2,
+                0.14
+              ],
+              "points": [],
+              "pos": [
+                0.24,
+                0.64,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e0322b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.178,
+                0.09
+              ],
+              "points": [],
+              "pos": [
+                0.24,
+                0.36,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffd24a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.185
+              ],
+              "points": [],
+              "pos": [
+                0.24,
+                -0.02,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e0322b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.17,
+                0.32
+              ],
+              "points": [],
+              "pos": [
+                0.42,
+                -0.04,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                90.0
+              ],
+              "color": "#2fa35a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.178
+              ],
+              "points": [],
+              "pos": [
+                0.6,
+                -0.04,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e0322b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.42
+        },
+        {
+          "name": "pencil",
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.13,
+                1.3
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffc21f",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.138,
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.7,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.13,
+                0.2
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.86,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff7f9f",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.13,
+                0.32
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.81,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f0cf9a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.052,
+                0.13
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.915,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#22252f",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.5
+        }
+      ],
+      "chapters": [],
+      "ask": "Would your grandma notice?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://discuss.ai.google.dev/t/ai-replying-with-your-name/42373"
+    ],
+    "campaign": "",
+    "tactic": "guess",
+    "first_comment": "Who guessed YES, and who believed him when the present showed up? 😂",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 29.4,
+      "theme": "Paper",
+      "cover_ms": 1400,
+      "caption": "He let AI thank Grandma for the socks. Grandma wrote back. 💀\nIf AI helps with your card, look for the [blanks] before you mail it.\nWho in your family would get caught? Follow for the next round of mom vs kid.\n\n#comedy #family #ai #grandma",
+      "youtube_title": "He let AI write Grandma's thank-you card 💀"
+    },
+    "artifact": {
+      "run_id": "52363923818",
+      "name": "reel-2026-12-28-test-1302"
+    },
+    "platforms": {}
   }
 ]
