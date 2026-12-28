@@ -21676,7 +21676,12 @@
       "run_id": "52179048249",
       "name": "reel-2026-12-27-3"
     },
-    "platforms": {}
+    "platforms": {},
+    "tries": 1,
+    "post_errors": {
+      "youtube": "Command '['gh', 'run', 'download', '52179048249', '-n', 'reel-2026-12-27-3', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4.",
+      "tiktok": "Command '['gh', 'run', 'download', '52179048249', '-n', 'reel-2026-12-27-3', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4."
+    }
   },
   {
     "id": "2026-12-27-how",
