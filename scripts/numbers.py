@@ -65,6 +65,14 @@ def show() -> None:
         start, end = "2026-12-01", now.date().isoformat()
         ask = lambda **q: youtube._service("youtubeAnalytics", "v2", scopes=None).reports().query(ids="channel==MINE", startDate=start, endDate=end, **q).execute().get("rows") or []
         print("SOURCES", ask(dimensions="insightTrafficSourceType", metrics="views,averageViewPercentage", sort="-views"))
+        try:
+            for r in ask(dimensions="video", metrics="views,engagedViews", sort="-views", maxResults=50):
+                print("STAYED", r[0], r[1], r[2], f"{100 * r[2] / max(1, r[1]):.0f}%")
+        except Exception as e:
+            print("STAYED not available:", str(e)[:200])
+        for r in rows:
+            if r[1] < 50:  # was it ever shown in the Shorts feed?
+                print("FEW", r[0], ask(dimensions="insightTrafficSourceType", metrics="views", filters=f"video=={r[0]}"))
         for r in rows:
             if r[1] >= 50:
                 curve = ask(dimensions="elapsedVideoTimeRatio", metrics="audienceWatchRatio", filters=f"video=={r[0]}")

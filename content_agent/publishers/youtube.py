@@ -157,4 +157,10 @@ def retention(video_id: str, published: str, today: str) -> dict | None:
     if avg:
         out["average_percent_viewed"] = round(avg[0][0], 1)
         out["average_seconds_viewed"] = round(avg[0][1], 1)
+    try:  # a Short counts a view the moment it starts; an engaged one lasted past the first seconds: the rest swiped away
+        seen = api.query(metrics="views,engagedViews", **common).execute().get("rows") or []
+        if seen and seen[0][0] >= 50:
+            out["stayed_past_the_start"] = f"{round(100 * seen[0][1] / seen[0][0])}%"
+    except Exception as e:
+        log.info("No engaged views for %s (%s)", video_id, str(e)[:120])
     return out
