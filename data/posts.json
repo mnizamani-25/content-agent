@@ -5412,7 +5412,7 @@
     "handled_comment_ids": [],
     "retention_day": "2026-12-26",
     "numbers": {
-      "views": 2,
+      "views": 4,
       "likes": 0,
       "comments": 0
     },
@@ -5893,7 +5893,7 @@
     "handled_comment_ids": [],
     "retention_day": "2026-12-26",
     "numbers": {
-      "views": 4,
+      "views": 6,
       "likes": 0,
       "comments": 0
     },
@@ -7841,7 +7841,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1423,
+      "views": 1428,
       "likes": 8,
       "comments": 0
     },
@@ -9286,7 +9286,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 595,
+      "views": 598,
       "likes": 5,
       "comments": 0
     },
@@ -10611,7 +10611,7 @@
     "posted_at": "2026-12-26T17:25:39.393991-06:00",
     "handled_comment_ids": [],
     "numbers": {
-      "views": 765,
+      "views": 766,
       "likes": 2,
       "comments": 0
     }
@@ -14483,7 +14483,7 @@
     "posted_at": "2026-12-27T16:09:06.547446-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1208,
+      "views": 1247,
       "likes": 11,
       "comments": 1
     }
@@ -21872,7 +21872,7 @@
     ],
     "posted_at": "2026-12-27T20:01:05.424091-06:00",
     "numbers": {
-      "views": 1233,
+      "views": 1261,
       "likes": 11,
       "comments": 1
     }
@@ -32197,7 +32197,7 @@
     "posted_at": "2026-12-28T12:43:44.796306-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1284,
+      "views": 1317,
       "likes": 19,
       "comments": 1
     }
@@ -41576,7 +41576,7 @@
     "posted_at": "2026-12-28T14:33:33.839196-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1083,
+      "views": 1092,
       "likes": 8,
       "comments": 1
     }
@@ -42699,7 +42699,7 @@
     "posted_at": "2026-12-28T16:35:57.267467-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 886,
+      "views": 939,
       "likes": 5,
       "comments": 1
     }
@@ -45040,7 +45040,7 @@
     "posted_at": "2026-12-28T19:14:05.932389-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 859,
+      "views": 1153,
       "likes": 20,
       "comments": 1
     }
