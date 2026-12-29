@@ -207,5 +207,42 @@
     "why_it_works": "variant of an own hit",
     "source": "variant",
     "status": "testing"
+  },
+  {
+    "hook_text": "Mom. My AI says you underpay me.",
+    "pattern": "My AI says [bold demand]",
+    "topic": "Family skit: a kid's AI wins a bigger allowance, then mom's AI adds the chores",
+    "niche": "Family",
+    "why_it_works": "Our hit: 1,428 views vs normal 139",
+    "source": "own_hit",
+    "source_url": null,
+    "status": "proven"
+  },
+  {
+    "hook_text": "Boss. My AI says I'm your best employee.",
+    "pattern": "My AI says [bold demand]",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "Dad. My AI says my allowance is 40% too low.",
+    "pattern": "My AI says [bold demand]",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "Grandma. My AI says your lasagna needs less cheese.",
+    "pattern": "My AI says [bold demand]",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
   }
 ]

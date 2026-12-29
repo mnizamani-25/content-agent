@@ -2887,7 +2887,7 @@
     "handled_comment_ids": [],
     "retention_day": "2026-12-26",
     "numbers": {
-      "views": 4,
+      "views": 3,
       "likes": 0,
       "comments": 0
     },
@@ -7879,15 +7879,42 @@
       },
       "average_percent_viewed": 73.8,
       "average_seconds_viewed": 19,
-      "stayed_past_the_start": "54%",
-      "views": 1428,
-      "most_left_during": {
-        "from": "20%",
-        "to": "30%",
-        "lost": 0.24,
-        "line": "Slide one. I take out the trash. *Mostly.*"
+      "stayed_past_the_start": "54%"
+    },
+    "stats": {
+      "youtube": {
+        "views": 1428,
+        "likes": 8,
+        "comments": 0
+      },
+      "tiktok": {
+        "views": 0,
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "reach": 0
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.25,
+          "20%": 1.12,
+          "30%": 0.88,
+          "40%": 0.74,
+          "50%": 0.65,
+          "60%": 0.58,
+          "70%": 0.55,
+          "80%": 0.51,
+          "90%": 0.48,
+          "100%": 0.36
+        },
+        "average_percent_viewed": 73.8,
+        "average_seconds_viewed": 19,
+        "stayed_past_the_start": "54%"
       }
-    }
+    },
+    "stats_total_views": 1428,
+    "normal_views": 139.0,
+    "result": "hit"
   },
   {
     "id": "2026-12-25-test-1739",
@@ -9959,7 +9986,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1327,
+      "views": 1328,
       "likes": 7,
       "comments": 0
     },
@@ -21907,7 +21934,7 @@
     "posted_at": "2026-12-27T20:01:05.424091-06:00",
     "numbers": {
       "views": 1272,
-      "likes": 11,
+      "likes": 12,
       "comments": 1
     }
   },
@@ -32231,7 +32258,7 @@
     "posted_at": "2026-12-28T12:43:44.796306-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1350,
+      "views": 1342,
       "likes": 19,
       "comments": 1
     }
@@ -41610,7 +41637,7 @@
     "posted_at": "2026-12-28T14:33:33.839196-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1107,
+      "views": 1106,
       "likes": 8,
       "comments": 1
     }
@@ -45074,7 +45101,7 @@
     "posted_at": "2026-12-28T19:14:05.932389-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1183,
+      "views": 1189,
       "likes": 19,
       "comments": 1
     }
