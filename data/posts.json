@@ -46071,5 +46071,1399 @@
       "name": "reel-2026-12-29-spare-0039"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-29",
+    "date": "2026-12-29",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "BROKE GUY, SMART ROBOT #1 skit: his $800 treadmill was used for one walk, so he brings the price per walk down with one step ($400) and 38 donuts ($20), then buys a second one for running: $800 a run, and the laundry lands on it",
+      "niche": "Business & money",
+      "angle": "The guy wants his treadmill to stop costing $800 a walk. We see the sign over his head drop from $800 to $400 (one step) to $20 (38 donuts rain onto the treadmill), then a brand-new second treadmill lands and the sign is back at $800, now A RUN, while the laundry falls on it. It works if you can follow the price with the sound off.",
+      "funny": true,
+      "hook_pattern": "[Something tiny] cost me [exact amount]?!",
+      "hook_line": "One walk cost me $800?!",
+      "style": "Midnight",
+      "why": "First episode of BROKE GUY, SMART ROBOT, a show we haven't made yet. It's the week of New Year's resolutions, when both exercising more and saving money are popular ones, and a treadmill full of laundry is still funny in a month. It's for the same people as our allowance and free trial videos: they laugh because it's them. The first line copies the shape of our best start (60% stayed): somebody shouting an exact amount that makes no sense. First seconds we didn't film: the robot holding a sock and asking why the laundry rack cost $800 (clear, but nobody is upset), and the guy bragging about a whole year without one treadmill injury (funny, but you need the next line to get it). Ideas that lost: WORST BOSS, 'nobody works this week' while the robot sends 300 emails (too close to our 'after the holidays' one), and HELP DESK, cancelling a gym membership with a heap of forms (too close to the cactus return). Tactic sides: the robot is right that donuts can't walk, the guy is right about the maths, and nobody wins. It becomes a series if half are still there after the first seconds."
+    },
+    "script": {
+      "title": "He bought a treadmill last January",
+      "scenes": [
+        {
+          "narration": "One walk cost me *$800?!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "That *treadmill* you bought last January",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "head",
+              "rest"
+            ],
+            "holds": [],
+            "props": [
+              "treadmill",
+              "laundry*3"
+            ],
+            "signs": [
+              "$800 A WALK|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "shouting, horrified, voice cracking on the number",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You bought a treadmill. You walked *once.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "collar",
+              "rest"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "$800 A WALK|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "insert treadmill",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "dry, matter-of-fact, reading out a record",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "So a second walk makes it *half price?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "thinking",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "chin+point_up",
+              "rest"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "$800 A WALK|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "slowly, a greedy idea dawning, excited at the end",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Sadly, that's *correct.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "sad"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "rest"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "$800 A WALK|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "sighs first, then quietly, regretting it",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "One step. [cash] That's a *WALK!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "whip",
+            "actions": [
+              "cheer",
+              "scratch"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "$400 A WALK|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "quick and triumphant, like he just won a race",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "That's a *step.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hips",
+              "shake"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "$400 A WALK|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "flat, offended by the maths",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Fine. Then the *donuts* can walk!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "shrug+throw",
+              "throw"
+            ],
+            "holds": [],
+            "props": [
+              "treadmill",
+              "laundry*3",
+              "donut*38"
+            ],
+            "signs": [
+              "$400 A WALK|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "annoyed for one word, then delighted with himself",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[crickets] Donuts can't *walk.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "rest"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "$400 A WALK|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "insert donut",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "slow, careful, worried about him",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "On a treadmill, [cash] *everybody* walks!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest"
+            ],
+            "holds": [
+              "donut",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "$20 A WALK|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "proud, mouth full of donut",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You're *eating* the athletes.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "point"
+            ],
+            "holds": [
+              "donut",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "$20 A WALK|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "medium guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "quiet horror, completely serious",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I'm saving *$780* a walk!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "thinking"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "explain",
+              "rest"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "$20 A WALK|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "wide guy"
+            ],
+            "card": "the next morning",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "bursting with joy, talking fast",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "So I bought a *second* one!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "shocked"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "cheer",
+              "throw"
+            ],
+            "holds": [],
+            "props": [
+              "second_one"
+            ],
+            "signs": [
+              "$20 A WALK|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "announcing the best news of his life",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "This one's for *running.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "hips",
+              "rest"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "$800 A RUN|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "insert second_one",
+              "wide guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "calm, smug, very sure of himself",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "deadpan"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "head",
+              "facepalm"
+            ],
+            "holds": [],
+            "props": [
+              "second_one",
+              "laundry*3"
+            ],
+            "signs": [
+              "$800 A RUN|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "wide guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 2.4,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "An ordinary home treadmill can cost around $800"
+      ],
+      "captions": "single",
+      "series": "BROKE GUY, SMART ROBOT #1",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "treadmill",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                0.8,
+                0.2,
+                2.2
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.14,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#3b4a6b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.6,
+                0.06,
+                2.14
+              ],
+              "points": [],
+              "pos": [
+                -0.016,
+                0.25,
+                0.012
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#1a1d25",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                1.9,
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.492,
+                1.15,
+                -0.844
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                1.9,
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.948,
+                1.15,
+                -0.236
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.98,
+                0.46,
+                0.14
+              ],
+              "points": [],
+              "pos": [
+                0.736,
+                2.2,
+                -0.552
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#3b4a6b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.56,
+                0.24,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.672,
+                2.25,
+                -0.504
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#7fe6ff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                0.12,
+                1.2
+              ],
+              "points": [],
+              "pos": [
+                0.012,
+                1.35,
+                -0.484
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                0.12,
+                1.2
+              ],
+              "points": [],
+              "pos": [
+                0.468,
+                1.35,
+                0.124
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.18,
+                0.2,
+                0.44
+              ],
+              "points": [],
+              "pos": [
+                0.164,
+                1.4,
+                0.352
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#3f7fe0",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.06,
+                0.8,
+                0.18
+              ],
+              "points": [],
+              "pos": [
+                0.312,
+                1.02,
+                0.366
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#3f7fe0",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.06,
+                0.8,
+                0.18
+              ],
+              "points": [],
+              "pos": [
+                0.136,
+                1.02,
+                0.498
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#3f7fe0",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.24,
+                0.56,
+                0.22
+              ],
+              "points": [],
+              "pos": [
+                0.58,
+                2.22,
+                -0.76
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#ffd23f",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 1.5
+        },
+        {
+          "name": "second_one",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                0.8,
+                0.2,
+                2.2
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.14,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#d8343a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.6,
+                0.06,
+                2.14
+              ],
+              "points": [],
+              "pos": [
+                -0.016,
+                0.25,
+                0.012
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#1a1d25",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                1.9,
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.492,
+                1.15,
+                -0.844
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                1.9,
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.948,
+                1.15,
+                -0.236
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.98,
+                0.46,
+                0.14
+              ],
+              "points": [],
+              "pos": [
+                0.736,
+                2.2,
+                -0.552
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#d8343a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.56,
+                0.24,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.672,
+                2.25,
+                -0.504
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#7fe6ff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                0.12,
+                1.2
+              ],
+              "points": [],
+              "pos": [
+                0.012,
+                1.35,
+                -0.484
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                0.12,
+                1.2
+              ],
+              "points": [],
+              "pos": [
+                0.468,
+                1.35,
+                0.124
+              ],
+              "rot": [
+                0.0,
+                -53.13,
+                0.0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 1.5
+        }
+      ],
+      "chapters": [],
+      "ask": "Do the donuts count?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://barbend.com/how-much-do-treadmills-cost/"
+    ],
+    "campaign": "",
+    "tactic": "sides",
+    "first_comment": "Team guy or team robot: does a donut on a treadmill count as a walk? 🍩",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 24.9,
+      "theme": "Midnight",
+      "cover_ms": 1400,
+      "caption": "$800 treadmill, one walk. So he sent 38 donuts for a walk too 🍩\nWhat's hanging on yours right now?\nFollow to see what he saves money on next.\n\n#funny #treadmill #newyearsresolution #money",
+      "youtube_title": "His treadmill costs $800 a walk 💀"
+    },
+    "artifact": {
+      "run_id": "52512556941",
+      "name": "reel-2026-12-29"
+    },
+    "platforms": {}
   }
 ]
