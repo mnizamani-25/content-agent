@@ -55673,5 +55673,1289 @@
       "likes": 2,
       "comments": 1
     }
+  },
+  {
+    "id": "2026-12-29-3",
+    "date": "2026-12-29",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "EVERYONE CAN SEE IT #2 skit: everyone's real distance floats over their head; the late friend says he's in the car, five minutes away, while the robot fakes the engine, the traffic and a parade in his living room; his friend can see his location, and when he finally shows up he gets the same lie back",
+      "niche": "AI & tech",
+      "angle": "The guy wants one thing: to see a movie with his friend. We see the robot play the car (Vroom), then the traffic (a squeaky duck), then a whole parade (a living room full of teddies), while the sign over the late friend climbs from 47 to 58 to 90 MIN AWAY and the guy's stays at 0. It works if, with the sound off, you can tell from the signs who is lying, and notice that they have swapped at the end.",
+      "funny": true,
+      "hook_pattern": "That one friend who [thing everybody knows]",
+      "hook_line": "I'm in the car! Five minutes away!",
+      "style": "Mint",
+      "why": "Everybody has this friend, so it's a video to send to one exact person. The 'be there in 5' lie from the couch is an old shared joke on humour sites, and we found no animated version. Same viewer as our 'one friend who asks AI everything' (72% watched) and our best openings: two people in an argument, and the absurd thing is on screen and in the first line (5 minutes said, 47 on the sign). Other first seconds we planned: (2) the robot says a bored 'Vroom' into a phone; (3) the guy alone outside the cinema with popcorn, 'Where ARE you?!' We filmed the lie under the sign because a stranger gets it at once and asks if he'll be caught. Ideas that lost: the boss goes paperless and prints a memo about it (a new year's resolution for this week, but its ending repeats yesterday's toilet paper joke), and the boss who moves the office into the guy's living room on his day off (needs a crowd). The number to watch: if more than half stay past the start, this show gets a #3. Tactic none: just the story."
+    },
+    "script": {
+      "title": "That friend who's 5 minutes away",
+      "scenes": [
+        {
+          "narration": "I'm in the car! Five minutes *away!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "That friend who's *5 minutes away*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "scratch"
+            ],
+            "holds": [
+              "phone",
+              ""
+            ],
+            "props": [
+              "controller"
+            ],
+            "signs": [
+              "47 MIN AWAY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "breezy, fast, far too cheerful, a practiced liar",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Vroom.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "rest"
+            ],
+            "holds": [
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "47 MIN AWAY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "completely flat, bored, reading the word off a page",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Did your car just *say* vroom?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy"
+            ],
+            "moods": [
+              "confused"
+            ],
+            "setting3d": "street",
+            "camera": "push_in",
+            "actions": [
+              "phone"
+            ],
+            "holds": [
+              "phone"
+            ],
+            "props": [
+              "popcorn"
+            ],
+            "signs": [
+              "0 MIN AWAY|green"
+            ],
+            "state": [],
+            "shots": [
+              "wide guy",
+              "medium guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "slow, suspicious, very dry",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's *electric!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "thumbs_up"
+            ],
+            "holds": [
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "47 MIN AWAY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "blurted out in panic, voice jumping up",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "The movie started an *hour* ago!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy"
+            ],
+            "moods": [
+              "sad"
+            ],
+            "setting3d": "street",
+            "camera": "push_in",
+            "actions": [
+              "phone"
+            ],
+            "holds": [
+              "phone"
+            ],
+            "props": [],
+            "signs": [
+              "0 MIN AWAY|green"
+            ],
+            "state": [],
+            "shots": [
+              "insert popcorn",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "hurt and freezing, trying to stay polite",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Uh... there's *TRAFFIC!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "hold"
+            ],
+            "holds": [
+              "phone",
+              "duck"
+            ],
+            "props": [],
+            "signs": [
+              "58 MIN AWAY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "stalling for a second, then far too loud, very pleased with the idea",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[squeak] Honk. Learn to drive, *Kevin.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "show"
+            ],
+            "holds": [
+              "phone",
+              "duck"
+            ],
+            "props": [],
+            "signs": [
+              "58 MIN AWAY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "flat and bored, then the name with sudden real contempt",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Who's *Kevin?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy"
+            ],
+            "moods": [
+              "confused"
+            ],
+            "setting3d": "street",
+            "camera": "push_in",
+            "actions": [
+              "phone"
+            ],
+            "holds": [
+              "phone"
+            ],
+            "props": [],
+            "signs": [
+              "0 MIN AWAY|green"
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "quiet, honestly confused",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Kevin's leading the [tada] *PARADE!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "laughing"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "phone",
+              "hold"
+            ],
+            "holds": [
+              "phone",
+              "duck"
+            ],
+            "props": [
+              "controller",
+              "teddy*16",
+              "teddy:#59b4ff*16",
+              "teddy:#ff8fb8*16",
+              "balloon*3"
+            ],
+            "signs": [
+              "90 MIN AWAY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "making it up as he goes, then shouting the last word, desperate",
+          "pause": 1.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You know I can see your *location.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy"
+            ],
+            "moods": [
+              "deadpan"
+            ],
+            "setting3d": "street",
+            "camera": "push_in",
+            "actions": [
+              "show"
+            ],
+            "holds": [
+              "map_phone"
+            ],
+            "props": [],
+            "signs": [
+              "0 MIN AWAY|green"
+            ],
+            "state": [],
+            "shots": [
+              "insert map_phone"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "calm, dead quiet, each word clear",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "neutral"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "hold"
+            ],
+            "holds": [
+              "phone",
+              "duck"
+            ],
+            "props": [],
+            "signs": [
+              "90 MIN AWAY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.0,
+          "sfx": []
+        },
+        {
+          "narration": "Vroom?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "sweating"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "hold"
+            ],
+            "holds": [
+              "phone",
+              "duck"
+            ],
+            "props": [],
+            "signs": [
+              "90 MIN AWAY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "tiny and hopeful, a question",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I'm *here!* [crickets] Where are *YOU?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer"
+            ],
+            "moods": [
+              "confused"
+            ],
+            "setting3d": "street",
+            "camera": "push_in",
+            "actions": [
+              "phone"
+            ],
+            "holds": [
+              "phone"
+            ],
+            "props": [],
+            "signs": [
+              "0 MIN AWAY|green"
+            ],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "wide customer"
+            ],
+            "card": "3 hours later",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "out of breath and proud, a silence, then confused and a bit offended",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I'm in the car! Five minutes *away!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "smug"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "rest"
+            ],
+            "holds": [
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "47 MIN AWAY|red",
+              ""
+            ],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "medium guy",
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "breezy, fast, far too cheerful, enjoying every word",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Vroom.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "rest"
+            ],
+            "holds": [
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "47 MIN AWAY|red",
+              ""
+            ],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "completely flat, bored, a true professional",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer"
+            ],
+            "moods": [
+              "sad"
+            ],
+            "setting3d": "street",
+            "camera": "push_in",
+            "actions": [
+              "hold"
+            ],
+            "holds": [
+              "popcorn"
+            ],
+            "props": [
+              "none"
+            ],
+            "signs": [
+              "0 MIN AWAY|green"
+            ],
+            "state": [
+              "night"
+            ],
+            "shots": [
+              "wide customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.6,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "EVERYONE CAN SEE IT #2",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "map_phone",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1.2,
+                2.0,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#1b2233",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.08,
+                1.86,
+                0.04
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.0,
+                0.07
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#9fdc9a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.08,
+                0.13,
+                0.02
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.42,
+                0.1
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#fff6dc",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.13,
+                1.86,
+                0.02
+              ],
+              "points": [],
+              "pos": [
+                -0.36,
+                1.0,
+                0.1
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#fff6dc",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.62,
+                0.3,
+                0.06
+              ],
+              "points": [],
+              "pos": [
+                0.14,
+                0.86,
+                0.12
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#8a5cf0",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.62,
+                0.16,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                0.14,
+                0.68,
+                0.15
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#6f43d6",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                0.28,
+                0.14
+              ],
+              "points": [],
+              "pos": [
+                -0.2,
+                0.72,
+                0.15
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#6f43d6",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.12,
+                0.28,
+                0.14
+              ],
+              "points": [],
+              "pos": [
+                0.48,
+                0.72,
+                0.15
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#6f43d6",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.17,
+                0.42
+              ],
+              "points": [],
+              "pos": [
+                0.14,
+                1.2,
+                0.2
+              ],
+              "rot": [
+                180.0,
+                0.0,
+                0.0
+              ],
+              "color": "#ff3b4e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.22
+              ],
+              "points": [],
+              "pos": [
+                0.14,
+                1.48,
+                0.2
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff3b4e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.09
+              ],
+              "points": [],
+              "pos": [
+                0.14,
+                1.48,
+                0.38
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.32
+        }
+      ],
+      "chapters": [],
+      "ask": "Who's your late friend?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [],
+    "campaign": "",
+    "tactic": "none",
+    "first_comment": "Be honest: have you ever said \"I'm on my way\" from the couch? 🛋️",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 26.8,
+      "theme": "Mint",
+      "cover_ms": 1400,
+      "caption": "He said he was in the car. Then the car said \"vroom\" out loud. 💀\nWho do you know that's always \"5 minutes away\"?\nFollow to see what floats over their heads next.\n\n#funny #relatable #latefriend #skit",
+      "youtube_title": "That friend who's always \"5 minutes away\" 💀"
+    },
+    "artifact": {
+      "run_id": "52625205345",
+      "name": "reel-2026-12-29-3"
+    },
+    "platforms": {}
   }
 ]
