@@ -1,12 +1,12 @@
 {
  "status": "queued",
- "tries": 1,
+ "tries": 2,
  "error": "Claude didn't finish studying it",
  "added": "2026-12-26 11:06:39",
  "title": "25 Years Of Brutal Options Trading Advice In 17 Minutes",
  "channel": "The Cashflow Academy",
  "published": "2026-06-03",
  "seconds": 1049,
- "views": 371239,
- "likes": 7177
+ "views": 374604,
+ "likes": 7211
 }
