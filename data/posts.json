@@ -1847,7 +1847,7 @@
     "stats_total_views": 961,
     "normal_views": null,
     "result": "baseline",
-    "retention_day": "2026-12-28",
+    "retention_day": "2026-12-29",
     "retention": {
       "curve": {
         "10%": 1.31,
@@ -2887,7 +2887,7 @@
     "handled_comment_ids": [],
     "retention_day": "2026-12-26",
     "numbers": {
-      "views": 3,
+      "views": 4,
       "likes": 0,
       "comments": 0
     },
@@ -3183,7 +3183,7 @@
     "handled_comment_ids": [
       "UgxV6lOxnfZAC4mD7RZ4AaABAg"
     ],
-    "retention_day": "2026-12-28",
+    "retention_day": "2026-12-29",
     "numbers": {
       "views": 138,
       "likes": 1,
@@ -3191,20 +3191,27 @@
     },
     "retention": {
       "curve": {
-        "10%": 1.44,
-        "20%": 1.26,
-        "30%": 1.11,
-        "40%": 1.04,
-        "50%": 0.85,
-        "60%": 0.81,
-        "70%": 0.78,
-        "80%": 0.78,
-        "90%": 0.74,
-        "100%": 0.74
+        "10%": 1.54,
+        "20%": 1.34,
+        "30%": 1.2,
+        "40%": 1.11,
+        "50%": 0.94,
+        "60%": 0.91,
+        "70%": 0.89,
+        "80%": 0.86,
+        "90%": 0.83,
+        "100%": 0.83
       },
-      "average_percent_viewed": 94.2,
-      "average_seconds_viewed": 16,
-      "stayed_past_the_start": "23%"
+      "average_percent_viewed": 103.9,
+      "average_seconds_viewed": 17,
+      "stayed_past_the_start": "26%",
+      "views": 138,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.2,
+        "line": "POV: you let AI run your money for one week."
+      }
     },
     "stats": {
       "youtube": {
@@ -3576,9 +3583,9 @@
     "posted_at": "2026-12-25T00:07:42.409706-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-28",
+    "retention_day": "2026-12-29",
     "numbers": {
-      "views": 1007,
+      "views": 1008,
       "likes": 2,
       "comments": 0
     },
@@ -3588,16 +3595,23 @@
         "20%": 0.94,
         "30%": 0.77,
         "40%": 0.61,
-        "50%": 0.51,
+        "50%": 0.5,
         "60%": 0.33,
-        "70%": 0.18,
+        "70%": 0.17,
         "80%": 0.15,
         "90%": 0.13,
         "100%": 0.07
       },
       "average_percent_viewed": 50.9,
       "average_seconds_viewed": 14,
-      "stayed_past_the_start": "55%"
+      "stayed_past_the_start": "55%",
+      "views": 1008,
+      "most_left_during": {
+        "from": "50%",
+        "to": "60%",
+        "lost": 0.17,
+        "line": "So you're not the customer. You're the product? / Tip: check which permissions your free apps have. Location, contacts, microphone. Turn off what they don't need."
+      }
     },
     "stats": {
       "youtube": {
@@ -3975,7 +3989,7 @@
     "stats_total_views": 141,
     "normal_views": null,
     "result": "baseline",
-    "retention_day": "2026-12-28",
+    "retention_day": "2026-12-29",
     "retention": {
       "curve": {
         "10%": 1.02,
@@ -4344,28 +4358,28 @@
     "posted_at": "2026-12-24T08:31:51.301613-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-28",
+    "retention_day": "2026-12-29",
     "retention": {
       "curve": {
-        "10%": 1.03,
+        "10%": 1.04,
         "20%": 0.62,
-        "30%": 0.47,
-        "40%": 0.42,
-        "50%": 0.36,
-        "60%": 0.31,
+        "30%": 0.48,
+        "40%": 0.41,
+        "50%": 0.34,
+        "60%": 0.29,
         "70%": 0.16,
-        "80%": 0.12,
+        "80%": 0.13,
         "90%": 0.09,
         "100%": 0.07
       },
-      "average_percent_viewed": 40.7,
+      "average_percent_viewed": 40.6,
       "average_seconds_viewed": 13,
       "stayed_past_the_start": "34%",
       "views": 250,
       "most_left_during": {
         "from": "10%",
         "to": "20%",
-        "lost": 0.41,
+        "lost": 0.42,
         "line": "Christmas Eve. A text says my package is stuck and I owe two dollars. Click here! / Wait. Let me answer this one, boss."
       }
     },
@@ -7849,7 +7863,7 @@
       "day": "2026-12-28",
       "tries": 1
     },
-    "retention_day": "2026-12-28",
+    "retention_day": "2026-12-29",
     "retention": {
       "curve": {
         "10%": 1.25,
@@ -7866,7 +7880,7 @@
       "average_percent_viewed": 73.8,
       "average_seconds_viewed": 19,
       "stayed_past_the_start": "54%",
-      "views": 1422,
+      "views": 1428,
       "most_left_during": {
         "from": "20%",
         "to": "30%",
@@ -9290,31 +9304,51 @@
       "likes": 5,
       "comments": 0
     },
-    "retention_day": "2026-12-28",
+    "retention_day": "2026-12-29",
     "retention": {
       "curve": {
-        "10%": 1.33,
-        "20%": 1.08,
-        "30%": 0.97,
-        "40%": 0.89,
-        "50%": 0.81,
-        "60%": 0.77,
-        "70%": 0.73,
-        "80%": 0.71,
-        "90%": 0.67,
-        "100%": 0.65
+        "10%": 1.28,
+        "20%": 1.06,
+        "30%": 0.92,
+        "40%": 0.86,
+        "50%": 0.78,
+        "60%": 0.74,
+        "70%": 0.71,
+        "80%": 0.7,
+        "90%": 0.66,
+        "100%": 0.64
       },
-      "average_percent_viewed": 87.8,
-      "average_seconds_viewed": 25,
-      "stayed_past_the_start": "36%",
-      "views": 592,
-      "most_left_during": {
-        "from": "10%",
-        "to": "20%",
-        "lost": 0.25,
-        "line": "Best gift ever! My new *WI-FI CAMERA!* / Step one. Change the password. / Why? It already has one. It's *admin!*"
+      "average_percent_viewed": 85.0,
+      "average_seconds_viewed": 24,
+      "stayed_past_the_start": "36%"
+    },
+    "stats": {
+      "youtube": {
+        "views": 598,
+        "likes": 5,
+        "comments": 0
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.28,
+          "20%": 1.06,
+          "30%": 0.92,
+          "40%": 0.86,
+          "50%": 0.78,
+          "60%": 0.74,
+          "70%": 0.71,
+          "80%": 0.7,
+          "90%": 0.66,
+          "100%": 0.64
+        },
+        "average_percent_viewed": 85.0,
+        "average_seconds_viewed": 24,
+        "stayed_past_the_start": "36%"
       }
-    }
+    },
+    "stats_total_views": 598,
+    "normal_views": 137,
+    "result": "hit"
   },
   {
     "id": "2026-12-26",
@@ -9929,7 +9963,7 @@
       "likes": 7,
       "comments": 0
     },
-    "retention_day": "2026-12-28",
+    "retention_day": "2026-12-29",
     "retention": {
       "curve": {
         "10%": 1.17,
@@ -9946,7 +9980,7 @@
       "average_percent_viewed": 58.7,
       "average_seconds_viewed": 17,
       "stayed_past_the_start": "60%",
-      "views": 1324,
+      "views": 1327,
       "most_left_during": {
         "from": "10%",
         "to": "20%",
@@ -11280,7 +11314,7 @@
       "likes": 9,
       "comments": 0
     },
-    "retention_day": "2026-12-28",
+    "retention_day": "2026-12-29",
     "retention": {
       "curve": {
         "10%": 1.3,
@@ -14483,7 +14517,7 @@
     "posted_at": "2026-12-27T16:09:06.547446-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1247,
+      "views": 1248,
       "likes": 11,
       "comments": 1
     }
@@ -21872,7 +21906,7 @@
     ],
     "posted_at": "2026-12-27T20:01:05.424091-06:00",
     "numbers": {
-      "views": 1261,
+      "views": 1259,
       "likes": 11,
       "comments": 1
     }
@@ -31038,8 +31072,8 @@
     "posted_at": "2026-12-27T18:46:43.469941-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1015,
-      "likes": 4,
+      "views": 1016,
+      "likes": 5,
       "comments": 1
     }
   },
@@ -32197,7 +32231,7 @@
     "posted_at": "2026-12-28T12:43:44.796306-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1317,
+      "views": 1322,
       "likes": 19,
       "comments": 1
     }
@@ -45040,8 +45074,8 @@
     "posted_at": "2026-12-28T19:14:05.932389-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1153,
-      "likes": 20,
+      "views": 1164,
+      "likes": 19,
       "comments": 1
     }
   },

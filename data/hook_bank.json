@@ -170,5 +170,42 @@
     "why_it_works": "variant of an own hit",
     "source": "variant",
     "status": "testing"
+  },
+  {
+    "hook_text": "Best gift ever! My new Wi-Fi camera!",
+    "pattern": "He only had to [one easy thing]",
+    "topic": "Skit: the boss sets up his new Wi-Fi camera and picks admin, PASSWORD and 123456 as its password",
+    "niche": "AI & tech",
+    "why_it_works": "Our hit: 598 views vs normal 137",
+    "source": "own_hit",
+    "source_url": null,
+    "status": "proven"
+  },
+  {
+    "hook_text": "He only had to type \"summarize this.\" The AI emailed all 340 clients.",
+    "pattern": "He only had to [one easy thing]",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "He only had to sign one invoice. He signed the $48,000 one.",
+    "pattern": "He only had to [one easy thing]",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "He only had to pick up Grandma at 3:15. He brought home the neighbor's grandma.",
+    "pattern": "He only had to [one easy thing]",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
   }
 ]
