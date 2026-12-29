@@ -45044,5 +45044,998 @@
       "likes": 20,
       "comments": 1
     }
+  },
+  {
+    "id": "2026-12-29-spare-0039",
+    "date": "2026-12-29",
+    "status": "spare",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "MOM ALWAYS WINS (Family) skit: the kid reports his shoe stolen while he's holding it, then the dog at his feet, then the fridge behind him; mom finds everything without looking up, including the 40 broccoli he's been hiding",
+      "niche": "Family",
+      "angle": "The kid wants his shoe and never really looks. We see three things 'stolen', each one bigger: the shoe in his hand, the dog at his feet, the fridge behind him, while the sign over his head drops from LOOKED 2 SEC to 1 to 0. Then mom's gift for finding things turns against him: a heap of hidden broccoli and the sign GUILTY. It works if, with the sound off, you spot each 'stolen' thing before he does.",
+      "funny": true,
+      "hook_pattern": "He looked *everywhere* for [thing in his hand]",
+      "hook_line": "MOM! Somebody STOLE my shoe!",
+      "style": "Paper",
+      "why": "Everybody has a kid, brother or husband who can't see what's right in front of him, so it's easy to send to one particular person. The theme already wins as normal footage (Motherly and Upworthy both wrote about a mom's viral clip of her son missing a jacket in plain view), and our mom and kid videos get about 1,250 to 1,430 views. It starts like our best openings: a complaint in the middle of an argument, with the absurd thing on screen and in the first line. Two other first seconds I planned: the kid in front of the fridge reporting it stolen (uses up the biggest gag at the start), and mom on the couch while 'Mom! MOM!' comes from the next room (nothing wrong to see yet). Ideas that lost: proving to the help desk robot that you're not a robot, and paying $212 to free a stuck $1 snack. Spare video: no date, season, news or episode number. The duck stands on the kitchen floor in scene 7 only. If more than half are still there after two seconds, the LOOKED sign is worth using again."
+    },
+    "script": {
+      "title": "He looked everywhere for his shoe",
+      "scenes": [
+        {
+          "narration": "MOM! Somebody *STOLE* my shoe!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "He looked *everywhere* for his shoe",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "panicking",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "show",
+              "hips"
+            ],
+            "holds": [
+              "shoe:#2f7bff",
+              ""
+            ],
+            "props": [
+              "dog"
+            ],
+            "signs": [
+              "",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "insert shoe"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "screaming across the house, outraged, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "What's that in your hand?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "confused",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "crossed"
+            ],
+            "holds": [
+              "shoe:#2f7bff",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "flat, tired, she's been here a thousand times",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "...*Evidence.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "sweating",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "crossed"
+            ],
+            "holds": [
+              "shoe:#2f7bff",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "LOOKED 2 SEC|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "small, quick, dead serious like a tiny detective",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "MOM! Somebody stole the *DOG!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "panicking",
+              "neutral"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "head",
+              "phone_out"
+            ],
+            "holds": [
+              "",
+              "phone"
+            ],
+            "props": [],
+            "signs": [
+              "LOOKED 1 SEC|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid",
+              "insert dog"
+            ],
+            "card": "5 minutes later",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "screaming, even more dramatic, arms in the air",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Look *down.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "phone_out"
+            ],
+            "holds": [
+              "",
+              "phone"
+            ],
+            "props": [],
+            "signs": [
+              "LOOKED 1 SEC|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "not looking up from her phone, bored",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "That's a *different* dog.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "sweating",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "point",
+              "phone_out"
+            ],
+            "holds": [
+              "",
+              "phone"
+            ],
+            "props": [],
+            "signs": [
+              "LOOKED 1 SEC|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid",
+              "insert dog"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "stubborn, quick, not giving in, a little quieter",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "MOM! They took the *FRIDGE!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid"
+            ],
+            "moods": [
+              "panicking"
+            ],
+            "setting3d": "kitchen",
+            "camera": "whip",
+            "actions": [
+              "cheeks"
+            ],
+            "holds": [],
+            "props": [
+              "duck"
+            ],
+            "signs": [
+              "LOOKED 0 SEC|red"
+            ],
+            "state": [],
+            "shots": [
+              "wide",
+              "insert fridge"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "shrieking at the top of his lungs, total despair",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Turn *around.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "neutral",
+              "sleeping"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "mug"
+            ],
+            "props": [],
+            "signs": [
+              "LOOKED 0 SEC|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "calling to the next room, calm, half asleep",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "They brought it *BACK!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid"
+            ],
+            "moods": [
+              "laughing"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "cheer"
+            ],
+            "holds": [],
+            "props": [
+              "none"
+            ],
+            "signs": [
+              "LOOKED 0 SEC|red"
+            ],
+            "state": [
+              "fridge open"
+            ],
+            "shots": [
+              "wide"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "amazed, overjoyed, truly believes it",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You find *everything!* Are you a wizard?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "happy",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "explain",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "mug"
+            ],
+            "props": [],
+            "signs": [
+              "LOOKED 0 SEC|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "in awe, then whispering the question like it's a secret",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I look. Found your *broccoli* collection, too.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "mug"
+            ],
+            "props": [
+              "dog",
+              "broccoli*40"
+            ],
+            "signs": [
+              "LOOKED 0 SEC|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "dry, a tiny stop after the first two words, then sweet as sugar",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Somebody *PLANTED* those!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "sweating",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "point",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "mug"
+            ],
+            "props": [],
+            "signs": [
+              "GUILTY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium kid",
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "caught, high squeaky voice, outraged and guilty",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "sad",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "crossed"
+            ],
+            "holds": [
+              "fork",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "GUILTY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.6,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "MOM ALWAYS WINS",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "fork",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                0.26,
+                2.2,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.1,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#c9d1da",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.9,
+                0.35,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                2.3,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#c9d1da",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.14,
+                0.95,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                -0.38,
+                2.9,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#c9d1da",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.14,
+                0.95,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                -0.13,
+                2.9,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#c9d1da",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.14,
+                0.95,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                0.13,
+                2.9,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#c9d1da",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.14,
+                0.95,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                0.38,
+                2.9,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#c9d1da",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.42
+        }
+      ],
+      "chapters": [],
+      "ask": "What do you always lose?",
+      "timer": false,
+      "voice": "kid",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [],
+    "campaign": "",
+    "tactic": "duck",
+    "first_comment": "He can't find anything, but maybe you can: there's a duck in this video. At which second? 🦆",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 25.4,
+      "theme": "Paper",
+      "cover_ms": 1400,
+      "caption": "He looked for zero seconds and reported the fridge stolen 💀\nWho in your family \"looks\" like this?\nFollow for more of these two!\n\n#momlife #funny #relatable",
+      "youtube_title": "He looked EVERYWHERE for his shoe 💀"
+    },
+    "artifact": {
+      "run_id": "52465933686",
+      "name": "reel-2026-12-29-spare-0039"
+    },
+    "platforms": {}
   }
 ]
