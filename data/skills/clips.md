@@ -23,7 +23,7 @@ The end of each rule says where it was learned: video id and time. Notes on each
 ## Never
 - Never make the person or brand paying us look bad. Campaigns ask for clips that show them in a good light. [o_i3MscQJ70 5:25; o_i3MscQJ70 5:38]
 - Leave out kids, anything that looks violent near a child, and reckless stunts people could copy. [o_i3MscQJ70 4:38; o_i3MscQJ70 4:50; o_i3MscQJ70 4:57]
-- Don't clip for trading courses, trading signals, betting or a "mentor" who shows off his money, however well it pays. Those clips sell a promise we can't check, and the people who believe it lose real money. [NdBJLcRNqh0 1:18; NdBJLcRNqh0 7:31; NdBJLcRNqh0 10:49; NdBJLcRNqh0 13:48]
+- Don't clip for trading courses, trading signals, betting or a "mentor" who shows off his money, however well it pays. Those clips sell a promise we can't check, and the people who believe it lose real money. In any clip about money, leave out a win that was only played through ("I would have made"): cut short, it looks real. [NdBJLcRNqh0 1:18; NdBJLcRNqh0 7:31; NdBJLcRNqh0 10:49; NdBJLcRNqh0 13:48; fxoO-3fNpq0 7:59]
 - No swearing in the first few seconds. [o_i3MscQJ70 5:12; o_i3MscQJ70 5:20]
 
 ## Paid campaigns
