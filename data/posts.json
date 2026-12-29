@@ -53828,5 +53828,1635 @@
     },
     "platforms": {},
     "channel": "how"
+  },
+  {
+    "id": "2026-12-29-2",
+    "date": "2026-12-29",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "HELP DESK #7 skit: the customer wants a real person, but the robot makes him prove he's human by picking up every traffic cone; the toaster passes, the employee has been stuck on it for six days, and the robot passes at once and becomes 'your human'",
+      "niche": "AI & tech",
+      "angle": "The customer wants one small thing: to talk to a person. We see three rounds of the 'I'm not a robot' test, each bigger: three cones and a missed corner, the employee who has failed it for six days, then forty cones from the ceiling. The sign over his head falls from HUMAN 50% to 0% while the robot gets 100%. It works if, with the sound off, you can still follow the percentage and see that the robot with the board I'M NOT A ROBOT wins.",
+      "funny": true,
+      "hook_pattern": "I'm the [obvious thing]! You're the [opposite]!",
+      "hook_line": "I'M the human! You're the ROBOT!",
+      "style": "Sunset",
+      "why": "Everybody has failed one of these tests over a corner, and not reaching a human is a common complaint about AI customer service in the surveys we found. It's for the same viewer as our refund and free trial skits: someone on a break who has been stuck with a help desk. Like those two, it opens in the middle of an argument with the absurd thing already in the picture. Ideas that lost: WORST BOSS, where 'let's circle back' makes the whole office walk in circles (we just did 'after the holidays'), and EVERYONE CAN SEE IT, with last January's resolutions over everybody's head (this week's topic, but close to our last sign skit and old news in a month). First seconds that lost: the robot calmly saying 'Prove you're not a robot' (nobody is upset yet), and the customer crying in forty cones asking which one he missed (gives away the biggest picture). Tactic battery: the sign only comes in the last silent look. What to watch: whether at least 55% stay past the start."
+    },
+    "script": {
+      "title": "He had to prove he's not a robot. To a robot",
+      "scenes": [
+        {
+          "narration": "*I'M* the human! You're the *ROBOT!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Prove you're *not a robot*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "point",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "board:I'M NOT A ROBOT"
+            ],
+            "props": [
+              "toaster"
+            ],
+            "signs": [
+              "",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two customer",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "shouting, outraged, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Want a real person? Pick up every *cone.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "confused",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "board:I'M NOT A ROBOT"
+            ],
+            "props": [
+              "toaster",
+              "cone*3"
+            ],
+            "signs": [
+              "HUMAN 50%|yellow",
+              "HELP DESK|blue"
+            ],
+            "state": [],
+            "shots": [
+              "two bot",
+              "insert cone"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "sweet, chirpy, following the rules",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Done! Would a robot *sweat* like this?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "stack",
+              "board:I'M NOT A ROBOT"
+            ],
+            "props": [
+              "toaster"
+            ],
+            "signs": [
+              "HUMAN 50%|yellow",
+              "HELP DESK|blue"
+            ],
+            "state": [],
+            "shots": [
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "out of breath, wheezing, very proud",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[buzzer] Nope. You missed a *corner.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show"
+            ],
+            "holds": [
+              "stack",
+              "tile"
+            ],
+            "props": [],
+            "signs": [
+              "HUMAN 20%|red",
+              "HELP DESK|blue"
+            ],
+            "state": [],
+            "shots": [
+              "two bot",
+              "insert tile"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "cheerful, then gently disappointed",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "A corner is *NOT* a cone!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "stack",
+              "tile"
+            ],
+            "props": [],
+            "signs": [
+              "HUMAN 20%|red",
+              "HELP DESK|blue"
+            ],
+            "state": [],
+            "shots": [
+              "low customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "shrieking, this is a matter of principle",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "The *toaster* got it right.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "stack",
+              "tile"
+            ],
+            "props": [],
+            "signs": [
+              "HUMAN 10%|red",
+              "HELP DESK|blue"
+            ],
+            "state": [],
+            "shots": [
+              "insert toaster",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "deadpan, quiet, a tiny bit sorry for him",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "He's a person! He has *GLASSES!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "guy"
+            ],
+            "moods": [
+              "panicking",
+              "neutral",
+              "sad"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "right",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "board:I'M NOT A ROBOT",
+              "stack"
+            ],
+            "props": [],
+            "signs": [
+              "HUMAN 10%|red",
+              "HELP DESK|blue",
+              "HUMAN 9%|red"
+            ],
+            "state": [],
+            "shots": [
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "desperate, pointing at him, voice going up",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I work here. This is day *six.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "guy"
+            ],
+            "moods": [
+              "shocked",
+              "happy",
+              "sad"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "board:I'M NOT A ROBOT",
+              "stack"
+            ],
+            "props": [],
+            "signs": [
+              "HUMAN 10%|red",
+              "HELP DESK|blue",
+              "HUMAN 9%|red"
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "tiny exhausted voice, dead inside",
+          "pause": 0.35,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Please try *again.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "guy"
+            ],
+            "moods": [
+              "panicking",
+              "happy",
+              "crying"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "head",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "board:I'M NOT A ROBOT",
+              "stack"
+            ],
+            "props": [
+              "toaster",
+              "cone*40"
+            ],
+            "signs": [
+              "HUMAN 3%|red",
+              "HELP DESK|blue",
+              "HUMAN 2%|red"
+            ],
+            "state": [],
+            "shots": [
+              "wide"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "bright recorded announcement voice",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Then *YOU* do it!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "guy"
+            ],
+            "moods": [
+              "angry",
+              "thinking",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "point",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "board:I'M NOT A ROBOT",
+              "stack"
+            ],
+            "props": [],
+            "signs": [
+              "HUMAN 3%|red",
+              "HELP DESK|blue",
+              "HUMAN 2%|red"
+            ],
+            "state": [],
+            "shots": [
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "screaming, completely lost it",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[ding] Done.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "guy"
+            ],
+            "moods": [
+              "shocked",
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "cheeks",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "board:I'M NOT A ROBOT",
+              "stack"
+            ],
+            "props": [
+              "toaster",
+              "tower"
+            ],
+            "signs": [
+              "HUMAN 3%|red",
+              "HUMAN 100%|green",
+              "HUMAN 2%|red"
+            ],
+            "state": [],
+            "shots": [
+              "insert tower",
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "instantly, light as a feather",
+          "pause": 1.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Hi! I'm your *human.* How can I help?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "guy"
+            ],
+            "moods": [
+              "shocked",
+              "happy",
+              "sad"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "wave",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "stack"
+            ],
+            "props": [],
+            "signs": [
+              "HUMAN 0%|red",
+              "HUMAN 100%|green",
+              "HUMAN 0%|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "warm, delighted, like a brand new employee",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot",
+              "guy"
+            ],
+            "moods": [
+              "deadpan",
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "board:I'M NOT A ROBOT",
+              "stack"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "LIKE = 1% BATTERY|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 2.1,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "Caption only: in a 2023 study, bots beat people at 'are you a robot?' tests"
+      ],
+      "captions": "single",
+      "series": "HELP DESK #7",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "tile",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3.0,
+                3.0,
+                0.2
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                2.7,
+                1.5,
+                0.1
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.6,
+                0.1
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#7cc4ff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                2.7,
+                1.2,
+                0.1
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.75,
+                0.1
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#5b616e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.6,
+                0.12,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                -0.9,
+                -0.75,
+                0.17
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f4f4f4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.6,
+                0.12,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.05,
+                -0.75,
+                0.17
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f4f4f4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.75,
+                0.16,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                0.975,
+                -1.25,
+                0.2
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff6a13",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.5,
+                0.26,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                1.1,
+                -1.04,
+                0.2
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff6a13",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.4,
+                0.2,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                1.15,
+                -0.81,
+                0.2
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.3,
+                0.26,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                1.2,
+                -0.58,
+                0.2
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff6a13",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.5
+        },
+        {
+          "name": "stack",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1.9,
+                0.16,
+                1.9
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -1.3,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e85a0c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.74,
+                0.4
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -1.05,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff6a13",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.9,
+                0.16,
+                1.9
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.85,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e85a0c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.74,
+                0.4
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.6,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff6a13",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.9,
+                0.16,
+                1.9
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.4,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e85a0c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.74,
+                2.1
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.7,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff6a13",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.47,
+                0.3
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.5,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.5
+        },
+        {
+          "name": "tower",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.12,
+                1.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -2.9,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#d94f08",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.12,
+                1.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -2.48,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#d94f08",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.12,
+                1.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -2.06,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#d94f08",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.12,
+                1.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -1.64,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#d94f08",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.12,
+                1.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -1.22,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#d94f08",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.12,
+                1.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.8,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#d94f08",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.12,
+                1.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.38,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#d94f08",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.12,
+                1.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.04,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#d94f08",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.12,
+                1.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.46,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#d94f08",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.5,
+                0.12,
+                1.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.88,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#d94f08",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.58,
+                3.9
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.98,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff6a13",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.58,
+                1.9
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.85,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff6a13",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.37,
+                0.28
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.7,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 1.75
+        }
+      ],
+      "chapters": [],
+      "ask": "Does the corner count?",
+      "timer": false,
+      "voice": "sassy",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://ics.uci.edu/2023/09/14/new-findings-on-captchas-attract-worldwide-attention/",
+      "https://www.usenix.org/conference/usenixsecurity23/presentation/searles"
+    ],
+    "campaign": "",
+    "tactic": "battery",
+    "first_comment": "1% battery. Being the only human in this office is exhausting. 🤖🪫 Does the corner count, yes or no?",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 27.3,
+      "theme": "Sunset",
+      "cover_ms": 1400,
+      "caption": "He asked the help desk for a real person. The toaster got further 💀\nIn a 2023 study, bots really did beat people at these tests. And no, a corner is not a cone.\nFollow for the next one in line at the Help Desk.\n\n#funny #customerservice #captcha #ai",
+      "youtube_title": "He had to prove he's not a robot. To a ROBOT 💀"
+    },
+    "artifact": {
+      "run_id": "52573863658",
+      "name": "reel-2026-12-29-2"
+    },
+    "platforms": {}
   }
 ]
