@@ -9979,6 +9979,11 @@
       "youtube": {
         "id": "LuX3DzmOTSU",
         "url": "https://youtube.com/shorts/LuX3DzmOTSU"
+      },
+      "tiktok": {
+        "id": "6b341a5a929979eff76e44ef",
+        "url": "https://tiktok.com/@funbruh2/video/7724828121647615246",
+        "via": "buffer"
       }
     },
     "tries": 1,
@@ -10034,7 +10039,11 @@
     },
     "stats_total_views": 1329,
     "normal_views": 195.5,
-    "result": "hit"
+    "result": "hit",
+    "again": {
+      "day": "2026-12-29",
+      "tries": 1
+    }
   },
   {
     "id": "2026-12-26-2",
