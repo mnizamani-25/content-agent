@@ -9986,7 +9986,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1328,
+      "views": 1329,
       "likes": 7,
       "comments": 0
     },
@@ -10006,15 +10006,35 @@
       },
       "average_percent_viewed": 58.7,
       "average_seconds_viewed": 17,
-      "stayed_past_the_start": "60%",
-      "views": 1327,
-      "most_left_during": {
-        "from": "10%",
-        "to": "20%",
-        "lost": 0.35,
-        "line": "I was charged *$14.99* for a FREE trial! / Help Desk, happy holidays! Was it seven days?"
+      "stayed_past_the_start": "60%"
+    },
+    "stats": {
+      "youtube": {
+        "views": 1329,
+        "likes": 7,
+        "comments": 0
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.17,
+          "20%": 0.82,
+          "30%": 0.66,
+          "40%": 0.6,
+          "50%": 0.48,
+          "60%": 0.43,
+          "70%": 0.4,
+          "80%": 0.39,
+          "90%": 0.35,
+          "100%": 0.29
+        },
+        "average_percent_viewed": 58.7,
+        "average_seconds_viewed": 17,
+        "stayed_past_the_start": "60%"
       }
-    }
+    },
+    "stats_total_views": 1329,
+    "normal_views": 195.5,
+    "result": "hit"
   },
   {
     "id": "2026-12-26-2",
@@ -21933,8 +21953,8 @@
     ],
     "posted_at": "2026-12-27T20:01:05.424091-06:00",
     "numbers": {
-      "views": 1272,
-      "likes": 12,
+      "views": 1274,
+      "likes": 11,
       "comments": 1
     }
   },
@@ -41637,7 +41657,7 @@
     "posted_at": "2026-12-28T14:33:33.839196-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1106,
+      "views": 1099,
       "likes": 8,
       "comments": 1
     }
@@ -42760,7 +42780,7 @@
     "posted_at": "2026-12-28T16:35:57.267467-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 949,
+      "views": 953,
       "likes": 6,
       "comments": 1
     }
@@ -45101,7 +45121,7 @@
     "posted_at": "2026-12-28T19:14:05.932389-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1189,
+      "views": 1185,
       "likes": 19,
       "comments": 1
     }
@@ -47508,7 +47528,12 @@
     ],
     "tries": 1,
     "posted_at": "2026-12-29T12:44:21.206303-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "numbers": {
+      "views": 200,
+      "likes": 1,
+      "comments": 1
+    }
   },
   {
     "id": "2026-12-29-how",

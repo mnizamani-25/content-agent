@@ -244,5 +244,42 @@
     "why_it_works": "variant of an own hit",
     "source": "variant",
     "status": "testing"
+  },
+  {
+    "hook_text": "I was charged $14.99 for a FREE trial!",
+    "pattern": "This is why you're always broke at the end of the month.",
+    "topic": "Help Desk #5 skit: customer charged $14.99 after a 'free' trial; free trials renew unless you cancel, set a reminder for the day before, or ask your card company to stop the payments",
+    "niche": "Business & money",
+    "why_it_works": "Our hit: 1,329 views vs normal 196",
+    "source": "own_hit",
+    "source_url": null,
+    "status": "proven"
+  },
+  {
+    "hook_text": "This is why your phone is always out of storage: I'm paying $2.99 a month to keep 4,000 photos of my *PARKING SPOT*.",
+    "pattern": "This is why you're always broke at the end of the month.",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "This is why your business never makes money: I sold 312 cakes this month and lost $6 on every *ONE*.",
+    "pattern": "This is why you're always broke at the end of the month.",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "This is why you're always tired on weekends: I took my kids to a \"relaxing\" day out and spent $86 on *PARKING*.",
+    "pattern": "This is why you're always broke at the end of the month.",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
   }
 ]
