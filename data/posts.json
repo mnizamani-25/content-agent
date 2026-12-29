@@ -3578,7 +3578,7 @@
     "handled_comment_ids": [],
     "retention_day": "2026-12-28",
     "numbers": {
-      "views": 1006,
+      "views": 1007,
       "likes": 2,
       "comments": 0
     },
@@ -9925,7 +9925,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1324,
+      "views": 1327,
       "likes": 7,
       "comments": 0
     },
@@ -10611,7 +10611,7 @@
     "posted_at": "2026-12-26T17:25:39.393991-06:00",
     "handled_comment_ids": [],
     "numbers": {
-      "views": 736,
+      "views": 765,
       "likes": 2,
       "comments": 0
     }
@@ -13263,7 +13263,7 @@
     "posted_at": "2026-12-27T12:33:20.942600-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1280,
+      "views": 1282,
       "likes": 16,
       "comments": 1
     }
@@ -14483,8 +14483,8 @@
     "posted_at": "2026-12-27T16:09:06.547446-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1132,
-      "likes": 9,
+      "views": 1134,
+      "likes": 11,
       "comments": 1
     }
   },
@@ -31038,7 +31038,7 @@
     "posted_at": "2026-12-27T18:46:43.469941-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1014,
+      "views": 1015,
       "likes": 4,
       "comments": 1
     }
@@ -32197,7 +32197,7 @@
     "posted_at": "2026-12-28T12:43:44.796306-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1192,
+      "views": 1284,
       "likes": 19,
       "comments": 1
     }
@@ -41576,8 +41576,8 @@
     "posted_at": "2026-12-28T14:33:33.839196-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 586,
-      "likes": 6,
+      "views": 1083,
+      "likes": 8,
       "comments": 1
     }
   },
@@ -42699,8 +42699,8 @@
     "posted_at": "2026-12-28T16:35:57.267467-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 156,
-      "likes": 1,
+      "views": 886,
+      "likes": 5,
       "comments": 1
     }
   },
@@ -45038,6 +45038,11 @@
     ],
     "tries": 1,
     "posted_at": "2026-12-28T19:14:05.932389-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "numbers": {
+      "views": 222,
+      "likes": 6,
+      "comments": 1
+    }
   }
 ]
