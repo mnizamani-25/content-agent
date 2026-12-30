@@ -2887,7 +2887,7 @@
     "handled_comment_ids": [],
     "retention_day": "2026-12-26",
     "numbers": {
-      "views": 3,
+      "views": 4,
       "likes": 0,
       "comments": 0
     },
@@ -3185,7 +3185,7 @@
     ],
     "retention_day": "2026-12-29",
     "numbers": {
-      "views": 138,
+      "views": 139,
       "likes": 1,
       "comments": 1
     },
@@ -4384,7 +4384,7 @@
       }
     },
     "numbers": {
-      "views": 250,
+      "views": 251,
       "likes": 1,
       "comments": 0
     },
@@ -5907,7 +5907,7 @@
     "handled_comment_ids": [],
     "retention_day": "2026-12-26",
     "numbers": {
-      "views": 6,
+      "views": 7,
       "likes": 0,
       "comments": 0
     },
@@ -7855,7 +7855,7 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1428,
+      "views": 1429,
       "likes": 8,
       "comments": 0
     },
@@ -10721,15 +10721,35 @@
       },
       "average_percent_viewed": 81.5,
       "average_seconds_viewed": 15,
-      "stayed_past_the_start": "41%",
-      "views": 766,
-      "most_left_during": {
-        "from": "20%",
-        "to": "30%",
-        "lost": 0.18,
-        "line": "Certainly! Here's your *three-page* apology! / Shorter! Two lines!"
+      "stayed_past_the_start": "41%"
+    },
+    "stats": {
+      "youtube": {
+        "views": 766,
+        "likes": 2,
+        "comments": 0
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.3,
+          "20%": 1.21,
+          "30%": 1.03,
+          "40%": 0.87,
+          "50%": 0.75,
+          "60%": 0.65,
+          "70%": 0.6,
+          "80%": 0.57,
+          "90%": 0.52,
+          "100%": 0.46
+        },
+        "average_percent_viewed": 81.5,
+        "average_seconds_viewed": 15,
+        "stayed_past_the_start": "41%"
       }
-    }
+    },
+    "stats_total_views": 766,
+    "normal_views": 195.5,
+    "result": "hit"
   },
   {
     "id": "2026-12-26-3",
@@ -32412,8 +32432,8 @@
     "posted_at": "2026-12-28T12:43:44.796306-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1348,
-      "likes": 19,
+      "views": 1349,
+      "likes": 20,
       "comments": 1
     }
   },
@@ -41791,7 +41811,7 @@
     "posted_at": "2026-12-28T14:33:33.839196-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1100,
+      "views": 1101,
       "likes": 8,
       "comments": 1
     }
@@ -42914,7 +42934,7 @@
     "posted_at": "2026-12-28T16:35:57.267467-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 955,
+      "views": 956,
       "likes": 6,
       "comments": 1
     }
@@ -45255,7 +45275,7 @@
     "posted_at": "2026-12-28T19:14:05.932389-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1196,
+      "views": 1199,
       "likes": 19,
       "comments": 1
     }
@@ -54017,8 +54037,8 @@
     "posted_at": "2026-12-29T14:38:15.010430-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 452,
-      "likes": 4,
+      "views": 723,
+      "likes": 6,
       "comments": 1
     }
   },
@@ -55669,8 +55689,8 @@
     "posted_at": "2026-12-29T16:31:15.377536-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 152,
-      "likes": 2,
+      "views": 787,
+      "likes": 11,
       "comments": 1
     }
   },

@@ -281,5 +281,42 @@
     "why_it_works": "variant of an own hit",
     "source": "variant",
     "status": "testing"
+  },
+  {
+    "hook_text": "Stop asking AI like this.",
+    "pattern": "Stop using [popular tool] like this.",
+    "topic": "AI habit #1 skit: the guy asks AI for a 2-line text to his boss and gets 3, then 20 pages; the fix is 'Ask me questions before you answer'",
+    "niche": "AI & tech",
+    "why_it_works": "Our hit: 766 views vs normal 196",
+    "source": "own_hit",
+    "source_url": null,
+    "status": "proven"
+  },
+  {
+    "hook_text": "Stop using your phone's voice assistant like this.",
+    "pattern": "Stop using [popular tool] like this.",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "Stop using your credit card like this.",
+    "pattern": "Stop using [popular tool] like this.",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "Stop using the family group chat like this.",
+    "pattern": "Stop using [popular tool] like this.",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
   }
 ]
