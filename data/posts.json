@@ -66651,5 +66651,918 @@
     },
     "platforms": {},
     "channel": "how"
+  },
+  {
+    "id": "2026-12-30-2",
+    "date": "2026-12-30",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "HELP DESK #8 skit: the self-checkout wants a tip for a $1 banana the customer scanned himself; he says no, so the robot cries, brings its son (a toaster) and then all 40 kids until he pays $40; when he asks for his own tip he gets 'no tip' and holds up the banana as his son",
+      "niche": "Business & money",
+      "angle": "The customer only wants to buy one $1 banana without tipping a machine. We see three things happen: the robot cries, a toaster son drops in, then 40 toaster kids bury the shop and his bill jumps from $1 to $41. Then the trick is turned around. It works if, with the sound off, you can still follow the signs: TIP 20%?, NO TIP, 1 KID, 40 KIDS, $41, and the banana as 1 KID.",
+      "funny": true,
+      "hook_pattern": "The [machine] wants a [thing only people get]",
+      "hook_line": "A TIP?! I scanned it MYSELF!",
+      "style": "Sunset",
+      "why": "Tip screens are being argued about again this week (a Fast Company piece on Dec 29, a December study on pushy checkout screens), and everybody has stood in front of one, so it will still be true in a month. It's for the people who liked our refund on a free app and the free trial that wasn't: an indignant customer, a small exact price and an unfair machine in the first line. The tactic 'sides' fits because both have a point and nobody wins at the end. The other two first seconds we planned: a close-up of the tablet with 'It's just going to ask you a question' over his sweating face (now scene 2), and an alarm with the robot shouting 'He pressed NO TIP!'. We filmed the indignant line because you know who's fighting about what in one second. The other ideas were a broke guy buying 40 planners to save money in 2027 (too close to our treadmill video) and cancelling a gym membership. The toaster was the one who passed the robot test in HELP DESK #7, so it's a small running joke. If at least half stay past the start, make another one where a machine wants something only people get."
+    },
+    "script": {
+      "title": "The self-checkout wants a tip",
+      "scenes": [
+        {
+          "narration": "[ding] A *TIP?!* I scanned it *MYSELF!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "The self-checkout wants a *tip*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "show"
+            ],
+            "holds": [
+              "banana",
+              "tablet:TIP 20%?"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "TIP 20%?|green"
+            ],
+            "state": [],
+            "shots": [
+              "two customer",
+              "medium customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "outraged, voice cracking, fast",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's just going to ask you a *question.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show"
+            ],
+            "holds": [
+              "banana",
+              "tablet:TIP 20%?"
+            ],
+            "props": [],
+            "signs": [
+              "$1|green",
+              "TIP 20%?|green"
+            ],
+            "state": [],
+            "shots": [
+              "insert tablet",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "sweet, sing-song cashier voice, pretending it's nothing",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[buzzer] No *tip.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "tablet:NO TIP"
+            ],
+            "props": [],
+            "signs": [
+              "$1|green",
+              "NO TIP|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "brave, short, very proud of himself",
+          "pause": 0.35,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's *fine.* I'll just tell my *son.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "confused",
+              "crying"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "tablet:NO TIP"
+            ],
+            "props": [],
+            "signs": [
+              "$1|green",
+              "NO TIP|red"
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "sniffling, tiny brave voice, holding back tears",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "That's a *TOASTER!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "sad"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "tablet:NO TIP"
+            ],
+            "props": [
+              "toaster"
+            ],
+            "signs": [
+              "$1|green",
+              "1 KID|red"
+            ],
+            "state": [],
+            "shots": [
+              "two customer",
+              "insert toaster"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "baffled, loud",
+          "pause": 0.15,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "He wants to be a *fridge* someday.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "sad"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "tablet:NO TIP"
+            ],
+            "props": [],
+            "signs": [
+              "$1|green",
+              "1 KID|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "proud and heartbroken, like a dad in a sad movie",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Still *no.* Sorry, *buddy.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "sweating",
+              "sad"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "tablet:NO TIP"
+            ],
+            "props": [],
+            "signs": [
+              "$1|green",
+              "1 KID|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "insert toaster"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "weak and guilty, then tender, to the little toaster",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Kids? No *bread* tonight!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "crying"
+            ],
+            "setting3d": "store",
+            "camera": "shake",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "tablet:NO TIP"
+            ],
+            "props": [
+              "toaster",
+              "toaster*39"
+            ],
+            "signs": [
+              "$1|green",
+              "40 KIDS|red"
+            ],
+            "state": [],
+            "shots": [
+              "wide"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "calling out loud over the shoulder, theatrical sigh",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*FINE!* Forty dollars! One [cash] *EACH!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "shocked"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "tablet:TIP $40"
+            ],
+            "props": [],
+            "signs": [
+              "$41|red",
+              "40 KIDS|red"
+            ],
+            "state": [],
+            "shots": [
+              "closeup customer",
+              "insert tablet"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "breaking down completely, shouting",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[tada] Thank you! Now bag it *yourself.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "deadpan",
+              "happy"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "tablet:TIP $40"
+            ],
+            "props": [],
+            "signs": [
+              "$41|red",
+              "40 KIDS|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "instantly cheerful, all the sadness gone, chirpy",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I did *ALL* the work! Where's *MY* tip?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "sweating"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "tablet:TIP 20%?"
+            ],
+            "props": [],
+            "signs": [
+              "$41|red",
+              "40 KIDS|red"
+            ],
+            "state": [],
+            "shots": [
+              "low customer",
+              "insert tablet"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "slowly realising it, then triumphant",
+          "pause": 0.6,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[buzzer] No *tip.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "deadpan"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "tablet:NO TIP"
+            ],
+            "props": [],
+            "signs": [
+              "$41|red",
+              "NO TIP|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "flat, quick, not sorry at all",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's *fine.* I'll just tell my *son.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "crying",
+              "confused"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "tablet:NO TIP"
+            ],
+            "props": [],
+            "signs": [
+              "1 KID|red",
+              "NO TIP|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "insert banana"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "sniffling, tiny brave voice, exactly like the robot did it",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "crying",
+              "sweating"
+            ],
+            "setting3d": "store",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "hold"
+            ],
+            "holds": [
+              "banana",
+              "tablet:NO TIP"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 2.1,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "Some real self-checkout machines ask customers for a tip"
+      ],
+      "captions": "single",
+      "series": "HELP DESK #8",
+      "world": [],
+      "machine": [],
+      "things": [],
+      "chapters": [],
+      "ask": "Team robot or team banana?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.cbsnews.com/news/tipping-self-checkout-machine-customer-rule",
+      "https://www.nbcnewyork.com/news/national-international/passenger-airport-self-service-kiosk-tip/6563332/",
+      "https://www.fastcompany.com/91663625/starbucks-tipping-checkout-screen-backfiring"
+    ],
+    "campaign": "",
+    "tactic": "sides",
+    "first_comment": "Team robot (40 kids to feed) or team banana (did all the work)? 🍌",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 27.1,
+      "theme": "Sunset",
+      "cover_ms": 1400,
+      "caption": "He scanned one banana all by himself, and the self-checkout still wanted a tip 😭 Some real ones do ask. Team robot or team banana? Follow for the next Help Desk.\n\n#funny #selfcheckout #tipping",
+      "youtube_title": "The self-checkout asked him for a tip 💀"
+    },
+    "artifact": {
+      "run_id": "52800905494",
+      "name": "reel-2026-12-30-2"
+    },
+    "platforms": {}
   }
 ]
