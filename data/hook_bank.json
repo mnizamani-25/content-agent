@@ -355,5 +355,42 @@
     "why_it_works": "variant of an own hit",
     "source": "variant",
     "status": "testing"
+  },
+  {
+    "hook_text": "Sir? May I put out the printer?",
+    "pattern": "Every boss: [the thing they always say]",
+    "topic": "WORST BOSS #2 skit: the boss answers everything with 'after the holidays' (even a burning printer) until the one form he never signed turns out to be his own paycheck",
+    "niche": "Business & money",
+    "why_it_works": "Our hit: 1,370 views vs normal 682",
+    "source": "own_hit",
+    "source_url": null,
+    "status": "proven"
+  },
+  {
+    "hook_text": "Every AI: You're absolutely right! Here's the exact same answer again.",
+    "pattern": "Every boss: [the thing they always say]",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "Every startup founder: We're like Uber, but for dog walking.",
+    "pattern": "Every boss: [the thing they always say]",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "Every dad at the thermostat: Who touched this? It was on 68!",
+    "pattern": "Every boss: [the thing they always say]",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
   }
 ]
