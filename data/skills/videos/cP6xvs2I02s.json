@@ -1,12 +1,14 @@
 {
- "status": "queued",
+ "status": "learned",
  "tries": 4,
- "error": "Claude didn't finish studying it",
+ "error": "",
  "added": "2026-12-26 11:06:39",
  "title": "Once You Learn Price Action, Trading Becomes Embarrassingly Simple",
  "channel": "Brando Trades",
  "published": "2026-08-11",
  "seconds": 794,
- "views": 1572875,
- "likes": 26994
+ "views": 1573101,
+ "likes": 26995,
+ "learned": "2026-12-30",
+ "announced": false
 }
