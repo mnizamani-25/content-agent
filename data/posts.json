@@ -57019,5 +57019,1124 @@
       "likes": 5,
       "comments": 1
     }
+  },
+  {
+    "id": "2026-12-30-spare-0004",
+    "date": "2026-12-30",
+    "status": "spare",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "MOM ALWAYS WINS (Family) skit: after bedtime the kid catches mom with a donut, a cake and 30 pizzas, and she calls all of it carrots; so he demands ALL the carrots, and at dinner he gets 60 real ones while she's back to her donut",
+      "niche": "Family",
+      "angle": "The kid wants a bite of mom's secret snacks. We see three 'carrots', each one bigger: a donut, a birthday cake, 30 pizzas, while the sign over mom's head keeps calling them carrots (1 CARROT, 1 BIG CARROT, 30 CARROTS). Then he falls for her lie and begs for carrots, and 60 real ones land on him. It works if, with the sound off, the sign and the food in her hands already make you laugh, and you see the 60 coming before he does.",
+      "funny": true,
+      "hook_pattern": "That [healthy thing] has [thing that gives it away]!",
+      "hook_line": "Mom. That carrot has SPRINKLES!",
+      "style": "Neon",
+      "why": "Everybody has a parent who hides the good snacks, or is one: in one snack company's survey 66% of the moms said they hide snacks from their family, and a mom's TikTok about hiding a candy bar inside a head of lettuce got its own news story (no view count given). We turn it into a cartoon gag that people get with the sound off. It's for the same people who liked our mom and kid videos (about 1,250 to 1,430 views), and it starts like our best openings: in the middle of an argument, with the absurd thing on screen and in the first line. Tactic guess: the headline asks who gets the snacks, 'Deal' makes the kid look like the winner, and only the last picture answers it. The series label says FAMILY, because MOM ALWAYS WINS would give the answer away. Two other first seconds I planned: the kid in the doorway asking 'What are you EATING?' (clear, but not absurd yet), and mom tiptoeing through the dark with a cake (nothing has gone wrong yet). Ideas that lost: the help desk where the new password can't be the old one (mostly talk, and we did passwords), and the boss with one quick question at 4:59 (only funny in its last line). The other family spare also ends on a heap of vegetables, so don't post the two back to back. Spare video: no date, season, news or episode number. If more than half are still there after two seconds, a sign that lies about what we see is worth using again."
+    },
+    "script": {
+      "title": "Mom says it's just a carrot",
+      "scenes": [
+        {
+          "narration": "Mom. That *carrot* has *SPRINKLES!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Who gets the *snacks?* Mom or kid?",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "sweating"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "point",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "donut"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "1 CARROT|yellow"
+            ],
+            "state": [],
+            "shots": [
+              "two kid",
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "suspicious first word, then shrieking like he's caught a thief",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "record_scratch"
+          ]
+        },
+        {
+          "narration": "It's *organic.* Go to bed.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "confused",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "chin",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "donut"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "1 CARROT|yellow"
+            ],
+            "state": [],
+            "shots": [
+              "closeup mom",
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "mouth half full, totally calm, lying badly",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "That carrot has *CANDLES!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "sweating"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "teddy",
+              "cake"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "1 BIG CARROT|yellow"
+            ],
+            "state": [],
+            "shots": [
+              "medium kid",
+              "insert cake"
+            ],
+            "card": "10 minutes later",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "outraged, louder than before",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's the carrot's *birthday.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "confused",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "teddy",
+              "cake"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "1 BIG CARROT|yellow"
+            ],
+            "state": [],
+            "shots": [
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "dead serious, as if everybody knows that",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Happy *birthday,* carrot.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "confused",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "teddy",
+              "cake"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "1 BIG CARROT|yellow"
+            ],
+            "state": [],
+            "shots": [
+              "medium kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "tiny, polite, a bit confused, half asleep",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[door] That carrot has *PEPPERONI!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "angry",
+              "panicking"
+            ],
+            "setting3d": "kitchen",
+            "camera": "whip",
+            "actions": [
+              "point",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza"
+            ],
+            "props": [
+              "pizza*30"
+            ],
+            "signs": [
+              "",
+              "30 CARROTS|yellow"
+            ],
+            "state": [],
+            "shots": [
+              "medium kid",
+              "two mom"
+            ],
+            "card": "Midnight",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "bursting in, screaming, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's *Italian.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "deadpan",
+              "sweating"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "crossed",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "30 CARROTS|yellow"
+            ],
+            "state": [],
+            "shots": [
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "very quiet, out of excuses, still trying",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Then I want carrots *TOO!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "angry",
+              "shocked"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "fists",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "30 CARROTS|yellow"
+            ],
+            "state": [],
+            "shots": [
+              "medium kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "stamping his foot, demanding",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You *hate* carrots.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "angry",
+              "thinking"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "hips",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "30 CARROTS|yellow"
+            ],
+            "state": [],
+            "shots": [
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "slowly, an idea is coming to her",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "They're my favorite *FRUIT!* I want *ALL* of them!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "happy",
+              "smug"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "explain+cheer",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "30 CARROTS|yellow"
+            ],
+            "state": [],
+            "shots": [
+              "low kid",
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "passionate, fast, completely sure of himself",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[ding] *Deal.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "laughing",
+              "smug"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "cheer",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "30 CARROTS|yellow"
+            ],
+            "state": [],
+            "shots": [
+              "two mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "sweet as sugar, dangerous",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Carrots! Carrots! *CARROTS!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "laughing",
+              "smug"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "cheer",
+              "crossed"
+            ],
+            "holds": [
+              "",
+              ""
+            ],
+            "props": [
+              "none"
+            ],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium kid",
+              "medium mom"
+            ],
+            "card": "Dinner time",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "chanting like a football crowd, louder each time",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You said *all* of them!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "kitchen",
+            "camera": "shake",
+            "actions": [
+              "cheeks",
+              "explain"
+            ],
+            "holds": [
+              "",
+              ""
+            ],
+            "props": [
+              "carrot*60"
+            ],
+            "signs": [
+              "60 CARROTS|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "bright, sweet, a little too cheerful",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "These don't have *sprinkles.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "sad",
+              "smug"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "crossed"
+            ],
+            "holds": [
+              "carrot",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "60 CARROTS|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "tiny broken voice, close to tears",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "deadpan",
+              "smug"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "carrot",
+              "donut"
+            ],
+            "props": [],
+            "signs": [
+              "60 CARROTS|red",
+              "1 CARROT|yellow"
+            ],
+            "state": [],
+            "shots": [
+              "wide"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.8,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "FAMILY",
+      "world": [
+        "night"
+      ],
+      "machine": [],
+      "things": [
+        {
+          "name": "carrot",
+          "parts": [
+            {
+              "shape": "cone",
+              "size": [
+                0.8,
+                2.3
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.8,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                90.0
+              ],
+              "color": "#ff8a1f",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.79
+              ],
+              "points": [],
+              "pos": [
+                1.02,
+                0.8,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff8a1f",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.26,
+                1.1
+              ],
+              "points": [],
+              "pos": [
+                2.05,
+                0.8,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                -90.0
+              ],
+              "color": "#3fae4a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.24,
+                1.0
+              ],
+              "points": [],
+              "pos": [
+                1.95,
+                1.2,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                -62.0
+              ],
+              "color": "#57c65f",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.24,
+                1.0
+              ],
+              "points": [],
+              "pos": [
+                1.95,
+                0.8,
+                0.4
+              ],
+              "rot": [
+                0.0,
+                -28.0,
+                -90.0
+              ],
+              "color": "#57c65f",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.24,
+                1.0
+              ],
+              "points": [],
+              "pos": [
+                1.95,
+                0.8,
+                -0.4
+              ],
+              "rot": [
+                0.0,
+                28.0,
+                -90.0
+              ],
+              "color": "#3fae4a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.27
+        }
+      ],
+      "chapters": [],
+      "ask": "Did you guess mom?",
+      "timer": false,
+      "voice": "kid",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.foxnews.com/food-drink/majority-of-moms-hide-snacks-from-their-family-study-finds",
+      "https://www.yahoo.com/news/mom-clever-snack-hack-cracking-163803342.html"
+    ],
+    "campaign": "",
+    "tactic": "guess",
+    "first_comment": "Mom or kid: who was your guess at the start? 🥕",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 27.2,
+      "theme": "Neon",
+      "cover_ms": 1400,
+      "caption": "Mom's bedtime carrot has sprinkles. The next one has candles. 🥕\nBe honest: who did you think would get the snacks, mom or the kid?\nFollow for more of these two.\n\n#momlife #familycomedy #relatable #animation",
+      "youtube_title": "Mom says it's just a carrot 💀"
+    },
+    "artifact": {
+      "run_id": "52691521155",
+      "name": "reel-2026-12-30-spare-0004"
+    },
+    "platforms": {}
   }
 ]
