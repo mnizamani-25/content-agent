@@ -59177,5 +59177,7479 @@
       "name": "reel-2026-12-30"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-30-how",
+    "date": "2026-12-30",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "How a click pen knows whether to go in or out: slanted teeth turn a hidden wheel a notch with every click, so it either catches on a ledge (tip out) or finds a gap (tip in)",
+      "niche": "How it works",
+      "angle": "The guy wants one thing: that the boss stops clicking his pen in the meeting. We see the button's teeth shove a yellow wheel down and around, the wheel get caught under a ledge with the tip out, and then find a gap so the spring pulls the tip back in. Three hours and 400 clicks later the pen is exactly where it started, and so is the meeting: item 1 of 9. It works if you can tell with the sound off that the wheel under the ledge means out and the wheel in the gap means in.",
+      "funny": true,
+      "hook_pattern": "An everyday thing does something by itself, and somebody is very sure of the wrong reason",
+      "hook_line": "STOP CLICKING!",
+      "style": "Neon",
+      "why": "Small things you hold in your hand are what's winning on channels our size, and everybody has either clicked a pen in a meeting or sat next to somebody who did. It's for the same viewer as the gas pump, the phone and the stapler: somebody on a break with one of these on the desk. Same shape as those: three very short lines, the machine open at about second 4, and a last joke that needs what we just learned (an even number of clicks puts it back where it started). The other two ideas: the champagne cork (this week's idea, but it's old news by January and it's about alcohol) and the zipper that won't close on the boss's pants after the holidays (good first picture, but the last joke would be about his belly). The other two first seconds: the boss signing a contract while the tip keeps slipping back in ('It won't stay OUT!'), and the guy holding up the pen ('Same button. Twice.', but nobody is in trouble). We took the shouting, because you're on somebody's side at once. Tactic sides: the boss says it helps him think, the guy can't take it any more, and the ending doesn't say who's right. What to compare: more comments per 1,000 views than the stapler (about 1)."
+    },
+    "script": {
+      "title": "How does a click pen KNOW in from out?",
+      "scenes": [
+        {
+          "narration": "STOP *CLICKING!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "How does a pen *KNOW* in from out?",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "panicking",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "head",
+              "show"
+            ],
+            "holds": [
+              "",
+              "server"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "snapping after hours of it, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "tick",
+            "tick"
+          ]
+        },
+        {
+          "narration": "It helps me *THINK!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "angry",
+              "smug"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "fists",
+              "show"
+            ],
+            "holds": [
+              "",
+              "fridge"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "212 CLICKS|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "wounded, completely sincere",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "narration": "And it's only a *spring!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "deadpan",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "crossed",
+              "show"
+            ],
+            "holds": [
+              "",
+              "server"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "213 CLICKS|red"
+            ],
+            "state": [],
+            "shots": [
+              "insert server"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "very sure of himself, breezy",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "narration": "[buzzer] Nope. The *spring* only ever pushes *up*.",
+          "visual": {
+            "layout": "cutaway",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "whip",
+            "actions": [],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [],
+            "card": "",
+            "parts": [
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.5,
+                  4.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#35b9c9",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  1.5,
+                  1.5
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.6,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.35,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.85,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.2,
+                  2.7,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.85,
+                  1.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.45,
+                  0.2,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.7,
+                  2.45,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  -1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.36,
+                  1.5,
+                  0.42
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  1.25,
+                  -1.24
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.0,
+                  0.1
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.3,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#7d8696",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.8,
+                  1.65
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.475,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff5a36",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.92,
+                  0.22
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  3.23,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  1.57,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  1.23,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffd95c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.76,
+                  0.8
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.75,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.75,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  45.0,
+                  0.0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.75,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  135.0,
+                  0.0
+                ],
+                "color": "#ff9f2e",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.34,
+                  3.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.15,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.78,
+                  0.14
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -0.75,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "coil",
+                "size": [
+                  0.72,
+                  1.45,
+                  6.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.53,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#dfe4ec",
+                "solid": true,
+                "label": "Spring",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.2,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  0.34,
+                  0.6
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.95,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#e0b04a",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "sphere",
+                "size": [
+                  0.08
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -3.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              }
+            ],
+            "flows": [
+              {
+                "points": [
+                  [
+                    -0.95,
+                    -2.0,
+                    0.75
+                  ],
+                  [
+                    -0.95,
+                    -1.4,
+                    0.85
+                  ],
+                  [
+                    -0.95,
+                    -0.7,
+                    0.85
+                  ],
+                  [
+                    -0.95,
+                    0.0,
+                    0.85
+                  ]
+                ],
+                "color": "#6dff8a",
+                "label": "",
+                "speed": 0.5,
+                "size": 0.3
+              }
+            ],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "how": "dry, amused, quick",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "This hidden *wheel* is the real boss.",
+          "visual": {
+            "layout": "cutaway",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [],
+            "card": "",
+            "parts": [
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.5,
+                  4.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#35b9c9",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  1.5,
+                  1.5
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.6,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.35,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.85,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.2,
+                  2.7,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.85,
+                  1.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.45,
+                  0.2,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.7,
+                  2.45,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  -1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.36,
+                  1.5,
+                  0.42
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  1.25,
+                  -1.24
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.0,
+                  0.1
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.3,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#7d8696",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.8,
+                  1.65
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.475,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff5a36",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.92,
+                  0.22
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  3.23,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  1.57,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  1.23,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffd95c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.76,
+                  0.8
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.75,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "Hidden wheel",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.75,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  45.0,
+                  0.0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.75,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  135.0,
+                  0.0
+                ],
+                "color": "#ff9f2e",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.34,
+                  3.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.15,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.78,
+                  0.14
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -0.75,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "coil",
+                "size": [
+                  0.72,
+                  1.45,
+                  6.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.53,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#dfe4ec",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.2,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  0.34,
+                  0.6
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.95,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#e0b04a",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "sphere",
+                "size": [
+                  0.08
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -3.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              }
+            ],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "how": "lower, like sharing a secret",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Push the *button*, and slanted *teeth* shove it down and *around*.",
+          "visual": {
+            "layout": "cutaway",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [],
+            "card": "",
+            "parts": [
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.5,
+                  4.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#35b9c9",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  1.5,
+                  1.5
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.6,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.35,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.85,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.2,
+                  2.7,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.85,
+                  1.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.45,
+                  0.2,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.7,
+                  2.45,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  -1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.36,
+                  1.5,
+                  0.42
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  1.25,
+                  -1.24
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.0,
+                  0.1
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.3,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#7d8696",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.8,
+                  1.65
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  1.825,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff5a36",
+                "solid": true,
+                "label": "Button",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 0.8
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.92,
+                  0.22
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.58,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 0.8
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  0.92,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "Slanted teeth",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 0.8
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  0.58,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffd95c",
+                "solid": true,
+                "label": "",
+                "spin": 0.35,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 0.8
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.76,
+                  0.8
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "",
+                "spin": 0.35,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 0.8
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.1,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  45.0,
+                  0.0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "",
+                "spin": 0.35,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 0.8
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.1,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  135.0,
+                  0.0
+                ],
+                "color": "#ff9f2e",
+                "solid": true,
+                "label": "",
+                "spin": 0.35,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 0.8
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.34,
+                  3.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.8,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 0.8
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.78,
+                  0.14
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.4,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 0.8
+              },
+              {
+                "shape": "coil",
+                "size": [
+                  0.72,
+                  0.8,
+                  6.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.86,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#dfe4ec",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.06,
+                  0.0
+                ],
+                "speed": 0.8
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  0.34,
+                  0.6
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -3.6,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#e0b04a",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 0.8
+              },
+              {
+                "shape": "sphere",
+                "size": [
+                  0.08
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -3.9,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 0.8
+              }
+            ],
+            "flows": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    0.1,
+                    -1.38
+                  ],
+                  [
+                    -0.98,
+                    0.1,
+                    -0.98
+                  ],
+                  [
+                    -1.38,
+                    0.1,
+                    0.0
+                  ],
+                  [
+                    -0.98,
+                    0.1,
+                    0.98
+                  ],
+                  [
+                    0.0,
+                    0.1,
+                    1.38
+                  ],
+                  [
+                    0.98,
+                    0.1,
+                    0.98
+                  ],
+                  [
+                    1.38,
+                    0.1,
+                    0.0
+                  ],
+                  [
+                    0.98,
+                    0.1,
+                    -0.98
+                  ],
+                  [
+                    0.0,
+                    0.1,
+                    -1.38
+                  ]
+                ],
+                "color": "#ff9df0",
+                "label": "",
+                "speed": 0.4,
+                "size": 0.3
+              }
+            ],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "how": "lively, following the push",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Let go, and it snags on a *ledge*. [ding] The tip stays *OUT!*",
+          "visual": {
+            "layout": "cutaway",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [],
+            "card": "",
+            "parts": [
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.5,
+                  4.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#35b9c9",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  1.5,
+                  1.5
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.6,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.35,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.85,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.2,
+                  2.7,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.85,
+                  1.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.45,
+                  0.2,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.7,
+                  2.45,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  -1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.48,
+                  0.14,
+                  0.44
+                ],
+                "points": [],
+                "pos": [
+                  -1.24,
+                  0.57,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#d9c8ff",
+                "solid": true,
+                "label": "Ledge",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.48,
+                  0.14,
+                  0.44
+                ],
+                "points": [],
+                "pos": [
+                  1.24,
+                  0.57,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#d9c8ff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.36,
+                  1.5,
+                  0.42
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  1.25,
+                  -1.24
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.0,
+                  0.1
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.3,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#7d8696",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.8,
+                  1.65
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  1.9,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff5a36",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.04,
+                  0.0
+                ],
+                "speed": 1.2
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.92,
+                  0.22
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.65,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.04,
+                  0.0
+                ],
+                "speed": 1.2
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  0.99,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.04,
+                  0.0
+                ],
+                "speed": 1.2
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  0.68,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffd95c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.04,
+                  0.0
+                ],
+                "speed": 1.2
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.76,
+                  0.8
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.2,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.04,
+                  0.0
+                ],
+                "speed": 1.2
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.2,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.04,
+                  0.0
+                ],
+                "speed": 1.2
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.2,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  90.0,
+                  0.0
+                ],
+                "color": "#ff9f2e",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.04,
+                  0.0
+                ],
+                "speed": 1.2
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.34,
+                  3.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.7,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.04,
+                  0.0
+                ],
+                "speed": 1.2
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.78,
+                  0.14
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.3,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.04,
+                  0.0
+                ],
+                "speed": 1.2
+              },
+              {
+                "shape": "coil",
+                "size": [
+                  0.72,
+                  0.88,
+                  6.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.81,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#dfe4ec",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  0.34,
+                  0.6
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -3.5,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#e0b04a",
+                "solid": true,
+                "label": "Tip",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.04,
+                  0.0
+                ],
+                "speed": 1.2
+              },
+              {
+                "shape": "sphere",
+                "size": [
+                  0.08
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -3.8,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.04,
+                  0.0
+                ],
+                "speed": 1.2
+              }
+            ],
+            "flows": [
+              {
+                "points": [
+                  [
+                    -0.95,
+                    -2.0,
+                    0.75
+                  ],
+                  [
+                    -0.95,
+                    -1.4,
+                    0.85
+                  ],
+                  [
+                    -0.95,
+                    -0.7,
+                    0.85
+                  ],
+                  [
+                    -0.95,
+                    0.0,
+                    0.85
+                  ]
+                ],
+                "color": "#6dff8a",
+                "label": "",
+                "speed": 0.5,
+                "size": 0.3
+              }
+            ],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "how": "easy, then pleased with the result",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Click again. It turns, and there's a *gap* above it...",
+          "visual": {
+            "layout": "cutaway",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [],
+            "card": "",
+            "parts": [
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.5,
+                  4.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#35b9c9",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  1.5,
+                  1.5
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.6,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.35,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.85,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.2,
+                  2.7,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.85,
+                  1.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.45,
+                  0.2,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.7,
+                  2.45,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  -1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.36,
+                  1.5,
+                  0.42
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  1.25,
+                  -1.24
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.0,
+                  0.1
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.3,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#7d8696",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.8,
+                  1.65
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.175,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff5a36",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "speed": 0.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.92,
+                  0.22
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.93,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "speed": 0.5
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  1.27,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "speed": 0.5
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  0.93,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffd95c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "speed": 0.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.76,
+                  0.8
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.45,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "speed": 0.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.45,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  45.0,
+                  0.0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "speed": 0.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.45,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  135.0,
+                  0.0
+                ],
+                "color": "#ff9f2e",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "speed": 0.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.34,
+                  3.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.45,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "speed": 0.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.78,
+                  0.14
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.05,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "speed": 0.5
+              },
+              {
+                "shape": "coil",
+                "size": [
+                  0.72,
+                  1.13,
+                  6.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.69,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#dfe4ec",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 0.5
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  0.34,
+                  0.6
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -3.25,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#e0b04a",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "speed": 0.5
+              },
+              {
+                "shape": "sphere",
+                "size": [
+                  0.08
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -3.55,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "speed": 0.5
+              }
+            ],
+            "flows": [
+              {
+                "points": [
+                  [
+                    -0.92,
+                    -0.2,
+                    1.05
+                  ],
+                  [
+                    -0.92,
+                    0.6,
+                    1.05
+                  ],
+                  [
+                    -0.92,
+                    1.4,
+                    1.05
+                  ],
+                  [
+                    -0.92,
+                    2.2,
+                    1.05
+                  ]
+                ],
+                "color": "#6dff8a",
+                "label": "Gap",
+                "speed": 0.5,
+                "size": 0.3
+              }
+            ],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "how": "building up, curious",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "tick"
+          ]
+        },
+        {
+          "narration": "...so the *spring* shoots it back *IN!*",
+          "visual": {
+            "layout": "cutaway",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "low_angle",
+            "actions": [],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [],
+            "card": "",
+            "parts": [
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.5,
+                  4.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#35b9c9",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  1.5,
+                  1.5
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.6,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.35,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.85,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.2,
+                  2.7,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.85,
+                  1.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.45,
+                  0.2,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.7,
+                  2.45,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  -1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.36,
+                  1.5,
+                  0.42
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  1.25,
+                  -1.24
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.0,
+                  0.1
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.3,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#7d8696",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.8,
+                  1.65
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.475,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff5a36",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.92,
+                  0.22
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  3.23,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  1.57,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  1.23,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffd95c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.76,
+                  0.8
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.75,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.75,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  45.0,
+                  0.0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.75,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  135.0,
+                  0.0
+                ],
+                "color": "#ff9f2e",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.34,
+                  3.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.15,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.78,
+                  0.14
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -0.75,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "coil",
+                "size": [
+                  0.72,
+                  1.45,
+                  6.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.53,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#dfe4ec",
+                "solid": true,
+                "label": "Spring",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.2,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  0.34,
+                  0.6
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.95,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#e0b04a",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              },
+              {
+                "shape": "sphere",
+                "size": [
+                  0.08
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -3.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.4,
+                  0.0
+                ],
+                "speed": 0.6
+              }
+            ],
+            "flows": [
+              {
+                "points": [
+                  [
+                    -0.95,
+                    -2.0,
+                    0.75
+                  ],
+                  [
+                    -0.95,
+                    -1.4,
+                    0.85
+                  ],
+                  [
+                    -0.95,
+                    -0.7,
+                    0.85
+                  ],
+                  [
+                    -0.95,
+                    0.0,
+                    0.85
+                  ]
+                ],
+                "color": "#6dff8a",
+                "label": "",
+                "speed": 0.6,
+                "size": 0.3
+              }
+            ],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "how": "quick, like something snapping shut",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And the wheel only turns *one* way. In this pen, eight clicks is a full *LAP!*",
+          "visual": {
+            "layout": "cutaway",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [],
+            "moods": [],
+            "setting3d": "office",
+            "camera": "closeup",
+            "actions": [],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [],
+            "card": "",
+            "parts": [
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.5,
+                  4.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#35b9c9",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  1.5,
+                  1.5
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.6,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.35,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.57,
+                  0.2
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.85,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": false,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.2,
+                  2.7,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.85,
+                  1.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.45,
+                  0.2,
+                  0.5
+                ],
+                "points": [],
+                "pos": [
+                  1.7,
+                  2.45,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#c3c9d4",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  -1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.42,
+                  1.5,
+                  0.36
+                ],
+                "points": [],
+                "pos": [
+                  1.24,
+                  1.25,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "box",
+                "size": [
+                  0.36,
+                  1.5,
+                  0.42
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  1.25,
+                  -1.24
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#8a5cff",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  1.0,
+                  0.1
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -2.3,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#7d8696",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [],
+                "speed": 1.5
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.8,
+                  1.65
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  1.825,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff5a36",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 1.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.92,
+                  0.22
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  2.58,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 1.6
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  0.92,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ff7a5c",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 1.6
+              },
+              {
+                "shape": "pipe",
+                "size": [
+                  0.1
+                ],
+                "points": [
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    0.82
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    0.76
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    0.58
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    0.31
+                  ],
+                  [
+                    -0.82,
+                    -0.15,
+                    0.0
+                  ],
+                  [
+                    -0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    -0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    -0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.0,
+                    -0.15,
+                    -0.82
+                  ],
+                  [
+                    0.31,
+                    0.15,
+                    -0.76
+                  ],
+                  [
+                    0.58,
+                    -0.15,
+                    -0.58
+                  ],
+                  [
+                    0.76,
+                    0.15,
+                    -0.31
+                  ],
+                  [
+                    0.82,
+                    -0.15,
+                    0.0
+                  ]
+                ],
+                "pos": [
+                  0.0,
+                  0.58,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffd95c",
+                "solid": true,
+                "label": "",
+                "spin": 0.7,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 1.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.76,
+                  0.8
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.1,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "Wheel",
+                "spin": 0.7,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 1.6
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.1,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  45.0,
+                  0.0
+                ],
+                "color": "#ffc83d",
+                "solid": true,
+                "label": "",
+                "spin": 0.7,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 1.6
+              },
+              {
+                "shape": "box",
+                "size": [
+                  2.56,
+                  0.5,
+                  0.3
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  0.1,
+                  0.0
+                ],
+                "rot": [
+                  0.0,
+                  135.0,
+                  0.0
+                ],
+                "color": "#ff9f2e",
+                "solid": true,
+                "label": "",
+                "spin": 0.7,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 1.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.34,
+                  3.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.8,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 1.6
+              },
+              {
+                "shape": "cylinder",
+                "size": [
+                  0.78,
+                  0.14
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.4,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 1.6
+              },
+              {
+                "shape": "coil",
+                "size": [
+                  0.72,
+                  0.8,
+                  6.0
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -1.86,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#dfe4ec",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.06,
+                  0.0
+                ],
+                "speed": 1.6
+              },
+              {
+                "shape": "cone",
+                "size": [
+                  0.34,
+                  0.6
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -3.6,
+                  0.0
+                ],
+                "rot": [
+                  180.0,
+                  0.0,
+                  0.0
+                ],
+                "color": "#e0b04a",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 1.6
+              },
+              {
+                "shape": "sphere",
+                "size": [
+                  0.08
+                ],
+                "points": [],
+                "pos": [
+                  0.0,
+                  -3.9,
+                  0.0
+                ],
+                "rot": [
+                  0,
+                  0,
+                  0
+                ],
+                "color": "#2b55d6",
+                "solid": true,
+                "label": "",
+                "spin": 0,
+                "move": [
+                  0.0,
+                  0.12,
+                  0.0
+                ],
+                "speed": 1.6
+              }
+            ],
+            "flows": [
+              {
+                "points": [
+                  [
+                    0.0,
+                    0.1,
+                    -1.38
+                  ],
+                  [
+                    -0.98,
+                    0.1,
+                    -0.98
+                  ],
+                  [
+                    -1.38,
+                    0.1,
+                    0.0
+                  ],
+                  [
+                    -0.98,
+                    0.1,
+                    0.98
+                  ],
+                  [
+                    0.0,
+                    0.1,
+                    1.38
+                  ],
+                  [
+                    0.98,
+                    0.1,
+                    0.98
+                  ],
+                  [
+                    1.38,
+                    0.1,
+                    0.0
+                  ],
+                  [
+                    0.98,
+                    0.1,
+                    -0.98
+                  ],
+                  [
+                    0.0,
+                    0.1,
+                    -1.38
+                  ]
+                ],
+                "color": "#ff9df0",
+                "label": "8 clicks = 1 lap",
+                "speed": 0.5,
+                "size": 0.3
+              }
+            ],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "narrator",
+          "how": "amazed, like telling a friend at lunch",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[tada] Four hundred clicks! That's *FIFTY LAPS!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "sleeping",
+              "laughing"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "show"
+            ],
+            "holds": [
+              "",
+              "fridge"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "400 CLICKS|green"
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy",
+              "medium boss"
+            ],
+            "card": "3 hours later",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "bursting with pride, like he won a race",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And it's right back where it *started*.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "deadpan",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "show"
+            ],
+            "holds": [
+              "",
+              "fridge"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "400 CLICKS|green"
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "insert fridge"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "exhausted, completely flat",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Like this *meeting*.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "deadpan",
+              "confused"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "right",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "fridge"
+            ],
+            "props": [
+              "board:ITEM 1 OF 9"
+            ],
+            "signs": [
+              "",
+              "400 CLICKS|green"
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy",
+              "insert board"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "quiet, dead inside",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "crying",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "head",
+              "show"
+            ],
+            "holds": [
+              "",
+              "server"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 2.05,
+          "sfx": [
+            "tick"
+          ]
+        }
+      ],
+      "sources_needed": [
+        "In a click pen the spring pushes the refill, the cam and the button up (back in)",
+        "A small rotating cam decides whether the tip stays out or goes in; pushing the button makes slanted teeth turn it",
+        "After letting go, the cam catches on a notch (tip out) or slides up a slot (tip in)",
+        "The cam always turns in the same direction, typically 45 or 60 degrees per click; in a 45-degree pen like this one, eight clicks are one full turn (and 400 clicks are 50)"
+      ],
+      "captions": "single",
+      "series": "",
+      "world": [],
+      "machine": [
+        {
+          "shape": "cylinder",
+          "size": [
+            1.5,
+            4.2
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            0.25,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#35b9c9",
+          "solid": false,
+          "label": "",
+          "spin": 0,
+          "move": [],
+          "speed": 1.5
+        },
+        {
+          "shape": "cone",
+          "size": [
+            1.5,
+            1.5
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            -2.6,
+            0.0
+          ],
+          "rot": [
+            180.0,
+            0.0,
+            0.0
+          ],
+          "color": "#c3c9d4",
+          "solid": false,
+          "label": "",
+          "spin": 0,
+          "move": [],
+          "speed": 1.5
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            1.57,
+            0.2
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            2.35,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#c3c9d4",
+          "solid": false,
+          "label": "",
+          "spin": 0,
+          "move": [],
+          "speed": 1.5
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            1.57,
+            0.2
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            -1.85,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#c3c9d4",
+          "solid": false,
+          "label": "",
+          "spin": 0,
+          "move": [],
+          "speed": 1.5
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.2,
+            2.7,
+            0.5
+          ],
+          "points": [],
+          "pos": [
+            1.85,
+            1.1,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#c3c9d4",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [],
+          "speed": 1.5
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.45,
+            0.2,
+            0.5
+          ],
+          "points": [],
+          "pos": [
+            1.7,
+            2.45,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#c3c9d4",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [],
+          "speed": 1.5
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.42,
+            1.5,
+            0.36
+          ],
+          "points": [],
+          "pos": [
+            -1.24,
+            1.25,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#8a5cff",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [],
+          "speed": 1.5
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.42,
+            1.5,
+            0.36
+          ],
+          "points": [],
+          "pos": [
+            1.24,
+            1.25,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#8a5cff",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [],
+          "speed": 1.5
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.36,
+            1.5,
+            0.42
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            1.25,
+            -1.24
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#8a5cff",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [],
+          "speed": 1.5
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            1.0,
+            0.1
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            -2.3,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#7d8696",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [],
+          "speed": 1.5
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.8,
+            1.65
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            2.475,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#ff5a36",
+          "solid": true,
+          "label": "Button",
+          "spin": 0,
+          "move": [
+            0.0,
+            0.4,
+            0.0
+          ],
+          "speed": 0.6
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.92,
+            0.22
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            3.23,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#ff7a5c",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [
+            0.0,
+            0.4,
+            0.0
+          ],
+          "speed": 0.6
+        },
+        {
+          "shape": "pipe",
+          "size": [
+            0.1
+          ],
+          "points": [
+            [
+              0.82,
+              -0.15,
+              0.0
+            ],
+            [
+              0.76,
+              0.15,
+              0.31
+            ],
+            [
+              0.58,
+              -0.15,
+              0.58
+            ],
+            [
+              0.31,
+              0.15,
+              0.76
+            ],
+            [
+              0.0,
+              -0.15,
+              0.82
+            ],
+            [
+              -0.31,
+              0.15,
+              0.76
+            ],
+            [
+              -0.58,
+              -0.15,
+              0.58
+            ],
+            [
+              -0.76,
+              0.15,
+              0.31
+            ],
+            [
+              -0.82,
+              -0.15,
+              0.0
+            ],
+            [
+              -0.76,
+              0.15,
+              -0.31
+            ],
+            [
+              -0.58,
+              -0.15,
+              -0.58
+            ],
+            [
+              -0.31,
+              0.15,
+              -0.76
+            ],
+            [
+              0.0,
+              -0.15,
+              -0.82
+            ],
+            [
+              0.31,
+              0.15,
+              -0.76
+            ],
+            [
+              0.58,
+              -0.15,
+              -0.58
+            ],
+            [
+              0.76,
+              0.15,
+              -0.31
+            ],
+            [
+              0.82,
+              -0.15,
+              0.0
+            ]
+          ],
+          "pos": [
+            0.0,
+            1.57,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#ff7a5c",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [
+            0.0,
+            0.4,
+            0.0
+          ],
+          "speed": 0.6
+        },
+        {
+          "shape": "pipe",
+          "size": [
+            0.1
+          ],
+          "points": [
+            [
+              0.82,
+              -0.15,
+              0.0
+            ],
+            [
+              0.76,
+              0.15,
+              0.31
+            ],
+            [
+              0.58,
+              -0.15,
+              0.58
+            ],
+            [
+              0.31,
+              0.15,
+              0.76
+            ],
+            [
+              0.0,
+              -0.15,
+              0.82
+            ],
+            [
+              -0.31,
+              0.15,
+              0.76
+            ],
+            [
+              -0.58,
+              -0.15,
+              0.58
+            ],
+            [
+              -0.76,
+              0.15,
+              0.31
+            ],
+            [
+              -0.82,
+              -0.15,
+              0.0
+            ],
+            [
+              -0.76,
+              0.15,
+              -0.31
+            ],
+            [
+              -0.58,
+              -0.15,
+              -0.58
+            ],
+            [
+              -0.31,
+              0.15,
+              -0.76
+            ],
+            [
+              0.0,
+              -0.15,
+              -0.82
+            ],
+            [
+              0.31,
+              0.15,
+              -0.76
+            ],
+            [
+              0.58,
+              -0.15,
+              -0.58
+            ],
+            [
+              0.76,
+              0.15,
+              -0.31
+            ],
+            [
+              0.82,
+              -0.15,
+              0.0
+            ]
+          ],
+          "pos": [
+            0.0,
+            1.23,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#ffd95c",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [
+            0.0,
+            0.4,
+            0.0
+          ],
+          "speed": 0.6
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.76,
+            0.8
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            0.75,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#ffc83d",
+          "solid": true,
+          "label": "Hidden wheel",
+          "spin": 0,
+          "move": [
+            0.0,
+            0.4,
+            0.0
+          ],
+          "speed": 0.6
+        },
+        {
+          "shape": "box",
+          "size": [
+            2.56,
+            0.5,
+            0.3
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            0.75,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            45.0,
+            0.0
+          ],
+          "color": "#ffc83d",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [
+            0.0,
+            0.4,
+            0.0
+          ],
+          "speed": 0.6
+        },
+        {
+          "shape": "box",
+          "size": [
+            2.56,
+            0.5,
+            0.3
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            0.75,
+            0.0
+          ],
+          "rot": [
+            0.0,
+            135.0,
+            0.0
+          ],
+          "color": "#ff9f2e",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [
+            0.0,
+            0.4,
+            0.0
+          ],
+          "speed": 0.6
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.34,
+            3.0
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            -1.15,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#2b55d6",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [
+            0.0,
+            0.4,
+            0.0
+          ],
+          "speed": 0.6
+        },
+        {
+          "shape": "cylinder",
+          "size": [
+            0.78,
+            0.14
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            -0.75,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#2b55d6",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [
+            0.0,
+            0.4,
+            0.0
+          ],
+          "speed": 0.6
+        },
+        {
+          "shape": "coil",
+          "size": [
+            0.72,
+            1.45,
+            6.0
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            -1.53,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#dfe4ec",
+          "solid": true,
+          "label": "Spring",
+          "spin": 0,
+          "move": [
+            0.0,
+            0.2,
+            0.0
+          ],
+          "speed": 0.6
+        },
+        {
+          "shape": "cone",
+          "size": [
+            0.34,
+            0.6
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            -2.95,
+            0.0
+          ],
+          "rot": [
+            180.0,
+            0.0,
+            0.0
+          ],
+          "color": "#e0b04a",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [
+            0.0,
+            0.4,
+            0.0
+          ],
+          "speed": 0.6
+        },
+        {
+          "shape": "sphere",
+          "size": [
+            0.08
+          ],
+          "points": [],
+          "pos": [
+            0.0,
+            -3.25,
+            0.0
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "color": "#2b55d6",
+          "solid": true,
+          "label": "",
+          "spin": 0,
+          "move": [
+            0.0,
+            0.4,
+            0.0
+          ],
+          "speed": 0.6
+        }
+      ],
+      "things": [
+        {
+          "name": "server",
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.62,
+                3.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.3,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#35b9c9",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.65,
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -1.45,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.65,
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                2.05,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.6,
+                1.1
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -2.05,
+                0.0
+              ],
+              "rot": [
+                180.0,
+                0.0,
+                0.0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.12,
+                0.6
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -2.6,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#2b55d6",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.36,
+                0.3
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                2.25,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff5a36",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.26,
+                1.9,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.05,
+                0.76
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffc83d",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.26,
+                0.2,
+                0.3
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.95,
+                0.68
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffc83d",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.6
+        },
+        {
+          "name": "fridge",
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.62,
+                3.5
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.3,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#35b9c9",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.65,
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -1.45,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.65,
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                2.05,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.6,
+                1.1
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -2.05,
+                0.0
+              ],
+              "rot": [
+                180.0,
+                0.0,
+                0.0
+              ],
+              "color": "#c3c9d4",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.36,
+                0.9
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                2.55,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff5a36",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.26,
+                1.9,
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.05,
+                0.76
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffc83d",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.26,
+                0.2,
+                0.3
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.95,
+                0.68
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffc83d",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.6
+        }
+      ],
+      "chapters": [],
+      "ask": "Team clicker or team quiet?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.educational-animation.org/en/how-does-a-retractable-pen-work/",
+      "https://www.lionpaper-istyle.com/post/retractable-pen-click-mechanism-engineering-guide",
+      "https://www.pens.com/blog/parts-of-a-pen/",
+      "https://hengshengspring.com/the-ingenious-role-of-springs-in-ballpoint-pens/"
+    ],
+    "campaign": "",
+    "tactic": "sides",
+    "first_comment": "Team boss (it helps me think) or team guy (please, please stop)? 🖊️",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 32.2,
+      "theme": "Neon",
+      "cover_ms": 1233,
+      "caption": "It's not the spring. There's a little wheel in your pen (it's called a cam), and it turns a notch with every click 🖊️\nAre you the clicker, or the one sitting next to them? (Some pens do a lap in six clicks instead of eight. If yours is see-through, watch it go.)\nWhat should we cut open next? Follow to see it.\n\n#howitworks #pen #officelife #3danimation",
+      "youtube_title": "How does a click pen KNOW in from out? 🖊️"
+    },
+    "artifact": {
+      "run_id": "52775136994",
+      "name": "reel-2026-12-30-how"
+    },
+    "platforms": {},
+    "channel": "how"
   }
 ]
