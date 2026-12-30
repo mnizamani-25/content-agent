@@ -22141,7 +22141,7 @@
     ],
     "posted_at": "2026-12-27T20:01:05.424091-06:00",
     "numbers": {
-      "views": 1283,
+      "views": 1282,
       "likes": 11,
       "comments": 1
     },
@@ -31332,7 +31332,7 @@
     "posted_at": "2026-12-27T18:46:43.469941-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1432,
+      "views": 1433,
       "likes": 5,
       "comments": 1
     },
@@ -32519,6 +32519,31 @@
       "views": 1367,
       "likes": 20,
       "comments": 1
+    },
+    "retention_day": "2026-12-30",
+    "retention": {
+      "curve": {
+        "10%": 1.26,
+        "20%": 1.13,
+        "30%": 0.98,
+        "40%": 0.89,
+        "50%": 0.81,
+        "60%": 0.72,
+        "70%": 0.69,
+        "80%": 0.67,
+        "90%": 0.63,
+        "100%": 0.47
+      },
+      "average_percent_viewed": 84.8,
+      "average_seconds_viewed": 26,
+      "stayed_past_the_start": "60%",
+      "views": 1367,
+      "most_left_during": {
+        "from": "90%",
+        "to": "100%",
+        "lost": 0.16,
+        "line": "There IS a Christmas bonus. He *hid* the money. / Fine! Just don't tell my *wife.* / [phone]"
+      }
     }
   },
   {
@@ -41895,9 +41920,34 @@
     "posted_at": "2026-12-28T14:33:33.839196-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1328,
+      "views": 1325,
       "likes": 9,
       "comments": 1
+    },
+    "retention_day": "2026-12-30",
+    "retention": {
+      "curve": {
+        "10%": 1.2,
+        "20%": 1.0,
+        "30%": 0.77,
+        "40%": 0.57,
+        "50%": 0.49,
+        "60%": 0.45,
+        "70%": 0.42,
+        "80%": 0.39,
+        "90%": 0.35,
+        "100%": 0.26
+      },
+      "average_percent_viewed": 61.6,
+      "average_seconds_viewed": 19,
+      "stayed_past_the_start": "48%",
+      "views": 1325,
+      "most_left_during": {
+        "from": "20%",
+        "to": "30%",
+        "lost": 0.23,
+        "line": "[buzzer] Nope. Your screen doesn't care about heat. Or *pushing*. / Under the glass, a hidden *grid* holds a tiny electric charge."
+      }
     }
   },
   {
@@ -43021,6 +43071,31 @@
       "views": 1027,
       "likes": 6,
       "comments": 1
+    },
+    "retention_day": "2026-12-30",
+    "retention": {
+      "curve": {
+        "10%": 1.24,
+        "20%": 0.98,
+        "30%": 0.82,
+        "40%": 0.69,
+        "50%": 0.64,
+        "60%": 0.59,
+        "70%": 0.52,
+        "80%": 0.45,
+        "90%": 0.43,
+        "100%": 0.18
+      },
+      "average_percent_viewed": 69.9,
+      "average_seconds_viewed": 24,
+      "stayed_past_the_start": "55%",
+      "views": 1027,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.26,
+        "line": "*Two dollars?* I asked for a washer! / Two dollars *before tax.*"
+      }
     }
   },
   {
@@ -45362,6 +45437,31 @@
       "views": 1205,
       "likes": 19,
       "comments": 1
+    },
+    "retention_day": "2026-12-30",
+    "retention": {
+      "curve": {
+        "10%": 1.18,
+        "20%": 1.07,
+        "30%": 0.96,
+        "40%": 0.84,
+        "50%": 0.71,
+        "60%": 0.62,
+        "70%": 0.57,
+        "80%": 0.53,
+        "90%": 0.48,
+        "100%": 0.38
+      },
+      "average_percent_viewed": 76.0,
+      "average_seconds_viewed": 21,
+      "stayed_past_the_start": "57%",
+      "views": 1205,
+      "most_left_during": {
+        "from": "40%",
+        "to": "50%",
+        "lost": 0.13,
+        "line": "But today it's buy one, get one *FREE!* / No! I'm returning *BOTH!* / [tada] Gold Member! You get ten *FREE!*"
+      }
     }
   },
   {
@@ -54121,7 +54221,7 @@
     "posted_at": "2026-12-29T14:38:15.010430-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 951,
+      "views": 947,
       "likes": 5,
       "comments": 1
     }
@@ -59224,8 +59324,8 @@
     "posted_at": "2026-12-30T12:42:26.917512-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 56,
-      "likes": 2,
+      "views": 174,
+      "likes": 3,
       "comments": 1
     }
   },
@@ -66713,7 +66813,12 @@
     ],
     "tries": 1,
     "posted_at": "2026-12-30T14:38:20.258343-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "numbers": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1
+    }
   },
   {
     "id": "2026-12-30-2",
