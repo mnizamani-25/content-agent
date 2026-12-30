@@ -67781,5 +67781,1335 @@
       "likes": 3,
       "comments": 1
     }
+  },
+  {
+    "id": "2026-12-30-3",
+    "date": "2026-12-30",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "EVERYONE CAN SEE IT #3 skit: the time your New Year's resolution will last floats over your head; the guy gives up his phone (9 MINUTES), the boss gives up shouting (4 SECONDS), 40 messages and gossip about his ex and his buddy Kevin rain down, he beats the timer, the sign says FOREVER, and he grabs his phone to post it",
+      "niche": "AI & tech",
+      "angle": "The guy wants one thing: to stay off his phone longer than the 9 minutes over his head. We see the boss's own promise die in two seconds, then 40 messages rain into the office while the timer runs from 2 MINUTES to 1 SECOND, then the sign jump to a green FOREVER, and he celebrates by picking up the phone. It works if, with the sound off, you can follow the whole story from the sign alone and laugh when it says 0 SECONDS over the phone in his hand.",
+      "funny": true,
+      "hook_pattern": "My [New Year's promise] lasts [tiny exact time]?!",
+      "hook_line": "My resolution lasts NINE MINUTES?!",
+      "style": "Midnight",
+      "why": "Everybody is making a resolution this week, and phone time is one people know they lose: Pew found that 45% of US adults tried to cut back in the past year, and only a quarter of those say it went very well. It's for the same viewer as our best ones (it happened to them too), and it opens like them: an upset person, with the absurd thing on screen and in the first line. Other first seconds we planned: (2) the boss swears he'll never shout again under a sign that says 4 SECONDS; (3) the guy is held back from a ringing phone, 'Don't let me ANSWER it!' We filmed the 9 MINUTES sign because it explains the rule and makes you ask if he'll beat it. Ideas that lost: no-spend January, where he buys all of January before midnight and forgets the toilet paper (too close to our battery sale and treadmill stories), and a dollar for the robot for every donut (three donut videos this week already). The number to watch: more than 55% stay past the start, and more than 70% of it is watched (episode 1 got 69.9%). If both miss, this show takes a break. Tactic battery: the robot counted the whole time, so it's allowed to be tired."
+    },
+    "script": {
+      "title": "Your resolution has a timer",
+      "scenes": [
+        {
+          "narration": "[buzzer] My resolution lasts NINE *MINUTES?!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "POV: your *resolution* has a timer",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "panicking",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "rest",
+              "show",
+              "rest"
+            ],
+            "holds": [
+              "",
+              "phone",
+              ""
+            ],
+            "props": [
+              "board:NEW YEAR NEW ME"
+            ],
+            "signs": [
+              "",
+              "9 MINUTES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "outraged, voice cracking on the last word",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "No more phone? That's *generous.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "angry",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "belly",
+              "phone_out",
+              "shrug"
+            ],
+            "holds": [
+              "",
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "9 MINUTES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "deadpan, dry, almost kind",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Hold my phone. I'll *BEAT* that!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "confused",
+              "angry",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "show",
+              "chin"
+            ],
+            "holds": [
+              "",
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "9 MINUTES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "determined, like a boxer before a fight",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And *I'll* never shout again.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "confused",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest",
+              "rest"
+            ],
+            "holds": [
+              "phone",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "4 SECONDS|red",
+              "9 MINUTES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "smug, soft, very pleased with himself",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "FOUR *SECONDS?!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "shocked",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "fists",
+              "cheeks",
+              "rest"
+            ],
+            "holds": [
+              "phone",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "0 SECONDS|red",
+              "9 MINUTES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "exploding, roaring at the top of his lungs",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "That was *two.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "sad",
+              "laughing",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "belly",
+              "rest"
+            ],
+            "holds": [
+              "phone",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "0 SECONDS|red",
+              "9 MINUTES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "flat, like reading a stopwatch",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[phone] Ooh! Forty new *messages!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "sweating",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "phone_out",
+              "collar",
+              "rest"
+            ],
+            "holds": [
+              "phone",
+              "",
+              ""
+            ],
+            "props": [
+              "message*40"
+            ],
+            "signs": [
+              "",
+              "2 MINUTES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "two guy"
+            ],
+            "card": "7 minutes later",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "delighted gossip, reading someone else's phone",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Don't care. Unless it's my buddy *Kevin.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "sweating",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "phone_out",
+              "crossed",
+              "rest"
+            ],
+            "holds": [
+              "phone",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "1 MINUTE|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "insert message",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "through gritted teeth, then suddenly hopeful",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Your ex got *MARRIED!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "panicking",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "phone_out",
+              "head",
+              "rest"
+            ],
+            "holds": [
+              "phone",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "20 SECONDS|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "gasping, thrilled, like breaking news",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Good for... to *WHO?!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "panicking",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "phone_out",
+              "beg",
+              "rest"
+            ],
+            "holds": [
+              "phone",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "9 SECONDS|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two guy",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "calm for two words, then a desperate shriek",
+          "pause": 0.25,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*KEVIN!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "crying",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "phone_out",
+              "head",
+              "rest"
+            ],
+            "holds": [
+              "phone",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "3 SECONDS|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup boss",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "enjoying it far too much, a big reveal",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Three. Two. *One...*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "panicking",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "phone_out",
+              "cheeks",
+              "rest"
+            ],
+            "holds": [
+              "phone",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "1 SECOND|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two guy",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "tense whisper, slow countdown",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[tada] *FOREVER?* That's never happened!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "rest",
+              "cheer"
+            ],
+            "holds": [
+              "phone",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "FOREVER|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "amazed, a robot seeing a miracle",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I'm *FREE!* I have to *POST* this!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "laughing",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "cheer",
+              "show",
+              "stop"
+            ],
+            "holds": [
+              "",
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "FOREVER|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two guy",
+              "medium guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "screaming with joy, out of breath",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "shocked",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "crossed",
+              "show",
+              "rest"
+            ],
+            "holds": [
+              "",
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "0 SECONDS|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.3,
+          "sfx": [
+            "buzzer"
+          ]
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "deadpan",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "crossed",
+              "phone_out",
+              "rest"
+            ],
+            "holds": [
+              "",
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "",
+              "LIKE = 1% BATTERY|green"
+            ],
+            "state": [],
+            "shots": [
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 2.4,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "Caption only: 45% of US adults tried to cut back on their smartphone use in the past year (Pew Research Center, 2026)"
+      ],
+      "captions": "single",
+      "series": "EVERYONE CAN SEE IT #3",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "message",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                3.6,
+                1.9,
+                0.6
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#2f8cff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.28,
+                0.9
+              ],
+              "points": [],
+              "pos": [
+                -1.25,
+                -1.15,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                160.0
+              ],
+              "color": "#2f8cff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.26
+              ],
+              "points": [],
+              "pos": [
+                -0.85,
+                0.0,
+                0.3
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.26
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.0,
+                0.3
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.26
+              ],
+              "points": [],
+              "pos": [
+                0.85,
+                0.0,
+                0.3
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.26
+              ],
+              "points": [],
+              "pos": [
+                -0.85,
+                0.0,
+                -0.3
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.26
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.0,
+                -0.3
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.26
+              ],
+              "points": [],
+              "pos": [
+                0.85,
+                0.0,
+                -0.3
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffffff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.42
+              ],
+              "points": [],
+              "pos": [
+                1.75,
+                0.8,
+                0.1
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff3b4e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.36
+        }
+      ],
+      "chapters": [],
+      "ask": "How long would you last?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.pewresearch.org/short-reads/2026/09/01/about-half-of-americans-say-they-spend-too-much-time-on-their-smartphone.md"
+    ],
+    "campaign": "",
+    "tactic": "battery",
+    "first_comment": "1% battery. I counted down his whole resolution and nobody said thank you. 🤖🪫 How long would you last without your phone?",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 30.8,
+      "theme": "Midnight",
+      "cover_ms": 1400,
+      "caption": "He gave up his phone for the new year. The sign over his head gave him 9 minutes 💀\nIn a 2026 Pew survey, 45% of US adults said they'd tried to cut back on their phone in the past year. So it's not only him.\nHow long would you last? Follow for the next thing everyone can see.\n\n#funny #newyearsresolution #phone",
+      "youtube_title": "In this world everyone can see how long your resolution lasts 💀"
+    },
+    "artifact": {
+      "run_id": "52851570073",
+      "name": "reel-2026-12-30-3"
+    },
+    "platforms": {}
   }
 ]
