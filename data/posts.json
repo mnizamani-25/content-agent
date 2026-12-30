@@ -59223,7 +59223,7 @@
   {
     "id": "2026-12-30-how",
     "date": "2026-12-30",
-    "status": "approved",
+    "status": "posted",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
@@ -66691,8 +66691,20 @@
       "run_id": "52775136994",
       "name": "reel-2026-12-30-how"
     },
-    "platforms": {},
-    "channel": "how"
+    "platforms": {
+      "youtube": {
+        "id": "PZSiUto-_PI",
+        "url": "https://youtube.com/shorts/PZSiUto-_PI",
+        "commented": "Ugyr2ToOn1HNTkSUNdJ4AaABAg"
+      }
+    },
+    "channel": "how",
+    "handled_comment_ids": [
+      "Ugyr2ToOn1HNTkSUNdJ4AaABAg"
+    ],
+    "tries": 1,
+    "posted_at": "2026-12-30T14:38:20.258343-06:00",
+    "post_errors": {}
   },
   {
     "id": "2026-12-30-2",
