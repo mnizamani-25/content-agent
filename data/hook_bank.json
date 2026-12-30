@@ -318,5 +318,42 @@
     "why_it_works": "variant of an own hit",
     "source": "variant",
     "status": "testing"
+  },
+  {
+    "hook_text": "The boss pasted the secret into a chatbot",
+    "pattern": "If you [common behavior], watch this before you [next step].",
+    "topic": "Office #1 skit: the boss pastes the secret recipe into a chatbot; chats can train the chatbot, so switch off training in settings and never paste what you'd hate to see leaked",
+    "niche": "AI & tech",
+    "why_it_works": "Our hit: 1,376 views vs normal 424",
+    "source": "own_hit",
+    "source_url": null,
+    "status": "proven"
+  },
+  {
+    "hook_text": "If you paste your whole contract into a chatbot to \"just check it,\" watch this before you press *ENTER*.",
+    "pattern": "If you [common behavior], watch this before you [next step].",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "If you say yes to the $9.99 free trial, watch this before you hand over your *CARD*.",
+    "pattern": "If you [common behavior], watch this before you [next step].",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
+  },
+  {
+    "hook_text": "If you let your kid use your phone \"just for one game,\" watch this before you type your *PASSWORD*.",
+    "pattern": "If you [common behavior], watch this before you [next step].",
+    "topic": "",
+    "niche": "",
+    "why_it_works": "variant of an own hit",
+    "source": "variant",
+    "status": "testing"
   }
 ]
