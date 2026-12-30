@@ -3578,6 +3578,11 @@
       "youtube": {
         "id": "C3s9k_jWPww",
         "url": "https://youtube.com/shorts/C3s9k_jWPww"
+      },
+      "tiktok": {
+        "id": "6b356bdd6fcef7f14c2acbcf",
+        "url": "https://tiktok.com/@funbruh2/video/7725199301328112909",
+        "via": "buffer"
       }
     },
     "posted_at": "2026-12-25T00:07:42.409706-06:00",
@@ -3639,7 +3644,11 @@
     },
     "stats_total_views": 999,
     "normal_views": 139.0,
-    "result": "hit"
+    "result": "hit",
+    "again": {
+      "day": "2026-12-30",
+      "tries": 1
+    }
   },
   {
     "id": "2026-12-23",
