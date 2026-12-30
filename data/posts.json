@@ -58174,5 +58174,1008 @@
       "name": "reel-2026-12-30-spare-0004"
     },
     "platforms": {}
+  },
+  {
+    "id": "2026-12-30",
+    "date": "2026-12-30",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "WORST BOSS #4 skit: the whole team sends AI to the boss's meeting, so he sends his AI too; he runs into his employee on the street, both 'in a meeting', while the robot chairs one with 0 humans, books 60 more and sends the two humans instead",
+      "niche": "AI & tech",
+      "angle": "The guy wants to skip one endless meeting. We see three things happen, each bigger: laptops sit where the team should be (1 human), the boss and the guy catch each other on the street under IN A MEETING signs while the robot runs a meeting with 0 humans, and 60 new invites rain down that the humans have to attend. It works if you can follow the HUMAN signs and the falling invites with the sound off, and if people send it to a colleague.",
+      "funny": true,
+      "hook_pattern": "Why is my whole [group] a [thing]?!",
+      "hook_line": "Why is my whole team a LAPTOP?!",
+      "style": "Paper",
+      "why": "Boss plus AI is behind two of our three best videos (1,377 and 1,362 views), and this is the same viewer: anybody who has sat through a meeting that didn't need them. Sending an AI note taker instead of yourself is a real habit at work, and press reports describe calls with more bots than people. We've never made it. All joke, no tip, because our viewers leave when a skit explains. 'My slides make people cry' comes true in the last picture, which leads back into the first one. Tactic duck: a small yellow duck stands at the right edge of the first street scene, about 10 seconds in, next to the red car, and nobody mentions it. The other two ideas: EVERYONE CAN SEE IT #3, where a sign shows how long each New Year's resolution will really last (this week's topic, but that show ran yesterday and got 814 views), and a HELP DESK where a robot does the job interview (too close to our 'prove you're human' episode). The other two first seconds: the guy sneaks out and leaves a laptop on his chair (nobody is in trouble yet), and the boss and the guy freeze on the street with pizza and popcorn (gives away the best moment). It's a hit for us if more than half are still there after the first seconds. No factual claims in the script; the sources show the habit is real."
+    },
+    "script": {
+      "title": "They all sent AI to the meeting",
+      "scenes": [
+        {
+          "narration": "[ding] Why is my whole team a *LAPTOP?!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "They all sent *AI* to the meeting",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "wave"
+            ],
+            "holds": [],
+            "props": [
+              "laptop:DAVE'S AI",
+              "laptop:SUE'S AI",
+              "laptop:KEVIN'S AI"
+            ],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "wide",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "outraged, shouting, voice cracking on the last word",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "They hate meetings. So they sent *us!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hips",
+              "explain"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "1 HUMAN|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "sunny and proud, no idea that this is rude",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*NOBODY* skips this! My slides make people *cry!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "rest"
+            ],
+            "holds": [
+              "board:SLIDE 1 OF 90",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "1 HUMAN|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "low boss",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "thundering, deeply proud of it",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "...Can I send one *too?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest"
+            ],
+            "holds": [
+              "board:SLIDE 1 OF 90",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "1 HUMAN|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "whispering, suddenly very interested, checking nobody hears",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Mmm. Best meeting *EVER.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy"
+            ],
+            "moods": [
+              "happy"
+            ],
+            "setting3d": "street",
+            "camera": "push_in",
+            "actions": [
+              "hold"
+            ],
+            "holds": [
+              "pizza"
+            ],
+            "props": [
+              "duck",
+              "dog",
+              "coffee"
+            ],
+            "signs": [
+              "IN A MEETING|green"
+            ],
+            "state": [],
+            "shots": [
+              "wide"
+            ],
+            "card": "next meeting",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "blissful, mouth half full of pizza",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Boss?! You're in a *MEETING!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "shocked",
+              "shocked"
+            ],
+            "setting3d": "street",
+            "camera": "whip",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "pizza",
+              "popcorn"
+            ],
+            "props": [
+              "dog",
+              "coffee"
+            ],
+            "signs": [
+              "IN A MEETING|green",
+              "IN A MEETING|green"
+            ],
+            "state": [],
+            "shots": [
+              "two guy",
+              "medium boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "caught, squeaking with shock",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "So are *YOU!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "sweating",
+              "angry"
+            ],
+            "setting3d": "street",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "pizza",
+              "popcorn"
+            ],
+            "props": [],
+            "signs": [
+              "IN A MEETING|green",
+              "IN A MEETING|green"
+            ],
+            "state": [],
+            "shots": [
+              "medium guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "just as caught, trying to sound strict",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "deadpan",
+              "deadpan"
+            ],
+            "setting3d": "street",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "pizza",
+              "popcorn"
+            ],
+            "props": [],
+            "signs": [
+              "IN A MEETING|green",
+              "IN A MEETING|green"
+            ],
+            "state": [],
+            "shots": [
+              "two"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.0,
+          "sfx": []
+        },
+        {
+          "narration": "Great point, *me!* Let's book another *meeting!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot"
+            ],
+            "moods": [
+              "laughing"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "show"
+            ],
+            "holds": [
+              "letter:MEETING"
+            ],
+            "props": [],
+            "signs": [
+              "0 HUMANS|red"
+            ],
+            "state": [],
+            "shots": [
+              "wide",
+              "medium bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "thrilled, chairing a meeting with itself",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "So? What did we *decide?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "smug",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "hips",
+              "rest"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two boss"
+            ],
+            "card": "9 hours later",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "casual, pretending he was there",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[tada] Sixty more *meetings!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "shocked",
+              "laughing"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "cheeks",
+              "head",
+              "cheer"
+            ],
+            "holds": [],
+            "props": [
+              "laptop:DAVE'S AI",
+              "laptop:SUE'S AI",
+              "laptop:KEVIN'S AI",
+              "letter:MEETING*60"
+            ],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two bot",
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "bursting with pride, like announcing a prize",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Cool! You guys have *fun!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "wave",
+              "thumbs_up",
+              "rest"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "relieved, already leaving",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Oh, we hate meetings. So we're sending *YOU!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "rest",
+              "explain"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [
+              "HUMAN #1|red",
+              "HUMAN #2|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "exactly as sunny and proud as the first time",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot"
+            ],
+            "moods": [
+              "smug"
+            ],
+            "setting3d": "street",
+            "camera": "push_in",
+            "actions": [
+              "hold"
+            ],
+            "holds": [
+              "pizza"
+            ],
+            "props": [],
+            "signs": [
+              "IN A MEETING|green"
+            ],
+            "state": [],
+            "shots": [
+              "wide"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.4,
+          "sfx": []
+        },
+        {
+          "narration": "And... slide *TWO!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "crying",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "show"
+            ],
+            "holds": [
+              "",
+              "board:SLIDE 2 OF 90"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "beaming, he finally has an audience",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss"
+            ],
+            "moods": [
+              "crying",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "board:SLIDE 2 OF 90"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.3,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "WORST BOSS #4",
+      "world": [],
+      "machine": [],
+      "things": [],
+      "chapters": [],
+      "ask": "Did you see the duck?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.washingtonpost.com/technology/2025/07/02/ai-note-takers-meetings-bots/",
+      "https://www.bostonglobe.com/2025/07/02/business/meetings-ai-note-takers-workplaces/",
+      "https://slashdot.org/story/25/07/02/194224/ai-note-takers-are-increasingly-outnumbering-humans-in-workplace-video-calls"
+    ],
+    "campaign": "",
+    "tactic": "duck",
+    "first_comment": "There's a duck hiding in this video 🦆 At which second?",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 31.3,
+      "theme": "Paper",
+      "cover_ms": 1400,
+      "caption": "The whole team sent AI to the meeting. Then the boss heard you can do that 💀\nThere's also a duck in here. Did you catch it?\nFollow for the next meeting nobody goes to.\n\n#funny #worklife #boss #ai",
+      "youtube_title": "His whole team sent AI to the meeting 💀"
+    },
+    "artifact": {
+      "run_id": "52741465326",
+      "name": "reel-2026-12-30"
+    },
+    "platforms": {}
   }
 ]
