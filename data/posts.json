@@ -1847,7 +1847,7 @@
     "stats_total_views": 961,
     "normal_views": null,
     "result": "baseline",
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "retention": {
       "curve": {
         "10%": 1.31,
@@ -3183,7 +3183,7 @@
     "handled_comment_ids": [
       "UgxV6lOxnfZAC4mD7RZ4AaABAg"
     ],
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "numbers": {
       "views": 140,
       "likes": 1,
@@ -3191,21 +3191,21 @@
     },
     "retention": {
       "curve": {
-        "10%": 1.54,
-        "20%": 1.34,
-        "30%": 1.2,
+        "10%": 1.53,
+        "20%": 1.33,
+        "30%": 1.19,
         "40%": 1.11,
         "50%": 0.94,
-        "60%": 0.91,
+        "60%": 0.92,
         "70%": 0.89,
         "80%": 0.86,
         "90%": 0.83,
         "100%": 0.83
       },
-      "average_percent_viewed": 103.9,
+      "average_percent_viewed": 103.8,
       "average_seconds_viewed": 17,
       "stayed_past_the_start": "26%",
-      "views": 138,
+      "views": 140,
       "most_left_during": {
         "from": "10%",
         "to": "20%",
@@ -3583,7 +3583,7 @@
     "posted_at": "2026-12-25T00:07:42.409706-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "numbers": {
       "views": 1010,
       "likes": 2,
@@ -3593,7 +3593,7 @@
       "curve": {
         "10%": 1.06,
         "20%": 0.94,
-        "30%": 0.77,
+        "30%": 0.76,
         "40%": 0.61,
         "50%": 0.5,
         "60%": 0.33,
@@ -3602,15 +3602,15 @@
         "90%": 0.13,
         "100%": 0.07
       },
-      "average_percent_viewed": 50.9,
+      "average_percent_viewed": 50.8,
       "average_seconds_viewed": 14,
       "stayed_past_the_start": "55%",
-      "views": 1008,
+      "views": 1010,
       "most_left_during": {
-        "from": "50%",
-        "to": "60%",
-        "lost": 0.17,
-        "line": "So you're not the customer. You're the product? / Tip: check which permissions your free apps have. Location, contacts, microphone. Turn off what they don't need."
+        "from": "20%",
+        "to": "30%",
+        "lost": 0.18,
+        "line": "Ma'am, it cost zero dollars. I can refund you zero dollars. / Then I want my time back. And my data!"
       }
     },
     "stats": {
@@ -3989,7 +3989,7 @@
     "stats_total_views": 141,
     "normal_views": null,
     "result": "baseline",
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "retention": {
       "curve": {
         "10%": 1.02,
@@ -4006,7 +4006,7 @@
       "average_percent_viewed": 40.8,
       "average_seconds_viewed": 12,
       "stayed_past_the_start": "30%",
-      "views": 141,
+      "views": 142,
       "most_left_during": {
         "from": "10%",
         "to": "20%",
@@ -4358,7 +4358,7 @@
     "posted_at": "2026-12-24T08:31:51.301613-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "retention": {
       "curve": {
         "10%": 1.04,
@@ -4375,7 +4375,7 @@
       "average_percent_viewed": 40.6,
       "average_seconds_viewed": 13,
       "stayed_past_the_start": "34%",
-      "views": 250,
+      "views": 252,
       "most_left_during": {
         "from": "10%",
         "to": "20%",
@@ -7863,23 +7863,30 @@
       "day": "2026-12-28",
       "tries": 1
     },
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "retention": {
       "curve": {
         "10%": 1.25,
         "20%": 1.12,
-        "30%": 0.88,
-        "40%": 0.74,
-        "50%": 0.65,
-        "60%": 0.58,
-        "70%": 0.55,
-        "80%": 0.51,
-        "90%": 0.48,
-        "100%": 0.36
+        "30%": 0.89,
+        "40%": 0.76,
+        "50%": 0.67,
+        "60%": 0.6,
+        "70%": 0.57,
+        "80%": 0.53,
+        "90%": 0.5,
+        "100%": 0.38
       },
-      "average_percent_viewed": 73.8,
+      "average_percent_viewed": 74.8,
       "average_seconds_viewed": 19,
-      "stayed_past_the_start": "54%"
+      "stayed_past_the_start": "54%",
+      "views": 1432,
+      "most_left_during": {
+        "from": "20%",
+        "to": "30%",
+        "lost": 0.23,
+        "line": "Slide one. I take out the trash. *Mostly.*"
+      }
     },
     "stats": {
       "youtube": {
@@ -9327,27 +9334,34 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 602,
+      "views": 603,
       "likes": 5,
       "comments": 0
     },
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "retention": {
       "curve": {
         "10%": 1.28,
-        "20%": 1.06,
-        "30%": 0.92,
-        "40%": 0.86,
-        "50%": 0.78,
-        "60%": 0.74,
-        "70%": 0.71,
-        "80%": 0.7,
-        "90%": 0.66,
-        "100%": 0.64
+        "20%": 1.05,
+        "30%": 0.91,
+        "40%": 0.85,
+        "50%": 0.77,
+        "60%": 0.73,
+        "70%": 0.7,
+        "80%": 0.68,
+        "90%": 0.64,
+        "100%": 0.62
       },
-      "average_percent_viewed": 85.0,
+      "average_percent_viewed": 84.1,
       "average_seconds_viewed": 24,
-      "stayed_past_the_start": "36%"
+      "stayed_past_the_start": "36%",
+      "views": 603,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.23,
+        "line": "Best gift ever! My new *WI-FI CAMERA!* / Step one. Change the password. / Why? It already has one. It's *admin!*"
+      }
     },
     "stats": {
       "youtube": {
@@ -9991,27 +10005,34 @@
     "post_errors": {},
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1329,
+      "views": 1330,
       "likes": 7,
       "comments": 0
     },
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "retention": {
       "curve": {
-        "10%": 1.17,
-        "20%": 0.82,
-        "30%": 0.66,
-        "40%": 0.6,
-        "50%": 0.48,
-        "60%": 0.43,
-        "70%": 0.4,
-        "80%": 0.39,
-        "90%": 0.35,
-        "100%": 0.29
+        "10%": 1.26,
+        "20%": 0.91,
+        "30%": 0.75,
+        "40%": 0.7,
+        "50%": 0.58,
+        "60%": 0.52,
+        "70%": 0.5,
+        "80%": 0.49,
+        "90%": 0.45,
+        "100%": 0.38
       },
-      "average_percent_viewed": 58.7,
-      "average_seconds_viewed": 17,
-      "stayed_past_the_start": "60%"
+      "average_percent_viewed": 67.7,
+      "average_seconds_viewed": 19,
+      "stayed_past_the_start": "60%",
+      "views": 1330,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.35,
+        "line": "I was charged *$14.99* for a FREE trial! / Help Desk, happy holidays! Was it seven days?"
+      }
     },
     "stats": {
       "youtube": {
@@ -10705,7 +10726,7 @@
       "likes": 2,
       "comments": 0
     },
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "retention": {
       "curve": {
         "10%": 1.3,
@@ -10721,7 +10742,14 @@
       },
       "average_percent_viewed": 81.5,
       "average_seconds_viewed": 15,
-      "stayed_past_the_start": "41%"
+      "stayed_past_the_start": "41%",
+      "views": 767,
+      "most_left_during": {
+        "from": "20%",
+        "to": "30%",
+        "lost": 0.18,
+        "line": "Certainly! Here's your *three-page* apology! / Shorter! Two lines!"
+      }
     },
     "stats": {
       "youtube": {
@@ -11411,11 +11439,11 @@
     "posted_at": "2026-12-26T19:45:34.518946-06:00",
     "handled_comment_ids": [],
     "numbers": {
-      "views": 1376,
+      "views": 1377,
       "likes": 9,
       "comments": 0
     },
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "retention": {
       "curve": {
         "10%": 1.32,
@@ -11431,7 +11459,14 @@
       },
       "average_percent_viewed": 76.8,
       "average_seconds_viewed": 21,
-      "stayed_past_the_start": "39%"
+      "stayed_past_the_start": "39%",
+      "views": 1377,
+      "most_left_during": {
+        "from": "90%",
+        "to": "100%",
+        "lost": 0.22,
+        "line": "Sir? I asked it for a cake recipe. Look."
+      }
     },
     "stats": {
       "youtube": {
@@ -13422,7 +13457,7 @@
       "likes": 16,
       "comments": 1
     },
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "retention": {
       "curve": {
         "10%": 1.42,
@@ -13439,7 +13474,7 @@
       "average_percent_viewed": 94.7,
       "average_seconds_viewed": 25,
       "stayed_past_the_start": "54%",
-      "views": 1285,
+      "views": 1288,
       "most_left_during": {
         "from": "90%",
         "to": "100%",
@@ -14663,11 +14698,11 @@
     "posted_at": "2026-12-27T16:09:06.547446-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1248,
+      "views": 1249,
       "likes": 11,
       "comments": 1
     },
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "retention": {
       "curve": {
         "10%": 1.58,
@@ -14684,7 +14719,7 @@
       "average_percent_viewed": 101.2,
       "average_seconds_viewed": 26,
       "stayed_past_the_start": "53%",
-      "views": 1248,
+      "views": 1249,
       "most_left_during": {
         "from": "20%",
         "to": "30%",
@@ -22081,7 +22116,7 @@
       "likes": 11,
       "comments": 1
     },
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "retention": {
       "curve": {
         "10%": 1.4,
@@ -22098,7 +22133,7 @@
       "average_percent_viewed": 95.3,
       "average_seconds_viewed": 25,
       "stayed_past_the_start": "46%",
-      "views": 1274,
+      "views": 1281,
       "most_left_during": {
         "from": "10%",
         "to": "20%",
@@ -31272,7 +31307,7 @@
       "likes": 5,
       "comments": 1
     },
-    "retention_day": "2026-12-29",
+    "retention_day": "2026-12-30",
     "retention": {
       "curve": {
         "10%": 1.13,
@@ -41831,7 +41866,7 @@
     "posted_at": "2026-12-28T14:33:33.839196-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1322,
+      "views": 1206,
       "likes": 9,
       "comments": 1
     }
@@ -42954,7 +42989,7 @@
     "posted_at": "2026-12-28T16:35:57.267467-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 960,
+      "views": 1009,
       "likes": 6,
       "comments": 1
     }
@@ -45295,7 +45330,7 @@
     "posted_at": "2026-12-28T19:14:05.932389-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1201,
+      "views": 1202,
       "likes": 19,
       "comments": 1
     }
@@ -47704,7 +47739,7 @@
     "posted_at": "2026-12-29T12:44:21.206303-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 696,
+      "views": 702,
       "likes": 3,
       "comments": 1
     }
@@ -54057,7 +54092,7 @@
     "posted_at": "2026-12-29T14:38:15.010430-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 916,
+      "views": 925,
       "likes": 5,
       "comments": 1
     }
@@ -55703,14 +55738,15 @@
       }
     },
     "handled_comment_ids": [
-      "Ugz4TQYpypj-KSyvFJJ4AaABAg"
+      "Ugz4TQYpypj-KSyvFJJ4AaABAg",
+      "UgzWB9SPG9_AeluK_w54AaABAg"
     ],
     "tries": 1,
     "posted_at": "2026-12-29T16:31:15.377536-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1020,
-      "likes": 10,
+      "views": 1022,
+      "likes": 9,
       "comments": 1
     }
   },
@@ -57015,8 +57051,8 @@
     ],
     "posted_at": "2026-12-29T19:56:36.233935-06:00",
     "numbers": {
-      "views": 664,
-      "likes": 5,
+      "views": 779,
+      "likes": 3,
       "comments": 1
     }
   },
