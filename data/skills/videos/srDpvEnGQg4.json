@@ -1,12 +1,14 @@
 {
- "status": "queued",
+ "status": "learned",
  "tries": 1,
- "error": "Claude didn't finish studying it (You've hit your 5-hour limit · resets 8:10am (UTC))",
+ "error": "",
  "added": "2026-12-26 11:06:39",
  "title": "My $75K YouTube Shorts System - Full Course In 19 Minutes (Copy My 800M Views Strategy)",
  "channel": "E'Calm",
  "published": "2026-03-14",
  "seconds": 1132,
- "views": 1022892,
- "likes": 45548
+ "views": 1024465,
+ "likes": 45576,
+ "learned": "2026-12-29",
+ "announced": false
 }
