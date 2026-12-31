@@ -1473,7 +1473,7 @@
     "posted_at": "2026-12-25T00:10:34.875864-06:00",
     "post_errors": {},
     "handled_comment_ids": [],
-    "retention_day": "2026-12-26",
+    "retention_day": "2026-12-31",
     "numbers": {
       "views": 34,
       "likes": 0,
@@ -1488,7 +1488,30 @@
     },
     "stats_total_views": 33,
     "normal_views": 250,
-    "result": "flop"
+    "result": "flop",
+    "retention": {
+      "curve": {
+        "10%": 3,
+        "20%": 2.6,
+        "30%": 2.6,
+        "40%": 2.5,
+        "50%": 2.5,
+        "60%": 2.3,
+        "70%": 2.2,
+        "80%": 2.1,
+        "90%": 2,
+        "100%": 1.9
+      },
+      "average_percent_viewed": 233.9,
+      "average_seconds_viewed": 46,
+      "views": 34,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.4,
+        "line": "Mom, it's a very long essay. It's open world!"
+      }
+    }
   },
   {
     "id": "2026-12-21-3",
@@ -22191,7 +22214,7 @@
     ],
     "posted_at": "2026-12-27T20:01:05.424091-06:00",
     "numbers": {
-      "views": 1288,
+      "views": 1289,
       "likes": 11,
       "comments": 1
     },
@@ -42065,28 +42088,48 @@
     "retention_day": "2026-12-31",
     "retention": {
       "curve": {
-        "10%": 1.2,
-        "20%": 1.0,
-        "30%": 0.77,
-        "40%": 0.57,
-        "50%": 0.49,
-        "60%": 0.45,
-        "70%": 0.42,
-        "80%": 0.39,
-        "90%": 0.35,
-        "100%": 0.26
+        "10%": 1.17,
+        "20%": 0.96,
+        "30%": 0.73,
+        "40%": 0.54,
+        "50%": 0.47,
+        "60%": 0.43,
+        "70%": 0.4,
+        "80%": 0.37,
+        "90%": 0.33,
+        "100%": 0.23
       },
-      "average_percent_viewed": 61.6,
-      "average_seconds_viewed": 19,
-      "stayed_past_the_start": "48%",
-      "views": 1326,
-      "most_left_during": {
-        "from": "20%",
-        "to": "30%",
-        "lost": 0.23,
-        "line": "[buzzer] Nope. Your screen doesn't care about heat. Or *pushing*. / Under the glass, a hidden *grid* holds a tiny electric charge."
+      "average_percent_viewed": 59.2,
+      "average_seconds_viewed": 18,
+      "stayed_past_the_start": "49%"
+    },
+    "stats": {
+      "youtube": {
+        "views": 1326,
+        "likes": 9,
+        "comments": 1
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.17,
+          "20%": 0.96,
+          "30%": 0.73,
+          "40%": 0.54,
+          "50%": 0.47,
+          "60%": 0.43,
+          "70%": 0.4,
+          "80%": 0.37,
+          "90%": 0.33,
+          "100%": 0.23
+        },
+        "average_percent_viewed": 59.2,
+        "average_seconds_viewed": 18,
+        "stayed_past_the_start": "49%"
       }
-    }
+    },
+    "stats_total_views": 1326,
+    "normal_views": null,
+    "result": "baseline"
   },
   {
     "id": "2026-12-28-2",
@@ -43206,7 +43249,7 @@
     "posted_at": "2026-12-28T16:35:57.267467-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1034,
+      "views": 1035,
       "likes": 7,
       "comments": 1
     },
@@ -48009,6 +48052,31 @@
       "views": 704,
       "likes": 3,
       "comments": 1
+    },
+    "retention_day": "2026-12-31",
+    "retention": {
+      "curve": {
+        "10%": 1.74,
+        "20%": 1.6,
+        "30%": 1.37,
+        "40%": 1.23,
+        "50%": 1.13,
+        "60%": 1.06,
+        "70%": 1.01,
+        "80%": 0.96,
+        "90%": 0.91,
+        "100%": 0.9
+      },
+      "average_percent_viewed": 122.3,
+      "average_seconds_viewed": 30,
+      "stayed_past_the_start": "40%",
+      "views": 704,
+      "most_left_during": {
+        "from": "20%",
+        "to": "30%",
+        "lost": 0.23,
+        "line": "So a second walk makes it *half price?* / Sadly, that's *correct.*"
+      }
     }
   },
   {
@@ -54359,9 +54427,34 @@
     "posted_at": "2026-12-29T14:38:15.010430-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1332,
+      "views": 1333,
       "likes": 7,
       "comments": 1
+    },
+    "retention_day": "2026-12-31",
+    "retention": {
+      "curve": {
+        "10%": 1.46,
+        "20%": 1.15,
+        "30%": 0.97,
+        "40%": 0.9,
+        "50%": 0.86,
+        "60%": 0.81,
+        "70%": 0.76,
+        "80%": 0.73,
+        "90%": 0.68,
+        "100%": 0.15
+      },
+      "average_percent_viewed": 90.8,
+      "average_seconds_viewed": 29,
+      "stayed_past_the_start": "52%",
+      "views": 1333,
+      "most_left_during": {
+        "from": "90%",
+        "to": "100%",
+        "lost": 0.53,
+        "line": "[tada] So I turned *every* stapler in the building! / Those were the *contracts*, sir."
+      }
     }
   },
   {
@@ -56015,6 +56108,31 @@
       "views": 1079,
       "likes": 9,
       "comments": 3
+    },
+    "retention_day": "2026-12-31",
+    "retention": {
+      "curve": {
+        "10%": 1.21,
+        "20%": 1.03,
+        "30%": 0.91,
+        "40%": 0.83,
+        "50%": 0.7,
+        "60%": 0.58,
+        "70%": 0.49,
+        "80%": 0.45,
+        "90%": 0.42,
+        "100%": 0.28
+      },
+      "average_percent_viewed": 71.8,
+      "average_seconds_viewed": 20,
+      "stayed_past_the_start": "64%",
+      "views": 1079,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.18,
+        "line": "Want a real person? Pick up every *cone.*"
+      }
     }
   },
   {
@@ -57321,6 +57439,31 @@
       "views": 910,
       "likes": 3,
       "comments": 1
+    },
+    "retention_day": "2026-12-31",
+    "retention": {
+      "curve": {
+        "10%": 1.67,
+        "20%": 1.49,
+        "30%": 1.27,
+        "40%": 1.11,
+        "50%": 1.0,
+        "60%": 0.91,
+        "70%": 0.88,
+        "80%": 0.84,
+        "90%": 0.82,
+        "100%": 0.78
+      },
+      "average_percent_viewed": 110.0,
+      "average_seconds_viewed": 29,
+      "stayed_past_the_start": "46%",
+      "views": 910,
+      "most_left_during": {
+        "from": "20%",
+        "to": "30%",
+        "lost": 0.22,
+        "line": "Did your car just *say* vroom? / It's *electric!* / The movie started an *hour* ago!"
+      }
     }
   },
   {
@@ -66953,8 +67096,8 @@
     "posted_at": "2026-12-30T14:38:20.258343-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1035,
-      "likes": 7,
+      "views": 1039,
+      "likes": 6,
       "comments": 1
     }
   },
@@ -70593,8 +70736,8 @@
     "posted_at": "2026-12-31T12:40:45.356011-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 78,
-      "likes": 1,
+      "views": 196,
+      "likes": 4,
       "comments": 1
     }
   },
@@ -79861,7 +80004,12 @@
     ],
     "tries": 1,
     "posted_at": "2026-12-31T14:32:23.026203-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "numbers": {
+      "views": 203,
+      "likes": 0,
+      "comments": 1
+    }
   },
   {
     "id": "2026-12-31-2",

@@ -151,6 +151,14 @@
       "date": "2026-12-28",
       "result": "normal",
       "views": 1448
+    },
+    {
+      "topic": "How a phone's touch screen knows it's your finger: a hidden grid holds a tiny electric charge and your salty, watery finger steals some, so mittens fail and sausages and bananas work",
+      "niche": "How it works",
+      "made_by_us": true,
+      "date": "2026-12-28",
+      "result": "baseline",
+      "views": 1326
     }
   ]
 }
