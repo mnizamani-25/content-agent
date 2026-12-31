@@ -81320,5 +81320,1200 @@
       "likes": 2,
       "comments": 1
     }
+  },
+  {
+    "id": "2026-12-31-3",
+    "date": "2026-12-31",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "MOM ALWAYS WINS #8 (Family) skit: mom says bye to Aunt Carol on the phone 9 times while the kid waits to go to Max's ninth birthday; a year later Max is ten, 30 years later it's Max's kid's party and the gifts are a mountain; the phone finally dies, Carol calls the kid instead, and now mom waits for him",
+      "niche": "Family",
+      "angle": "The kid wants one small thing: to leave for Max's birthday party. We see the BYE sign over mom go from 9 to 812 to 9,999, one gift turn into a heap of 30, and the phone die at last, only for Carol to call the kid, who is stuck on his own BYE 2 while mom stands there with the gift. It works if you can tell with the sound off who is keeping whom waiting, and that it has swapped by the end.",
+      "funny": true,
+      "hook_pattern": "Mom saying [one small word] on the phone",
+      "hook_line": "Mom! That was BYE number NINE!",
+      "style": "Sunset",
+      "why": "Mom and the kid gave us three of our better results (bigger allowance 1,438 views, fake midnight 1,397, Christmas money 1,289), and this is for the same viewer: somebody on a break who has stood by the door while mom said bye. This week everybody is calling relatives for New Year, but the calls never stop, so it still works in a month. It starts like our best openings: the kid is already shouting, and the absurd thing (BYE 9) is on screen and in the first line. The other two ideas: a help desk where your new password can't be your old password (we already did a password skit) and a sign that counts how often the boss has said 'see you next year' (dead by next week). The other two first seconds: the kid asleep standing up under BYE 46 (nobody is fighting yet), and him yelling 'Hang UP, Carol!' at the phone (you don't know who Carol is). Tactic duck: it stands at the left edge of the kitchen scene, 1 year later, and nobody looks at it. What to check: did at least 55% stay past the start."
+    },
+    "script": {
+      "title": "Mom saying bye on the phone",
+      "scenes": [
+        {
+          "narration": "Mom! That was *BYE* number [ding] *NINE!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Mom saying *bye* on the phone",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "laughing",
+              "angry"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "hold"
+            ],
+            "holds": [
+              "phone",
+              "gift"
+            ],
+            "props": [],
+            "signs": [
+              "BYE 9|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "at the end of his rope, loud, voice cracking on the last word",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Okay, Carol. *Bye!* Oh! Before I *forget...*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "happy",
+              "panicking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "hold"
+            ],
+            "holds": [
+              "phone",
+              "gift"
+            ],
+            "props": [],
+            "signs": [
+              "BYE 10|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "warm sing-song goodbye, then suddenly thrilled, settling in for another hour",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's Max's *party!* He turns *NINE* today!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "laughing",
+              "sad"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "show"
+            ],
+            "holds": [
+              "phone",
+              "gift"
+            ],
+            "props": [],
+            "signs": [
+              "BYE 11|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium kid",
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "begging, fast, out of breath",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Mom. Max is *TEN* now.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "hold"
+            ],
+            "holds": [
+              "phone",
+              "gift:blue"
+            ],
+            "props": [
+              "cake:10",
+              "duck",
+              "present"
+            ],
+            "signs": [
+              "BYE 812|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid"
+            ],
+            "card": "1 year later",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "flat, exhausted, no hope left",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Okay, bye! Linda bought a *WHAT?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "shocked",
+              "crying"
+            ],
+            "setting3d": "kitchen",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "hold"
+            ],
+            "holds": [
+              "phone",
+              "gift:blue"
+            ],
+            "props": [
+              "cake:10",
+              "present"
+            ],
+            "signs": [
+              "BYE 813|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup mom",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "polite goodbye, then a delighted gossip gasp",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Max's *KID* turns nine today!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "laughing",
+              "panicking"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "phone",
+              "hold"
+            ],
+            "holds": [
+              "phone",
+              "gift:green"
+            ],
+            "props": [
+              "present*30"
+            ],
+            "signs": [
+              "BYE 9,999|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "wide",
+              "medium kid"
+            ],
+            "card": "30 years later",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "screaming, completely losing it",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "One *second*, honey.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "hold"
+            ],
+            "holds": [
+              "phone",
+              "gift:green"
+            ],
+            "props": [],
+            "signs": [
+              "BYE 9,999|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "sweet whisper, covering the phone, not a care in the world",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "One percent. Come on... *come on...*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "laughing",
+              "sweating"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone",
+              "hold"
+            ],
+            "holds": [
+              "phone",
+              "gift:green"
+            ],
+            "props": [],
+            "signs": [
+              "BATTERY 1%|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "whispering like he's watching a penalty kick",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Carol? ...*Carol?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "confused",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "phone_out",
+              "hold"
+            ],
+            "holds": [
+              "phone",
+              "gift:green"
+            ],
+            "props": [],
+            "signs": [
+              "BATTERY 0%|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "confused, then a little lost",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[tada] *YES!* Shoes! Go, go, *GO!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "sad",
+              "laughing"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "cheer"
+            ],
+            "holds": [
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "exploding with joy, like he won the World Cup",
+          "pause": 0.6,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[phone] She has *MY* number?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "happy",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "tablet:CAROL"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "insert tablet",
+              "two mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "tiny voice, all the joy gone, pure dread",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Pick up! She's *family.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "smug",
+              "panicking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "crossed",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "tablet:CAROL"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "bright and firm, no way out",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Hi, Aunt Carol. Yes. I got *taller.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "tablet:CAROL"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "polite robot voice, dead inside",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Hurry up! We'll be *LATE!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "angry",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "gift:green",
+              "tablet:CAROL"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "impatient, as if he's the slow one",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Okay, *BYE!* ...Before you forget *WHAT?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "deadpan",
+              "crying"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "gift:green",
+              "tablet:CAROL"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "BYE 1|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "relieved goodbye, a beat, then pure despair",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom",
+              "kid"
+            ],
+            "moods": [
+              "deadpan",
+              "crying"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "gift:green",
+              "tablet:CAROL"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "BYE 2|red"
+            ],
+            "state": [],
+            "shots": [
+              "two mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.6,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "MOM ALWAYS WINS #8",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "present",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                2.0,
+                1.5,
+                1.7
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.75,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e8443c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                2.14,
+                0.34,
+                1.84
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.5,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f0574e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.34,
+                1.72,
+                1.9
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.84,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffd24a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                2.2,
+                1.72,
+                0.32
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.84,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffd24a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "torus",
+              "size": [
+                0.19,
+                0.15
+              ],
+              "points": [],
+              "pos": [
+                -0.27,
+                1.86,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffd24a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "torus",
+              "size": [
+                0.19,
+                0.15
+              ],
+              "points": [],
+              "pos": [
+                0.27,
+                1.86,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffd24a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.17
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.8,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2b92e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.34
+        }
+      ],
+      "chapters": [],
+      "ask": "Did you spot the duck?",
+      "timer": false,
+      "voice": "kid",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.deseret.com/lifestyle/2026/12/28/celebrating-new-years-together/"
+    ],
+    "campaign": "",
+    "tactic": "duck",
+    "first_comment": "There's a duck in this video, and it isn't on the phone. At which second? 🦆",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 35.2,
+      "theme": "Sunset",
+      "cover_ms": 1400,
+      "caption": "Mom said bye nine times. That was 30 years ago. ☎️\nThere's also a duck in here. Which second?\nFollow for more of these two.\n\n#momlife #familycomedy #relatable #animation",
+      "youtube_title": "Mom said bye 9 times. She's still on the phone 💀"
+    },
+    "artifact": {
+      "run_id": "53046911488",
+      "name": "reel-2026-12-31-3"
+    },
+    "platforms": {}
   }
 ]
