@@ -79792,5 +79792,1266 @@
     },
     "platforms": {},
     "channel": "how"
+  },
+  {
+    "id": "2026-12-31-2",
+    "date": "2026-12-31",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "BROKE GUY, SMART ROBOT #2 skit: to save $300 on movers, the guy pays his friend one pizza per box to move 3 boxes; pizza comes in boxes, so 3 becomes 6, 12 and 48, the friend leaves with one to go, and the real movers charge by the box",
+      "niche": "Business & money",
+      "angle": "He wants three boxes moved without paying $300 for movers. We see three things happen: three pizzas land and it's 6 boxes, nine and it's 12, then it rains pizza until it's 48. It works if, with the sound off, you can follow the sign from 3 BOXES to 47 BOXES and see that the friend never lifts anything but pizza.",
+      "funny": true,
+      "hook_pattern": "He only had to [one easy thing]",
+      "hook_line": "OW! My BACK! This box is HEAVY!",
+      "style": "Neon",
+      "why": "Everybody has been, or has had, the friend who helps you move for pizza, and in surveys more than a third of people say they hate being asked. It's for the same viewers as our cactus skit (57% stayed): a small number, a guess and a pain in the first second. First second: the friend throws his back out on a box, and it's the pizza. The two other openings: the guy shouting 'Two hours and you moved ZERO boxes!' at a friend on the couch, and the guy turning down the movers' $300 price. Guess tactic: 0, 3 or 47 on screen; 0 and then 3 look right, and 47 only comes when he takes one to go. Number to watch: at least 55% still there after the start, and more than the treadmill episode's 704 views; then this show gets a #3."
+    },
+    "script": {
+      "title": "He paid his friend in pizza to move 3 boxes",
+      "scenes": [
+        {
+          "narration": "[bonk] OW! My *BACK!* This box is *HEAVY!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "*Boxes* left: *0, 3 or 47?*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "shocked",
+              "panicking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza_box"
+            ],
+            "props": [
+              "box:BOOKS",
+              "box:POTS",
+              "box:SOCKS"
+            ],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two customer",
+              "medium customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "howling in pain, hugely dramatic, voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Dude. That's the *pizza.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "deadpan",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "right",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza_box"
+            ],
+            "props": [],
+            "signs": [
+              "3 BOXES|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "insert pizza_box"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "deadpan, flat, tired already",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Should I call *real* movers?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer",
+              "bot"
+            ],
+            "moods": [
+              "neutral",
+              "happy",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hips",
+              "hold",
+              "phone_out"
+            ],
+            "holds": [
+              "",
+              "pizza",
+              "phone"
+            ],
+            "props": [],
+            "signs": [
+              "3 BOXES|green",
+              "",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "polite, careful, a little worried",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "For three *HUNDRED* dollars? He works for *pizza!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "smug",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "throw+right",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza"
+            ],
+            "props": [],
+            "signs": [
+              "3 BOXES|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "two customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "outraged, then very proud of his deal",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "One pizza per *box.* I eat *first.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "happy",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "nod",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza"
+            ],
+            "props": [],
+            "signs": [
+              "3 BOXES|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "mouth full, businesslike, laying down the law",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[door] Three *pizzas!* Now *lift!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "happy",
+              "laughing"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "cheer",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza"
+            ],
+            "props": [
+              "box:BOOKS",
+              "box:POTS",
+              "box:SOCKS",
+              "pizza_box*3"
+            ],
+            "signs": [
+              "3 BOXES|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "insert pizza_box",
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "cheerful, clapping his hands, sure it's solved",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*SIX* boxes? You said *THREE!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "confused",
+              "angry"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "scratch",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza"
+            ],
+            "props": [],
+            "signs": [
+              "6 BOXES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "deeply offended, mouth still full",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "So... six *MORE* pizzas?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "thinking",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "chin",
+              "stop"
+            ],
+            "holds": [
+              "",
+              ""
+            ],
+            "props": [
+              "box:BOOKS",
+              "box:POTS",
+              "box:SOCKS",
+              "pizza_box*9"
+            ],
+            "signs": [
+              "6 BOXES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy",
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "slowly working it out, then pleased with himself",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "STOP! Pizza comes in *BOXES!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "confused",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "shrug",
+              "head"
+            ],
+            "holds": [
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "12 BOXES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "losing it completely, screaming, robot voice cracking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "The faster he *eats,* the faster he *LIFTS!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "laughing",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "point_up",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza"
+            ],
+            "props": [],
+            "signs": [
+              "12 BOXES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "low guy",
+              "closeup customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "feverish, like a genius nobody understands",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[alarm] Twenty-four boxes! *FORTY-EIGHT!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "panicking"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "head",
+              "cheeks"
+            ],
+            "holds": [
+              "",
+              ""
+            ],
+            "props": [
+              "box:BOOKS",
+              "box:POTS",
+              "box:SOCKS",
+              "pizza_box*45"
+            ],
+            "signs": [
+              "48 BOXES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "wide"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "sheer panic, faster and higher with every number",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I'm *full.* I'll take one to *go.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "pizza_box"
+            ],
+            "props": [],
+            "signs": [
+              "47 BOXES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "sleepy, satisfied, already on his way out",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[door] Call the *movers.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "sad",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "phone"
+            ],
+            "holds": [
+              "",
+              "phone"
+            ],
+            "props": [],
+            "signs": [
+              "47 BOXES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "tiny, broken voice, staring straight ahead",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "They charge by the *box.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "phone"
+            ],
+            "holds": [
+              "",
+              "phone"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup bot",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "very dry, matter-of-fact, no pity at all",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[bonk] Ow. My *back.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "crying",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest"
+            ],
+            "holds": [
+              "pizza_box",
+              "phone"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "small flat voice, completely defeated",
+          "pause": 0.5,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "Hiring local movers for a small job costs a few hundred dollars (the robot's $300)"
+      ],
+      "captions": "single",
+      "series": "BROKE GUY, SMART ROBOT #2",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "pizza_box",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                2.4,
+                0.4,
+                2.4
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rot": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "color": "#f4ead8",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                2.46,
+                0.1,
+                2.46
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.139,
+                0.098
+              ],
+              "rot": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "color": "#d7263d",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                2.4,
+                0.05,
+                2.4
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.197,
+                0.138
+              ],
+              "rot": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "color": "#fff8ea",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.5,
+                0.22,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.695,
+                0.991
+              ],
+              "rot": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "color": "#b81d31",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.86,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.229,
+                0.161
+              ],
+              "rot": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "color": "#d99a4e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.72,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.254,
+                0.178
+              ],
+              "rot": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "color": "#ffd257",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.14,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.278,
+                0.195
+              ],
+              "rot": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "color": "#cc3b2b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.14,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.42,
+                0.163,
+                0.359
+              ],
+              "rot": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "color": "#cc3b2b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.14,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                -0.4,
+                0.106,
+                0.441
+              ],
+              "rot": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "color": "#cc3b2b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.14,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.2,
+                0.519,
+                -0.149
+              ],
+              "rot": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "color": "#cc3b2b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.14,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                -0.3,
+                0.479,
+                -0.092
+              ],
+              "rot": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "color": "#cc3b2b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.4
+        }
+      ],
+      "chapters": [],
+      "ask": "Did you guess 47?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://www.taskrabbit.com/blog/how-much-do-movers-cost",
+      "https://www.movebuddha.com/blog/small-moves/",
+      "https://www.thewetumpkaherald.com/more-than-a-third-secretly-hate-being-asked-to-help-someone-move/article_b966c485-a7ca-5e73-b6d8-f7dfdd20b266.html",
+      "https://www.foxnews.com/real-estate/many-americans-think-moving-is-more-stressful-than-a-week-in-jail"
+    ],
+    "campaign": "",
+    "tactic": "guess",
+    "first_comment": "Who guessed 47, and who still believed in him after the first three pizzas? 🍕",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 33.9,
+      "theme": "Neon",
+      "cover_ms": 1400,
+      "caption": "He turned down $300 movers because his friend works for pizza. Pizza comes in boxes 💀 Be honest: did you guess right? Follow for his next great deal.\n\n#funny #moving #pizza",
+      "youtube_title": "He paid his friend in PIZZA to move 3 boxes 💀"
+    },
+    "artifact": {
+      "run_id": "53007313337",
+      "name": "reel-2026-12-31-2"
+    },
+    "platforms": {}
   }
 ]
