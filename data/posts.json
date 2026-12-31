@@ -69208,5 +69208,1336 @@
       "likes": 4,
       "comments": 1
     }
+  },
+  {
+    "id": "2026-12-31",
+    "date": "2026-12-31",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "WORST BOSS #5 skit: the guy lets the robot call in sick for him; he needs one day off, but it says he HAS one day, so the boss turns up in tears with a BYE cake and confesses he ate 200 lunches and hid a raise; the guy jumps up, is 'healed', and loses the day off and the raise",
+      "niche": "AI & tech",
+      "angle": "He wants one day off work. We see three things happen: the robot takes his words literally on the phone, the boss comes over to say goodbye, and every confession is worse while the guy has to keep playing sick (1 LUNCH, 200 LUNCHES, 1 RAISE). It works if, with the sound off, you can follow the signs from 1 DAY OFF to 0 DAYS OFF and see him give himself away.",
+      "funny": true,
+      "hook_pattern": "He let AI [do the thing you should do yourself]",
+      "hook_line": "Tell my boss I'm DYING!",
+      "style": "Mint",
+      "why": "Everybody goes back to work after the holidays this week, and calling in sick when you're fine is something people know from their own life. It's for the same viewers as our best office skits (the boss who pasted the secret, the 3 secrets), with a new story: this time the boss confesses. First second: a healthy guy with a donut says he's dying. The two other openings: the boss in tears at his desk ('He has ONE DAY?!'), and the boss at the door with a goodbye cake while the guy is caught. No tactic today, as planned. Number to watch: at least 55% still there after the start."
+    },
+    "script": {
+      "title": "He let AI call in sick",
+      "scenes": [
+        {
+          "narration": "Tell my boss I'm *DYING!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "He let AI call in *sick*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "phone"
+            ],
+            "holds": [
+              "donut",
+              "phone"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two guy",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "cheerful and cheeky, mouth half full, clearly in perfect health",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[phone] Hello, boss? He's *dying.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "sad"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "phone"
+            ],
+            "holds": [
+              "donut",
+              "phone"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "polite, completely sincere, like reading the weather",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*DYING?!* How long does he *have?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss"
+            ],
+            "moods": [
+              "shocked"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "phone"
+            ],
+            "holds": [
+              "phone"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "horrified gasp, then voice breaking",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Ooh! Say I need *one day!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "phone"
+            ],
+            "holds": [
+              "donut",
+              "phone"
+            ],
+            "props": [],
+            "signs": [
+              "1 DAY OFF|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "loud greedy whisper, delighted with himself",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "He has... *one day.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "sad"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "phone"
+            ],
+            "holds": [
+              "donut",
+              "phone"
+            ],
+            "props": [],
+            "signs": [
+              "1 DAY OFF|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "gentle, solemn, very slow, like a doctor with bad news",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss"
+            ],
+            "moods": [
+              "crying"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "phone"
+            ],
+            "holds": [
+              "phone"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.1,
+          "sfx": []
+        },
+        {
+          "narration": "[door] Great news! He came to say *goodbye.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "head",
+              "left"
+            ],
+            "holds": [],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two bot",
+              "closeup guy"
+            ],
+            "card": "10 minutes later",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "bright and proud, no idea anything is wrong",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I brought you a *cake.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "sleeping",
+              "crying",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "sleep",
+              "show",
+              ""
+            ],
+            "holds": [
+              "",
+              "cake:BYE!",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "1 DAY OFF|green",
+              "",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two boss",
+              "insert cake"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "sobbing, trying to be brave",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I have to confess. I ate your *lunch.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "sleeping",
+              "crying",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "beg",
+              ""
+            ],
+            "holds": [
+              "cake:BYE!",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "1 DAY OFF|green",
+              "1 LUNCH|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "sniffling, ashamed, quiet",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Every day. I kept the *boxes.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "crying",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "wipe",
+              ""
+            ],
+            "holds": [
+              "cake:BYE!",
+              "",
+              ""
+            ],
+            "props": [
+              "bento*40"
+            ],
+            "signs": [
+              "1 DAY OFF|green",
+              "200 LUNCHES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "crying harder, getting it all off his chest",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's... *fine.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "crying",
+              "sweating"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "wipe",
+              ""
+            ],
+            "holds": [
+              "cake:BYE!",
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "1 DAY OFF|green",
+              "200 LUNCHES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "weak dying voice through clenched teeth, boiling inside",
+          "pause": 0.2,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And in May, you got a *raise.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "sad",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show",
+              ""
+            ],
+            "holds": [
+              "cake:BYE!",
+              "moneybag",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "1 DAY OFF|green",
+              "1 RAISE|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "tiny guilty voice, the last word almost swallowed",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I got a *WHAT?!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "shocked",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "hold",
+              "hold",
+              ""
+            ],
+            "holds": [
+              "cake:BYE!",
+              "moneybag",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "1 DAY OFF|green",
+              "1 RAISE|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy",
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "exploding, full healthy voice, screaming",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[tada] You're *HEALED!* See you at *six!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "happy",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show",
+              "cheer"
+            ],
+            "holds": [
+              "cake:BYE!",
+              "moneybag",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "0 DAYS OFF|red",
+              "1 RAISE|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "overjoyed, then instantly back to being the boss",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And my *raise?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "sad",
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold",
+              ""
+            ],
+            "holds": [
+              "cake:BYE!",
+              "moneybag",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "0 DAYS OFF|red",
+              "1 RAISE|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "over guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "small, hopeful, pleading",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "That was for your *funeral.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold",
+              ""
+            ],
+            "holds": [
+              "cake:BYE!",
+              "moneybag",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "0 DAYS OFF|red",
+              "0 RAISES|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "matter-of-fact, dry, already leaving",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "deadpan",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "phone"
+            ],
+            "holds": [
+              "cake:BYE!",
+              "phone"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.6,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "WORST BOSS #5",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "bento",
+          "parts": [
+            {
+              "shape": "box",
+              "size": [
+                2.4,
+                1.0,
+                1.3
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.35,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#e5383b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                2.44,
+                0.08,
+                1.34
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.2,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#7a1518",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                2.4,
+                0.5,
+                1.3
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.49,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff6b5e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.28,
+                0.42,
+                0.1
+              ],
+              "points": [],
+              "pos": [
+                -0.7,
+                0.2,
+                0.68
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffd166",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.28,
+                0.42,
+                0.1
+              ],
+              "points": [],
+              "pos": [
+                0.7,
+                0.2,
+                0.68
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffd166",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.0,
+                0.5,
+                0.06
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                -0.4,
+                0.66
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#fff4d6",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.16,
+                0.4,
+                0.2
+              ],
+              "points": [],
+              "pos": [
+                -0.5,
+                0.92,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#3a3f4b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                0.16,
+                0.4,
+                0.2
+              ],
+              "points": [],
+              "pos": [
+                0.5,
+                0.92,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#3a3f4b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "box",
+              "size": [
+                1.16,
+                0.16,
+                0.24
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.15,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#3a3f4b",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.25
+        }
+      ],
+      "chapters": [],
+      "ask": "Could you stay quiet?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [],
+    "campaign": "",
+    "tactic": "none",
+    "first_comment": "Your boss confesses to eating 200 of your lunches. Do you stay quiet or sit up?",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 30.2,
+      "theme": "Mint",
+      "cover_ms": 1266,
+      "caption": "He needed one day off. The robot said he HAS one day 💀 Could you have stayed quiet about the lunches? Follow for the next bad idea.\n\n#funny #work #ai",
+      "youtube_title": "He let AI call in sick for him 💀"
+    },
+    "artifact": {
+      "run_id": "52957780731",
+      "name": "reel-2026-12-31"
+    },
+    "platforms": {}
   }
 ]
