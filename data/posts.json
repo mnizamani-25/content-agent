@@ -70592,7 +70592,7 @@
   {
     "id": "2026-12-31-how",
     "date": "2026-12-31",
-    "status": "approved",
+    "status": "posted",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
@@ -79839,8 +79839,20 @@
       "run_id": "52985931183",
       "name": "reel-2026-12-31-how"
     },
-    "platforms": {},
-    "channel": "how"
+    "platforms": {
+      "youtube": {
+        "id": "RPcLtUKVyXc",
+        "url": "https://youtube.com/shorts/RPcLtUKVyXc",
+        "commented": "UgykniRJo27PjfOKTKx4AaABAg"
+      }
+    },
+    "channel": "how",
+    "handled_comment_ids": [
+      "UgykniRJo27PjfOKTKx4AaABAg"
+    ],
+    "tries": 1,
+    "posted_at": "2026-12-31T14:32:23.026203-06:00",
+    "post_errors": {}
   },
   {
     "id": "2026-12-31-2",
