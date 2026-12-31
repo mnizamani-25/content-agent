@@ -127,6 +127,14 @@
       "date": "2026-12-27",
       "result": "hit",
       "views": 1370
+    },
+    {
+      "topic": "How a gas pump nozzle knows your tank is full and clicks off by itself: a tiny hole at the tip sips air until the gas covers it",
+      "niche": "How it works",
+      "made_by_us": true,
+      "date": "2026-12-27",
+      "result": "baseline",
+      "views": 1434
     }
   ]
 }
