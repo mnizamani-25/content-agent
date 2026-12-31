@@ -32638,15 +32638,42 @@
       },
       "average_percent_viewed": 84.8,
       "average_seconds_viewed": 26,
-      "stayed_past_the_start": "60%",
-      "views": 1378,
-      "most_left_during": {
-        "from": "90%",
-        "to": "100%",
-        "lost": 0.16,
-        "line": "There IS a Christmas bonus. He *hid* the money. / Fine! Just don't tell my *wife.* / [phone]"
+      "stayed_past_the_start": "60%"
+    },
+    "stats": {
+      "youtube": {
+        "views": 1378,
+        "likes": 20,
+        "comments": 1
+      },
+      "tiktok": {
+        "views": 70,
+        "likes": 1,
+        "comments": 0,
+        "shares": 0,
+        "reach": 69
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.26,
+          "20%": 1.13,
+          "30%": 0.98,
+          "40%": 0.89,
+          "50%": 0.81,
+          "60%": 0.72,
+          "70%": 0.69,
+          "80%": 0.67,
+          "90%": 0.63,
+          "100%": 0.47
+        },
+        "average_percent_viewed": 84.8,
+        "average_seconds_viewed": 26,
+        "stayed_past_the_start": "60%"
       }
-    }
+    },
+    "stats_total_views": 1448,
+    "normal_views": 1309.0,
+    "result": "normal"
   },
   {
     "id": "2026-12-28-how",
@@ -66917,8 +66944,8 @@
     "posted_at": "2026-12-30T14:38:20.258343-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1030,
-      "likes": 6,
+      "views": 1035,
+      "likes": 7,
       "comments": 1
     }
   },
@@ -67852,7 +67879,7 @@
     "posted_at": "2026-12-30T16:36:00.971999-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 798,
+      "views": 792,
       "likes": 11,
       "comments": 1
     }
@@ -69204,7 +69231,7 @@
     ],
     "posted_at": "2026-12-30T19:54:42.335838-06:00",
     "numbers": {
-      "views": 208,
+      "views": 204,
       "likes": 4,
       "comments": 1
     }
@@ -70555,7 +70582,12 @@
     ],
     "tries": 1,
     "posted_at": "2026-12-31T12:40:45.356011-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "numbers": {
+      "views": 78,
+      "likes": 1,
+      "comments": 1
+    }
   },
   {
     "id": "2026-12-31-how",
