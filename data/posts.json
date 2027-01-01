@@ -82592,5 +82592,1986 @@
       "likes": 6,
       "comments": 1
     }
+  },
+  {
+    "id": "2027-01-01",
+    "date": "2027-01-01",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "BROKE GUY, SMART ROBOT #3 skit: it's July and his Christmas tree is still up, because taking it down means buying it again for $80; the brown tree becomes a 'palm tree' (30 bananas), in October the dead stick is 'perfect for Halloween', on December 1 a neighbor thinks he's early and gives him first prize: a lifetime supply of trees, and it's July again",
+      "niche": "Business & money",
+      "angle": "The robot wants one thing: the Christmas tree gone. The guy has an excuse for every season. We see three things: bananas raining on a brown tree in July, a dead stick with a star and a black cat in October, and a trophy plus a pile of new trees in December. The sign over the robot counts how often it asked: 90, 900, 9000. It works if you can still tell with the sound off that the tree dies, wins and multiplies.",
+      "funny": true,
+      "hook_pattern": "Every boss: [the thing they always say]",
+      "hook_line": "It's JULY! Take the tree DOWN!",
+      "style": "Paper",
+      "why": "This week everybody is asking when the Christmas tree comes down, and in a YouGov survey from December 2025 47% of the people with a tree planned to do it in the first week of January. Everyone knows somebody who won't, so it's easy to send ('this is literally my brother'), and a tree in July is still funny in a month. Same viewer as our best videos: a chore at home, one who panics and one who stays calm. The first second follows our best starts: two people in the middle of an argument, with the absurd thing in the picture and in the first line. Two other first seconds I planned and dropped: the robot in the kitchen with the toaster, 'I found needles in the TOASTER!' (you can't see the tree), and the neighbor in December, 'Your tree's up ALREADY?' (gives the twist away). Tactic sides: the robot is right that the tree is dead, he's right that he saved money, and nobody wins the argument. Number to watch: at least 55% still there after the start, because the first two episodes of this show started weaker (40% for the treadmill)."
+    },
+    "script": {
+      "title": "It's July. His Christmas tree is still up",
+      "scenes": [
+        {
+          "narration": "It's *JULY!* Take the tree *DOWN!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "His *Christmas tree*. In *July*.",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "angry"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "point"
+            ],
+            "holds": [
+              "coffee",
+              ""
+            ],
+            "props": [
+              "dry_tree"
+            ],
+            "signs": [
+              "",
+              "ASKED: 90|red"
+            ],
+            "state": [],
+            "shots": [
+              "two bot",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "yelling, completely fed up, has said this a hundred times",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "So I can buy it *again* for eighty *bucks?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hips"
+            ],
+            "holds": [
+              "coffee",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "SAVED $80|green",
+              "ASKED: 90|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "relaxed, as if the robot is the crazy one",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It isn't even *GREEN!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "angry"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "fists"
+            ],
+            "holds": [
+              "coffee",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "SAVED $80|green",
+              "ASKED: 90|red"
+            ],
+            "state": [],
+            "shots": [
+              "insert dry_tree",
+              "medium bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "shrill, voice cracking with disbelief",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Right, it's a *palm* tree. *Banana?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "rest"
+            ],
+            "holds": [
+              "banana",
+              ""
+            ],
+            "props": [
+              "dry_tree",
+              "banana*30"
+            ],
+            "signs": [
+              "SAVED $80|green",
+              "ASKED: 90|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "cheerful, making it up on the spot, then a polite offer",
+          "pause": 0.35,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I found *needles* in the *TOASTER!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "bot"
+            ],
+            "moods": [
+              "panicking"
+            ],
+            "setting3d": "kitchen",
+            "camera": "whip",
+            "actions": [
+              "show"
+            ],
+            "holds": [
+              "toaster"
+            ],
+            "props": [],
+            "signs": [
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium bot"
+            ],
+            "card": "October",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "hysterical, close to a breakdown",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's a dead *STICK* with a star on it!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "sad"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "crossed",
+              "beg"
+            ],
+            "holds": [
+              "",
+              ""
+            ],
+            "props": [
+              "bare_tree",
+              "cat:#2b2733"
+            ],
+            "signs": [
+              "SAVED $80|green",
+              "ASKED: 900|red"
+            ],
+            "state": [],
+            "shots": [
+              "insert bare_tree",
+              "medium bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "pleading, desperate, almost in tears",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's *HALLOWEEN!* Dead is *perfect!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "throw",
+              "facepalm"
+            ],
+            "holds": [
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "SAVED $80|green",
+              "ASKED: 900|red"
+            ],
+            "state": [],
+            "shots": [
+              "two guy",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "delighted with himself, spooky voice on the last word",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[door] Wow! Your tree's up *ALREADY?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "confused",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "cheeks"
+            ],
+            "holds": [
+              "",
+              ""
+            ],
+            "props": [
+              "bare_tree"
+            ],
+            "signs": [
+              "",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "closeup guy"
+            ],
+            "card": "December 1",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "deeply impressed neighbor, breathless",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "I like to start *early.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "collar",
+              "throw"
+            ],
+            "holds": [
+              "",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "SAVED $80|green",
+              "ASKED: 900|red"
+            ],
+            "state": [],
+            "shots": [
+              "two guy",
+              "closeup bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "smooth, modest, lying through his teeth",
+          "pause": 0.35,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "First on the whole street! [tada] You *WIN!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "show"
+            ],
+            "holds": [
+              "",
+              "trophy:FIRST TREE"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium customer",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "like a game show host, thrilled",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "He *WINS?!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "panicking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "head"
+            ],
+            "holds": [
+              "trophy:FIRST TREE",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "SAVED $80|green",
+              "ASKED: 900|red"
+            ],
+            "state": [],
+            "shots": [
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "a strangled scream, the world makes no sense",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "And the prize is... [drumroll] a lifetime supply of",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "customer"
+            ],
+            "moods": [
+              "happy",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "explain"
+            ],
+            "holds": [
+              "trophy:FIRST TREE",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium customer"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "game show host, slow build up, voice rising, unfinished sentence",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*TREES!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "panicking"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "hold",
+              "throw"
+            ],
+            "holds": [
+              "trophy:FIRST TREE",
+              ""
+            ],
+            "props": [
+              "bare_tree",
+              "new_tree*16"
+            ],
+            "signs": [
+              "SAVED $1,360|green",
+              "ASKED: 900|red"
+            ],
+            "state": [],
+            "shots": [
+              "wide"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "customer",
+          "how": "screaming with joy, like the jackpot",
+          "pause": 1.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It's *JULY!* Take them *ALL* down!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "angry"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "point"
+            ],
+            "holds": [
+              "coffee",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "SAVED $1,360|green",
+              "ASKED: 9000|red"
+            ],
+            "state": [],
+            "shots": [
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "yelling again, hoarse, no hope left",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "smug",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "facepalm"
+            ],
+            "holds": [
+              "coffee",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "SAVED $1,360|green",
+              "ASKED: 9001|red"
+            ],
+            "state": [],
+            "shots": [
+              "wide"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.5,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "A new Christmas tree costs about eighty dollars"
+      ],
+      "captions": "single",
+      "series": "BROKE GUY, SMART ROBOT #3",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "dry_tree",
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.62,
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.08,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#b5352c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.11,
+                3.0
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.6,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#5f3d24",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                1.12,
+                0.95
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.08,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#6b4a26",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.9,
+                0.85
+              ],
+              "points": [],
+              "pos": [
+                0.03,
+                1.78,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#8f6231",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.68,
+                0.76
+              ],
+              "points": [],
+              "pos": [
+                -0.03,
+                2.4,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#6b4a26",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.44,
+                0.66
+              ],
+              "points": [],
+              "pos": [
+                0.04,
+                2.94,
+                0.0
+              ],
+              "rot": [
+                0.0,
+                0.0,
+                -8.0
+              ],
+              "color": "#8f6231",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.14,
+                3.36,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffc93c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "torus",
+              "size": [
+                0.8,
+                0.05
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.94,
+                0.0
+              ],
+              "rot": [
+                84.0,
+                0.0,
+                0.0
+              ],
+              "color": "#ffc93c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "torus",
+              "size": [
+                0.62,
+                0.045
+              ],
+              "points": [],
+              "pos": [
+                0.03,
+                1.66,
+                0.0
+              ],
+              "rot": [
+                96.0,
+                0.0,
+                0.0
+              ],
+              "color": "#ffc93c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "torus",
+              "size": [
+                0.45,
+                0.04
+              ],
+              "points": [],
+              "pos": [
+                -0.03,
+                2.3,
+                0.0
+              ],
+              "rot": [
+                84.0,
+                0.0,
+                0.0
+              ],
+              "color": "#ffc93c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                -0.06,
+                0.84,
+                0.97
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff3b30",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.02,
+                1.5,
+                0.78
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#2f9bff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.15
+              ],
+              "points": [],
+              "pos": [
+                0.14,
+                2.16,
+                0.56
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff3b30",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.13
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                2.74,
+                0.36
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#2f9bff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                -0.58,
+                0.84,
+                0.76
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#2f9bff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 1.72
+        },
+        {
+          "name": "bare_tree",
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.62,
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.08,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#b5352c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.08,
+                3.1
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.65,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#5a4435",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "pipe",
+              "size": [
+                0.05
+              ],
+              "points": [
+                [
+                  -1.05,
+                  0.62,
+                  0.15
+                ],
+                [
+                  -0.5,
+                  0.92,
+                  0.1
+                ],
+                [
+                  0.0,
+                  1.05,
+                  0.0
+                ],
+                [
+                  0.5,
+                  0.92,
+                  0.1
+                ],
+                [
+                  1.05,
+                  0.62,
+                  0.15
+                ]
+              ],
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#5a4435",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "pipe",
+              "size": [
+                0.05
+              ],
+              "points": [
+                [
+                  -0.88,
+                  1.12,
+                  0.12
+                ],
+                [
+                  -0.42,
+                  1.4,
+                  0.1
+                ],
+                [
+                  0.0,
+                  1.52,
+                  0.0
+                ],
+                [
+                  0.42,
+                  1.4,
+                  0.1
+                ],
+                [
+                  0.88,
+                  1.12,
+                  0.12
+                ]
+              ],
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#5a4435",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "pipe",
+              "size": [
+                0.045
+              ],
+              "points": [
+                [
+                  -0.68,
+                  1.64,
+                  0.1
+                ],
+                [
+                  -0.33,
+                  1.9,
+                  0.08
+                ],
+                [
+                  0.0,
+                  2.0,
+                  0.0
+                ],
+                [
+                  0.33,
+                  1.9,
+                  0.08
+                ],
+                [
+                  0.68,
+                  1.64,
+                  0.1
+                ]
+              ],
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#5a4435",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "pipe",
+              "size": [
+                0.04
+              ],
+              "points": [
+                [
+                  -0.48,
+                  2.16,
+                  0.08
+                ],
+                [
+                  -0.24,
+                  2.38,
+                  0.06
+                ],
+                [
+                  0.0,
+                  2.46,
+                  0.0
+                ],
+                [
+                  0.24,
+                  2.38,
+                  0.06
+                ],
+                [
+                  0.48,
+                  2.16,
+                  0.08
+                ]
+              ],
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#5a4435",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "pipe",
+              "size": [
+                0.035
+              ],
+              "points": [
+                [
+                  -0.28,
+                  2.62,
+                  0.05
+                ],
+                [
+                  0.0,
+                  2.84,
+                  0.0
+                ],
+                [
+                  0.28,
+                  2.62,
+                  0.05
+                ]
+              ],
+              "pos": [
+                0,
+                0,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#5a4435",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.17
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                3.3,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffc93c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.15
+              ],
+              "points": [],
+              "pos": [
+                -1.02,
+                0.45,
+                0.16
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff3b30",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.15
+              ],
+              "points": [],
+              "pos": [
+                0.86,
+                0.95,
+                0.14
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#2f9bff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.13
+              ],
+              "points": [],
+              "pos": [
+                -0.46,
+                2.02,
+                0.1
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#2f9bff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.13
+              ],
+              "points": [],
+              "pos": [
+                0.3,
+                1.76,
+                0.12
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff3b30",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 1.72
+        },
+        {
+          "name": "new_tree",
+          "parts": [
+            {
+              "shape": "cylinder",
+              "size": [
+                0.5,
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.08,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#b5352c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cylinder",
+              "size": [
+                0.12,
+                0.8
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                0.45,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#6f4a2d",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                1.05,
+                1.15
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.15,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#2f8f4e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.84,
+                1.0
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                1.8,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#37a35a",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "cone",
+              "size": [
+                0.62,
+                0.9
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                2.42,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#2f8f4e",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.19
+              ],
+              "points": [],
+              "pos": [
+                0.0,
+                2.95,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffc93c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.15
+              ],
+              "points": [],
+              "pos": [
+                -0.5,
+                0.95,
+                0.66
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff3b30",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.15
+              ],
+              "points": [],
+              "pos": [
+                0.5,
+                0.98,
+                0.64
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ffc93c",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.14
+              ],
+              "points": [],
+              "pos": [
+                0.1,
+                1.62,
+                0.62
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#2f9bff",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.12
+              ],
+              "points": [],
+              "pos": [
+                -0.2,
+                2.25,
+                0.42
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#ff3b30",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.5
+        }
+      ],
+      "chapters": [],
+      "ask": "Team tree or team robot?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://kutv.com/news/eye-on-your-money/christmas-tree-prices-put-holiday-traditions-to-the-test-for-utah-families",
+      "https://www.yahoo.com/lifestyle/articles/already-christmas-tree-down-did-142515981.html"
+    ],
+    "campaign": "",
+    "tactic": "sides",
+    "first_comment": "Team tree or team robot? 🎄🤖",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 33.6,
+      "theme": "Paper",
+      "cover_ms": 1400,
+      "caption": "Asked 9,000 times. The tree is still up 🎄\nThe robot is right and we won't be discussing this.\nWhose side are you on? Follow for their next argument.\n\n#christmastree #comedy #relatable #animation",
+      "youtube_title": "It's July. His Christmas tree is still up 💀"
+    },
+    "artifact": {
+      "run_id": "53132944684",
+      "name": "reel-2027-01-01"
+    },
+    "platforms": {}
   }
 ]
