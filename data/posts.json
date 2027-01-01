@@ -11473,6 +11473,11 @@
       "youtube": {
         "id": "k6TI6Ipabys",
         "url": "https://youtube.com/shorts/k6TI6Ipabys"
+      },
+      "tiktok": {
+        "id": "6b380d7385d68a419c66ac8e",
+        "url": "https://tiktok.com/@funbruh2/video/7725939817112030477",
+        "via": "buffer"
       }
     },
     "tries": 2,
@@ -11535,7 +11540,11 @@
     },
     "stats_total_views": 1376,
     "normal_views": 424.0,
-    "result": "hit"
+    "result": "hit",
+    "again": {
+      "day": "2027-01-01",
+      "tries": 1
+    }
   },
   {
     "id": "2026-12-26-test-1809",
