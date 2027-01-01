@@ -82596,7 +82596,7 @@
   {
     "id": "2027-01-01",
     "date": "2027-01-01",
-    "status": "approved",
+    "status": "posted",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
@@ -84572,7 +84572,24 @@
       "run_id": "53132944684",
       "name": "reel-2027-01-01"
     },
-    "platforms": {}
+    "platforms": {
+      "youtube": {
+        "id": "Z4TxDPm_MZY",
+        "url": "https://youtube.com/shorts/Z4TxDPm_MZY",
+        "commented": "UgwBLvQVAyc-1gnS1m14AaABAg"
+      },
+      "tiktok": {
+        "id": "6b37f2b05871fb99d59073da",
+        "url": "https://tiktok.com/@funbruh2/video/7725910483768773902",
+        "via": "buffer"
+      }
+    },
+    "handled_comment_ids": [
+      "UgwBLvQVAyc-1gnS1m14AaABAg"
+    ],
+    "tries": 1,
+    "posted_at": "2027-01-01T12:39:51.325351-06:00",
+    "post_errors": {}
   },
   {
     "id": "2027-01-01-how",
