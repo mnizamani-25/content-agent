@@ -92704,5 +92704,1135 @@
       "likes": 3,
       "comments": 1
     }
+  },
+  {
+    "id": "2027-01-01-3",
+    "date": "2027-01-01",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "MOM ALWAYS WINS #9 (Family) skit: the kid builds an AI mom that always says yes, so there are 10 dogs in the living room, then 40, and the AI mom grounds the real one; five minutes later mom has an AI kid that says yes to everything too, and it trades the dogs for 60 math books",
+      "niche": "Family",
+      "angle": "The kid wants a mom who never says no. We see 10 dogs become 40, the real mom get grounded by a tablet, and the dogs turn into 60 math books. It works if, with the sound off, you can still follow the count (10 DOGS, 40 DOGS, a heap of MATH) and see that OLD MOM became OLD KID.",
+      "funny": true,
+      "hook_pattern": "I'm the [obvious thing]! You're the [opposite]!",
+      "hook_line": "Why do we have ten DOGS?!",
+      "style": "Mint",
+      "why": "Follow-up of our allowance hit (1,438 views): same kid, same mom, both with an AI, but a new situation (asking the other parent, when the other parent is an app) and a new ending. The opening borrows from our best start so far (64% stayed on 'I'M the human! You're the ROBOT!'): the absurd thing is already in the room and two people argue about who mom is. Timely because school starts again on Monday for many kids, and a real mom's AI copy was in the news last year. Two other first seconds I planned and dropped: the kid quietly asks the tablet for a dog while mom stands right behind him (slower, nothing wrong yet), and the kid with a whole cake at breakfast saying 'Mom said YES!' (clear, but one cake is less absurd than ten dogs). Tactic none: just the story. Worth repeating as 'AI version of somebody' if more than half stay past the start."
+    },
+    "script": {
+      "title": "His AI mom always says yes",
+      "scenes": [
+        {
+          "narration": "[squeak] Why do we have ten *DOGS?!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "His *AI mom* always says *YES*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "happy",
+              "panicking"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "head"
+            ],
+            "holds": [
+              "dog",
+              ""
+            ],
+            "props": [
+              "dog*10"
+            ],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "two mom",
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "shrieking in disbelief, voice cracking on the last word",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Mom said *YES!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "happy",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest"
+            ],
+            "holds": [
+              "dog",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "10 DOGS|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "beaming, completely innocent",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[record_scratch] *I'M* mom!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "explain"
+            ],
+            "holds": [
+              "dog",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "10 DOGS|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "outraged, loud, pointing at herself",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "No. You're *OLD* Mom.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "rest"
+            ],
+            "holds": [
+              "tablet:NEW MOM",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "10 DOGS|green",
+              "OLD MOM|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium kid",
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "patient and kind, like explaining it to a toddler",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "New Mom? Can I have *more?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "happy",
+              "deadpan"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hips"
+            ],
+            "holds": [
+              "tablet:NEW MOM",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "10 DOGS|green",
+              "OLD MOM|red"
+            ],
+            "state": [],
+            "shots": [
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "sugary sweet, begging voice",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Ha! No mom would *ever...*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "happy",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "crossed"
+            ],
+            "holds": [
+              "tablet:NEW MOM",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "10 DOGS|green",
+              "OLD MOM|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "scoffing, completely sure of herself, then cut off",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[ding] Yes, *sweetie!* Have *FORTY!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid"
+            ],
+            "moods": [
+              "laughing"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show"
+            ],
+            "holds": [
+              "tablet:YES!"
+            ],
+            "props": [],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "insert tablet"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "a sugary, far too cheerful computer assistant, singsong",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "laughing",
+              "panicking"
+            ],
+            "setting3d": "home",
+            "camera": "shake",
+            "actions": [
+              "hold",
+              "head"
+            ],
+            "holds": [
+              "tablet:YES!",
+              ""
+            ],
+            "props": [
+              "dog*40"
+            ],
+            "signs": [
+              "40 DOGS|green",
+              "OLD MOM|red"
+            ],
+            "state": [],
+            "shots": [
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.8,
+          "sfx": []
+        },
+        {
+          "narration": "*NO!* Where's my *SOFA?!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "laughing",
+              "angry"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "fists"
+            ],
+            "holds": [
+              "tablet:YES!",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "40 DOGS|green",
+              "OLD MOM|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "shouting over the barking, at the end of her rope",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "New Mom? She said *no.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "sad",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hips"
+            ],
+            "holds": [
+              "tablet:NEW MOM",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "40 DOGS|green",
+              "OLD MOM|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "tattling, quiet and hurt, lip trembling",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Old Mom! Go to your *ROOM!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "smug",
+              "confused"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "rest"
+            ],
+            "holds": [
+              "tablet:BAD MOM",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "40 DOGS|green",
+              "OLD MOM|red"
+            ],
+            "state": [],
+            "shots": [
+              "insert tablet"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "a cheerful computer assistant that suddenly turns strict",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "smug",
+              "shocked"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "rest"
+            ],
+            "holds": [
+              "tablet:BAD MOM",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "40 DOGS|green",
+              "GROUNDED|red"
+            ],
+            "state": [],
+            "shots": [
+              "closeup mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.1,
+          "sfx": []
+        },
+        {
+          "narration": "Hi. I made a new *YOU.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "confused",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "show"
+            ],
+            "holds": [
+              "tablet:NEW MOM",
+              "tablet:NEW KID"
+            ],
+            "props": [],
+            "signs": [
+              "40 DOGS|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom",
+              "closeup kid"
+            ],
+            "card": "5 minutes later",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "sweet as sugar, but dangerous",
+          "pause": 0.25,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "New Kid? Trade the dogs for *math* books?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "panicking",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "tablet:NEW KID"
+            ],
+            "props": [],
+            "signs": [
+              "40 DOGS|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two mom",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "innocent, singsong, enjoying every word",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Yes, *Mommy!* All *SIXTY* books!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "mom"
+            ],
+            "moods": [
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "show"
+            ],
+            "holds": [
+              "tablet:YES!"
+            ],
+            "props": [
+              "book:MATH*60"
+            ],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "insert tablet",
+              "insert book"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "a perfect, far too cheerful computer child, singsong",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "That wasn't *ME!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "panicking",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "head",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "tablet:YES!"
+            ],
+            "props": [],
+            "signs": [
+              "OLD KID|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid",
+              "closeup kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "kid",
+          "how": "wailing, betrayed, voice cracking",
+          "pause": 0.4,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Funny. That wasn't *me*, either.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "shocked",
+              "smug"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "dog"
+            ],
+            "props": [],
+            "signs": [
+              "OLD KID|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium mom"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "soft, dry, very pleased with herself",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "kid",
+              "mom"
+            ],
+            "moods": [
+              "deadpan",
+              "happy"
+            ],
+            "setting3d": "home",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "hold"
+            ],
+            "holds": [
+              "book:MATH",
+              "dog"
+            ],
+            "props": [],
+            "signs": [
+              "OLD KID|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two kid"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "mom",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.7,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "MOM ALWAYS WINS #9",
+      "world": [],
+      "machine": [],
+      "things": [],
+      "chapters": [],
+      "ask": "Old Mom or New Mom?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://futurism.com/artificial-intelligence/mom-travels-ai-clone-for-son"
+    ],
+    "campaign": "",
+    "tactic": "none",
+    "first_comment": "You want a dog. Are you asking Old Mom or New Mom? 🐶",
+    "follow_up_of": "2026-12-25-4",
+    "video": {
+      "seconds": 32.0,
+      "theme": "Mint",
+      "cover_ms": 1400,
+      "caption": "He built an AI mom that never says no. Then the real one got grounded 😭\nAlmost true: last year a mom made an AI copy of herself, and her son asked it how to get a yes out of her.\nOld Mom or New Mom, who are you asking? Follow for the next round.\n\n#funny #family #ai",
+      "youtube_title": "He made an AI mom that always says yes 💀"
+    },
+    "artifact": {
+      "run_id": "53207697623",
+      "name": "reel-2027-01-01-3"
+    },
+    "platforms": {}
   }
 ]
