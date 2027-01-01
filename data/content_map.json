@@ -191,6 +191,14 @@
       "date": "2026-12-29",
       "result": "baseline",
       "views": 1335
+    },
+    {
+      "topic": "HELP DESK #7 skit: the customer wants a real person, but the robot makes him prove he's human by picking up every traffic cone; the toaster passes, the employee has been stuck on it for six days, and the robot passes at once and becomes 'your human'",
+      "niche": "AI & tech",
+      "made_by_us": true,
+      "date": "2026-12-29",
+      "result": "normal",
+      "views": 1162
     }
   ]
 }
