@@ -48131,7 +48131,7 @@
     "posted_at": "2026-12-29T12:44:21.206303-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 703,
+      "views": 704,
       "likes": 3,
       "comments": 1
     },
@@ -48151,15 +48151,42 @@
       },
       "average_percent_viewed": 122.3,
       "average_seconds_viewed": 30,
-      "stayed_past_the_start": "40%",
-      "views": 703,
-      "most_left_during": {
-        "from": "20%",
-        "to": "30%",
-        "lost": 0.23,
-        "line": "So a second walk makes it *half price?* / Sadly, that's *correct.*"
+      "stayed_past_the_start": "40%"
+    },
+    "stats": {
+      "youtube": {
+        "views": 704,
+        "likes": 3,
+        "comments": 1
+      },
+      "tiktok": {
+        "views": 119,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "reach": 112
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.74,
+          "20%": 1.6,
+          "30%": 1.37,
+          "40%": 1.23,
+          "50%": 1.13,
+          "60%": 1.06,
+          "70%": 1.01,
+          "80%": 0.96,
+          "90%": 0.91,
+          "100%": 0.9
+        },
+        "average_percent_viewed": 122.3,
+        "average_seconds_viewed": 30,
+        "stayed_past_the_start": "40%"
       }
-    }
+    },
+    "stats_total_views": 823,
+    "normal_views": 1309.0,
+    "result": "normal"
   },
   {
     "id": "2026-12-29-how",
@@ -54509,7 +54536,7 @@
     "posted_at": "2026-12-29T14:38:15.010430-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1334,
+      "views": 1335,
       "likes": 7,
       "comments": 1
     },
@@ -56187,7 +56214,7 @@
     "posted_at": "2026-12-29T16:31:15.377536-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1081,
+      "views": 1082,
       "likes": 9,
       "comments": 3
     },
@@ -57518,7 +57545,7 @@
     ],
     "posted_at": "2026-12-29T19:56:36.233935-06:00",
     "numbers": {
-      "views": 915,
+      "views": 917,
       "likes": 3,
       "comments": 1
     },
@@ -67178,7 +67205,7 @@
     "posted_at": "2026-12-30T14:38:20.258343-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1282,
+      "views": 1280,
       "likes": 9,
       "comments": 1
     }
@@ -68113,7 +68140,7 @@
     "posted_at": "2026-12-30T16:36:00.971999-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 840,
+      "views": 841,
       "likes": 13,
       "comments": 1
     }
@@ -70818,7 +70845,7 @@
     "posted_at": "2026-12-31T12:40:45.356011-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 197,
+      "views": 201,
       "likes": 2,
       "comments": 1
     }
@@ -80088,7 +80115,7 @@
     "posted_at": "2026-12-31T14:32:23.026203-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1096,
+      "views": 1085,
       "likes": 7,
       "comments": 1
     }
@@ -81371,7 +81398,7 @@
     "posted_at": "2026-12-31T16:32:41.415867-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 752,
+      "views": 763,
       "likes": 7,
       "comments": 1
     }
@@ -82588,7 +82615,7 @@
     ],
     "posted_at": "2026-12-31T20:00:25.648585-06:00",
     "numbers": {
-      "views": 957,
+      "views": 954,
       "likes": 6,
       "comments": 1
     }
@@ -84589,7 +84616,12 @@
     ],
     "tries": 1,
     "posted_at": "2027-01-01T12:39:51.325351-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "numbers": {
+      "views": 196,
+      "likes": 0,
+      "comments": 1
+    }
   },
   {
     "id": "2027-01-01-how",
