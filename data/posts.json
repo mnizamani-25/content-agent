@@ -48140,7 +48140,7 @@
     "posted_at": "2026-12-29T12:44:21.206303-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 704,
+      "views": 703,
       "likes": 3,
       "comments": 1
     },
@@ -54552,28 +54552,48 @@
     "retention_day": "2027-01-01",
     "retention": {
       "curve": {
-        "10%": 1.46,
-        "20%": 1.15,
-        "30%": 0.97,
-        "40%": 0.9,
-        "50%": 0.86,
-        "60%": 0.81,
-        "70%": 0.76,
-        "80%": 0.73,
-        "90%": 0.68,
-        "100%": 0.15
+        "10%": 1.35,
+        "20%": 1.03,
+        "30%": 0.87,
+        "40%": 0.8,
+        "50%": 0.75,
+        "60%": 0.7,
+        "70%": 0.65,
+        "80%": 0.62,
+        "90%": 0.56,
+        "100%": 0.14
       },
-      "average_percent_viewed": 90.8,
-      "average_seconds_viewed": 29,
-      "stayed_past_the_start": "52%",
-      "views": 1334,
-      "most_left_during": {
-        "from": "90%",
-        "to": "100%",
-        "lost": 0.53,
-        "line": "[tada] So I turned *every* stapler in the building! / Those were the *contracts*, sir."
+      "average_percent_viewed": 80.2,
+      "average_seconds_viewed": 26,
+      "stayed_past_the_start": "52%"
+    },
+    "stats": {
+      "youtube": {
+        "views": 1335,
+        "likes": 7,
+        "comments": 1
+      },
+      "youtube_retention": {
+        "curve": {
+          "10%": 1.35,
+          "20%": 1.03,
+          "30%": 0.87,
+          "40%": 0.8,
+          "50%": 0.75,
+          "60%": 0.7,
+          "70%": 0.65,
+          "80%": 0.62,
+          "90%": 0.56,
+          "100%": 0.14
+        },
+        "average_percent_viewed": 80.2,
+        "average_seconds_viewed": 26,
+        "stayed_past_the_start": "52%"
       }
-    }
+    },
+    "stats_total_views": 1335,
+    "normal_views": null,
+    "result": "baseline"
   },
   {
     "id": "2026-12-29-2",
@@ -56223,7 +56243,7 @@
     "posted_at": "2026-12-29T16:31:15.377536-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1082,
+      "views": 1081,
       "likes": 9,
       "comments": 3
     },
@@ -59726,6 +59746,31 @@
       "views": 761,
       "likes": 10,
       "comments": 1
+    },
+    "retention_day": "2027-01-01",
+    "retention": {
+      "curve": {
+        "10%": 1.15,
+        "20%": 0.71,
+        "30%": 0.53,
+        "40%": 0.44,
+        "50%": 0.41,
+        "60%": 0.35,
+        "70%": 0.28,
+        "80%": 0.25,
+        "90%": 0.22,
+        "100%": 0.19
+      },
+      "average_percent_viewed": 48.7,
+      "average_seconds_viewed": 15,
+      "stayed_past_the_start": "46%",
+      "views": 762,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.44,
+        "line": "[ding] Why is my whole team a *LAPTOP?!* / They hate meetings. So they sent *us!*"
+      }
     }
   },
   {
@@ -67217,6 +67262,31 @@
       "views": 1280,
       "likes": 9,
       "comments": 1
+    },
+    "retention_day": "2027-01-01",
+    "retention": {
+      "curve": {
+        "10%": 1.12,
+        "20%": 0.97,
+        "30%": 0.76,
+        "40%": 0.55,
+        "50%": 0.47,
+        "60%": 0.39,
+        "70%": 0.31,
+        "80%": 0.27,
+        "90%": 0.24,
+        "100%": 0.14
+      },
+      "average_percent_viewed": 55.5,
+      "average_seconds_viewed": 18,
+      "stayed_past_the_start": "62%",
+      "views": 1280,
+      "most_left_during": {
+        "from": "30%",
+        "to": "40%",
+        "lost": 0.21,
+        "line": "Push the *button*, and slanted *teeth* shove it down and *around*. / Let go, and it snags on a *ledge*. [ding] The tip stays *OUT!*"
+      }
     }
   },
   {
@@ -68149,9 +68219,34 @@
     "posted_at": "2026-12-30T16:36:00.971999-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 841,
+      "views": 842,
       "likes": 13,
       "comments": 1
+    },
+    "retention_day": "2027-01-01",
+    "retention": {
+      "curve": {
+        "10%": 1.24,
+        "20%": 1.03,
+        "30%": 0.85,
+        "40%": 0.72,
+        "50%": 0.65,
+        "60%": 0.58,
+        "70%": 0.54,
+        "80%": 0.49,
+        "90%": 0.44,
+        "100%": 0.19
+      },
+      "average_percent_viewed": 70.3,
+      "average_seconds_viewed": 19,
+      "stayed_past_the_start": "40%",
+      "views": 842,
+      "most_left_during": {
+        "from": "90%",
+        "to": "100%",
+        "lost": 0.25,
+        "line": "[buzzer] No *tip.* / It's *fine.* I'll just tell my *son.*"
+      }
     }
   },
   {
@@ -69504,6 +69599,31 @@
       "views": 236,
       "likes": 4,
       "comments": 1
+    },
+    "retention_day": "2027-01-01",
+    "retention": {
+      "curve": {
+        "10%": 1.12,
+        "20%": 0.61,
+        "30%": 0.39,
+        "40%": 0.3,
+        "50%": 0.3,
+        "60%": 0.27,
+        "70%": 0.25,
+        "80%": 0.25,
+        "90%": 0.18,
+        "100%": 0.14
+      },
+      "average_percent_viewed": 41.3,
+      "average_seconds_viewed": 12,
+      "stayed_past_the_start": "28%",
+      "views": 236,
+      "most_left_during": {
+        "from": "10%",
+        "to": "20%",
+        "lost": 0.51,
+        "line": "No more phone? That's *generous.* / Hold my phone. I'll *BEAT* that!"
+      }
     }
   },
   {
@@ -80124,7 +80244,7 @@
     "posted_at": "2026-12-31T14:32:23.026203-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 1085,
+      "views": 1088,
       "likes": 7,
       "comments": 1
     }
@@ -81407,7 +81527,7 @@
     "posted_at": "2026-12-31T16:32:41.415867-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 763,
+      "views": 764,
       "likes": 7,
       "comments": 1
     }
@@ -82624,7 +82744,7 @@
     ],
     "posted_at": "2026-12-31T20:00:25.648585-06:00",
     "numbers": {
-      "views": 954,
+      "views": 951,
       "likes": 6,
       "comments": 1
     }
@@ -84627,8 +84747,8 @@
     "posted_at": "2027-01-01T12:39:51.325351-06:00",
     "post_errors": {},
     "numbers": {
-      "views": 196,
-      "likes": 0,
+      "views": 533,
+      "likes": 2,
       "comments": 1
     }
   },
@@ -91391,7 +91511,12 @@
     ],
     "tries": 1,
     "posted_at": "2027-01-01T14:31:53.611211-06:00",
-    "post_errors": {}
+    "post_errors": {},
+    "numbers": {
+      "views": 193,
+      "likes": 3,
+      "comments": 1
+    }
   },
   {
     "id": "2027-01-01-2",

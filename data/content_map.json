@@ -183,6 +183,14 @@
       "date": "2026-12-29",
       "result": "normal",
       "views": 823
+    },
+    {
+      "topic": "How a stapler bends the staple: two little scoops in the metal plate curl the legs inward, and on most staplers that plate turns, so the legs go outward and the staple slides right out",
+      "niche": "How it works",
+      "made_by_us": true,
+      "date": "2026-12-29",
+      "result": "baseline",
+      "views": 1335
     }
   ]
 }
