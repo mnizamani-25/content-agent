@@ -82514,6 +82514,11 @@
       "run_id": "53046911488",
       "name": "reel-2026-12-31-3"
     },
-    "platforms": {}
+    "platforms": {},
+    "tries": 1,
+    "post_errors": {
+      "youtube": "Command '['gh', 'run', 'download', '53046911488', '-n', 'reel-2026-12-31-3', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4.",
+      "tiktok": "Command '['gh', 'run', 'download', '53046911488', '-n', 'reel-2026-12-31-3', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4."
+    }
   }
 ]
