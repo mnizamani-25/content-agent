@@ -81351,7 +81351,7 @@
   {
     "id": "2026-12-31-3",
     "date": "2026-12-31",
-    "status": "approved",
+    "status": "posted",
     "approval": "auto",
     "made_with": "claude-subscription",
     "plan": {
@@ -82541,11 +82541,23 @@
       "run_id": "53046911488",
       "name": "reel-2026-12-31-3"
     },
-    "platforms": {},
-    "tries": 1,
-    "post_errors": {
-      "youtube": "Command '['gh', 'run', 'download', '53046911488', '-n', 'reel-2026-12-31-3', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4.",
-      "tiktok": "Command '['gh', 'run', 'download', '53046911488', '-n', 'reel-2026-12-31-3', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4."
-    }
+    "platforms": {
+      "youtube": {
+        "id": "_f1FAtD1hwc",
+        "url": "https://youtube.com/shorts/_f1FAtD1hwc",
+        "commented": "UgyzvTAMglM67cXZakR4AaABAg"
+      },
+      "tiktok": {
+        "id": "6b37087257624d7ef7814bd2",
+        "url": "https://tiktok.com/@funbruh2/video/7725652912952724750",
+        "via": "buffer"
+      }
+    },
+    "tries": 2,
+    "post_errors": {},
+    "handled_comment_ids": [
+      "UgyzvTAMglM67cXZakR4AaABAg"
+    ],
+    "posted_at": "2026-12-31T20:00:25.648585-06:00"
   }
 ]
