@@ -91322,5 +91322,1143 @@
     },
     "platforms": {},
     "channel": "how"
+  },
+  {
+    "id": "2027-01-01-2",
+    "date": "2027-01-01",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "WORST BOSS #6 skit: the boss forgot his password, so nobody gets paid until he answers three security questions; his own old answers tell on him (favorite employee: the printer, biggest fear: kittens), then he has to know his employee's name after six years, guesses 'That Guy', and it's correct, so that's who the paycheck is made out to",
+      "niche": "AI & tech",
+      "angle": "The guy wants one thing: his paycheck. We see a printer beat him to favorite employee, a room full of kittens, and a paycheck made out to THAT GUY, while the sign over the boss goes 3 TRIES, 2 TRIES, 1 TRY, UNLOCKED. It works if you can follow the tries and read the paycheck with the sound off.",
+      "funny": true,
+      "hook_pattern": "You [tiny everyday slip], so NOBODY [gets the thing they need]?!",
+      "hook_line": "You forgot your password, so NOBODY gets paid?!",
+      "style": "Midnight",
+      "why": "It's next door to our best jokes: a machine that tells on you ('He told AI 3 secrets', 60% stayed) and having to prove who you are ('Prove you're not a robot', 64% stayed). It fits the first week back after the holidays, when people really do forget their passwords, and it's still funny in a month. Same viewer as our hits: anybody with a boss. The other two first seconds: the boss screaming that he's locked out of his own computer (only he is in trouble), and the robot opening with 'Who's your favorite employee?' (nobody knows yet what's at stake). Filmed the one where somebody else pays for the boss's mistake. The other ideas were a kid who needs 40 cupcakes by tomorrow (ending too weak) and gym visits floating over your head (too close to our resolution video). It earns a second security-question episode if at least 55% stay past the start."
+    },
+    "script": {
+      "title": "Boss forgot his password",
+      "scenes": [
+        {
+          "narration": "You forgot your password, so *NOBODY* gets paid?!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Boss forgot his *password*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "sweating",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "head",
+              "show",
+              "rest"
+            ],
+            "holds": [
+              "",
+              "laptop:LOCKED",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "3 TRIES|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two guy",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "shouting in disbelief, fast, voice cracking on nobody",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": [
+            "alarm"
+          ]
+        },
+        {
+          "narration": "Security question! Who's your favorite *employee?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "thinking",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "chin",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:QUESTION 1"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "3 TRIES|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "chirpy quiz show host",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Easy. *This* guy!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "right",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:QUESTION 1"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "3 TRIES|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "oily, charming, far too sure of himself",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[buzzer] Nope. You wrote: the *printer.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "sad",
+              "sweating",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "collar",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:PRINTER"
+            ],
+            "props": [
+              "printer"
+            ],
+            "signs": [
+              "",
+              "2 TRIES|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "insert printer",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "cheerful, reading it out without mercy",
+          "pause": 0.45,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "It never asks for a *raise!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "deadpan",
+              "sweating",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "crossed",
+              "shrug",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:PRINTER"
+            ],
+            "props": [
+              "printer"
+            ],
+            "signs": [
+              "",
+              "2 TRIES|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "defensive, as if that were completely reasonable",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Question two. Your biggest *fear?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "thinking",
+              "sweating",
+              "smug"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "crossed",
+              "collar",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:QUESTION 2"
+            ],
+            "props": [
+              "printer"
+            ],
+            "signs": [
+              "",
+              "2 TRIES|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "low and dramatic, enjoying this",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "*NOTHING!* I once yelled at a *shark!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "deadpan",
+              "smug",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "crossed",
+              "fists",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:QUESTION 2"
+            ],
+            "props": [
+              "printer"
+            ],
+            "signs": [
+              "",
+              "2 TRIES|yellow",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "low boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "booming, heroic, chest out",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[buzzer] You wrote: *kittens.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "panicking",
+              "laughing"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "rest",
+              "head",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:KITTENS"
+            ],
+            "props": [
+              "printer",
+              "cat*12"
+            ],
+            "signs": [
+              "",
+              "1 TRY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "wide"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "sweet, innocent, savoring the last word",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "They *KNOW* things!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "panicking",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "belly",
+              "cheeks",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:KITTENS"
+            ],
+            "props": [
+              "printer",
+              "cat*12"
+            ],
+            "signs": [
+              "",
+              "1 TRY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup boss",
+              "insert cat"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "high-pitched terrified shriek",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Last try, or no money until July. What's *his* name?",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "sweating",
+              "deadpan"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "collar",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:QUESTION 3"
+            ],
+            "props": [
+              "printer",
+              "cat*12"
+            ],
+            "signs": [
+              "",
+              "1 TRY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium bot",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "suddenly serious and slow, then light as a feather",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Phew! An easy one! Six *years*, boss!",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "laughing",
+              "sweating",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "cheer",
+              "collar",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:QUESTION 3"
+            ],
+            "props": [
+              "printer",
+              "cat*12"
+            ],
+            "signs": [
+              "",
+              "1 TRY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "overjoyed, laughing with relief, totally sure",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "happy",
+              "sweating",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "collar",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:QUESTION 3"
+            ],
+            "props": [
+              "printer",
+              "cat*12"
+            ],
+            "signs": [
+              "",
+              "1 TRY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.2,
+          "sfx": []
+        },
+        {
+          "narration": "It's... That *Guy?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "sweating",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "shrug",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:QUESTION 3"
+            ],
+            "props": [
+              "printer",
+              "cat*12"
+            ],
+            "signs": [
+              "",
+              "1 TRY|red",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "medium boss",
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "tiny, guilty voice, guessing, a long stretched first word",
+          "pause": 0.6,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[ding] *CORRECT!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "laughing",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "cheer",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "",
+              "laptop:THAT GUY"
+            ],
+            "props": [
+              "printer",
+              "cat*12"
+            ],
+            "signs": [
+              "",
+              "UNLOCKED|green",
+              ""
+            ],
+            "state": [],
+            "shots": [
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "overjoyed game show host",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "deadpan",
+              "happy",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "show",
+              "thumbs_up",
+              "hold"
+            ],
+            "holds": [
+              "letter:PAY: THAT GUY",
+              "",
+              "laptop:THAT GUY"
+            ],
+            "props": [
+              "printer",
+              "cat*12"
+            ],
+            "signs": [],
+            "state": [],
+            "shots": [
+              "insert letter"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.4,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "guy",
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "deadpan",
+              "happy",
+              "sleeping"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hold",
+              "thumbs_up",
+              "hold"
+            ],
+            "holds": [
+              "letter:PAY: THAT GUY",
+              "",
+              "laptop:THAT GUY"
+            ],
+            "props": [
+              "printer",
+              "cat*12"
+            ],
+            "signs": [
+              "",
+              "",
+              "LIKE = 1% BATTERY|red"
+            ],
+            "state": [],
+            "shots": [
+              "two guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 2.5,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [],
+      "captions": "single",
+      "series": "WORST BOSS #6",
+      "world": [],
+      "machine": [],
+      "things": [],
+      "chapters": [],
+      "ask": "Would your boss know?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://research.google/pubs/secrets-lies-and-account-recovery-lessons-from-the-use-of-personal-knowledge-questions-at-google/",
+      "https://security.googleblog.com/2015/05/new-research-some-tough-questions-for.html"
+    ],
+    "campaign": "",
+    "tactic": "battery",
+    "first_comment": "I asked three questions and now I'm at 1%. 🔋 Save me one: would your boss know your name, yes or no?",
+    "follow_up_of": "",
+    "video": {
+      "seconds": 33.3,
+      "theme": "Midnight",
+      "cover_ms": 1400,
+      "caption": "The printer didn't even want the title 💀\nIn a 2015 Google paper, 40% of its English-speaking US users couldn't remember their own security answers either.\nWould your boss know all three? Follow for the next bad day at this office.\n\n#funny #boss #work",
+      "youtube_title": "Boss forgot his password, so nobody gets paid 💀"
+    },
+    "artifact": {
+      "run_id": "53171790737",
+      "name": "reel-2027-01-01-2"
+    },
+    "platforms": {}
   }
 ]
