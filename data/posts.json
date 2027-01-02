@@ -93833,6 +93833,11 @@
       "run_id": "53207697623",
       "name": "reel-2027-01-01-3"
     },
-    "platforms": {}
+    "platforms": {},
+    "tries": 1,
+    "post_errors": {
+      "youtube": "Command '['gh', 'run', 'download', '53207697623', '-n', 'reel-2027-01-01-3', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4.",
+      "tiktok": "Command '['gh', 'run', 'download', '53207697623', '-n', 'reel-2027-01-01-3', '-D', '/home/runner/work/content-agent/content-agent/media']' returned non-zero exit status 4."
+    }
   }
 ]
