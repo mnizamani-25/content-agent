@@ -93911,5 +93911,1543 @@
       "likes": 8,
       "comments": 1
     }
+  },
+  {
+    "id": "2027-01-02",
+    "date": "2027-01-02",
+    "status": "approved",
+    "approval": "auto",
+    "made_with": "claude-subscription",
+    "plan": {
+      "topic": "WORST BOSS #7 skit: the boss whispers that his mustache is fake, but the AI is still taking notes and emails it to his team; everything he shouts to stop it gets noted and sent too (12, 90, 900 people), so he confesses on a stage, and it turns out nobody ever opened the notes; then the mustache falls off",
+      "niche": "AI & tech",
+      "angle": "The boss wants one thing: nobody finds out about his mustache. We see three things happen: he yells and the sign goes from SENT TO 12 to 90, he begs and it rains letters at 900, then he tells everybody himself on a stage. It works if, with the sound off, you can follow the sign from SENT TO 12 to READ BY 0 and see that he gave himself away.",
+      "funny": true,
+      "hook_pattern": "If you [common behavior], watch this before you [next step].",
+      "hook_line": "You told my team my mustache is FAKE?!",
+      "style": "Sunset",
+      "why": "A follow-up of our chatbot secret video (1,380 views): same boss, same robot, same careless trust in AI, but now the AI does the leaking and he finishes the job himself. It's for everybody who ever said something after the meeting was over, and AI note-takers that kept listening have been in the news. First second: the boss screams at a proud robot with a MUSTACHE: FAKE board and letters all over the floor. The two other openings: the boss whispering his secret and the robot answering 'Noted', and the guy reading an email and slowly looking up at the mustache. Guess tactic: 0, 12 or 900 on screen, the sign makes 900 look right, and 0 only comes near the end. Number to watch: at least 55% still there after the start, better than the last two Worst Boss episodes."
+    },
+    "script": {
+      "title": "The boss forgot the AI was taking notes",
+      "scenes": [
+        {
+          "narration": "[ding] You told my team my mustache is *FAKE?!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "Who read his *secret?* *0, 12 or 900?*",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "point+head",
+              "show"
+            ],
+            "holds": [
+              "",
+              "board:MUSTACHE: FAKE"
+            ],
+            "props": [
+              "letter:NOTES*12"
+            ],
+            "signs": [
+              "",
+              "SENT TO 12|red"
+            ],
+            "state": [],
+            "shots": [
+              "two boss",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "outraged, shrieking, voice cracking on the last word",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "You *whispered* it. So I took *notes!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "hips",
+              "show"
+            ],
+            "holds": [
+              "",
+              "board:MUSTACHE: FAKE"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "SENT TO 12|red"
+            ],
+            "state": [],
+            "shots": [
+              "insert board",
+              "two bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "chirpy, very proud of itself",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "The meeting was *OVER!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "fists",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "board:MUSTACHE: FAKE"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "SENT TO 12|red"
+            ],
+            "state": [],
+            "shots": [
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "exploding, yelling at the top of his lungs",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Boss is... *yelling.* [ding] *Sent!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "show"
+            ],
+            "holds": [
+              "",
+              "board:HE IS YELLING"
+            ],
+            "props": [
+              "letter:NOTES*30"
+            ],
+            "signs": [
+              "",
+              "SENT TO 90|red"
+            ],
+            "state": [],
+            "shots": [
+              "insert board",
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "dictating slowly to itself while writing, then bright and quick",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "No! Write that it's *REAL!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "thinking"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "beg",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "board:HE IS YELLING"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "SENT TO 90|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "begging, desperate, fast",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Boss is now... *begging.* [ding] *Sent!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "happy"
+            ],
+            "setting3d": "office",
+            "camera": "shake",
+            "actions": [
+              "throw",
+              "show"
+            ],
+            "holds": [
+              "",
+              "board:HE IS BEGGING"
+            ],
+            "props": [
+              "letter:NOTES*80"
+            ],
+            "signs": [
+              "",
+              "SENT TO 900|red"
+            ],
+            "state": [],
+            "shots": [
+              "insert board",
+              "two boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "same slow dictating voice, delighted, then bright and quick",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[door] Sir? My *grandma* got your *email.*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "panicking",
+              "confused",
+              "smug"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "cheeks",
+              "phone_out",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "phone",
+              "board:HE IS BEGGING"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "",
+              "SENT TO 900|red"
+            ],
+            "state": [],
+            "shots": [
+              "medium guy",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "polite, puzzled, a little worried",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Fine! Then they'll hear it from *ME!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "angry",
+              "confused",
+              "smug"
+            ],
+            "setting3d": "office",
+            "camera": "push_in",
+            "actions": [
+              "fists",
+              "phone_out",
+              "hold"
+            ],
+            "holds": [
+              "",
+              "phone",
+              "board:HE IS BEGGING"
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "",
+              "SENT TO 900|red"
+            ],
+            "state": [],
+            "shots": [
+              "low boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "suddenly heroic, chest out, like a movie speech",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[drumroll] My mustache is *FAKE!*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "crying",
+              "neutral",
+              "happy"
+            ],
+            "setting3d": "stage",
+            "camera": "whip",
+            "actions": [
+              "beg",
+              "phone_out",
+              "crossed"
+            ],
+            "holds": [
+              "",
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "",
+              "SENT TO 900|red"
+            ],
+            "state": [],
+            "shots": [
+              "wide",
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "huge dramatic confession to a full theatre, close to tears",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "[crickets] It's *WHAT?*",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "confused",
+              "shocked",
+              "sad"
+            ],
+            "setting3d": "stage",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "phone_out",
+              "rest"
+            ],
+            "holds": [
+              "",
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "",
+              "SENT TO 900|red"
+            ],
+            "state": [],
+            "shots": [
+              "closeup guy"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "guy",
+          "how": "stunned, quiet, had no idea",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "Sir... nobody ever *opens* my notes.",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "shocked",
+              "sad"
+            ],
+            "setting3d": "stage",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "phone_out",
+              "rest"
+            ],
+            "holds": [
+              "",
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "",
+              "READ BY 0|green"
+            ],
+            "state": [],
+            "shots": [
+              "medium bot"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "bot",
+          "how": "small, hurt, quietly honest",
+          "pause": 0.3,
+          "chapter": 0,
+          "seconds": 0.0,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "shocked",
+              "sad"
+            ],
+            "setting3d": "stage",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "phone_out",
+              "rest"
+            ],
+            "holds": [
+              "",
+              "phone",
+              ""
+            ],
+            "props": [],
+            "signs": [
+              "",
+              "",
+              "READ BY 0|green"
+            ],
+            "state": [],
+            "shots": [
+              "closeup boss"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.2,
+          "sfx": []
+        },
+        {
+          "narration": "",
+          "visual": {
+            "layout": "skit3d",
+            "headline": "",
+            "subtext": "",
+            "icon": "",
+            "number": "",
+            "items": [],
+            "right_items": [],
+            "left_label": "",
+            "right_label": "",
+            "values": [],
+            "messages": [],
+            "prompt": "",
+            "mascot": "happy",
+            "human": "happy",
+            "who": "guy",
+            "setting": "night",
+            "cast": [
+              "boss",
+              "guy",
+              "bot"
+            ],
+            "moods": [
+              "shocked",
+              "shocked",
+              "shocked"
+            ],
+            "setting3d": "stage",
+            "camera": "push_in",
+            "actions": [
+              "rest",
+              "phone_out",
+              "rest"
+            ],
+            "holds": [
+              "",
+              "phone",
+              ""
+            ],
+            "props": [
+              "mustache"
+            ],
+            "signs": [
+              "",
+              "",
+              "READ BY 0|green"
+            ],
+            "state": [],
+            "shots": [
+              "insert mustache"
+            ],
+            "card": "",
+            "parts": [],
+            "flows": [],
+            "wanted": 0,
+            "objective": "",
+            "banner": ""
+          },
+          "speaker": "boss",
+          "how": "",
+          "pause": 0.0,
+          "chapter": 0,
+          "seconds": 1.6,
+          "sfx": []
+        }
+      ],
+      "sources_needed": [
+        "AI note-takers can keep recording after a meeting is over and email the notes to everyone who was invited (caption only)"
+      ],
+      "captions": "single",
+      "series": "WORST BOSS #7",
+      "world": [],
+      "machine": [],
+      "things": [
+        {
+          "name": "mustache",
+          "parts": [
+            {
+              "shape": "sphere",
+              "size": [
+                0.26
+              ],
+              "points": [],
+              "pos": [
+                -0.18,
+                0.0,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.26
+              ],
+              "points": [],
+              "pos": [
+                0.18,
+                0.0,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.3
+              ],
+              "points": [],
+              "pos": [
+                -0.28,
+                0.01,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.3
+              ],
+              "points": [],
+              "pos": [
+                0.28,
+                0.01,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.315
+              ],
+              "points": [],
+              "pos": [
+                -0.38,
+                0.01,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.315
+              ],
+              "points": [],
+              "pos": [
+                0.38,
+                0.01,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.315
+              ],
+              "points": [],
+              "pos": [
+                -0.48,
+                0.0,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.315
+              ],
+              "points": [],
+              "pos": [
+                0.48,
+                0.0,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.305
+              ],
+              "points": [],
+              "pos": [
+                -0.58,
+                -0.02,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.305
+              ],
+              "points": [],
+              "pos": [
+                0.58,
+                -0.02,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.29
+              ],
+              "points": [],
+              "pos": [
+                -0.68,
+                -0.05,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.29
+              ],
+              "points": [],
+              "pos": [
+                0.68,
+                -0.05,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.27
+              ],
+              "points": [],
+              "pos": [
+                -0.77,
+                -0.085,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.27
+              ],
+              "points": [],
+              "pos": [
+                0.77,
+                -0.085,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.245
+              ],
+              "points": [],
+              "pos": [
+                -0.86,
+                -0.125,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.245
+              ],
+              "points": [],
+              "pos": [
+                0.86,
+                -0.125,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.22
+              ],
+              "points": [],
+              "pos": [
+                -0.94,
+                -0.165,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.22
+              ],
+              "points": [],
+              "pos": [
+                0.94,
+                -0.165,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.19
+              ],
+              "points": [],
+              "pos": [
+                -1.02,
+                -0.21,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.19
+              ],
+              "points": [],
+              "pos": [
+                1.02,
+                -0.21,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                -1.09,
+                -0.255,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.16
+              ],
+              "points": [],
+              "pos": [
+                1.09,
+                -0.255,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.13
+              ],
+              "points": [],
+              "pos": [
+                -1.15,
+                -0.295,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.13
+              ],
+              "points": [],
+              "pos": [
+                1.15,
+                -0.295,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.1
+              ],
+              "points": [],
+              "pos": [
+                -1.2,
+                -0.33,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.1
+              ],
+              "points": [],
+              "pos": [
+                1.2,
+                -0.33,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.07
+              ],
+              "points": [],
+              "pos": [
+                -1.24,
+                -0.36,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            },
+            {
+              "shape": "sphere",
+              "size": [
+                0.07
+              ],
+              "points": [],
+              "pos": [
+                1.24,
+                -0.36,
+                0.0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ],
+              "color": "#f2f2f2",
+              "solid": true,
+              "label": "",
+              "spin": 0,
+              "move": [],
+              "speed": 1.5
+            }
+          ],
+          "size": 0.5
+        }
+      ],
+      "chapters": [],
+      "ask": "Did you guess zero?",
+      "timer": false,
+      "voice": "casual",
+      "music_mood": "funny",
+      "hud": false,
+      "soundtrack": "",
+      "soundtrack_start": 0.0
+    },
+    "sources": [
+      "https://fortune.com/2024/10/06/ai-assistants-ratting-out-for-badmouthing-coworkers/",
+      "https://www.foxnews.com/tech/ai-meeting-notes-recording-your-private-conversations.amp"
+    ],
+    "campaign": "",
+    "tactic": "guess",
+    "first_comment": "Be honest: what was your guess before the end, 0, 12 or 900? 👀",
+    "follow_up_of": "2026-12-26-3",
+    "video": {
+      "seconds": 28.8,
+      "theme": "Sunset",
+      "cover_ms": 1400,
+      "caption": "He whispered it after the meeting. The AI was still taking notes 💀\nReal AI note-takers have done this too, so check that yours is off before you gossip.\nHow many people did you think read it: 0, 12 or 900? Follow for the next Worst Boss.\n\n#worstboss #officehumor #ai #comedy",
+      "youtube_title": "The boss forgot the AI was taking notes 💀"
+    },
+    "artifact": {
+      "run_id": "53290527235",
+      "name": "reel-2027-01-02"
+    },
+    "platforms": {}
   }
 ]
